@@ -3,7 +3,7 @@
 
 \subsection{Mapping and SLAM}
 \label{sec:mapping_slam}
-Mapping builds a spatial representation of an unknown environment from streaming sensor observations, together with an estimate of the agent's trajectory through it.
+Mapping builds a spatial representation of an unknown environment from streaming sensor observations, together with an estimate of the agent's trajectory through it (Figure~\ref{fig:p3_s6_3_5_slam_overview}).
 Doing so from on-board sensors requires the agent to localize itself inside the partial map it is still building: the chicken-and-egg problem known as \emph{Simultaneous Localization and Mapping (SLAM)}. SLAM resolves it by estimating trajectory and map jointly from the same sensor stream, and observations of previously visited places supply the external references that bound the drift of purely proprioceptive odometry (IMU, wheel encoders). The result is a globally consistent spatial model that supports localization, path planning, obstacle avoidance, and exploration.
 Figure~\ref{fig:p3_s6_3_5_slam_modules} depicts the pipeline from sensors through front-end odometry and back-end optimization to the final map.
 

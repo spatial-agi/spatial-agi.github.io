@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?latexml searchpaths="/Users/zhaoyu/Documents/投稿/SpaSurvey/Spatial_Intelligence_Book_2025_v14,/Users/zhaoyu/Documents/投稿/SpaSurvey/website/source/pipeline/stage"?>
+<?latexml searchpaths="/Users/zhaoyu/Documents/投稿/SpaSurvey/68a98c88a08bb7df63ab76fb,/Users/zhaoyu/Documents/投稿/SpaSurvey/website/source/pipeline/stage"?>
 <?latexml class="book"?>
 <?latexml package="amsmath,amssymb,amsthm,mathtools,bm"?>
 <?latexml package="graphicx,xcolor,url,booktabs,multirow,array,longtable,makecell,colortbl,subcaption,wrapfig,enumitem"?>
@@ -2430,7 +2430,7 @@ It anchors intelligence in world-centered representations that encode geometry, 
 Navigation, manipulation, simulation, and long-horizon planning all draw on this one substrate.</p>
     </para>
     <para xml:id="Pt1.p2">
-      <p>This part lays the conceptual ground for treating spatial intelligence as a paradigm.
+      <p>This part lays the conceptual ground for treating spatial intelligence as a paradigm (Figure <ref labelref="LABEL:fig:part1-illustration"/>).
 Chapter <ref labelref="LABEL:chapter:intro"/> explains why it is rising now, through four converging shifts in what AI is expected to do, how it learns, the modalities it handles, and the disciplines that study it, and reads the field’s history as five eras, each defined by what it assumed space to be.
 Chapter <ref labelref="LABEL:chapter:definition"/> reconciles the views of computer vision, robotics, geographic information science, psychology, cognitive science, and linguistics in a working definition, an AI system and its environment coupled through a world-centered representation, and gives it a light formalization.
 Chapter <ref labelref="LABEL:chapter:structure"/> sets out the research pillars that organize the rest of the handbook.</p>
@@ -2484,7 +2484,7 @@ Together, these perspectives provide the conceptual grounding for the rest of th
           <p><!--  %“lettrine[lines=3]–“initfamily“textcolor–darkblue˝–A˝˝–s˝ -->As
 AI continues to advance, a growing consensus has emerged that data alone is not enough; true intelligence must be grounded in the physical world <cite class="ltx_citemacro_cite">[<bibref bibrefs="park2024model,zhang2025world,long2025survey" separator="," show="Number" yyseparator=","/>]</cite>.
 This realization marks a fundamental shift from purely <emph font="italic">data-centric</emph> paradigms, centered around language or perception, to <emph font="italic">world-centric</emph> systems capable of modeling, reasoning, and acting within spatially structured environments.
-In this section, we explore the motivations behind this transition, drawing from the AI paradigm, methodology, and modality to disciplines.</p>
+In this section, we explore the motivations behind this transition (Figure <ref labelref="LABEL:fig:p1_s1_1_si_covering_shifts"/>).</p>
         </para>
         <figure inlist="lof" labels="LABEL:fig:p1_s1_1_si_covering_shifts" xml:id="Ch1.F1">
           <tags>
@@ -3792,7 +3792,7 @@ This complexity precludes a minimal definition and instead calls for viewing spa
           <title><tag close=" ">2.1.2</tag>Disciplinary Perspectives</title>
           <para xml:id="Ch2.S1.SS2.p1">
             <p>Although spatial intelligence is increasingly discussed as one concept, its meaning varies substantially across academic disciplines.
-Each field approaches spatial intelligence through its own problem formulations, representational assumptions, and evaluation criteria.
+Each field approaches spatial intelligence through its own problem formulations, representational assumptions, and evaluation criteria (Table <ref labelref="LABEL:tab:p1_s2_1_si-disciplinary-landscape"/>).
 As a result, what counts as spatial intelligence in one domain may only capture a partial aspect of what another domain considers essential.
 This section reviews how spatial intelligence is understood from several major disciplinary perspectives, highlighting both their unique emphases and their limitations.</p>
           </para>
@@ -5569,7 +5569,7 @@ That representation is upstream of the capability: what a system can perceive is
 Before the later parts turn to perception, reasoning, and generation, this part asks the prior question of how spatial structure is captured at all, how the geometry, topology, and semantics of an environment come to be held in a form a machine can compute with.</p>
     </para>
     <para xml:id="Pt2.p2">
-      <p><!--  %**** main.tex Line 25 **** -->The question is approached in two movements.
+      <p><!--  %**** main.tex Line 25 **** -->The question is approached in two movements (Figure <ref labelref="LABEL:fig:p2_main"/>).
 The first takes each modality on its own terms, asking how images, video, 3D scenes, language, and sound each encode spatial structure and what each renders explicit or leaves implicit.
 The second asks how these separate encodings are brought into a shared space, so that signals as different as a pixel grid and a sentence can be aligned without losing the geometry that makes them spatially meaningful.
 The order is deliberate, since a modality must be understood by itself before its representation can be fused with others, and it is in that fusion that the partial, sensor-bound view offered by any one signal begins to reinforce the rest.
@@ -6947,7 +6947,7 @@ They are the substrate on which downstream tasks that require metric reasoning, 
 Compared with the depth and surface normal maps of Section <ref labelref="LABEL:sec:rep_2d"/>, which still inhabit the image grid, 3D representations expose geometry directly and can therefore describe parts of the scene that are not visible in any single view.</p>
         </para>
         <para xml:id="Ch4.S2.p2">
-          <p>We organize this section around the eight 3D representations that dominate current practice (Figure <ref labelref="LABEL:fig:p2_s4_2_3d_representation_1"/>, Table <ref labelref="LABEL:tab:p2_s4_1_3d_comparison"/>): RGB-D images, voxels, point clouds, meshes, implicit fields, neural radiance fields (NeRF), 3D Gaussian Splatting (3DGS), and hybrids of the above.
+          <p>We organize this section around the eight 3D representations that dominate current practice (Figure <ref labelref="LABEL:fig:p2_s4_2_3d_representation_1"/>, Figure <ref labelref="LABEL:fig:p2_s4_2_3d_representation_2"/>, Table <ref labelref="LABEL:tab:p2_s4_1_3d_comparison"/>): RGB-D images, voxels, point clouds, meshes, implicit fields, neural radiance fields (NeRF), 3D Gaussian Splatting (3DGS), and hybrids of the above (Table <ref labelref="LABEL:tab:p2_s4_3d_representative_methods"/>).
 They differ in what they store (surfaces vs. volumes, explicit primitives vs. neural functions), how they trade off fidelity against memory and rendering speed, and how amenable they are to editing and to gradient-based optimization.</p>
         </para>
         <para xml:id="Ch4.S2.p3">
@@ -10412,7 +10412,7 @@ This representation allows for efficient rendering of dynamic scenes by accounti
         <title><tag close=" ">4.4</tag>Language</title>
         <para xml:id="Ch4.S4.p1">
           <p>Unlike the visual and geometric representations of the previous sections, which encode space explicitly through pixels, points, or surfaces, language represents space <emph font="italic">symbolically</emph>, naming entities and stating the relations among them (<text font="italic">e.g.,</text> , “the chair is next to the table” or “the store is across the street from the park”) and thereby capturing relational, topological, and functional structure that metric representations leave implicit.
-The question this section pursues is not how language <emph font="italic">describes</emph> space, which is self-evident, but whether models trained only on language come to <emph font="italic">encode</emph> it.
+The question this section pursues is not how language <emph font="italic">describes</emph> space, which is self-evident, but whether models trained only on language come to <emph font="italic">encode</emph> it (Figure <ref labelref="LABEL:fig:p2_s4_1_language-representation"/>).
 Answering that requires first understanding how language representations are learned at all, so the section moves from the evolution of language representation learning, from masked-language pretraining to large autoregressive models, to the more surprising finding that such sequence-only training induces latent, spatially structured world models rather than mere text statistics.
 The scope here is language in isolation; how language is <emph font="italic">aligned</emph> with visual, 3D, and audio modalities is deferred to Chapter <ref labelref="LABEL:chapter:cross_modality"/>.</p>
         </para>
@@ -10516,7 +10516,7 @@ These monaural and environmental cues complement binaural information, jointly s
 Head-related transfer functions (HRTFs) <cite class="ltx_citemacro_cite">[<bibref bibrefs="wightman1989headphone" separator="," show="Number" yyseparator=","/>]</cite> capture listener-specific spectral filtering and are foundational to perceptual research and spatial audio rendering.
 In parallel, spherical-harmonics–based ambisonics representations <cite class="ltx_citemacro_cite">[<bibref bibrefs="zotter2019ambisonics" separator="," show="Number" yyseparator=","/>]</cite> provide a scene-centric encoding of the sound field around a point in space, with controllable angular resolution.
 Together, these representations describe how sound interacts with the body and the environment, enabling principled approaches to spatial reasoning, source localization, and scene reconstruction.
-Taken together, the ability of the auditory system to integrate binaural, monaural, and environmental cues demonstrates that sound carries rich implicit structure about the spatial configuration of sources and the surrounding environment.</p>
+Taken together, the ability of the auditory system to integrate binaural, monaural, and environmental cues (Figure <ref labelref="LABEL:fig:p2_s4_4_audio-representation"/>) demonstrates that sound carries rich implicit structure about the spatial configuration of sources and the surrounding environment.</p>
         </para>
         <figure inlist="lof" labels="LABEL:fig:p2_s4_4_audio-representation" placement="!ht" xml:id="Ch4.F6">
           <tags>
@@ -10530,8 +10530,8 @@ Taken together, the ability of the auditory system to integrate binaural, monaur
             <tag role="typerefnum">Figure 4.6</tag>
           </tags>
           <graphics class="ltx_centering" graphic="figures/part2/audio_representation.pdf" options="width=433.62pt,keepaspectratio=true" xml:id="Ch4.F6.g1"/>
-          <toccaption class="ltx_centering"><tag close=" ">4.6</tag>Three families of acoustic spatial cues: binaural cues (ITD, ILD), monaural spectral cues (direction-dependent filtering by torso, head, and pinnae, summarized by the HRTF), and environmental reverberation (room impulse response).</toccaption>
-          <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 4.6</text></tag><text fontsize="90%">Three families of acoustic spatial cues: binaural cues (ITD, ILD), monaural spectral cues (direction-dependent filtering by torso, head, and pinnae, summarized by the HRTF), and environmental reverberation (room impulse response).</text></caption>
+          <toccaption class="ltx_centering"><tag close=" ">4.6</tag>Three families of acoustic spatial cues: binaural cues (ITD, ILD), monaural spectral cues (direction-dependent filtering by torso, head, and pinnae, summarized by the HRTF), and environmental reverberation (room impulse response). Curves and propagation paths are schematic rather than measured responses.</toccaption>
+          <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 4.6</text></tag><text fontsize="90%">Three families of acoustic spatial cues: binaural cues (ITD, ILD), monaural spectral cues (direction-dependent filtering by torso, head, and pinnae, summarized by the HRTF), and environmental reverberation (room impulse response). Curves and propagation paths are schematic rather than measured responses.</text></caption>
         </figure>
         <para xml:id="Ch4.S5.p4">
           <p>Recent learning-based approaches aim to capture spatial structure directly from raw audio, going beyond analytic models.
@@ -10856,7 +10856,7 @@ Across this variety of approaches, vision-vision representation learning methods
       <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 5.1</text></tag><text fontsize="90%">Part III in one view. (1) Perceive: a given scene is separated into objects, depth, relational structure, and motion. (2) Reason: the understood scene supports inference and planning, here a path that carries the cup around an obstacle to the shelf. (3) Generate: an intent unfolds into images, 3D scenes, video, motion, and whole worlds, so that generation runs the loop in reverse.</text></caption>
     </figure>
     <para xml:id="Pt3.p1">
-      <p>If the previous part asked how space is represented, this one asks what a system does with that representation. Under the definition of Chapter <ref labelref="LABEL:chapter:definition"/>, this use resolves into three capabilities that build on one another: perceiving space, reasoning over it, and generating it, the generative side of prediction. These are less separate subfields than three phases of a single loop running from sensory input to spatial artifact.</p>
+      <p>If the previous part asked how space is represented, this one asks what a system does with that representation. Under the definition of Chapter <ref labelref="LABEL:chapter:definition"/>, this use resolves into three capabilities that build on one another: perceiving space, reasoning over it, and generating it, the generative side of prediction. These are less separate subfields than three phases of a single loop running from sensory input to spatial artifact (Figure <ref labelref="LABEL:fig:p3_main"/>).</p>
     </para>
     <para xml:id="Pt3.p2">
       <p>Perception comes first because everything downstream depends on it: it converts raw observation into structured spatial evidence, answering what is present, where it lies, and how it moves. Reasoning takes that evidence as given and draws consequences from it, inferring relations, planning routes and actions, and predicting how a configuration will change under intervention. Generation closes the loop by running the process in reverse, mapping an intent (a prompt, a constraint, a partial observation) back into concrete spatial content: an image, a shape, a scene, a motion, an entire simulated world. Read in sequence, the three chapters trace the path from a scene that is given, to one that is understood, to one that is made.</p>
@@ -11264,7 +11264,7 @@ Across this variety of approaches, vision-vision representation learning methods
                 <tag role="typerefnum">Figure 6.1</tag>
               </tags>
               <graphics class="ltx_centering" graphic="figures/part3/section6/object_detection.pdf" options="width=433.62pt,keepaspectratio=true" xml:id="Ch6.F1.g1"/>
-              <toccaption class="ltx_centering"><tag close=" ">6.1</tag>2D object detection: each detected instance is a tuple <Math mode="inline" tex="(c_{i},b_{i},s_{i})" text="vector@(c _ i, b _ i, s _ i)" xml:id="Ch6.F1.m1">
+              <toccaption class="ltx_centering"><tag close=" ">6.1</tag>2D object detection: selected instances are represented by class, bounding box, and confidence tuples <Math mode="inline" tex="(c_{i},b_{i},s_{i})" text="vector@(c _ i, b _ i, s _ i)" xml:id="Ch6.F1.m1">
                   <XMath>
                     <XMDual>
                       <XMApp>
@@ -11296,8 +11296,8 @@ Across this variety of approaches, vision-vision representation learning methods
                       </XMWrap>
                     </XMDual>
                   </XMath>
-                </Math> of class, bounding box, and confidence score (top), and the progression of detector families with representative methods under each (bottom).</toccaption>
-              <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 6.1</text></tag><text fontsize="90%">2D object detection: each detected instance is a tuple <Math mode="inline" tex="(c_{i},b_{i},s_{i})" text="vector@(c _ i, b _ i, s _ i)" xml:id="Ch6.F1.m2">
+                </Math> (top; illustrative scene and scores). Bottom: core mechanisms and representative methods for five detector families. The horizontal arrow sketches historical development; families overlap. Prediction–ground-truth matching in the transformer panel is used during training.</toccaption>
+              <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 6.1</text></tag><text fontsize="90%">2D object detection: selected instances are represented by class, bounding box, and confidence tuples <Math mode="inline" tex="(c_{i},b_{i},s_{i})" text="vector@(c _ i, b _ i, s _ i)" xml:id="Ch6.F1.m2">
                     <XMath>
                       <XMDual>
                         <XMApp>
@@ -11329,7 +11329,7 @@ Across this variety of approaches, vision-vision representation learning methods
                         </XMWrap>
                       </XMDual>
                     </XMath>
-                  </Math> of class, bounding box, and confidence score (top), and the progression of detector families with representative methods under each (bottom).</text></caption>
+                  </Math> (top; illustrative scene and scores). Bottom: core mechanisms and representative methods for five detector families. The horizontal arrow sketches historical development; families overlap. Prediction–ground-truth matching in the transformer panel is used during training.</text></caption>
             </figure>
           </subsubsection>
           <subsubsection inlist="toc" xml:id="Ch6.S1.SS1.SSS2">
@@ -11380,7 +11380,7 @@ Across this variety of approaches, vision-vision representation learning methods
                 <p>3D detectors differ mainly in how they turn sensor data into something a network can process; the detection heads on top largely reuse the 2D families above. On LiDAR, VoxelNet <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhou2018voxelnet" separator="," show="Number" yyseparator=","/>]</cite> learns features inside voxels and runs 3D convolutions over the grid, and PointPillars <cite class="ltx_citemacro_cite">[<bibref bibrefs="lang2019pointpillars" separator="," show="Number" yyseparator=","/>]</cite> collapses the vertical axis into pillars so that an ordinary 2D CNN on the bird’s-eye-view (BEV) plane does the rest at real-time speed. Point-based detectors keep the raw points: PointRCNN <cite class="ltx_citemacro_cite">[<bibref bibrefs="shi2019pointrcnn" separator="," show="Number" yyseparator=","/>]</cite> generates proposals from PointNet++ features <cite class="ltx_citemacro_cite">[<bibref bibrefs="qi2017pointnetplus" separator="," show="Number" yyseparator=","/>]</cite> of segmented foreground points, PV-RCNN <cite class="ltx_citemacro_cite">[<bibref bibrefs="shi2020pvrcnn" separator="," show="Number" yyseparator=","/>]</cite> combines voxel and point features. CenterPoint <cite class="ltx_citemacro_cite">[<bibref bibrefs="yin2021center" separator="," show="Number" yyseparator=","/>]</cite> replaces anchors with BEV center heatmaps, the 3D counterpart of anchor-free 2D detection. Indoor scenes are cluttered and object centers often fall in empty space, which favors voting: in VoteNet <cite class="ltx_citemacro_cite">[<bibref bibrefs="qi2019votenet" separator="," show="Number" yyseparator=","/>]</cite> surface points vote for object centers before grouping, and 3DETR <cite class="ltx_citemacro_cite">[<bibref bibrefs="misra20213detr" separator="," show="Number" yyseparator=","/>]</cite> carries DETR-style set prediction over to point clouds.</p>
               </para>
               <para xml:id="Ch6.S1.SS1.SSS2.Px6.p2">
-                <p>Camera-only 3D detection has to infer the depth that LiDAR measures. Monocular detectors regress depth, size, and orientation on top of a 2D detection (Section <ref labelref="LABEL:sec:height_distance"/> treats them as metric estimation). Pseudo-LiDAR <cite class="ltx_citemacro_cite">[<bibref bibrefs="wang2019pseudolidar" separator="," show="Number" yyseparator=","/>]</cite> instead converts a predicted depth map into a point cloud and runs a LiDAR detector on it, showing that much of the camera–LiDAR gap came from the representation rather than from depth quality alone. Multi-camera systems lift image features into a shared BEV space, either bottom-up, as Lift-Splat-Shoot <cite class="ltx_citemacro_cite">[<bibref bibrefs="philion2020lss" separator="," show="Number" yyseparator=","/>]</cite> does by predicting a depth distribution per pixel and splatting features onto the ground plane, or top-down, as DETR3D <cite class="ltx_citemacro_cite">[<bibref bibrefs="wang2022detr3d" separator="," show="Number" yyseparator=","/>]</cite> and BEVFormer <cite class="ltx_citemacro_cite">[<bibref bibrefs="LiWLXSLQD22" separator="," show="Number" yyseparator=","/>]</cite> do by projecting 3D queries or BEV cells into the images to sample features. Fusion combines both sensors, from Frustum PointNets <cite class="ltx_citemacro_cite">[<bibref bibrefs="qi2018frustum" separator="," show="Number" yyseparator=","/>]</cite>, which crops the point cloud with 2D image detections, to BEVFusion <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2023bevfusion" separator="," show="Number" yyseparator=","/>]</cite>, which merges camera and LiDAR features on a common BEV map. Cube R-CNN <cite class="ltx_citemacro_cite">[<bibref bibrefs="Omni3D-Brazil0SR0G23" separator="," show="Number" yyseparator=","/>]</cite> trains a single image-based detector across indoor and outdoor domains on Omni3D. Deployment constraints for driving are discussed in Section <ref labelref="LABEL:sec:p4_s9_2"/>, and video detection, which adds cross-frame association to the same output set, under tracking in Section <ref labelref="LABEL:sec:object_tracking"/>.</p>
+                <p>Camera-only 3D detection has to infer the depth that LiDAR measures. Monocular detectors regress depth, size, and orientation on top of a 2D detection (Section <ref labelref="LABEL:sec:height_distance"/> treats them as metric estimation; Ma <text font="italic">et al.</text> <cite class="ltx_citemacro_cite">[<bibref bibrefs="ma2024imagedet3dsurvey" separator="," show="Number" yyseparator=","/>]</cite> survey the image-based family as a whole). Pseudo-LiDAR <cite class="ltx_citemacro_cite">[<bibref bibrefs="wang2019pseudolidar" separator="," show="Number" yyseparator=","/>]</cite> instead converts a predicted depth map into a point cloud and runs a LiDAR detector on it, showing that much of the camera–LiDAR gap came from the representation rather than from depth quality alone. Multi-camera systems lift image features into a shared BEV space, either bottom-up, as Lift-Splat-Shoot <cite class="ltx_citemacro_cite">[<bibref bibrefs="philion2020lss" separator="," show="Number" yyseparator=","/>]</cite> does by predicting a depth distribution per pixel and splatting features onto the ground plane, or top-down, as DETR3D <cite class="ltx_citemacro_cite">[<bibref bibrefs="wang2022detr3d" separator="," show="Number" yyseparator=","/>]</cite> and BEVFormer <cite class="ltx_citemacro_cite">[<bibref bibrefs="LiWLXSLQD22" separator="," show="Number" yyseparator=","/>]</cite> do by projecting 3D queries or BEV cells into the images to sample features. Fusion combines both sensors, from Frustum PointNets <cite class="ltx_citemacro_cite">[<bibref bibrefs="qi2018frustum" separator="," show="Number" yyseparator=","/>]</cite>, which crops the point cloud with 2D image detections, to BEVFusion <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2023bevfusion" separator="," show="Number" yyseparator=","/>]</cite>, which merges camera and LiDAR features on a common BEV map. Cube R-CNN <cite class="ltx_citemacro_cite">[<bibref bibrefs="Omni3D-Brazil0SR0G23" separator="," show="Number" yyseparator=","/>]</cite> trains a single image-based detector across indoor and outdoor domains on Omni3D. Deployment constraints for driving are discussed in Section <ref labelref="LABEL:sec:p4_s9_2"/>, and video detection, which adds cross-frame association to the same output set, under tracking in Section <ref labelref="LABEL:sec:object_tracking"/>.</p>
               </para>
               <table inlist="lot" labels="LABEL:tab:object_detection_dataset" placement="!t" xml:id="Ch6.T1">
                 <tags>
@@ -12573,8 +12573,8 @@ Given a point cloud <Math mode="inline" tex="\mathcal{P}=\{\mathbf{p}_{j}\}_{j=1
                 <tag role="typerefnum">Figure 6.3</tag>
               </tags>
               <graphics class="ltx_centering" graphic="figures/part3/section6/segmentation-method.pdf" options="width=433.62pt,keepaspectratio=true" xml:id="Ch6.F3.g1"/>
-              <toccaption class="ltx_centering"><tag close=" ">6.3</tag>Methodological progression of image and video segmentation, from pre-deep-learning methods to foundation and promptable segmenters, with representative methods under each stage.</toccaption>
-              <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 6.3</text></tag><text fontsize="90%">Methodological progression of image and video segmentation, from pre-deep-learning methods to foundation and promptable segmenters, with representative methods under each stage.</text></caption>
+              <toccaption class="ltx_centering"><tag close=" ">6.3</tag>Methodological progression of image and video segmentation, from pre-deep-learning methods to foundation and promptable segmenters, with representative methods under each stage. The horizontal arrow indicates broad historical progression rather than a computational pipeline; the fourth panel illustrates query-based mask prediction.</toccaption>
+              <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 6.3</text></tag><text fontsize="90%">Methodological progression of image and video segmentation, from pre-deep-learning methods to foundation and promptable segmenters, with representative methods under each stage. The horizontal arrow indicates broad historical progression rather than a computational pipeline; the fourth panel illustrates query-based mask prediction.</text></caption>
             </figure>
             <paragraph inlist="toc" xml:id="Ch6.S1.SS2.SSS2.Px1">
               <title>Before Deep Learning.</title>
@@ -12701,7 +12701,7 @@ Given a point cloud <Math mode="inline" tex="\mathcal{P}=\{\mathbf{p}_{j}\}_{j=1
                     <td align="center">3,000</td>
                   </tr>
                   <tr>
-                    <td align="left">COCO-stuff <cite class="ltx_citemacro_cite">[<bibref bibrefs="COCO-Stuff-CaesarUF18" separator="," show="Number" yyseparator=","/>]</cite></td>
+                    <td align="left">COCO-Stuff <cite class="ltx_citemacro_cite">[<bibref bibrefs="COCO-Stuff-CaesarUF18" separator="," show="Number" yyseparator=","/>]</cite></td>
                     <td align="center">Generic</td>
                     <td align="center">172</td>
                     <td align="center">Variable</td>
@@ -12776,7 +12776,7 @@ Given a point cloud <Math mode="inline" tex="\mathcal{P}=\{\mathbf{p}_{j}\}_{j=1
                     <td align="center">100</td>
                   </tr>
                   <tr>
-                    <td align="left">Youtube-Objects <cite class="ltx_citemacro_cite">[<bibref bibrefs="PrestLCSF12" separator="," show="Number" yyseparator=","/>]</cite></td>
+                    <td align="left">YouTube-Objects <cite class="ltx_citemacro_cite">[<bibref bibrefs="PrestLCSF12" separator="," show="Number" yyseparator=","/>]</cite></td>
                     <td align="center">Generic/Video</td>
                     <td align="center">10</td>
                     <td align="center">480<Math mode="inline" tex="\times" text="*" xml:id="Ch6.T3.m5">
@@ -13091,7 +13091,7 @@ For <emph font="italic">video object segmentation</emph>, the DAVIS <Math mode="
                       <XMath>
                         <XMTok name="bullet" role="MULOP">∙</XMTok>
                       </XMath>
-                    </Math><emph backgroundcolor="#D3D8F4" font="italic">FCN family and dilated convolution</emph></td>
+                    </Math><text backgroundcolor="#D3D8F4"> <emph font="italic">FCN family and dilated convolution</emph></text></td>
                 </tr>
                 <tr>
                   <td align="left">FCN-8s <cite class="ltx_citemacro_cite">[<bibref bibrefs="long2015fcn" separator="," show="Number" yyseparator=","/>]</cite></td>
@@ -13432,8 +13432,8 @@ The application scenario fixes what the points mean. Research has concentrated o
                 <tag role="typerefnum">Figure 6.4</tag>
               </tags>
               <graphics class="ltx_centering" graphic="figures/part3/section6/keypoint_detection_v2.pdf" options="width=433.62pt,keepaspectratio=true" xml:id="Ch6.F4.g1"/>
-              <toccaption class="ltx_centering"><tag close=" ">6.4</tag>Keypoint and landmark detection: representative task families (top) and the methodological progression, mainly of 2D detectors, from hand-crafted feature detectors to generative models, with representative methods under each stage (bottom).</toccaption>
-              <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 6.4</text></tag><text fontsize="90%">Keypoint and landmark detection: representative task families (top) and the methodological progression, mainly of 2D detectors, from hand-crafted feature detectors to generative models, with representative methods under each stage (bottom).</text></caption>
+              <toccaption class="ltx_centering"><tag close=" ">6.4</tag>Keypoint and landmark detection: representative task families (top) and the methodological progression, mainly of 2D detectors, from hand-crafted feature detectors to generative models, with representative methods under each stage (bottom). The arrow indicates broad methodological evolution rather than computational dependency; DiffPose illustrates generative 3D pose estimation.</toccaption>
+              <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 6.4</text></tag><text fontsize="90%">Keypoint and landmark detection: representative task families (top) and the methodological progression, mainly of 2D detectors, from hand-crafted feature detectors to generative models, with representative methods under each stage (bottom). The arrow indicates broad methodological evolution rather than computational dependency; DiffPose illustrates generative 3D pose estimation.</text></caption>
             </figure>
           </subsubsection>
           <subsubsection inlist="toc" xml:id="Ch6.S1.SS3.SSS2">
@@ -15571,7 +15571,7 @@ The cause is representational: 2D patch tokens are optimized for semantic alignm
             <paragraph inlist="toc" xml:id="Ch6.S2.SS1.SSS2.Px4">
               <title>Supervised CNN Regression.</title>
               <para xml:id="Ch6.S2.SS1.SSS2.Px4.p1">
-                <p>Eigen <text font="italic">et al.</text> <cite class="ltx_citemacro_cite">[<bibref bibrefs="eigen2014depth" separator="," show="Number" yyseparator=","/>]</cite> first applied CNNs to monocular depth with a coarse-to-fine two-scale network, and their evaluation protocol became the standard; a follow-up <cite class="ltx_citemacro_cite">[<bibref bibrefs="eigen2015predicting" separator="," show="Number" yyseparator=","/>]</cite> showed that the same architecture predicts depth, normals, and semantic labels with minor changes. Deep Convolutional Neural Fields <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2015deep" separator="," show="Number" yyseparator=","/>]</cite> paired CNN unaries with a continuous CRF, FCRN <cite class="ltx_citemacro_cite">[<bibref bibrefs="laina2016deeper" separator="," show="Number" yyseparator=","/>]</cite> introduced a fully convolutional encoder–decoder with efficient upsampling of ResNet features, and DORN <cite class="ltx_citemacro_cite">[<bibref bibrefs="fu2018deep" separator="," show="Number" yyseparator=","/>]</cite> recast depth as ordinal regression over a spacing-increasing discretization.</p>
+                <p>Eigen <text font="italic">et al.</text> <cite class="ltx_citemacro_cite">[<bibref bibrefs="eigen2014depth" separator="," show="Number" yyseparator=","/>]</cite> first applied CNNs to monocular depth with a coarse-to-fine two-scale network, and their evaluation protocol became the standard; a follow-up <cite class="ltx_citemacro_cite">[<bibref bibrefs="eigen2015predicting" separator="," show="Number" yyseparator=","/>]</cite> showed that the same architecture predicts depth, normals, and semantic labels with minor changes. Deep Convolutional Neural Fields <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2015deep" separator="," show="Number" yyseparator=","/>]</cite> paired CNN unaries with a continuous CRF; later work unrolled multi-scale continuous CRFs as sequential deep networks <cite class="ltx_citemacro_cite">[<bibref bibrefs="xu2017multiscalecrf" separator="," show="Number" yyseparator=","/>]</cite> and gated the CRF message passing with structured attention <cite class="ltx_citemacro_cite">[<bibref bibrefs="xu2018structuredattention" separator="," show="Number" yyseparator=","/>]</cite>. FCRN <cite class="ltx_citemacro_cite">[<bibref bibrefs="laina2016deeper" separator="," show="Number" yyseparator=","/>]</cite> introduced a fully convolutional encoder–decoder with efficient upsampling of ResNet features, and DORN <cite class="ltx_citemacro_cite">[<bibref bibrefs="fu2018deep" separator="," show="Number" yyseparator=","/>]</cite> recast depth as ordinal regression over a spacing-increasing discretization.</p>
               </para>
             </paragraph>
             <paragraph inlist="toc" xml:id="Ch6.S2.SS1.SSS2.Px5">
@@ -15649,7 +15649,7 @@ The cause is representational: 2D patch tokens are optimized for semantic alignm
                       <XMath>
                         <XMTok name="bullet" role="MULOP">∙</XMTok>
                       </XMath>
-                    </Math><text backgroundcolor="#D3D8F4"> <text font="italic">Type I: Datasets with Explicit Depth Maps (Direct Supervision</text>)</text></td>
+                    </Math><text backgroundcolor="#D3D8F4"> <text font="italic">Type I: Datasets with Explicit Depth Maps (Direct Supervision)</text></text></td>
                 </tr>
                 <tr>
                   <td align="left">Make3D <cite class="ltx_citemacro_cite">[<bibref bibrefs="saxena2008make3d" separator="," show="Number" yyseparator=","/>]</cite></td>
@@ -15913,7 +15913,7 @@ The cause is representational: 2D patch tokens are optimized for semantic alignm
                   <td align="right">Simulation (Blender)</td>
                 </tr>
                 <tr>
-                  <td align="left">NuScenes <cite class="ltx_citemacro_cite">[<bibref bibrefs="caesar2020nuscenes" separator="," show="Number" yyseparator=","/>]</cite></td>
+                  <td align="left">nuScenes <cite class="ltx_citemacro_cite">[<bibref bibrefs="caesar2020nuscenes" separator="," show="Number" yyseparator=","/>]</cite></td>
                   <td align="center">2019</td>
                   <td align="center">Outdoor</td>
                   <td align="center">Real</td>
@@ -16862,7 +16862,7 @@ Monocular prediction from one RGB image is the canonical benchmark setting; RGB-
                       </XMApp>
                     </XMApp>
                   </XMath>
-                </Math>, scored by angular error. <text font="italic">Bottom</text>: method timelines along three threads: joint depth–normal prediction, intrinsic/shading decomposition, and backbone architecture.</toccaption>
+                </Math>, scored by angular error. <text font="italic">Bottom</text>: method timelines along three threads: joint depth–normal prediction, intrinsic/shading decomposition, and backbone architecture. Arrows along these timelines denote broad historical progression rather than computational dependencies; the scene and normal-color field are schematic.</toccaption>
               <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 6.7</text></tag><text fontsize="90%">Surface normal estimation. <text font="italic">Top</text>: an RGB, video, or multi-view input is mapped by a dense prediction network ((a) ViT-like or (b) diffusion variant) to a per-pixel unit normal field <Math mode="inline" tex="\hat{\mathbf{n}}\in\mathbb{S}^{2}" text="hat@(n) element-of S ^ 2" xml:id="Ch6.F7.m2">
                     <XMath>
                       <XMApp>
@@ -16878,7 +16878,7 @@ Monocular prediction from one RGB image is the canonical benchmark setting; RGB-
                         </XMApp>
                       </XMApp>
                     </XMath>
-                  </Math>, scored by angular error. <text font="italic">Bottom</text>: method timelines along three threads: joint depth–normal prediction, intrinsic/shading decomposition, and backbone architecture.</text></caption>
+                  </Math>, scored by angular error. <text font="italic">Bottom</text>: method timelines along three threads: joint depth–normal prediction, intrinsic/shading decomposition, and backbone architecture. Arrows along these timelines denote broad historical progression rather than computational dependencies; the scene and normal-color field are schematic.</text></caption>
             </figure>
           </subsubsection>
           <subsubsection inlist="toc" xml:id="Ch6.S2.SS2.SSS2">
@@ -17776,7 +17776,7 @@ Protocol details move rankings: depth-derived normals are unstable at discontinu
               </tabular>
             </table>
             <para xml:id="Ch6.S2.SS2.SSS3.p3">
-              <p>Table <ref labelref="LABEL:tab:normal_performance"/> makes two things visible. Across the reported settings, camera-aware models achieve low angular errors: DSINE roughly halves the median error of the 2015 baseline, and Metric3Dv2 reaches <Math mode="inline" tex="13.3^{\circ}" text="13.3 ^ compose" xml:id="Ch6.S2.SS2.SSS3.p3.m1">
+              <p>Table <ref labelref="LABEL:tab:normal_performance"/> makes two things visible. Across the reported settings, camera-aware models achieve low angular errors: DSINE cuts the median error of the 2015 baseline by more than a third, and Metric3Dv2 reaches <Math mode="inline" tex="13.3^{\circ}" text="13.3 ^ compose" xml:id="Ch6.S2.SS2.SSS3.p3.m1">
                   <XMath>
                     <XMApp>
                       <XMTok role="SUPERSCRIPTOP" scriptpos="post1"/>
@@ -19385,7 +19385,7 @@ This made monocular video supervision scalable, but the geometry remains bound t
               <title>Hybrid learned geometry and differentiable optimization.</title>
               <para xml:id="Ch6.S2.SS4.SSS2.Px3.p1">
                 <p>The most successful learned systems keep geometric optimization and learn the parts that are hard to hand-design.
-Learned features and matchers (SuperPoint <cite class="ltx_citemacro_cite">[<bibref bibrefs="detone2018superpoint" separator="," show="Number" yyseparator=","/>]</cite>, SuperGlue <cite class="ltx_citemacro_cite">[<bibref bibrefs="sarlin2020superglue" separator="," show="Number" yyseparator=","/>]</cite>, LoFTR <cite class="ltx_citemacro_cite">[<bibref bibrefs="Sun2021LoFTR" separator="," show="Number" yyseparator=","/>]</cite>) improve the correspondence front end, and VGG-SfM <cite class="ltx_citemacro_cite">[<bibref bibrefs="Vggsfm" separator="," show="Number" yyseparator=","/>]</cite> and ACE0 <cite class="ltx_citemacro_cite">[<bibref bibrefs="acezero" separator="," show="Number" yyseparator=","/>]</cite> push learned features and scene-coordinate learning into SfM and relocalization.
+Learned features and matchers (SuperPoint <cite class="ltx_citemacro_cite">[<bibref bibrefs="detone2018superpoint" separator="," show="Number" yyseparator=","/>]</cite>, SuperGlue <cite class="ltx_citemacro_cite">[<bibref bibrefs="sarlin2020superglue" separator="," show="Number" yyseparator=","/>]</cite>, LoFTR <cite class="ltx_citemacro_cite">[<bibref bibrefs="Sun2021LoFTR" separator="," show="Number" yyseparator=","/>]</cite>) improve the correspondence front end, and VGGSfM <cite class="ltx_citemacro_cite">[<bibref bibrefs="Vggsfm" separator="," show="Number" yyseparator=","/>]</cite> and ACE0 <cite class="ltx_citemacro_cite">[<bibref bibrefs="acezero" separator="," show="Number" yyseparator=","/>]</cite> push learned features and scene-coordinate learning into SfM and relocalization.
 DROID-SLAM <cite class="ltx_citemacro_cite">[<bibref bibrefs="teed2021droid" separator="," show="Number" yyseparator=","/>]</cite> is the representative differentiable-optimization system, coupling dense correspondence, depth, and camera motion through recurrent updates and a dense bundle-adjustment layer, and LEAP-VO <cite class="ltx_citemacro_cite">[<bibref bibrefs="chen2024leap" separator="," show="Number" yyseparator=","/>]</cite> stabilizes motion over longer windows through long-term point tracking.</p>
               </para>
             </paragraph>
@@ -19969,7 +19969,7 @@ Pairwise matching and feed-forward pose methods report rotation error and transl
                 <tag role="refnum">6.14</tag>
                 <tag role="typerefnum">Table 6.14</tag>
               </tags>
-              <toccaption><tag close=" ">6.14</tag>Representative methods under two shared protocols. <text font="italic">Top</text>: monocular SLAM / VO, absolute trajectory error [m] averaged over the 11 EuRoC MAV sequences and the 9 TUM-RGBD freiburg1 sequences, as reported in DROID-SLAM <cite class="ltx_citemacro_cite">[<bibref bibrefs="teed2021droid" separator="," show="Number" yyseparator=","/>]</cite> (“fails <Math mode="inline" tex="k" text="k" xml:id="Ch6.T14.m1">
+              <toccaption><tag close=" ">6.14</tag>Representative methods under two shared protocols. <text font="italic">Top</text>: monocular SLAM / VO, absolute trajectory error [m] averaged over the 11 EuRoC MAV sequences and the 9 TUM RGB-D freiburg1 sequences, as reported in DROID-SLAM <cite class="ltx_citemacro_cite">[<bibref bibrefs="teed2021droid" separator="," show="Number" yyseparator=","/>]</cite> (“fails <Math mode="inline" tex="k" text="k" xml:id="Ch6.T14.m1">
                   <XMath>
                     <XMTok font="italic" role="UNKNOWN">k</XMTok>
                   </XMath>
@@ -19978,7 +19978,7 @@ Pairwise matching and feed-forward pose methods report rotation error and transl
                     <XMTok font="italic" role="UNKNOWN">k</XMTok>
                   </XMath>
                 </Math> sequences, so no average is defined). <text font="italic">Bottom</text>: multi-view camera pose, AUC@30 on RealEstate10K (unseen) and CO3Dv2, as reported in VGGT <cite class="ltx_citemacro_cite">[<bibref bibrefs="wang2025vggt" separator="," show="Number" yyseparator=","/>]</cite>; the learned methods were trained on CO3Dv2 but not RealEstate10K. Numbers are from the cited evaluating paper and are comparable only within a block.</toccaption>
-              <caption><tag close=": "><text fontsize="90%">Table 6.14</text></tag><text fontsize="90%">Representative methods under two shared protocols. <text font="italic">Top</text>: monocular SLAM / VO, absolute trajectory error [m] averaged over the 11 EuRoC MAV sequences and the 9 TUM-RGBD freiburg1 sequences, as reported in DROID-SLAM <cite class="ltx_citemacro_cite">[<bibref bibrefs="teed2021droid" separator="," show="Number" yyseparator=","/>]</cite> (“fails <Math mode="inline" tex="k" text="k" xml:id="Ch6.T14.m3">
+              <caption><tag close=": "><text fontsize="90%">Table 6.14</text></tag><text fontsize="90%">Representative methods under two shared protocols. <text font="italic">Top</text>: monocular SLAM / VO, absolute trajectory error [m] averaged over the 11 EuRoC MAV sequences and the 9 TUM RGB-D freiburg1 sequences, as reported in DROID-SLAM <cite class="ltx_citemacro_cite">[<bibref bibrefs="teed2021droid" separator="," show="Number" yyseparator=","/>]</cite> (“fails <Math mode="inline" tex="k" text="k" xml:id="Ch6.T14.m3">
                     <XMath>
                       <XMTok font="italic" role="UNKNOWN">k</XMTok>
                     </XMath>
@@ -20487,7 +20487,7 @@ For symmetric objects the prediction is properly an equivalence class of poses u
                       </XMApp>
                     </XMApp>
                   </XMath>
-                </Math> for each rigid object in an RGB(-D) image, given a CAD mesh, a canonical frame, or a few reference views. <text font="italic">Bottom</text>: method timelines for (i) instance-level CAD-aware, (ii) category-level (NOCS) canonical-frame, and (iii) novel-object, foundation-era pose estimation.</toccaption>
+                </Math> for each rigid object in an RGB(-D) image, given a CAD mesh, a canonical frame, or a few reference views. <text font="italic">Bottom</text>: method timelines for (i) instance-level CAD-aware, (ii) category-level (NOCS) canonical-frame, and (iii) novel-object, foundation-era pose estimation. Timeline arrows indicate publication order, not computational dependencies. Category-level methods also estimate object size. Scene and depth illustrations are schematic.</toccaption>
               <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 6.12</text></tag><text fontsize="90%">6-DoF object pose estimation. <text font="italic">Top</text>: recover <Math mode="inline" tex="\mathbf{T}_{o}\in SE(3)" text="T _ o element-of S * E * 3" xml:id="Ch6.F12.m2">
                     <XMath>
                       <XMApp>
@@ -20512,7 +20512,7 @@ For symmetric objects the prediction is properly an equivalence class of poses u
                         </XMApp>
                       </XMApp>
                     </XMath>
-                  </Math> for each rigid object in an RGB(-D) image, given a CAD mesh, a canonical frame, or a few reference views. <text font="italic">Bottom</text>: method timelines for (i) instance-level CAD-aware, (ii) category-level (NOCS) canonical-frame, and (iii) novel-object, foundation-era pose estimation.</text></caption>
+                  </Math> for each rigid object in an RGB(-D) image, given a CAD mesh, a canonical frame, or a few reference views. <text font="italic">Bottom</text>: method timelines for (i) instance-level CAD-aware, (ii) category-level (NOCS) canonical-frame, and (iii) novel-object, foundation-era pose estimation. Timeline arrows indicate publication order, not computational dependencies. Category-level methods also estimate object size. Scene and depth illustrations are schematic.</text></caption>
             </figure>
             <paragraph inlist="toc" xml:id="Ch6.S2.SS5.SSS2.Px1">
               <title>Instance-Level 6-DoF: CAD-Aware Pipelines.</title>
@@ -24389,7 +24389,7 @@ Across the three, anchors give dense parallel scoring but coarse boundaries, bou
             </tags>
             <title><tag close=" ">6.3.4.3</tag>Datasets and Metrics</title>
             <para xml:id="Ch6.S3.SS4.SSS3.p1">
-              <p>Table <ref labelref="LABEL:tab:action_detection_dataset"/> lists the benchmarks by role. UCF101 <cite class="ltx_citemacro_cite">[<bibref bibrefs="soomro2012ucf101" separator="," show="Number" yyseparator=","/>]</cite> and HMDB51 <cite class="ltx_citemacro_cite">[<bibref bibrefs="kuehne2011hmdb" separator="," show="Number" yyseparator=","/>]</cite> are trimmed-clip classification sets; AVA <cite class="ltx_citemacro_cite">[<bibref bibrefs="gu2018ava" separator="," show="Number" yyseparator=","/>]</cite> adds spatio-temporal boxes on movie footage. THUMOS’14 <cite class="ltx_citemacro_cite">[<bibref bibrefs="jiang2014thumos" separator="," show="Number" yyseparator=","/>]</cite>, whose 20 classes carry dense temporal boundaries, and ActivityNet <cite class="ltx_citemacro_cite">[<bibref bibrefs="caba2015activitynet" separator="," show="Number" yyseparator=","/>]</cite>, with 200 classes over 20K untrimmed videos, are the standard TAL and TAD benchmarks, extended in scale and granularity by HACS Segment <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhao2019hacs" separator="," show="Number" yyseparator=","/>]</cite> and FineAction <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2022fineaction" separator="," show="Number" yyseparator=","/>]</cite>. MultiTHUMOS <cite class="ltx_citemacro_cite">[<bibref bibrefs="yeung2018every" separator="," show="Number" yyseparator=","/>]</cite>, Charades <cite class="ltx_citemacro_cite">[<bibref bibrefs="sigurdsson2016hollywood" separator="," show="Number" yyseparator=","/>]</cite>, and TVSeries <cite class="ltx_citemacro_cite">[<bibref bibrefs="de2016online" separator="," show="Number" yyseparator=","/>]</cite> supply dense, multi-label, overlapping actions in sports, homes, and television; Breakfast <cite class="ltx_citemacro_cite">[<bibref bibrefs="kuehne2014language" separator="," show="Number" yyseparator=","/>]</cite>, 50Salads <cite class="ltx_citemacro_cite">[<bibref bibrefs="stein2013combining" separator="," show="Number" yyseparator=","/>]</cite>, MPII Cooking 2 <cite class="ltx_citemacro_cite">[<bibref bibrefs="rohrbach2016recognizing" separator="," show="Number" yyseparator=","/>]</cite>, and COIN <cite class="ltx_citemacro_cite">[<bibref bibrefs="tang2019coin" separator="," show="Number" yyseparator=","/>]</cite> cover procedural cooking and instructional activity for segmentation and step detection; and MEVA <cite class="ltx_citemacro_cite">[<bibref bibrefs="corona2021meva" separator="," show="Number" yyseparator=","/>]</cite> (thousands of hours of surveillance) and MoVi <cite class="ltx_citemacro_cite">[<bibref bibrefs="ghorbani2021movi" separator="," show="Number" yyseparator=","/>]</cite> (motion-captured actors) sit at the large-scale and controlled extremes.</p>
+              <p>Table <ref labelref="LABEL:tab:action_detection_dataset"/> lists the benchmarks by role. UCF101 <cite class="ltx_citemacro_cite">[<bibref bibrefs="soomro2012ucf101" separator="," show="Number" yyseparator=","/>]</cite> and HMDB51 <cite class="ltx_citemacro_cite">[<bibref bibrefs="kuehne2011hmdb" separator="," show="Number" yyseparator=","/>]</cite> are trimmed-clip classification sets; AVA <cite class="ltx_citemacro_cite">[<bibref bibrefs="gu2018ava" separator="," show="Number" yyseparator=","/>]</cite> adds spatio-temporal boxes on movie footage. THUMOS’14 <cite class="ltx_citemacro_cite">[<bibref bibrefs="jiang2014thumos" separator="," show="Number" yyseparator=","/>]</cite>, whose 20 classes carry dense temporal boundaries, and ActivityNet <cite class="ltx_citemacro_cite">[<bibref bibrefs="caba2015activitynet" separator="," show="Number" yyseparator=","/>]</cite>, with 200 classes over 20K untrimmed videos, are the standard TAL and TAD benchmarks, extended in scale and granularity by HACS Segments <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhao2019hacs" separator="," show="Number" yyseparator=","/>]</cite> and FineAction <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2022fineaction" separator="," show="Number" yyseparator=","/>]</cite>. MultiTHUMOS <cite class="ltx_citemacro_cite">[<bibref bibrefs="yeung2018every" separator="," show="Number" yyseparator=","/>]</cite>, Charades <cite class="ltx_citemacro_cite">[<bibref bibrefs="sigurdsson2016hollywood" separator="," show="Number" yyseparator=","/>]</cite>, and TVSeries <cite class="ltx_citemacro_cite">[<bibref bibrefs="de2016online" separator="," show="Number" yyseparator=","/>]</cite> supply dense, multi-label, overlapping actions in sports, homes, and television; Breakfast <cite class="ltx_citemacro_cite">[<bibref bibrefs="kuehne2014language" separator="," show="Number" yyseparator=","/>]</cite>, 50Salads <cite class="ltx_citemacro_cite">[<bibref bibrefs="stein2013combining" separator="," show="Number" yyseparator=","/>]</cite>, MPII Cooking 2 <cite class="ltx_citemacro_cite">[<bibref bibrefs="rohrbach2016recognizing" separator="," show="Number" yyseparator=","/>]</cite>, and COIN <cite class="ltx_citemacro_cite">[<bibref bibrefs="tang2019coin" separator="," show="Number" yyseparator=","/>]</cite> cover procedural cooking and instructional activity for segmentation and step detection; and MEVA <cite class="ltx_citemacro_cite">[<bibref bibrefs="corona2021meva" separator="," show="Number" yyseparator=","/>]</cite> (thousands of hours of surveillance) and MoVi <cite class="ltx_citemacro_cite">[<bibref bibrefs="ghorbani2021movi" separator="," show="Number" yyseparator=","/>]</cite> (motion-captured actors) sit at the large-scale and controlled extremes.</p>
             </para>
             <table inlist="lot" labels="LABEL:tab:action_detection_dataset" placement="!t" xml:id="Ch6.T22">
               <tags>
@@ -24475,7 +24475,7 @@ Across the three, anchors give dense parallel scoring but coarse boundaries, bou
                   <td align="center">Cooking</td>
                 </tr>
                 <tr>
-                  <td align="left">MPII cooking 2 <cite class="ltx_citemacro_cite">[<bibref bibrefs="rohrbach2016recognizing" separator="," show="Number" yyseparator=","/>]</cite></td>
+                  <td align="left">MPII Cooking 2 <cite class="ltx_citemacro_cite">[<bibref bibrefs="rohrbach2016recognizing" separator="," show="Number" yyseparator=","/>]</cite></td>
                   <td align="center">59</td>
                   <td align="center">273</td>
                   <td align="center">27</td>
@@ -24491,7 +24491,7 @@ Across the three, anchors give dense parallel scoring but coarse boundaries, bou
                   <td align="center">TV Series</td>
                 </tr>
                 <tr>
-                  <td align="left">HACS Segment <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhao2019hacs" separator="," show="Number" yyseparator=","/>]</cite></td>
+                  <td align="left">HACS Segments <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhao2019hacs" separator="," show="Number" yyseparator=","/>]</cite></td>
                   <td align="center">200</td>
                   <td align="center">50,000</td>
                   <td align="center">–</td>
@@ -25231,7 +25231,7 @@ Finally, benchmarks and detectors remain visual and closed-set, whereas real act
           </tags>
           <title><tag close=" ">6.3.5</tag>Mapping and SLAM</title>
           <para xml:id="Ch6.S3.SS5.p1">
-            <p>Mapping builds a spatial representation of an unknown environment from streaming sensor observations, together with an estimate of the agent’s trajectory through it.
+            <p>Mapping builds a spatial representation of an unknown environment from streaming sensor observations, together with an estimate of the agent’s trajectory through it (Figure <ref labelref="LABEL:fig:p3_s6_3_5_slam_overview"/>).
 Doing so from on-board sensors requires the agent to localize itself inside the partial map it is still building: the chicken-and-egg problem known as <emph font="italic">Simultaneous Localization and Mapping (SLAM)</emph>. SLAM resolves it by estimating trajectory and map jointly from the same sensor stream, and observations of previously visited places supply the external references that bound the drift of purely proprioceptive odometry (IMU, wheel encoders). The result is a globally consistent spatial model that supports localization, path planning, obstacle avoidance, and exploration.
 Figure <ref labelref="LABEL:fig:p3_s6_3_5_slam_modules"/> depicts the pipeline from sensors through front-end odometry and back-end optimization to the final map.</p>
           </para>
@@ -28652,7 +28652,7 @@ Together they give the largely static perception of the preceding sections a tem
                 </Math> scores the top prediction alone; QVHighlights adds mAP over tIoU thresholds <cite class="ltx_citemacro_cite">[<bibref bibrefs="lei2021qvhighlights" separator="," show="Number" yyseparator=","/>]</cite>. Recall at a threshold binarizes overlap and ignores the quality of the ranking, which motivated ranking-sensitive alternatives such as AxIoU <cite class="ltx_citemacro_cite">[<bibref bibrefs="togashi2022axiou" separator="," show="Number" yyseparator=","/>]</cite>, and annotator disagreement about where a described moment begins and ends puts a ceiling on how precisely any of these can be measured.</p>
             </para>
             <para xml:id="Ch6.S4.SS3.SSS3.p3">
-              <p>Table <ref labelref="LABEL:tab:temporal_localization_performance"/> gives R@1 results for the TSG methods above; TAL numbers are in the table of Section <ref labelref="LABEL:sec:action_detection"/>. Relational reasoning over candidates (2D-TAN) and span prediction (VSLNet) improved the listed Charades-STA R@1 from CTRL’s 23.6/8.9 to 39.7/23.3 and 54.2/35.2, respectively, and Moment-DETR adds a further step on Charades-STA without proposals or suppression; its QVHighlights numbers are the reference point for joint grounding and highlight detection.</p>
+              <p>Table <ref labelref="LABEL:tab:temporal_localization_performance"/> gives R@1 results for the TSG methods above; TAL numbers are in the table of Section <ref labelref="LABEL:sec:action_detection"/>. Relational reasoning over candidates (2D-TAN) and span prediction (VSLNet) improved the listed Charades-STA R@1 from CTRL’s 23.6/8.9 to 39.7/23.3 and 54.2/35.2, respectively, and Moment-DETR reaches a comparable level on Charades-STA without proposals or suppression; its QVHighlights numbers are the reference point for joint grounding and highlight detection.</p>
             </para>
             <table inlist="lot" labels="LABEL:tab:temporal_localization_performance" placement="!t" xml:id="Ch6.T30">
               <tags>
@@ -38972,7 +38972,7 @@ Developed for language-model alignment, DPO applies to spatial reasoning wheneve
               </figure>
             </paragraph>
             <paragraph inlist="toc" xml:id="Ch7.S2.SS5.SSS2.Px6">
-              <title>Group-Based Policy Optimization (GRPO).</title>
+              <title>Group Relative Policy Optimization (GRPO).</title>
               <para xml:id="Ch7.S2.SS5.SSS2.Px6.p1">
                 <p>Group Relative Policy Optimization (GRPO) <cite class="ltx_citemacro_cite">[<bibref bibrefs="guo2025deepseekr1" separator="," show="Number" yyseparator=","/>]</cite> removes the learned critic and replaces it with a group-relative baseline computed from multiple sampled trajectories (Figure <ref labelref="LABEL:fig:grpo_based_rl"/>).
 For each question <Math mode="inline" tex="q" text="q" xml:id="Ch7.S2.SS5.SSS2.Px6.p1.m1">
@@ -40798,7 +40798,7 @@ And explicit objectives for agent attrition and communication disturbance <cite 
 <!--  %- Focus: the llm/vlm model for spatial reasoning 
      %[202511] Deconstructing Spatial Intelligence in Vision-Language Models 
      %[ICML2025] Why Is Spatial Reasoning Hard for VLMs? An Attention Mechanism Perspective on Focus Areas -->          <para xml:id="Ch7.S3.SS1.p1">
-            <p>Large language and vision-language models have become a default substrate for spatial reasoning, not because they compute geometry explicitly, but because large-scale pretraining leaves them with a usable, if imperfect, prior over how objects are arranged, oriented, and related. This subsection examines that prior directly: what spatial competence text-only LLMs acquire from language alone, how visual grounding sharpens it in VLMs, and where both still fall short of the metric, viewpoint-consistent reasoning that physical tasks demand. The methods are organized by the intervention used to elicit or strengthen this competence, from prompting to architectural change.</p>
+            <p>Large language and vision-language models have become a default substrate for spatial reasoning, not because they compute geometry explicitly, but because large-scale pretraining leaves them with a usable, if imperfect, prior over how objects are arranged, oriented, and related. This subsection examines that prior directly: what spatial competence text-only LLMs acquire from language alone, how visual grounding sharpens it in VLMs, and where both still fall short of the metric, viewpoint-consistent reasoning that physical tasks demand. The methods are organized by the intervention used to elicit or strengthen this competence, from prompting to architectural change (Figure <ref labelref="LABEL:fig:p3_s7_3_1_llm_vlm_formulation"/>).</p>
           </para>
           <figure inlist="lof" labels="LABEL:fig:p3_s7_3_1_llm_vlm_formulation" placement="t" xml:id="Ch7.F21">
             <tags>
@@ -40812,8 +40812,8 @@ And explicit objectives for agent attrition and communication disturbance <cite 
               <tag role="typerefnum">Figure 7.21</tag>
             </tags>
             <graphics class="ltx_centering" graphic="figures/part3/section7/LLM_VLM-centric_spatial_reasoning.pdf" options="width=433.62pt,keepaspectratio=true" xml:id="Ch7.F21.g1"/>
-            <toccaption class="ltx_centering"><tag close=" ">7.21</tag>LLM/VLM-centric spatial reasoning, illustrated by the query “Which object is left of the lamp?”: (i) text-only or visual inputs with optional spatial evidence, (ii) a pretrained LLM/VLM with four complementary, not sequential, intervention strategies (prompt, training, data, model), and (iii) the answer, other task outputs, and evaluation categories. Shading marks the queried region, not a measured attention map.</toccaption>
-            <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.21</text></tag><text fontsize="90%">LLM/VLM-centric spatial reasoning, illustrated by the query “Which object is left of the lamp?”: (i) text-only or visual inputs with optional spatial evidence, (ii) a pretrained LLM/VLM with four complementary, not sequential, intervention strategies (prompt, training, data, model), and (iii) the answer, other task outputs, and evaluation categories. Shading marks the queried region, not a measured attention map.</text></caption>
+            <toccaption class="ltx_centering"><tag close=" ">7.21</tag>LLM/VLM-centric spatial reasoning, illustrated by the query “Which object is left of the lamp?”: (i) text-only or visual inputs with optional spatial evidence, (ii) a pretrained LLM/VLM with four complementary, not sequential, intervention strategies (prompt, training, data, model), and (iii) the answer, other task outputs, and evaluation categories. Shading marks the queried region.</toccaption>
+            <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.21</text></tag><text fontsize="90%">LLM/VLM-centric spatial reasoning, illustrated by the query “Which object is left of the lamp?”: (i) text-only or visual inputs with optional spatial evidence, (ii) a pretrained LLM/VLM with four complementary, not sequential, intervention strategies (prompt, training, data, model), and (iii) the answer, other task outputs, and evaluation categories. Shading marks the queried region.</text></caption>
           </figure>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS1.SSS1">
             <tags>
@@ -41014,7 +41014,7 @@ A recent alternative internalizes 3D awareness through auxiliary supervision ins
      %“cite–jung2025right,azad2025understanding,tong2024cambrian,KamathHC23a,li2023seed,stogiannidis2025mind,yin2025spatial,jia2025omnispatial˝ -->            <para xml:id="Ch7.S3.SS1.SSS3.p1">
               <p>Evaluation has moved from general VQA to benchmarks that probe spatial capability along four levels <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2025deconstructing" separator="," show="Number" yyseparator=","/>]</cite>.
 Intrinsic-attribute benchmarks test perceptual precision on single objects, with EgoOrientBench <cite class="ltx_citemacro_cite">[<bibref bibrefs="jung2025right" separator="," show="Number" yyseparator=","/>]</cite> evaluating object orientation from an egocentric viewpoint and GeoMeter <cite class="ltx_citemacro_cite">[<bibref bibrefs="azad2025understanding" separator="," show="Number" yyseparator=","/>]</cite> metric distance and dimension, and they show that even state-of-the-art models are weak at reference-free perception.
-Relational benchmarks, the most populated class, test the parsing of spatial relations through vision-centric questions such as relative position (CV-Bench <cite class="ltx_citemacro_cite">[<bibref bibrefs="tong2024cambrian" separator="," show="Number" yyseparator=","/>]</cite>, What’s Up <cite class="ltx_citemacro_cite">[<bibref bibrefs="KamathHC23a" separator="," show="Number" yyseparator=","/>]</cite>), and this is where general-purpose VLMs peak.
+Relational benchmarks, the most populated class, test the parsing of spatial relations through vision-centric questions such as relative position (CV-Bench <cite class="ltx_citemacro_cite">[<bibref bibrefs="tong2024cambrian" separator="," show="Number" yyseparator=","/>]</cite>, What’s Up <cite class="ltx_citemacro_cite">[<bibref bibrefs="KamathHC23a" separator="," show="Number" yyseparator=","/>]</cite>), and this is where general-purpose VLMs peak. The Flickr30k-Positions benchmark from CounterCurate <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhang-etal-2024-countercurate" separator="," show="Number" yyseparator=","/>]</cite> tests whether models distinguish left from right and above from below in image–caption pairs.
 Deep-spatial-logic benchmarks go beyond visible relations: SRBench <cite class="ltx_citemacro_cite">[<bibref bibrefs="stogiannidis2025mind" separator="," show="Number" yyseparator=","/>]</cite> evaluates mental rotation and navigation, and MindCube <cite class="ltx_citemacro_cite">[<bibref bibrefs="yin2025spatial" separator="," show="Number" yyseparator=","/>]</cite><!--  %**** p3˙sec7˙3˙1.tex Line 75 **** --> the construction of an internal 3D mental model from multiple views.
 Comprehensive suites such as RealWorldQA <cite class="ltx_citemacro_cite">[<bibref bibrefs="xai2024grok15v" separator="," show="Number" yyseparator=","/>]</cite> and OmniSpatial <cite class="ltx_citemacro_cite">[<bibref bibrefs="jia2025omnispatial" separator="," show="Number" yyseparator=","/>]</cite> cover all levels at once; a wider coverage map of these static probes appears in Table <ref labelref="LABEL:tab:spatial_reasoning_benchmark"/> of §<ref labelref="LABEL:subsec:p3_s7_3_7"/>.</p>
             </para>
@@ -41059,7 +41059,7 @@ World-model-informed pretraining attacks the 2D-to-3D gap directly, learning phy
 <!--  %- Vision-language-action model 
      %[Arxiv202509] Pure Vision-Language-Action (VLA) Models A Comprehensive Survey 
      %[Arxiv202505] Vision-Language-Action Models Concepts, Progress, Applications and Challenges -->          <para xml:id="Ch7.S3.SS2.p1">
-            <p>Vision-language-action (VLA) models push spatial reasoning past description and into execution: the same latent competence that lets a model answer where an object sits must now drive an end effector toward it without violating depth, contact, or stability constraints. Spatial reasoning here is therefore inseparable from the agent’s body and the physics of its workspace, and a plan that reads correctly on paper still fails if it ignores reachability or collision. The methods below are organized by their action-generation paradigm (autoregressive, diffusion-based, reinforcement-learning-driven, and hybrid).</p>
+            <p>Vision-language-action (VLA) models push spatial reasoning past description and into execution (Figure <ref labelref="LABEL:fig:p3_s7_3_2_vla_formulation"/>): the same latent competence that lets a model answer where an object sits must now drive an end effector toward it without violating depth, contact, or stability constraints. Spatial reasoning here is therefore inseparable from the agent’s body and the physics of its workspace, and a plan that reads correctly on paper still fails if it ignores reachability or collision. The methods below are organized by their action-generation paradigm (autoregressive, diffusion-based, reinforcement-learning-driven, and hybrid).</p>
           </para>
           <figure inlist="lof" labels="LABEL:fig:p3_s7_3_2_vla_formulation" placement="t" xml:id="Ch7.F22">
             <tags>
@@ -41122,7 +41122,7 @@ World-model-informed pretraining attacks the 2D-to-3D gap directly, learning phy
                     </XMWrap>
                   </XMDual>
                 </XMath>
-              </Math> are end-effector translation and rotation increments, gripper command, and joint targets. The robot scenes illustrate the initial state and intended outcome, not experimental observations.</toccaption>
+              </Math> are end-effector translation and rotation increments, gripper command, and joint targets. The robot scenes illustrate the initial state and intended outcome.</toccaption>
             <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.22</text></tag><text fontsize="90%">VLA-based spatial reasoning as a perception–action loop: (i) embodied inputs, (ii) a VLA policy that generates actions autoregressively, by diffusion (denoising <Math mode="inline" tex="A_{K}" text="A _ K" xml:id="Ch7.F22.m4">
                   <XMath>
                     <XMApp>
@@ -41172,7 +41172,7 @@ World-model-informed pretraining attacks the 2D-to-3D gap directly, learning phy
                       </XMWrap>
                     </XMDual>
                   </XMath>
-                </Math> are end-effector translation and rotation increments, gripper command, and joint targets. The robot scenes illustrate the initial state and intended outcome, not experimental observations.</text></caption>
+                </Math> are end-effector translation and rotation increments, gripper command, and joint targets. The robot scenes illustrate the initial state and intended outcome.</text></caption>
           </figure>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS2.SSS1">
             <tags>
@@ -41340,7 +41340,7 @@ VIP <cite class="ltx_citemacro_cite">[<bibref bibrefs="ma2022vip" separator=","
             <para xml:id="Ch7.S3.SS2.SSS3.p1">
               <p>Evaluation rests on two complementary resources: generalization-oriented benchmarks in simulation and large-scale real-world embodied datasets.
 VIMA-Bench <cite class="ltx_citemacro_cite">[<bibref bibrefs="jiang2023vima" separator="," show="Number" yyseparator=","/>]</cite> measures spatial generalization through a four-level protocol that runs from random object placement to fully novel task compositions; ALFRED <cite class="ltx_citemacro_cite">[<bibref bibrefs="shridhar2020alfred" separator="," show="Number" yyseparator=","/>]</cite> poses long-horizon household tasks that combine high-level goals with low-level instructions; and CALVIN <cite class="ltx_citemacro_cite">[<bibref bibrefs="mees2022calvin" separator="," show="Number" yyseparator=","/>]</cite> and LOTA-Bench <cite class="ltx_citemacro_cite">[<bibref bibrefs="choi2024lota" separator="," show="Number" yyseparator=","/>]</cite> test language-conditioned manipulation across environments, scoring generalization to unseen objects and configurations.
-Among datasets, Open X-Embodiment <cite class="ltx_citemacro_cite">[<bibref bibrefs="o2024open" separator="," show="Number" yyseparator=","/>]</cite> is the most comprehensive, integrating 22 robot datasets from 21 institutions and 527 skills to enable cross-platform generalization; BridgeData <cite class="ltx_citemacro_cite">[<bibref bibrefs="ebert2021bridge" separator="," show="Number" yyseparator=","/>]</cite> spans 71 tasks in 10 environments and shows that joint training on limited out-of-domain data raises success rates substantially; and RH20T <cite class="ltx_citemacro_cite">[<bibref bibrefs="fang2024rh20t" separator="," show="Number" yyseparator=","/>]</cite> adds vision, force, and audio across 147 tasks, suited to one-shot learning and experience-based policy transfer.
+Among datasets, Open X-Embodiment <cite class="ltx_citemacro_cite">[<bibref bibrefs="o2024open" separator="," show="Number" yyseparator=","/>]</cite> is the most comprehensive, integrating 22 robot embodiments from 21 institutions and 527 skills to enable cross-platform generalization; BridgeData <cite class="ltx_citemacro_cite">[<bibref bibrefs="ebert2021bridge" separator="," show="Number" yyseparator=","/>]</cite> spans 71 tasks in 10 environments and shows that joint training on limited out-of-domain data raises success rates substantially; and RH20T <cite class="ltx_citemacro_cite">[<bibref bibrefs="fang2024rh20t" separator="," show="Number" yyseparator=","/>]</cite> adds vision, force, and audio across 147 tasks, suited to one-shot learning and experience-based policy transfer.
 Across these suites performance falls sharply along every generalization axis (L1 to L4 in VIMA-Bench, seen to unseen splits in ALFRED, single to multi-step chains in CALVIN), while data scale and embodiment diversity are the most reliable lever for cross-platform transfer and multimodal sensing (force, audio) becomes decisive where vision alone underdetermines the contact configuration.</p>
             </para>
           </subsubsection>
@@ -41384,7 +41384,7 @@ The same gap appears as <text font="bold">pseudo-interaction</text>: actions are
           <title><tag close=" ">7.3.3</tag>Chain-of-Thought for Spatial Reasoning</title>
           <para xml:id="Ch7.S3.SS3.p1">
             <p>Spatial reasoning poses unique challenges for large language models (LLMs), as it requires the manipulation of geometric relations, perspective-taking, and dynamic transformations: skills that are not purely symbolic but grounded in embodied cognition.
-Chain-of-Thought (CoT) prompting <cite class="ltx_citemacro_cite">[<bibref bibrefs="wei2022chain" separator="," show="Number" yyseparator=","/>]</cite>, originally developed as a mechanism to elicit intermediate reasoning steps in arithmetic and commonsense tasks, has therefore been imported into spatial reasoning not as a generic recipe for longer answers, but as a way to externalize the intermediate spatial commitments that a model must keep consistent: which object is left of which, which frame of reference is active, which action changes the scene, and which hypothesized 3D configuration explains the observation.
+Chain-of-Thought (CoT) prompting <cite class="ltx_citemacro_cite">[<bibref bibrefs="wei2022chain" separator="," show="Number" yyseparator=","/>]</cite>, originally developed as a mechanism to elicit intermediate reasoning steps in arithmetic and commonsense tasks, has therefore been imported into spatial reasoning not as a generic recipe for longer answers, but as a way to externalize the intermediate spatial commitments that a model must keep consistent: which object is left of which, which frame of reference is active, which action changes the scene, and which hypothesized 3D configuration explains the observation (Figure <ref labelref="LABEL:fig:p3_s7_3_3_cot_formulation"/>).
 The evidence is mixed.
 In some settings, explicit rationales help decompose a spatial query into auditable subgoals; in others, they induce a fluent but ungrounded verbal trace that makes spatial performance worse <cite class="ltx_citemacro_cite">[<bibref bibrefs="kancheti2026cotdegrades" separator="," show="Number" yyseparator=","/>]</cite>.</p>
           </para>
@@ -41463,7 +41463,7 @@ In some settings, explicit rationales help decompose a spatial query into audita
                     </XMApp>
                   </XMApp>
                 </XMath>
-              </Math> the final answer. Scenes and trace diagrams are illustrative, not recorded model computation.</toccaption>
+              </Math> the final answer.</toccaption>
             <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.23</text></tag><text fontsize="90%">Spatial reasoning tasks (top) and intermediate-trace structures (bottom). Top: (a) textual deduction in a north-up frame, (b) visual counting, where the boxed red cube is the only one left of the green sphere, and (c) embodied planning revised by new observations. Bottom: CoT, ToT, and GoT differ in trace topology; PoT and CoA ground the trace in program execution and environment interaction. <Math mode="inline" tex="\tau=(t_{1},\ldots,t_{L})" text="tau = vector@(t _ 1, ldots, t _ L)" xml:id="Ch7.F23.m3">
                   <XMath>
                     <XMApp>
@@ -41527,7 +41527,7 @@ In some settings, explicit rationales help decompose a spatial query into audita
                       </XMApp>
                     </XMApp>
                   </XMath>
-                </Math> the final answer. Scenes and trace diagrams are illustrative, not recorded model computation.</text></caption>
+                </Math> the final answer.</text></caption>
           </figure>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS3.SSS1">
             <tags>
@@ -41853,7 +41853,7 @@ CoT-style subgoals support long-horizon planning in navigation <cite class="ltx
             <title><tag close=" ">7.3.3.3</tag>Benchmarks</title>
             <para xml:id="Ch7.S3.SS3.SSS3.p1">
               <p>Evaluation mirrors the three use cases.
-Spatial puzzles, relative-position QA, and textual maze navigation are evaluated with prompt-based CoT on the suites of <cite class="ltx_citemacro_cite">[<bibref bibrefs="hu2023chain,zhang2025mitigating" separator="," show="Number" yyseparator=","/>]</cite>; visual question answering and scene-grounded compositional queries are evaluated under CoT with program execution (§<ref labelref="LABEL:subsec:p3_s7_3_4"/>), where the rationale’s correctness is mediated by program output rather than by the rationale string; and long-horizon planning with sensory feedback is evaluated through CoT-augmented navigation (NavCoT <cite class="ltx_citemacro_cite">[<bibref bibrefs="lin2025navcot" separator="," show="Number" yyseparator=","/>]</cite>, NavR1 <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2025navr1" separator="," show="Number" yyseparator=","/>]</cite>), CoT-augmented instruction following (ThinkBot <cite class="ltx_citemacro_cite">[<bibref bibrefs="lu2023thinkbot" separator="," show="Number" yyseparator=","/>]</cite>, EmbodiedGPT <cite class="ltx_citemacro_cite">[<bibref bibrefs="mu2023embodiedgpt" separator="," show="Number" yyseparator=","/>]</cite>), visual- and action-trace supervision for VLA models <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhao2025cotvla,zhong2026acotvla" separator="," show="Number" yyseparator=","/>]</cite>, and scene-graph-augmented embodied reasoning <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhang2025embodiedvsr" separator="," show="Number" yyseparator=","/>]</cite>.</p>
+Spatial puzzles, relative-position QA, and textual maze navigation are evaluated with prompt-based CoT on the suites of <cite class="ltx_citemacro_cite">[<bibref bibrefs="hu2023chain,zhang2025mitigating" separator="," show="Number" yyseparator=","/>]</cite>; visual question answering and scene-grounded compositional queries are evaluated under CoT with program execution (§<ref labelref="LABEL:subsec:p3_s7_3_4"/>), where the rationale’s correctness is mediated by program output rather than by the rationale string; and long-horizon planning with sensory feedback is evaluated through CoT-augmented navigation (NavCoT <cite class="ltx_citemacro_cite">[<bibref bibrefs="lin2025navcot" separator="," show="Number" yyseparator=","/>]</cite>, Nav-R1 <cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2025navr1" separator="," show="Number" yyseparator=","/>]</cite>), CoT-augmented instruction following (ThinkBot <cite class="ltx_citemacro_cite">[<bibref bibrefs="lu2023thinkbot" separator="," show="Number" yyseparator=","/>]</cite>, EmbodiedGPT <cite class="ltx_citemacro_cite">[<bibref bibrefs="mu2023embodiedgpt" separator="," show="Number" yyseparator=","/>]</cite>), visual- and action-trace supervision for VLA models <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhao2025cotvla,zhong2026acotvla" separator="," show="Number" yyseparator=","/>]</cite>, and scene-graph-augmented embodied reasoning <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhang2025embodiedvsr" separator="," show="Number" yyseparator=","/>]</cite>.</p>
             </para>
           </subsubsection>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS3.SSS4">
@@ -41910,8 +41910,8 @@ Figure <ref labelref="LABEL:fig:p3_s7_3_4_code_formulation"/> shows the two ope
               <tag role="typerefnum">Figure 7.24</tag>
             </tags>
             <graphics class="ltx_centering" graphic="figures/part3/section7/code_DSL_spatial_reasoning.pdf" options="width=433.62pt,keepaspectratio=true" xml:id="Ch7.F24.g1"/>
-            <toccaption class="ltx_centering"><tag close=" ">7.24</tag>Code/DSL generation for spatial reasoning in two modes: understanding (top), where a counting query becomes a program over perception calls whose call trace is inspectable, and planning (bottom), where an instruction becomes robot API calls whose execution feedback drives program revision. Function names are illustrative pseudocode, not a specific system’s API, and the scenes do not show experimental execution.</toccaption>
-            <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.24</text></tag><text fontsize="90%">Code/DSL generation for spatial reasoning in two modes: understanding (top), where a counting query becomes a program over perception calls whose call trace is inspectable, and planning (bottom), where an instruction becomes robot API calls whose execution feedback drives program revision. Function names are illustrative pseudocode, not a specific system’s API, and the scenes do not show experimental execution.</text></caption>
+            <toccaption class="ltx_centering"><tag close=" ">7.24</tag>Code/DSL generation for spatial reasoning in two modes: understanding (top), where a counting query becomes a program over perception calls whose call trace is inspectable, and planning (bottom), where an instruction becomes robot API calls whose execution feedback drives program revision.</toccaption>
+            <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.24</text></tag><text fontsize="90%">Code/DSL generation for spatial reasoning in two modes: understanding (top), where a counting query becomes a program over perception calls whose call trace is inspectable, and planning (bottom), where an instruction becomes robot API calls whose execution feedback drives program revision.</text></caption>
           </figure>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS4.SSS1">
             <tags>
@@ -42109,7 +42109,7 @@ PoT-style execution-grounded rationales are being folded back into chain-of-thou
           </tags>
           <title><tag close=" ">7.3.5</tag>Tool-augmented Reasoning</title>
           <para xml:id="Ch7.S3.SS5.p1">
-            <p>Tool-augmented reasoning in spatial intelligence is the paradigm in which an LLM or VLM acts not as an isolated solver but as an orchestrator over a catalogue of external operators.
+            <p>Tool-augmented reasoning in spatial intelligence is the paradigm in which an LLM or VLM acts not as an isolated solver but as an orchestrator over a catalogue of external operators (Figure <ref labelref="LABEL:fig:p3_s7_3_5_tool_formulation"/>).
 These operators may be planners, renderers, CAD systems, physics simulators, retrieval engines, perception modules, or metric estimators.
 The section boundary is deliberately operational: tools are treated as black boxes with input–output contracts, and the central research problem is the orchestration policy that decides when to call them, how to parameterize the call, and how much to trust the returned result.
 When the executable program itself becomes the reasoning trace, the detailed treatment belongs to code / DSL generation (§<ref labelref="LABEL:subsec:p3_s7_3_4"/>); when persistent external memory becomes the learned object, it belongs to retrieval- and memory-augmented reasoning (§<ref labelref="LABEL:subsec:p3_s7_3_6"/>); when the loop becomes closed-loop control, it becomes agentic spatial reasoning (§<ref labelref="LABEL:subsec:p3_s7_3_7"/>); and when the tool is a learned predictive simulator, the specialized discussion is world-model-based reasoning (§<ref labelref="LABEL:subsec:p3_s7_3_8"/>).</p>
@@ -42162,7 +42162,7 @@ When the executable program itself becomes the reasoning trace, the detailed tre
                     <XMTok font="italic" fontsize="70%" role="UNKNOWN">t</XMTok>
                   </XMApp>
                 </XMath>
-              </Math> until STOP, and (iii) the answer or plan with its tool-call trace. Execution, representation, validation, and memory are tool roles, not sequential stages. Solid and dashed boxes mark the selected cube and target compartment; the scene is a generated illustration with annotated, not detected, overlays.</toccaption>
+              </Math> until STOP, and (iii) the answer or plan with its tool-call trace. Execution, representation, validation, and memory are tool roles, not sequential stages. Solid and dashed boxes mark the selected cube and target compartment.</toccaption>
             <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.25</text></tag><text fontsize="90%">Tool-augmented spatial reasoning as iterative orchestration over black-box tools: (i) scene, instruction, and tool catalogue <Math mode="inline" tex="\mathcal{T}" text="T" xml:id="Ch7.F25.m6">
                   <XMath>
                     <XMTok font="caligraphic" role="UNKNOWN">T</XMTok>
@@ -42199,7 +42199,7 @@ When the executable program itself becomes the reasoning trace, the detailed tre
                       <XMTok font="italic" fontsize="70%" role="UNKNOWN">t</XMTok>
                     </XMApp>
                   </XMath>
-                </Math> until STOP, and (iii) the answer or plan with its tool-call trace. Execution, representation, validation, and memory are tool roles, not sequential stages. Solid and dashed boxes mark the selected cube and target compartment; the scene is a generated illustration with annotated, not detected, overlays.</text></caption>
+                </Math> until STOP, and (iii) the answer or plan with its tool-call trace. Execution, representation, validation, and memory are tool roles, not sequential stages. Solid and dashed boxes mark the selected cube and target compartment.</text></caption>
           </figure>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS5.SSS1">
             <tags>
@@ -42932,7 +42932,7 @@ Recent spatial-tool agents make the evidence acquisition active: PERIA <cite cl
               <title>Validation-Augmented Reasoning.</title>
               <para xml:id="Ch7.S3.SS5.SSS2.Px3.p1">
                 <p><!--  %symbolic planners -->Validation tools check whether intermediate outputs are logically, causally, geometrically, or physically consistent: the orchestrator translates a candidate answer or plan into a verifiable representation and queries a planner, solver, judge, or simulator.
-Generated spatial plans can be encoded as constraint-satisfaction problems or PDDL specifications and validated by symbolic planners or SMT solvers <!--  %**** p3˙sec7˙3˙5.tex Line 50 **** --><cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2023llmp,hao2023reasoning,yang2023coupling" separator="," show="Number" yyseparator=","/>]</cite><!--  %physics simulators as verifiers -->, which checks preconditions, geometric relations, and causal effects;
+Generated spatial plans can be encoded as constraint-satisfaction problems or PDDL specifications and validated by symbolic planners or SMT solvers <!--  %**** p3˙sec7˙3˙5.tex Line 50 **** --><cite class="ltx_citemacro_cite">[<bibref bibrefs="liu2023llmp,hao2023reasoning,yang2023coupling" separator="," show="Number" yyseparator=","/>]</cite><!--  %physics simulators as verifiers -->, which check preconditions, geometric relations, and causal effects;
 physics simulators such as MuJoCo <cite class="ltx_citemacro_cite">[<bibref bibrefs="todorov2012mujoco" separator="," show="Number" yyseparator=","/>]</cite> and Isaac Sim<note mark="4" role="footnote" xml:id="Ch7.footnote4"><tags>
                       <tag>4</tag>
                       <tag role="autoref">footnote 4</tag>
@@ -43030,7 +43030,7 @@ A parallel shift is the <emph font="italic">System-1 / System-2 architectural sp
                 <XMath>
                   <XMTok font="caligraphic" role="UNKNOWN">R</XMTok>
                 </XMath>
-              </Math> selects the subset of that memory that should condition the next reasoning or action step. Unlike one-shot retrieval-augmented generation, spatial memory must also support <emph font="italic">write</emph> and <emph font="italic">update</emph>: an agent may discover that a door is blocked, that an object has moved, or that a previous topological belief was wrong, and the memory state must change accordingly.</p>
+              </Math> selects the subset of that memory that should condition the next reasoning or action step. Unlike one-shot retrieval-augmented generation, spatial memory must also support <emph font="italic">write</emph> and <emph font="italic">update</emph>: an agent may discover that a door is blocked, that an object has moved, or that a previous topological belief was wrong, and the memory state must change accordingly (Figure <ref labelref="LABEL:fig:p3_s7_3_6_memory_formulation"/>).</p>
           </para>
           <para xml:id="Ch7.S3.SS6.p2">
             <p>The memory bank is therefore not merely a text corpus. In spatial domains, <Math mode="inline" tex="\mathcal{M}" text="M" xml:id="Ch7.S3.SS6.p2.m1">
@@ -43051,8 +43051,8 @@ A parallel shift is the <emph font="italic">System-1 / System-2 architectural sp
               <tag role="typerefnum">Figure 7.26</tag>
             </tags>
             <graphics class="ltx_centering" graphic="figures/part3/section7/retrieval_memory_augmented_spatial_reasoning.pdf" options="width=433.62pt,keepaspectratio=true" xml:id="Ch7.F26.g1"/>
-            <toccaption class="ltx_centering"><tag close=" ">7.26</tag>Retrieval- and memory-augmented spatial reasoning: (i) a query and a memory bank of vector records, spatial scene graphs, and episodic archives, (ii) retrieval and update via spatial RAG, dynamic 3D scene graphs, or layered memory, and (iii) alternative output forms rather than joint outputs of one query. In the example, the keys were on the kitchen counter five minutes ago and are in the hallway now. Scenes and retrieval diagrams are illustrative, not measured similarity scores.</toccaption>
-            <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.26</text></tag><text fontsize="90%">Retrieval- and memory-augmented spatial reasoning: (i) a query and a memory bank of vector records, spatial scene graphs, and episodic archives, (ii) retrieval and update via spatial RAG, dynamic 3D scene graphs, or layered memory, and (iii) alternative output forms rather than joint outputs of one query. In the example, the keys were on the kitchen counter five minutes ago and are in the hallway now. Scenes and retrieval diagrams are illustrative, not measured similarity scores.</text></caption>
+            <toccaption class="ltx_centering"><tag close=" ">7.26</tag>Retrieval- and memory-augmented spatial reasoning: (i) a query and a memory bank of vector records, spatial scene graphs, and episodic archives, (ii) retrieval and update via spatial RAG, dynamic 3D scene graphs, or layered memory, and (iii) alternative output forms rather than joint outputs of one query. In the example, the keys were on the kitchen counter five minutes ago and are in the hallway now.</toccaption>
+            <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.26</text></tag><text fontsize="90%">Retrieval- and memory-augmented spatial reasoning: (i) a query and a memory bank of vector records, spatial scene graphs, and episodic archives, (ii) retrieval and update via spatial RAG, dynamic 3D scene graphs, or layered memory, and (iii) alternative output forms rather than joint outputs of one query. In the example, the keys were on the kitchen counter five minutes ago and are in the hallway now.</text></caption>
           </figure>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS6.SSS1">
             <tags>
@@ -44095,7 +44095,7 @@ Most abstractly, <emph font="italic">meta-cognitive memory</emph> such as Meta-M
             <p>Agentic spatial reasoning asks how a model organizes <emph font="italic">interaction</emph> with space. The core object is not a single chain-of-thought prompt, tool call, memory store, VLA policy, or world model, but an orchestration policy that repeatedly decides what to perceive, what to infer, what to do, and how to revise its state after feedback. In this closed-loop view, a wall is not only a geometric plane but also a constraint on motion; a cup is not only an object category but also a potential affordance; and a failed action is not only an error but also evidence that should reshape the next plan.</p>
           </para>
           <para xml:id="Ch7.S3.SS7.p2">
-            <p>“Agentic” is therefore a composition principle: the rationales, programs, tools, memory, VLA policies, and world models of the preceding subsections become resources inside a perceive–reason–act–reflect loop, and the research question is how the loop is scheduled and corrected: when should the agent gather more evidence, retrieve memory, call a geometric tool, simulate a future, ask another agent, or execute an action?</p>
+            <p>“Agentic” is therefore a composition principle: the rationales, programs, tools, memory, VLA policies, and world models of the preceding subsections become resources inside a perceive–reason–act–reflect loop (Figure <ref labelref="LABEL:fig:p3_s7_3_7_agentic_formulation"/>), and the research question is how the loop is scheduled and corrected: when should the agent gather more evidence, retrieve memory, call a geometric tool, simulate a future, ask another agent, or execute an action?</p>
           </para>
           <figure inlist="lof" labels="LABEL:fig:p3_s7_3_7_agentic_formulation" placement="t" xml:id="Ch7.F27">
             <tags>
@@ -44117,7 +44117,7 @@ Most abstractly, <emph font="italic">meta-cognitive memory</emph> such as Meta-M
                 <XMath>
                   <XMTok font="italic" name="pi" role="UNKNOWN">π</XMTok>
                 </XMath>
-              </Math>, and (iii) complementary, not simultaneous, output forms; the door-state sequence is a prediction and the failed counter search is feedback from a different step. Bottom: (a)–(d) mechanisms that support the loop. The scene is a generated illustration, not an experimental observation.</toccaption>
+              </Math>, and (iii) complementary, not simultaneous, output forms; the door-state sequence is a prediction and the failed counter search is feedback from a different step. Bottom: (a)–(d) mechanisms that support the loop.</toccaption>
             <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.27</text></tag><text fontsize="90%">Agentic spatial reasoning as closed-loop orchestration. Top: (i) instruction, observation, robot state, tools, and memory, (ii) the perceive–reason–act–reflect loop under planning core <Math mode="inline" tex="\mathcal{P}" text="P" xml:id="Ch7.F27.m3">
                   <XMath>
                     <XMTok font="caligraphic" role="UNKNOWN">P</XMTok>
@@ -44126,7 +44126,7 @@ Most abstractly, <emph font="italic">meta-cognitive memory</emph> such as Meta-M
                   <XMath>
                     <XMTok font="italic" name="pi" role="UNKNOWN">π</XMTok>
                   </XMath>
-                </Math>, and (iii) complementary, not simultaneous, output forms; the door-state sequence is a prediction and the failed counter search is feedback from a different step. Bottom: (a)–(d) mechanisms that support the loop. The scene is a generated illustration, not an experimental observation.</text></caption>
+                </Math>, and (iii) complementary, not simultaneous, output forms; the door-state sequence is a prediction and the failed counter search is feedback from a different step. Bottom: (a)–(d) mechanisms that support the loop.</text></caption>
           </figure>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS7.SSS1">
             <tags>
@@ -44805,9 +44805,9 @@ A <emph font="italic">spatial theory of mind</emph> adds the ability to model an
               <title>Orchestrating Action and World-Model Modules.</title>
               <para xml:id="Ch7.S3.SS7.SSS2.Px4.p1">
                 <p><!--  %**** p3˙sec7˙3˙7.tex Line 50 **** -->Generalist VLA policies and world models are components of agentic systems, but they do not by themselves define agency; they become agentic when an orchestration policy uses them inside the loop, with a VLA module executing a sub-goal, a world model predicting the consequence of a candidate action, and a reflection module deciding whether to retry, replan, or gather more evidence.
-What makes an action representation useful to a loop is that it exposes intermediate commitments the loop can inspect, revise, or hand to a controller: beyond the unified action interfaces of RT-2 <cite class="ltx_citemacro_cite">[<bibref bibrefs="zitkovich2023rt2" separator="," show="Number" yyseparator=","/>]</cite>, Gato <cite class="ltx_citemacro_cite">[<bibref bibrefs="reed2022generalist" separator="," show="Number" yyseparator=","/>]</cite>, and Octo <cite class="ltx_citemacro_cite">[<bibref bibrefs="team2024octo" separator="," show="Number" yyseparator=","/>]</cite>, world-language-action models <cite class="ltx_citemacro_cite">[<bibref bibrefs="yang2026wla" separator="," show="Number" yyseparator=","/>]</cite> jointly predict textual subtasks, subgoal images, and robot actions, and ACoT-VLA <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhong2026acotvla" separator="," show="Number" yyseparator=","/>]</cite> reasons through coarse action intents before fine-grained control.
+What makes an action representation useful to a loop is that it exposes intermediate commitments the loop can inspect, revise, or hand to a controller: beyond the unified action interfaces of RT-2 <cite class="ltx_citemacro_cite">[<bibref bibrefs="zitkovich2023rt2" separator="," show="Number" yyseparator=","/>]</cite>, Gato <cite class="ltx_citemacro_cite">[<bibref bibrefs="reed2022generalist" separator="," show="Number" yyseparator=","/>]</cite>, and Octo <cite class="ltx_citemacro_cite">[<bibref bibrefs="team2024octo" separator="," show="Number" yyseparator=","/>]</cite>, world-language-action (WLA) models <cite class="ltx_citemacro_cite">[<bibref bibrefs="yang2026wla" separator="," show="Number" yyseparator=","/>]</cite> jointly predict textual subtasks, subgoal images, and robot actions, and ACoT-VLA <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhong2026acotvla" separator="," show="Number" yyseparator=","/>]</cite> reasons through coarse action intents before fine-grained control.
 Cross-embodiment transfer (§<ref labelref="LABEL:subsec:p3_s7_3_2"/>; RoboCat’s self-improvement cycles adapt to new bodies <cite class="ltx_citemacro_cite">[<bibref bibrefs="bousmalis2023robocat" separator="," show="Number" yyseparator=","/>]</cite>) becomes an orchestration problem too, since the same high-level plan may require different perception checks, affordance tests, and recovery routines on different bodies.
-World models (§<ref labelref="LABEL:subsec:p3_s7_3_8"/>), from DreamerV3 <cite class="ltx_citemacro_cite">[<bibref bibrefs="hafner2023mastering" separator="," show="Number" yyseparator=","/>]</cite> and Genie <cite class="ltx_citemacro_cite">[<bibref bibrefs="genie3" separator="," show="Number" yyseparator=","/>]</cite> to WorldPilot-style prediction inside planning loops <cite class="ltx_citemacro_cite">[<bibref bibrefs="lin2026worldpilot" separator="," show="Number" yyseparator=","/>]</cite>, serve the loop as cognitive simulators: the agentic use is not video generation for its own sake but closed-loop decision support, in which the agent imagines, critiques, and then acts.</p>
+World models (§<ref labelref="LABEL:subsec:p3_s7_3_8"/>), from DreamerV3 <cite class="ltx_citemacro_cite">[<bibref bibrefs="hafner2023mastering" separator="," show="Number" yyseparator=","/>]</cite> and Genie 3 <cite class="ltx_citemacro_cite">[<bibref bibrefs="genie3" separator="," show="Number" yyseparator=","/>]</cite> to WorldPilot-style prediction inside planning loops <cite class="ltx_citemacro_cite">[<bibref bibrefs="lin2026worldpilot" separator="," show="Number" yyseparator=","/>]</cite>, serve the loop as cognitive simulators: the agentic use is not video generation for its own sake but closed-loop decision support, in which the agent imagines, critiques, and then acts.</p>
               </para>
             </paragraph>
           </subsubsection>
@@ -45302,7 +45302,7 @@ Figure <ref labelref="LABEL:fig:p3_s7_3_8_world_model_formulation"/> schematize
                     </XMApp>
                   </XMApp>
                 </XMath>
-              </Math> that gives an inferred relation (understanding) or a selected plan (planning). The robot scenes are illustrative, not experimental observations.</toccaption>
+              </Math> that gives an inferred relation (understanding) or a selected plan (planning).</toccaption>
             <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 7.28</text></tag><text fontsize="90%">World-model-based spatial reasoning read as tool use: (i) a spatial query <Math mode="inline" tex="q" text="q" xml:id="Ch7.F28.m6">
                   <XMath>
                     <XMTok font="italic" role="UNKNOWN">q</XMTok>
@@ -45356,7 +45356,7 @@ Figure <ref labelref="LABEL:fig:p3_s7_3_8_world_model_formulation"/> schematize
                       </XMApp>
                     </XMApp>
                   </XMath>
-                </Math> that gives an inferred relation (understanding) or a selected plan (planning). The robot scenes are illustrative, not experimental observations.</text></caption>
+                </Math> that gives an inferred relation (understanding) or a selected plan (planning).</text></caption>
           </figure>
           <subsubsection inlist="toc" xml:id="Ch7.S3.SS8.SSS1">
             <tags>
@@ -46526,9 +46526,7 @@ The strength of a hybrid system is bounded by its worst module interface. Symbol
                 </XMath>
               </Math> is migrating from hand-coded rules to <emph font="italic">learnable orchestration policies</emph> trained with reinforcement or imitation learning, which blurs the boundary with §<ref labelref="LABEL:subsec:p3_s7_3_7"/>.
 <emph font="italic">Differentiable hybrid stacks</emph>, built from differentiable physics simulators, differentiable optimization layers (§<ref labelref="LABEL:subsec:p3_s7_2_4"/>), and differentiable retrieval, make end-to-end training of a hybrid viable and remove the historical interface penalty, offering a path through the precision–grounding asymmetry that motivates this section.
-Evaluation is changing too, toward the <emph font="italic">holistic and diagnostic</emph>: in response to the attribution problem, emerging practice pairs aggregate task metrics with per-module diagnostic probes and counterfactual module-swap ablations that isolate where a hybrid system succeeds or fails, a direction consolidated in the cross-paradigm benchmark survey of §<ref labelref="LABEL:sec:p3_s7_5"/><!--  %“newpage -->.
-
-z</p>
+Evaluation is changing too, toward the <emph font="italic">holistic and diagnostic</emph>: in response to the attribution problem, emerging practice pairs aggregate task metrics with per-module diagnostic probes and counterfactual module-swap ablations that isolate where a hybrid system succeeds or fails, a direction consolidated in the cross-paradigm benchmark survey of §<ref labelref="LABEL:sec:p3_s7_5"/><!--  %“newpage -->.</p>
           </para>
         </subsection>
       </section>
@@ -46731,7 +46729,7 @@ A narrower 15-row subset focused specifically on agentic spatial reasoning is pr
                     </Math></td>
                   <td align="center">✓</td>
                   <td align="center">Synthetic</td>
-                  <td align="center">classification</td>
+                  <td align="center">Classification</td>
                 </tr>
                 <tr>
                   <td align="left">Physics-IQ <cite class="ltx_citemacro_cite">[<bibref bibrefs="motamed2025generative" separator="," show="Number" yyseparator=","/>]</cite></td>
@@ -47437,7 +47435,7 @@ A narrower 15-row subset focused specifically on agentic spatial reasoning is pr
                         <XMTok meaning="times" role="MULOP">×</XMTok>
                       </XMath>
                     </Math></td>
-                  <td align="center">Real(Replica)</td>
+                  <td align="center">Real (Replica)</td>
                   <td align="center">3D QA</td>
                 </tr>
                 <tr>
@@ -51539,7 +51537,7 @@ Closing the gap to the responsiveness of a photo editor is increasingly a system
         <title><tag close=" ">8.2</tag>3D Spatial Reconstruction and Generation</title>
         <para xml:id="Ch8.S2.p1">
           <p>The 3D spatial reconstruction and generation encompasses the tasks that turn images, video, sensor readings, or high-level prompts into an explicit 3D representation (a textured mesh, a signed-distance or occupancy field, a neural radiance field, or a 3D Gaussian field) of an object, a scene, or a complete navigable environment.
-Whereas §<ref labelref="LABEL:sec:p3_s8_1"/> taught a 2D semantic-to-pixel before honor spatial structure on the image plane, this section lifts that prior off the plane and into the volumetric substrate on which embodied perception, simulation, and interaction ultimately operate.
+Whereas §<ref labelref="LABEL:sec:p3_s8_1"/> taught a 2D semantic-to-pixel prior to honor spatial structure on the image plane, this section lifts that prior off the plane and into the volumetric substrate on which embodied perception, simulation, and interaction ultimately operate.
 This is where appearance and geometry are forced into a single, view-consistent representation: a model must not only produce plausible pixels but place matter correctly in <Math mode="inline" tex="\mathbb{R}^{3}" text="R ^ 3" xml:id="Ch8.S2.p1.m1">
               <XMath>
                 <XMApp>
@@ -53245,7 +53243,7 @@ A <emph font="italic">feed-forward reconstructor</emph> trains <Math mode="inlin
                   </Math>.
 Both variants avoid the per-shape optimization of Eq. (<ref labelref="LABEL:eq:p3_s8_2_1_sds_objective"/>), but only the reconstructor uses a single prediction pass; latent diffusion still samples iteratively.
 The unlocking factor was the arrival of Objaverse and Objaverse-XL <cite class="ltx_citemacro_cite">[<bibref bibrefs="deitke2023objaverse,deitke2023objaversexl" separator="," show="Number" yyseparator=","/>]</cite>.
-LRM <cite class="ltx_citemacro_cite">[<bibref bibrefs="hong2023lrm" separator="," show="Number" yyseparator=","/>]</cite> and its follow-ups <cite class="ltx_citemacro_cite">[<bibref bibrefs="tang2024lgm,wang2024crm,wang2025moving" separator="," show="Number" yyseparator=","/>]</cite> show that large transformers trained purely with rendering losses capture object geometry and texture in detail and generalize to unseen images, and a parallel line introduces compact <emph font="italic">3D-native latent codes</emph> <cite class="ltx_citemacro_cite">[<bibref bibrefs="chen20253dtopia,zhang20233dshape2vecset,ye2022structured,yang2025prometheus" separator="," show="Number" yyseparator=","/>]</cite> whose distribution a latent diffusion model can learn; TRELLIS <cite class="ltx_citemacro_cite">[<bibref bibrefs="xiang2025trellis" separator="," show="Number" yyseparator=","/>]</cite>, CLAY <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhang2024clay" separator="," show="Number" yyseparator=","/>]</cite>, HiGS-RGBN <cite class="ltx_citemacro_cite">[<bibref bibrefs="shen2025highGSRGBN" separator="," show="Number" yyseparator=","/>]</cite>, and Hunyuan3D <cite class="ltx_citemacro_cite">[<bibref bibrefs="yang2024hunyuan3d" separator="," show="Number" yyseparator=","/>]</cite> build on this to bring generated assets close to production grade while keeping the open-vocabulary reach that the SDS family pioneered.</p>
+LRM <cite class="ltx_citemacro_cite">[<bibref bibrefs="hong2023lrm" separator="," show="Number" yyseparator=","/>]</cite> and its follow-ups <cite class="ltx_citemacro_cite">[<bibref bibrefs="tang2024lgm,wang2024crm" separator="," show="Number" yyseparator=","/>]</cite> show that large transformers trained purely with rendering losses capture object geometry and texture in detail and generalize to unseen images, and a parallel line introduces compact <emph font="italic">3D-native latent codes</emph> <cite class="ltx_citemacro_cite">[<bibref bibrefs="chen20253dtopia,zhang20233dshape2vecset,yang2025prometheus" separator="," show="Number" yyseparator=","/>]</cite> whose distribution a latent diffusion model can learn; TRELLIS <cite class="ltx_citemacro_cite">[<bibref bibrefs="xiang2025trellis" separator="," show="Number" yyseparator=","/>]</cite>, CLAY <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhang2024clay" separator="," show="Number" yyseparator=","/>]</cite>, HiGS-RGBN <cite class="ltx_citemacro_cite">[<bibref bibrefs="shen2025highGSRGBN" separator="," show="Number" yyseparator=","/>]</cite>, and Hunyuan3D <cite class="ltx_citemacro_cite">[<bibref bibrefs="yang2024hunyuan3d" separator="," show="Number" yyseparator=","/>]</cite> build on this to bring generated assets close to production grade while keeping the open-vocabulary reach that the SDS family pioneered.</p>
               </para>
               <para xml:id="Ch8.S2.SS1.SSS2.Px4.p2">
                 <p>Two design choices cut across the four paradigms.
@@ -55219,7 +55217,7 @@ ViewCrafter <cite class="ltx_citemacro_cite">[<bibref bibrefs="yu2024viewcrafte
             <paragraph inlist="toc" xml:id="Ch8.S2.SS2.SSS4.Px5">
               <title>Trends: Toward 4D and World Models.</title>
               <para xml:id="Ch8.S2.SS2.SSS4.Px5.p1">
-                <p>Scene synthesis targets static geometry conditioned on camera poses, but the same formulation is being extended toward 4D synthesis and action-conditioned world modeling: Dreamer <cite class="ltx_citemacro_cite">[<bibref bibrefs="hafner2019dreamer" separator="," show="Number" yyseparator=","/>]</cite>, GameNGen <cite class="ltx_citemacro_cite">[<bibref bibrefs="valevski2024diffusion" separator="," show="Number" yyseparator=","/>]</cite>, Diamond <cite class="ltx_citemacro_cite">[<bibref bibrefs="alonso2024diffusionworldmodelingvisual" separator="," show="Number" yyseparator=","/>]</cite>, RTFM <cite class="ltx_citemacro_cite">[<bibref bibrefs="worldlabs_rtfm" separator="," show="Number" yyseparator=","/>]</cite>, and Genie3 <cite class="ltx_citemacro_cite">[<bibref bibrefs="genie3" separator="," show="Number" yyseparator=","/>]</cite> move from static view or video synthesis toward open-ended environment generation in which spatial structure, temporal evolution, and interaction are modeled together.
+                <p>Scene synthesis targets static geometry conditioned on camera poses, but the same formulation is being extended toward 4D synthesis and action-conditioned world modeling: Dreamer <cite class="ltx_citemacro_cite">[<bibref bibrefs="hafner2019dreamer" separator="," show="Number" yyseparator=","/>]</cite>, GameNGen <cite class="ltx_citemacro_cite">[<bibref bibrefs="valevski2024diffusion" separator="," show="Number" yyseparator=","/>]</cite>, DIAMOND <cite class="ltx_citemacro_cite">[<bibref bibrefs="alonso2024diffusionworldmodelingvisual" separator="," show="Number" yyseparator=","/>]</cite>, RTFM <cite class="ltx_citemacro_cite">[<bibref bibrefs="worldlabs_rtfm" separator="," show="Number" yyseparator=","/>]</cite>, and Genie 3 <cite class="ltx_citemacro_cite">[<bibref bibrefs="genie3" separator="," show="Number" yyseparator=","/>]</cite> move from static view or video synthesis toward open-ended environment generation in which spatial structure, temporal evolution, and interaction are modeled together.
 From the standpoint of this subsection, scalable, temporally coherent video generation with explicit viewpoint control is the foundation those systems build on; they are treated as world models in §<ref labelref="LABEL:sec:p3_s8_6"/>.</p>
               </para>
             </paragraph>
@@ -56016,7 +56014,7 @@ Decades of refinement have made SfM + MVS a mature and widely used pipeline 
               </para>
               <para xml:id="Ch8.S2.SS3.SSS2.Px1.p2">
                 <p>A more recent line represents the scene as a continuous function parameterized by a neural network: signed distance functions <cite class="ltx_citemacro_cite">[<bibref bibrefs="park2019deepsdf,chibane2020neural,wang2021neus,yu2022monosdf" separator="," show="Number" yyseparator=","/>]</cite>, occupancy fields <cite class="ltx_citemacro_cite">[<bibref bibrefs="mescheder2019occupancy,peng2020convolutional" separator="," show="Number" yyseparator=","/>]</cite>, and neural radiance fields <cite class="ltx_citemacro_cite">[<bibref bibrefs="mildenhall2021nerf,barron2021mip,wang2021nerf,barron2022mip" separator="," show="Number" yyseparator=","/>]</cite>.
-The original formulations were expensive to train and render and limited in quality; PlenOctrees <cite class="ltx_citemacro_cite">[<bibref bibrefs="yu2021plenoctrees" separator="," show="Number" yyseparator=","/>]</cite>, Plenoxels <cite class="ltx_citemacro_cite">[<bibref bibrefs="fridovich2022plenoxels" separator="," show="Number" yyseparator=","/>]</cite>, Instant-NGP <cite class="ltx_citemacro_cite">[<bibref bibrefs="muller2022instant" separator="," show="Number" yyseparator=","/>]</cite>, RefNeRF <cite class="ltx_citemacro_cite">[<bibref bibrefs="verbin2022ref" separator="," show="Number" yyseparator=","/>]</cite>, TensoRF <cite class="ltx_citemacro_cite">[<bibref bibrefs="chen2022tensorf" separator="," show="Number" yyseparator=","/>]</cite>, and ZipNeRF <cite class="ltx_citemacro_cite">[<bibref bibrefs="barron2023zip" separator="," show="Number" yyseparator=","/>]</cite> are among the many follow-ups that improved efficiency and fidelity, but all of them still require a large number of input images per scene.
+The original formulations were expensive to train and render and limited in quality; PlenOctrees <cite class="ltx_citemacro_cite">[<bibref bibrefs="yu2021plenoctrees" separator="," show="Number" yyseparator=","/>]</cite>, Plenoxels <cite class="ltx_citemacro_cite">[<bibref bibrefs="fridovich2022plenoxels" separator="," show="Number" yyseparator=","/>]</cite>, Instant-NGP <cite class="ltx_citemacro_cite">[<bibref bibrefs="muller2022instant" separator="," show="Number" yyseparator=","/>]</cite>, Ref-NeRF <cite class="ltx_citemacro_cite">[<bibref bibrefs="verbin2022ref" separator="," show="Number" yyseparator=","/>]</cite>, TensoRF <cite class="ltx_citemacro_cite">[<bibref bibrefs="chen2022tensorf" separator="," show="Number" yyseparator=","/>]</cite>, and Zip-NeRF <cite class="ltx_citemacro_cite">[<bibref bibrefs="barron2023zip" separator="," show="Number" yyseparator=","/>]</cite> are among the many follow-ups that improved efficiency and fidelity, but all of them still require a large number of input images per scene.
 Sparse-view variants add auxiliary information such as regularization <cite class="ltx_citemacro_cite">[<bibref bibrefs="niemeyer2022regnerf" separator="," show="Number" yyseparator=","/>]</cite>, depth priors <cite class="ltx_citemacro_cite">[<bibref bibrefs="roessle2022dense,deng2022depth" separator="," show="Number" yyseparator=","/>]</cite>, point clouds <cite class="ltx_citemacro_cite">[<bibref bibrefs="xu2022point" separator="," show="Number" yyseparator=","/>]</cite>, and surface priors <cite class="ltx_citemacro_cite">[<bibref bibrefs="oechsle2021unisurf" separator="," show="Number" yyseparator=","/>]</cite>, or distill a 2D diffusion prior into the per-scene representation, the SDS recipe of §<ref labelref="LABEL:para:p3_s8_2_1_sds"/> applied to reconstruction from one or a few images <cite class="ltx_citemacro_cite">[<bibref bibrefs="melas2023realfusion,metzer2023latent,tang2023make" separator="," show="Number" yyseparator=","/>]</cite>.
 3D Gaussian Splatting <cite class="ltx_citemacro_cite">[<bibref bibrefs="kerbl20233d" separator="," show="Number" yyseparator=","/>]</cite> then made per-scene optimization fast, training within minutes and rendering in real time, with subsequent work adding depth regularization, anti-aliasing, mesh extraction, and surface alignment <cite class="ltx_citemacro_cite">[<bibref bibrefs="chung2024depth,yu2024mip,huang20242d,guedon2024sugar" separator="," show="Number" yyseparator=","/>]</cite>.
 All of these systems, however, work well only over nearby views or a small scene and must be re-optimized from scratch for every new input, which motivates the amortized paradigm.</p>
@@ -59919,7 +59917,7 @@ GaussCtrl <cite class="ltx_citemacro_cite">[<bibref bibrefs="wu2024gaussctrl" s
 A complementary line transfers a <emph font="italic">single-view</emph> edit to other views via geometry: <cite class="ltx_citemacro_citet"><bibref bibrefs="gomel2024diffusionBasedAttention" separator="," show="Authors Phrase1NumberPhrase2" yyseparator=",">
                       <bibrefphrase>[</bibrefphrase>
                       <bibrefphrase>]</bibrefphrase>
-                    </bibref></cite> extracts diffusion attention features from a reference edit, warps them across views using depth from the Gaussian splats, and injects the warped features to propagate a coherent edit.
+                    </bibref></cite> extract diffusion attention features from a reference edit, warp them across views using depth from the Gaussian splats, and inject the warped features to propagate a coherent edit.
 These methods preserve 3D coherence more robustly but still struggle with large non-rigid shape changes or severe occlusion, where reliable correspondence and geometry are hard to come by.</p>
               </para>
             </paragraph>
@@ -60191,7 +60189,7 @@ ShapeLLM-Omni <cite class="ltx_citemacro_cite">[<bibref bibrefs="ye2025shapellm
 A complementary line <cite class="ltx_citemacro_cite">[<bibref bibrefs="ma2025feedforward3DEditing" separator="," show="Number" yyseparator=","/>]</cite> uses the LLM to guide or parameterize image-to-3D or text-to-3D backbones in a feed-forward setting rather than a per-scene optimization, and LLMs also serve as coordination agents for global consistency <cite class="ltx_citemacro_cite">[<bibref bibrefs="huang2024blenderalchemy,zhang2025scenelanguage" separator="," show="Number" yyseparator=","/>]</cite>: <cite class="ltx_citemacro_citet"><bibref bibrefs="xia2025towardsConsistent" separator="," show="Authors Phrase1NumberPhrase2" yyseparator=",">
                       <bibrefphrase>[</bibrefphrase>
                       <bibrefphrase>]</bibrefphrase>
-                    </bibref></cite> shows that reasoning over object identities, relations, and edit dependencies reduces the conflicts that arise in purely diffusion- or optimization-based pipelines when several objects and attributes must be edited at once.</p>
+                    </bibref></cite> show that reasoning over object identities, relations, and edit dependencies reduces the conflicts that arise in purely diffusion- or optimization-based pipelines when several objects and attributes must be edited at once.</p>
               </para>
             </paragraph>
             <paragraph inlist="toc" xml:id="Ch8.S2.SS5.SSS2.Px5">
@@ -61817,7 +61815,7 @@ VDM <cite class="ltx_citemacro_cite">[<bibref bibrefs="ho2022video" separator="
               <p>A second recipe adapts pretrained T2I models. Imagen Video <cite class="ltx_citemacro_cite">[<bibref bibrefs="ho2022imagen" separator="," show="Number" yyseparator=","/>]</cite> and Make-A-Video <cite class="ltx_citemacro_cite">[<bibref bibrefs="singer2022make" separator="," show="Number" yyseparator=","/>]</cite> freeze a T2I model and insert trainable temporal modules (<text font="italic">e.g.,</text> , temporal attention layers or 1D convolutions) between its spatial layers, which are then trained on video to learn motion while the image prior is inherited intact. VideoCrafter <cite class="ltx_citemacro_cite">[<bibref bibrefs="chen2023videocrafter1,chen2024videocrafter2" separator="," show="Number" yyseparator=","/>]</cite> and LaVie <cite class="ltx_citemacro_cite">[<bibref bibrefs="wang2025lavie" separator="," show="Number" yyseparator=","/>]</cite> built high-quality generators on this recipe, Tune-A-Video <cite class="ltx_citemacro_cite">[<bibref bibrefs="wu2023tune" separator="," show="Number" yyseparator=","/>]</cite> adapted it to one-shot tuning on a single clip, and AnimateDiff <cite class="ltx_citemacro_cite">[<bibref bibrefs="guo2023animatediff" separator="," show="Number" yyseparator=","/>]</cite> turned the temporal modules into plug-and-play motion modules that animate personalized T2I models without further fine-tuning.</p>
             </para>
             <para xml:id="Ch8.S3.SS1.SSS2.p6">
-              <p>Diffusion Transformers (DiTs) have since replaced the U-Net backbone, operating on “spacetime patches” (unified tokens representing blocks of video) and scaling well. Sora <cite class="ltx_citemacro_cite">[<bibref bibrefs="sora2024" separator="," show="Number" yyseparator=","/>]</cite> demonstrated long-duration (up to one minute), high-resolution clips and presented the approach as a step toward world simulation, and a wave of DiT models followed, including Open-Sora <cite class="ltx_citemacro_cite">[<bibref bibrefs="zheng2024open" separator="," show="Number" yyseparator=","/>]</cite>, LATTE <cite class="ltx_citemacro_cite">[<bibref bibrefs="ma2024latte" separator="," show="Number" yyseparator=","/>]</cite>, CogVideoX <cite class="ltx_citemacro_cite">[<bibref bibrefs="yang2024cogvideox" separator="," show="Number" yyseparator=","/>]</cite>, StepVideo <cite class="ltx_citemacro_cite">[<bibref bibrefs="ma2025stepvideot2vtechnicalreportpractice" separator="," show="Number" yyseparator=","/>]</cite>, Movie Gen <cite class="ltx_citemacro_cite">[<bibref bibrefs="polyak2024movie" separator="," show="Number" yyseparator=","/>]</cite>, Wan <cite class="ltx_citemacro_cite">[<bibref bibrefs="wan2025wan" separator="," show="Number" yyseparator=","/>]</cite>, and Veo <cite class="ltx_citemacro_cite">[<bibref bibrefs="DeepMindVeo" separator="," show="Number" yyseparator=","/>]</cite>.
+              <p>Diffusion Transformers (DiTs) have since replaced the U-Net backbone, operating on “spacetime patches” (unified tokens representing blocks of video) and scaling well. Sora <cite class="ltx_citemacro_cite">[<bibref bibrefs="sora2024" separator="," show="Number" yyseparator=","/>]</cite> demonstrated long-duration (up to one minute), high-resolution clips and presented the approach as a step toward world simulation, and a wave of DiT models followed, including Open-Sora <cite class="ltx_citemacro_cite">[<bibref bibrefs="zheng2024open" separator="," show="Number" yyseparator=","/>]</cite>, Latte <cite class="ltx_citemacro_cite">[<bibref bibrefs="ma2024latte" separator="," show="Number" yyseparator=","/>]</cite>, CogVideoX <cite class="ltx_citemacro_cite">[<bibref bibrefs="yang2024cogvideox" separator="," show="Number" yyseparator=","/>]</cite>, Step-Video <cite class="ltx_citemacro_cite">[<bibref bibrefs="ma2025stepvideot2vtechnicalreportpractice" separator="," show="Number" yyseparator=","/>]</cite>, Movie Gen <cite class="ltx_citemacro_cite">[<bibref bibrefs="polyak2024movie" separator="," show="Number" yyseparator=","/>]</cite>, Wan <cite class="ltx_citemacro_cite">[<bibref bibrefs="wan2025wan" separator="," show="Number" yyseparator=","/>]</cite>, and Veo <cite class="ltx_citemacro_cite">[<bibref bibrefs="DeepMindVeo" separator="," show="Number" yyseparator=","/>]</cite>.
 Large open DiT foundation models have substantially narrowed the gap to proprietary systems. HunyuanVideo <cite class="ltx_citemacro_cite">[<bibref bibrefs="kong2024hunyuanvideo" separator="," show="Number" yyseparator=","/>]</cite>, at <Math mode="inline" tex="13" text="13" xml:id="Ch8.S3.SS1.SSS2.p6.m1">
                   <XMath>
                     <XMTok meaning="13" role="NUMBER">13</XMTok>
@@ -64046,7 +64044,7 @@ Each externalizes an attribute that text specifies only loosely, extending contr
             <tag role="refnum">8.3.6</tag>
             <tag role="typerefnum">§8.3.6</tag>
           </tags>
-          <title><tag close=" ">8.3.6</tag>Summary and Critical Challenges and Future Directions</title>
+          <title><tag close=" ">8.3.6</tag>Summary, Critical Challenges and Future Directions</title>
           <para xml:id="Ch8.S3.SS6.p1">
             <p>Table <ref labelref="LABEL:tab:p3_s8_3_subfield_comparison"/> places the five control axes side by side: the control signal each introduces, the operator it instantiates over the shared sampler of Eq. (<ref labelref="LABEL:eq:p3_s8_3_objective"/>), the paradigms it surveys, the methods anchoring each, and the benchmarks on which it reports.</p>
           </para>
@@ -74604,7 +74602,7 @@ The second is the <emph font="italic">inference procedure</emph> that produces <
       <p>The preceding parts built spatial intelligence as a set of capabilities; this part asks what those capabilities are worth once they leave the laboratory. Applications are not a victory lap over Parts II and III but a stress test: a method that reconstructs a scene cleanly on a benchmark must, in the field, do so under a latency budget, a safety constraint, a sensor that fails, or a cost of error measured in more than accuracy. What a domain demands of spatial intelligence, and what it reveals about the gaps that remain, is visible only at deployment.</p>
     </para>
     <para xml:id="Pt4.p2">
-      <p>This part is therefore organized by domain rather than by capability, because the interesting content lives in the delta each domain adds over a general treatment. The tour runs from embodied agents that must act in the physical world, through the extended-reality systems that render it back to a user in real time, to the geo-spatial and scientific settings that model it at the scale of planets and of cells, to the assistants that inhabit a person’s own environment, and out into a long tail of further fields. Each stresses spatial intelligence along a different axis: real-time action, on-device perception, metric fidelity, human-centered interaction. Read together, they make the case that spatial intelligence is not one more application but a horizontal foundation on which applications across science, industry, and daily life are increasingly built.</p>
+      <p>This part is therefore organized by domain rather than by capability, because the interesting content lives in the delta each domain adds over a general treatment. The tour runs from embodied agents that must act in the physical world, through the extended-reality systems that render it back to a user in real time, to the geo-spatial and scientific settings that model it at the scale of planets and of cells, to the assistants that inhabit a person’s own environment, and out into a long tail of further fields (Figure <ref labelref="LABEL:fig:p4_main"/>). Each stresses spatial intelligence along a different axis: real-time action, on-device perception, metric fidelity, human-centered interaction. Read together, they make the case that spatial intelligence is not one more application but a horizontal foundation on which applications across science, industry, and daily life are increasingly built.</p>
     </para>
     <chapter inlist="toc" labels="LABEL:sec:embodied" xml:id="Ch9">
       <tags>
@@ -74759,7 +74757,7 @@ The four pivots are complementary and mutually reinforcing rather than strictly 
             <p>The dominant methodology leverages large-scale vision priors to generate, propagate, or retrieve these anchors, then trains standard visuomotor learners on the resulting structured inputs. A common strategy prescribes anchor points in a few reference frames and propagates them across large datasets via off-the-shelf correspondence models: P3-PO <cite class="ltx_citemacro_cite">[<bibref bibrefs="levy2024p3poprescriptivepointpriors" separator="," show="Number" yyseparator=","/>]</cite> propagates manually specified keypoints using dense features from DINO <cite class="ltx_citemacro_cite">[<bibref bibrefs="dino" separator="," show="Number" yyseparator=","/>]</cite>, DINOv2 <cite class="ltx_citemacro_cite">[<bibref bibrefs="dinov2" separator="," show="Number" yyseparator=","/>]</cite>, or diffusion-based representations <cite class="ltx_citemacro_cite">[<bibref bibrefs="tang2023emergentcorrespondenceimagediffusion,zhao2025high,zhang2023talefeaturesstablediffusion" separator="," show="Number" yyseparator=","/>]</cite> (these visual representations are surveyed in Chapter <ref labelref="LABEL:chapter:single_modality"/>). Relatedly, Robo-ABC <cite class="ltx_citemacro_cite">[<bibref bibrefs="ju2024roboabcaffordancegeneralizationcategories" separator="," show="Number" yyseparator=","/>]</cite> retrieves affordance contact points from an external memory and transfers them to novel scenes via dense semantic correspondence, while Track2Act <cite class="ltx_citemacro_cite">[<bibref bibrefs="bharadhwaj2024track2act" separator="," show="Number" yyseparator=","/>]</cite> learns long-term point tracks from Internet-scale video and uses them to infer object-centric transformations that serve as open-loop manipulation plans. Once anchors are obtained, policy learning conditions action prediction directly on them, through keypoint-conditioned behavior cloning (KALM <cite class="ltx_citemacro_cite">[<bibref bibrefs="fang2024keypointabstractionusinglarge" separator="," show="Number" yyseparator=","/>]</cite>), diffusion policies in object-relative frames (AffordDP <cite class="ltx_citemacro_cite">[<bibref bibrefs="wu2025afforddpgeneralizablediffusionpolicy" separator="," show="Number" yyseparator=","/>]</cite>), and shared human–robot 3D keypoint spaces (Point Policy <cite class="ltx_citemacro_cite">[<bibref bibrefs="haldar2025pointpolicyunifyingobservations" separator="," show="Number" yyseparator=","/>]</cite>). Across these variants, anchoring actions to spatial structure reduces perceptual ambiguity and improves robustness under distribution shift.</p>
           </para>
           <para xml:id="Ch9.S1.SS3.p3">
-            <p>Because the central claim is out-of-distribution generalization, evaluation pairs high-fidelity simulation with real-robot deployment rather than relying on either alone. In simulation, affordance-centric methods such as AffordDP <cite class="ltx_citemacro_cite">[<bibref bibrefs="wu2025afforddpgeneralizablediffusionpolicy" separator="," show="Number" yyseparator=","/>]</cite> run on IsaacGym <cite class="ltx_citemacro_cite">[<bibref bibrefs="makoviychuk2021isaac" separator="," show="Number" yyseparator=","/>]</cite> over articulated objects from GAPartnet <cite class="ltx_citemacro_cite">[<bibref bibrefs="geng2023gapartnet" separator="," show="Number" yyseparator=","/>]</cite> whose functional parts (handles, knobs, levers) vary widely in geometry, while imitation suites such as Robomimic <cite class="ltx_citemacro_cite">[<bibref bibrefs="robomimic2021" separator="," show="Number" yyseparator=","/>]</cite> and RoboTwin <cite class="ltx_citemacro_cite">[<bibref bibrefs="mu2024robotwin" separator="," show="Number" yyseparator=","/>]</cite> isolate trajectory tracking and dual-arm coordination, with P3-PO <cite class="ltx_citemacro_cite">[<bibref bibrefs="levy2024p3poprescriptivepointpriors" separator="," show="Number" yyseparator=","/>]</cite> using them for controlled spatial-anchoring ablations. Real-world suites then stress in-the-wild generalization on articulated (drawers, microwaves), deformable (towel folding), and tool-use (sweeping) tasks, as in Point Policy <cite class="ltx_citemacro_cite">[<bibref bibrefs="haldar2025pointpolicyunifyingobservations" separator="," show="Number" yyseparator=","/>]</cite> and Track2Act <cite class="ltx_citemacro_cite">[<bibref bibrefs="bharadhwaj2024track2act" separator="," show="Number" yyseparator=","/>]</cite>, and a zero-shot cross-category protocol (train on one knife, test on spatulas or novel knives) is formalized by Robo-ABC <cite class="ltx_citemacro_cite">[<bibref bibrefs="ju2024roboabcaffordancegeneralizationcategories" separator="," show="Number" yyseparator=","/>]</cite> to measure how well retrieved anchors transfer without extra supervision. Performance is reported as Task Success Rate and, to isolate the contribution of anchoring, a Generalization Gap between seen and unseen instances. Spatially grounded policies outperform pixel baselines under shift in these studies: P3-PO reports large gains on cluttered, novel-object scenes <cite class="ltx_citemacro_cite">[<bibref bibrefs="levy2024p3poprescriptivepointpriors" separator="," show="Number" yyseparator=","/>]</cite>, and Robo-ABC improves both affordance-retrieval accuracy and real-robot success without heavy robot-data collection, binding demonstrations to reusable spatial structure more effectively than classic one-shot imitation <cite class="ltx_citemacro_cite">[<bibref bibrefs="duan2017oneshotimitationlearning" separator="," show="Number" yyseparator=","/>]</cite>.</p>
+            <p>Because the central claim is out-of-distribution generalization, evaluation pairs high-fidelity simulation with real-robot deployment rather than relying on either alone. In simulation, affordance-centric methods such as AffordDP <cite class="ltx_citemacro_cite">[<bibref bibrefs="wu2025afforddpgeneralizablediffusionpolicy" separator="," show="Number" yyseparator=","/>]</cite> run on IsaacGym <cite class="ltx_citemacro_cite">[<bibref bibrefs="makoviychuk2021isaac" separator="," show="Number" yyseparator=","/>]</cite> over articulated objects from GAPartNet <cite class="ltx_citemacro_cite">[<bibref bibrefs="geng2023gapartnet" separator="," show="Number" yyseparator=","/>]</cite> whose functional parts (handles, knobs, levers) vary widely in geometry, while imitation suites such as Robomimic <cite class="ltx_citemacro_cite">[<bibref bibrefs="robomimic2021" separator="," show="Number" yyseparator=","/>]</cite> and RoboTwin <cite class="ltx_citemacro_cite">[<bibref bibrefs="mu2024robotwin" separator="," show="Number" yyseparator=","/>]</cite> isolate trajectory tracking and dual-arm coordination, with P3-PO <cite class="ltx_citemacro_cite">[<bibref bibrefs="levy2024p3poprescriptivepointpriors" separator="," show="Number" yyseparator=","/>]</cite> using them for controlled spatial-anchoring ablations. Real-world suites then stress in-the-wild generalization on articulated (drawers, microwaves), deformable (towel folding), and tool-use (sweeping) tasks, as in Point Policy <cite class="ltx_citemacro_cite">[<bibref bibrefs="haldar2025pointpolicyunifyingobservations" separator="," show="Number" yyseparator=","/>]</cite> and Track2Act <cite class="ltx_citemacro_cite">[<bibref bibrefs="bharadhwaj2024track2act" separator="," show="Number" yyseparator=","/>]</cite>, and a zero-shot cross-category protocol (train on one knife, test on spatulas or novel knives) is formalized by Robo-ABC <cite class="ltx_citemacro_cite">[<bibref bibrefs="ju2024roboabcaffordancegeneralizationcategories" separator="," show="Number" yyseparator=","/>]</cite> to measure how well retrieved anchors transfer without extra supervision. Performance is reported as Task Success Rate and, to isolate the contribution of anchoring, a Generalization Gap between seen and unseen instances. Spatially grounded policies outperform pixel baselines under shift in these studies: P3-PO reports large gains on cluttered, novel-object scenes <cite class="ltx_citemacro_cite">[<bibref bibrefs="levy2024p3poprescriptivepointpriors" separator="," show="Number" yyseparator=","/>]</cite>, and Robo-ABC improves both affordance-retrieval accuracy and real-robot success without heavy robot-data collection, binding demonstrations to reusable spatial structure more effectively than classic one-shot imitation <cite class="ltx_citemacro_cite">[<bibref bibrefs="duan2017oneshotimitationlearning" separator="," show="Number" yyseparator=","/>]</cite>.</p>
           </para>
         </subsection>
         <subsection inlist="toc" labels="LABEL:subsec:p4-sec9-1-pivotal-task-2-inferring-functional-action-possibilities" xml:id="Ch9.S1.SS4">
@@ -74902,7 +74900,7 @@ The four pivots are complementary and mutually reinforcing rather than strictly 
             <p>Methodological progress has moved from purely symbolic planners toward neuro-symbolic, learning-augmented optimization frameworks that unify discrete logic with continuous physics. Classical Task and Motion Planning (TAMP) and Logic-Geometric Programming (LGP) <cite class="ltx_citemacro_cite">[<bibref bibrefs="toussaint2015lgp" separator="," show="Number" yyseparator=","/>]</cite> provide the foundation by jointly reasoning over symbolic task structure and geometric feasibility, and recent systems augment them with Large Language Models and Vision-Language Models for scalability in open-ended domains; for example, VIZ-COAST <cite class="ltx_citemacro_cite">[<bibref bibrefs="yan2025vizcoast" separator="," show="Number" yyseparator=","/>]</cite> uses the spatial reasoning of VLMs to predict refinement failures <emph font="italic">before</emph> expensive geometric optimization, substantially reducing search complexity on long-horizon problems. At the level of physical interaction, contact-implicit optimization discovers contact schedules without explicit mode enumeration but is traditionally too slow for real-time control; GPU-parallelized systems such as SPaSM <cite class="ltx_citemacro_cite">[<bibref bibrefs="chen2025spasm" separator="," show="Number" yyseparator=","/>]</cite> compile constraint evaluation and gradient computation into CUDA kernels, accelerating joint optimization of object placements and robot trajectories. Beyond deterministic constraints, learning-based and generative models capture uncertainty and complex structure: differentiable physics engines <cite class="ltx_citemacro_cite">[<bibref bibrefs="freeman2021brax" separator="," show="Number" yyseparator=","/>]</cite> let gradients flow through physical interactions, stochastic implicit neural signed distance functions <cite class="ltx_citemacro_cite">[<bibref bibrefs="quintero2024stochastic" separator="," show="Number" yyseparator=","/>]</cite> model geometric uncertainty directly within the planning manifold, and diffusion-based planners such as JM2D <cite class="ltx_citemacro_cite">[<bibref bibrefs="jung2025joint" separator="," show="Number" yyseparator=","/>]</cite> couple model-free diffusion with model-based constraint optimization during sampling, rather than relying only on a sequential plan-then-filter interface.</p>
           </para>
           <para xml:id="Ch9.S1.SS6.p3">
-            <p>Such systems are benchmarked on multi-stage re-grasping under uncertainty, forceful tool use, and tight-tolerance sequential interaction, since what they promise is reliability over long, contact-rich horizons; suites such as the Functional Manipulation Benchmark (FMB) <cite class="ltx_citemacro_cite">[<bibref bibrefs="fmb2023" separator="," show="Number" yyseparator=","/>]</cite> scoring not only task completion but constraint satisfaction under partial observability, external disturbance, and compounding execution error. In these systems constrained optimization plays three roles: it acts as a <text font="italic">teacher</text>, generating physically valid trajectories that supervise imitation and offline reinforcement learning; as a <text font="italic">safety shield</text>, where model-based projections map unconstrained neural or diffusion policy outputs onto constraint-satisfying sets at execution time <cite class="ltx_citemacro_cite">[<bibref bibrefs="römer2025diffusionpredictivecontrolconstraints" separator="," show="Number" yyseparator=","/>]</cite>; and as a <text font="italic">structural prior</text> that prunes physically infeasible regions of the action space and curbs compounding error in long-horizon tasks. Together these roles keep learned and generative planners grounded in geometric and physical reality, reducing physically implausible outputs and supporting interpretable, feasible plans under the modeled assumptions; real-world execution still depends on state estimation, model accuracy, solver convergence, and disturbance handling.</p>
+            <p>Such systems are benchmarked on multi-stage re-grasping under uncertainty, forceful tool use, and tight-tolerance sequential interaction, since what they promise is reliability over long, contact-rich horizons; suites such as the Functional Manipulation Benchmark (FMB) <cite class="ltx_citemacro_cite">[<bibref bibrefs="fmb2023" separator="," show="Number" yyseparator=","/>]</cite> score not only task completion but constraint satisfaction under partial observability, external disturbance, and compounding execution error. In these systems constrained optimization plays three roles: it acts as a <text font="italic">teacher</text>, generating physically valid trajectories that supervise imitation and offline reinforcement learning; as a <text font="italic">safety shield</text>, where model-based projections map unconstrained neural or diffusion policy outputs onto constraint-satisfying sets at execution time <cite class="ltx_citemacro_cite">[<bibref bibrefs="römer2025diffusionpredictivecontrolconstraints" separator="," show="Number" yyseparator=","/>]</cite>; and as a <text font="italic">structural prior</text> that prunes physically infeasible regions of the action space and curbs compounding error in long-horizon tasks. Together these roles keep learned and generative planners grounded in geometric and physical reality, reducing physically implausible outputs and supporting interpretable, feasible plans under the modeled assumptions; real-world execution still depends on state estimation, model accuracy, solver convergence, and disturbance handling.</p>
           </para>
           <para xml:id="Ch9.S1.SS6.p4">
             <p>Table <ref labelref="LABEL:tab:p4_s9_1_benchmarks"/> consolidates the principal benchmarks, representative methods, and headline evaluation focus across the four pivots, situating the spatially grounded methods surveyed above within a common evaluation landscape.</p>
@@ -75228,7 +75226,7 @@ Perception and reasoning themselves are treated in Chapter <ref labelref="LABEL
           </para>
           <para xml:id="Ch9.S2.SS1.p2">
             <p>Figure <ref labelref="LABEL:fig:p4_s9_2_levels"/> summarizes the SAE J3016 automation levels that frame this domain.
-The SAE J3016 standard <note mark="16" role="footnote" xml:id="Ch9.footnote16"><tags>
+The SAE J3016 standard<note mark="16" role="footnote" xml:id="Ch9.footnote16"><tags>
                   <tag>16</tag>
                   <tag role="autoref">footnote 16</tag>
                   <tag role="creftype">footnote</tag>
@@ -77055,11 +77053,11 @@ Progress has come from bridging the modality gap, encoding spatial structure int
                         <XMath>
                           <XMTok meaning="times" role="MULOP">×</XMTok>
                         </XMath>
-                      </Math>576 (Depth,IR), 640<Math mode="inline" tex="\times" text="*" xml:id="Ch9.T7.m3">
+                      </Math>576 (Depth, IR), 640<Math mode="inline" tex="\times" text="*" xml:id="Ch9.T7.m3">
                         <XMath>
                           <XMTok meaning="times" role="MULOP">×</XMTok>
                         </XMath>
-                      </Math>480(Fisheye, Night-Vision),</p>
+                      </Math>480 (Fisheye, Night-Vision)</p>
                   </inline-block></td>
                 <td align="justify" vattach="middle" width="108.4pt"><inline-block vattach="top">
                     <p>800<Math mode="inline" tex="\times" text="*" xml:id="Ch9.T7.m4">
@@ -78551,7 +78549,7 @@ Figure <ref labelref="LABEL:fig:p4_s10_1_tracking"/> sketches this progression 
             <p><text font="bold">Inside-out 6-DoF tracking.</text> The foundational layer estimates the headset’s six-degree-of-freedom pose at high rate by fusing visual features with inertial measurements.
 Feature-based visual SLAM with loop closure and relocalization remains the academic standard, exemplified by the ORB-SLAM lineage and its visual-inertial extension ORB-SLAM3 <cite class="ltx_citemacro_cite">[<bibref bibrefs="Campos2021ORBSLAM3" separator="," show="Number" yyseparator=","/>]</cite>, while tightly-coupled visual–inertial odometry such as VINS-Mono <cite class="ltx_citemacro_cite">[<bibref bibrefs="qin2018vins" separator="," show="Number" yyseparator=","/>]</cite> underpins many mobile and headset stacks; direct (photometric) methods such as DSO <cite class="ltx_citemacro_cite">[<bibref bibrefs="engel2017direct" separator="," show="Number" yyseparator=","/>]</cite> and the earlier LSD-SLAM <cite class="ltx_citemacro_cite">[<bibref bibrefs="engel2014lsd" separator="," show="Number" yyseparator=","/>]</cite> offer an alternative that does not depend on sparse keypoints.
 More recent learned dense systems, including DROID-SLAM <cite class="ltx_citemacro_cite">[<bibref bibrefs="teed2021droid" separator="," show="Number" yyseparator=","/>]</cite> and transformer-based geometric matchers <cite class="ltx_citemacro_cite">[<bibref bibrefs="mast3r" separator="," show="Number" yyseparator=","/>]</cite>, trade computation for robustness in low-texture and fast-motion regimes.
-These methods are evaluated chiefly on EuRoC <cite class="ltx_citemacro_cite">[<bibref bibrefs="Burri2016EuRoC" separator="," show="Number" yyseparator=","/>]</cite> and TUM-VI <cite class="ltx_citemacro_cite">[<bibref bibrefs="Schubert2018TUMVI" separator="," show="Number" yyseparator=","/>]</cite>, with absolute trajectory error (ATE) as the headline metric, but the binding constraints in XR are drift accumulation, recovery from tracking loss (the kidnapped-device problem), and the power and thermal envelope of on-device inference.</p>
+These methods are evaluated chiefly on EuRoC <cite class="ltx_citemacro_cite">[<bibref bibrefs="Burri2016EuRoC" separator="," show="Number" yyseparator=","/>]</cite> and TUM-VI <cite class="ltx_citemacro_cite">[<bibref bibrefs="Schubert2018TUMVI" separator="," show="Number" yyseparator=","/>]</cite>, with absolute trajectory error (ATE) as the headline metric (Table <ref labelref="LABEL:tab:p4_s10_1_benchmarks"/>), but the binding constraints in XR are drift accumulation, recovery from tracking loss (the kidnapped-device problem), and the power and thermal envelope of on-device inference.</p>
           </para>
           <para xml:id="Ch10.S1.SS3.p3">
             <p><text font="bold">Spatial mapping and scene understanding.</text> The tracked stream is consolidated into a usable model of the environment: dense depth and mesh, planar surfaces (floor, wall, table), and semantic labels.
@@ -80221,14 +80219,14 @@ GeoAI supplies the maps and predictions this requires through the complementary 
             <caption class="ltx_centering"><tag close=": "><text fontsize="90%">Figure 11.6</text></tag><text fontsize="90%">Three GeoAI tasks for precision agriculture: (a) crop mapping, (b) yield and leaf-area-index (LAI) estimation, and (c) variable-rate precision irrigation. Maps and fitted points are schematic.</text></caption>
           </figure>
           <para xml:id="Ch11.S2.SS3.p2">
-            <p><text font="bold">Crops Mapping.</text> Crop mapping turns a time series of satellite or UAV imagery into a per-pixel crop-type label, and the accuracy gains in recent work track the richness of the temporal signal.
+            <p><text font="bold">Crop Mapping.</text> Crop mapping turns a time series of satellite or UAV imagery into a per-pixel crop-type label, and the accuracy gains in recent work track the richness of the temporal signal.
 Han <text font="italic">et al.</text> <cite class="ltx_citemacro_cite">[<bibref bibrefs="han2023spatio" separator="," show="Number" yyseparator=","/>]</cite> combine a ResNet feature extractor with cross-attention and spatio-temporal self-attention over Sentinel-1 SAR series, reaching 96% overall accuracy on the Brandenburg benchmark.
 3D convolutional networks over Sentinel-2 <cite class="ltx_citemacro_cite">[<bibref bibrefs="gallo2023season" separator="," show="Number" yyseparator=","/>]</cite> and Landsat <cite class="ltx_citemacro_cite">[<bibref bibrefs="MOHAMMADI2023272" separator="," show="Number" yyseparator=","/>]</cite> series treat time as a third convolution axis, and fusing Sentinel-1 SAR with Sentinel-2 optical data maps rice phenological stages within the season <cite class="ltx_citemacro_cite">[<bibref bibrefs="tiwari2024automated" separator="," show="Number" yyseparator=","/>]</cite>.
 Multi-season and SAR–optical inputs consistently beat single-date classification, in part because SAR sees through the cloud that interrupts optical series.
 At the other end of the resolution range, UAV imagery supports row-level segmentation, where U-Net outperforms LinkNet and PSPNet on sugarcane crop lines <cite class="ltx_citemacro_cite">[<bibref bibrefs="ribeiro2024automated" separator="," show="Number" yyseparator=","/>]</cite>.</p>
           </para>
           <para xml:id="Ch11.S2.SS3.p3">
-            <p><text font="bold">Yields Prediction.</text> Yield prediction regresses a continuous productivity estimate from the same imagery, and the usual design has two stages: extract a vegetation index or phenotype, then regress.
+            <p><text font="bold">Yield Prediction.</text> Yield prediction regresses a continuous productivity estimate from the same imagery, and the usual design has two stages: extract a vegetation index or phenotype, then regress.
 Random forests over Sentinel-2, RTK GPS, and LiDAR variables predict cotton yield <cite class="ltx_citemacro_cite">[<bibref bibrefs="carneiro2023soil" separator="," show="Number" yyseparator=","/>]</cite>, and an ensemble over Landsat-8 NDVI and agro-meteorological data reports R<sup>2</sup> 0.99 for tea yield on its test set <cite class="ltx_citemacro_cite">[<bibref bibrefs="ramzan2023multimodal" separator="," show="Number" yyseparator=","/>]</cite>.
 UAV imagery earns its extra cost where the target is a fine-grained phenotype: Mask R-CNN extracts wheat-spike phenotypes that feed a yield regressor <cite class="ltx_citemacro_cite">[<bibref bibrefs="PengWZYLRLSX23" separator="," show="Number" yyseparator=","/>]</cite>, and a linear mixed-effect model on fixed-wing UAV multispectral imagery estimates rice leaf-area index and biomass <cite class="ltx_citemacro_cite">[<bibref bibrefs="rs11111371" separator="," show="Number" yyseparator=","/>]</cite>.</p>
           </para>
@@ -80286,7 +80284,7 @@ Flow forecasting is temporal: bus arrival times are predicted from a traffic-den
 Infrastructure mapping is a segmentation problem: open LiDAR point clouds inventory rockfall-prone road slopes <cite class="ltx_citemacro_cite">[<bibref bibrefs="RuaNAM23" separator="," show="Number" yyseparator=","/>]</cite>, SegNet on RapidEye imagery updates rural road networks <cite class="ltx_citemacro_cite">[<bibref bibrefs="kearney2020maintaining" separator="," show="Number" yyseparator=","/>]</cite>, and U-Net with PointNet++ performs panoptic segmentation of railway environments from multimodal LiDAR <cite class="ltx_citemacro_cite">[<bibref bibrefs="grandio2023multimodal" separator="," show="Number" yyseparator=","/>]</cite>.</p>
           </para>
           <para xml:id="Ch11.S2.SS4.p6">
-            <p><text font="bold">Green Infrastructure and Bio Security.</text><!--  %**** p4˙sec11˙2.tex Line 75 **** --> Vegetation monitoring moves from coverage to function to threat, and each step demands finer spatial and spectral resolution than the last.
+            <p><text font="bold">Green Infrastructure and Biosecurity.</text><!--  %**** p4˙sec11˙2.tex Line 75 **** --> Vegetation monitoring moves from coverage to function to threat, and each step demands finer spatial and spectral resolution than the last.
 A semi-supervised DeepLabv3+ maps urban tree cover nationwide from high-resolution satellite imagery <cite class="ltx_citemacro_cite">[<bibref bibrefs="guo2023nationwide" separator="," show="Number" yyseparator=","/>]</cite>; a Faster R-CNN tree inventory identifies seven canopy species and, through geographically weighted regression, their effect on land-surface temperature <cite class="ltx_citemacro_cite">[<bibref bibrefs="das2022geoai" separator="," show="Number" yyseparator=","/>]</cite>; and biosecurity surveillance of invasive forest pests uses multispectral aerial imagery, where an instance-segmentation model reached an F1-score of 79% against 58% for a tile classifier <cite class="ltx_citemacro_cite">[<bibref bibrefs="carnegie2023airborne" separator="," show="Number" yyseparator=","/>]</cite>.</p>
           </para>
         </subsection>
@@ -80490,8 +80488,8 @@ Exposure assessment is only as sharp as the coarser of the two spatial scales.</
               <tag role="refnum">11.2</tag>
               <tag role="typerefnum">Table 11.2</tag>
             </tags>
-<!--  %**** p4˙sec11˙2.tex Line 175 **** -->            <toccaption><tag close=" ">11.2</tag>Representative data sources and methods for GeoAI, one or two per pivotal task. Numbers are each paper’s own test set and are not comparable across rows; cells without a number name the metric the paper reports.</toccaption>
-            <caption><tag close=": "><text fontsize="90%">Table 11.2</text></tag><text fontsize="90%">Representative data sources and methods for GeoAI, one or two per pivotal task. Numbers are each paper’s own test set and are not comparable across rows; cells without a number name the metric the paper reports.</text></caption>
+<!--  %**** p4˙sec11˙2.tex Line 175 **** -->            <toccaption><tag close=" ">11.2</tag>Representative data sources and methods for GeoAI, one or two per pivotal task. Numbers are from each paper’s own test set and are not comparable across rows; cells without a number name the metric the paper reports.</toccaption>
+            <caption><tag close=": "><text fontsize="90%">Table 11.2</text></tag><text fontsize="90%">Representative data sources and methods for GeoAI, one or two per pivotal task. Numbers are from each paper’s own test set and are not comparable across rows; cells without a number name the metric the paper reports.</text></caption>
             <tabular colsep="2.8pt" vattach="middle">
               <tr>
                 <td align="justify" border="tt" vattach="middle" width="86.7pt"><inline-block vattach="top">
@@ -84581,7 +84579,7 @@ What unites them, and what unites them with the headline applications of the pre
 However, current systems often perceive or act well at a single moment, while most of the open problems arise when a system must maintain a consistent picture of the world as it moves, revisits places, and acts over extended periods.</p>
     </para>
     <para xml:id="Pt5.p2">
-      <p>A household robot that puts away groceries must remember the location of a cupboard after turning away from it, register a chair that has been pushed into its path, track which bags it has already emptied, and judge whether a stack of cans will remain stable if another can is added.
+      <p>A household robot that puts away groceries must remember the location of a cupboard after turning away from it, register a chair that has been pushed into its path, track which bags it has already emptied, and judge whether a stack of cans will remain stable if another can is added (Figure <ref labelref="LABEL:fig:p5_main"/>).
 Methods described earlier in this handbook handle each of these steps reasonably well in isolation.
 The difficulty lies in maintaining a single account of the kitchen that all steps read from and write to, and in keeping that account correct while the robot and the people around it change the scene.
 In the formalism of Chapter <ref labelref="LABEL:chapter:definition"/>, this account is the world state <Math mode="inline" tex="\mathcal{R}^{\mathcal{S}}_{t}" text="(R ^ S) _ t" xml:id="Pt5.p2.m1">
@@ -84697,7 +84695,7 @@ Part II treated the modalities as alternative representations of space (Chapter
 Moving to another viewpoint, changing the illumination, or pushing an object can reveal previously ambiguous properties, and some properties, such as a drawer’s operability, may require physical interaction.
 Theory of Space and VABench bear directly on this point: models perform better with supplied observations than when they must gather evidence themselves, and allowing a model to move its camera and look again raises its manipulation success substantially <cite class="ltx_citemacro_cite">[<bibref bibrefs="zhang2026theory,zhang2026vabench" separator="," show="Number" yyseparator=","/>]</cite>.
 Spatial intelligence therefore depends partly on recognizing when an additional observation would change what is knowable.
-How an agent should choose such observations is a question of decision making, taken up in Section <ref labelref="LABEL:sec:p5_agency"/>, which properties are identifiable depends on the agent’s available actions.</p>
+How an agent should choose such observations is a question of decision making, taken up in Section <ref labelref="LABEL:sec:p5_agency"/>. Which properties are identifiable depends on the agent’s available actions.</p>
         </para>
         <para xml:id="Ch15.S1.p5">
           <p>Distinguishing uncertainty from fundamental underdetermination, and stating what evidence would resolve it, are abilities that current systems are not asked to demonstrate.
@@ -85321,7 +85319,7 @@ We hope that a clear account of the open problems makes that revision easier, an
         <pagination role="newpage"/>
       </para>
       <section labels="LABEL:sec:acknowledge-acknowledge" xml:id="Ch17.Sx1">
-        <title>Acknowledge</title>
+        <title>Acknowledgments</title>
         <para xml:id="Ch17.Sx1.p1">
           <p>Thanks for the support from xxx.</p>
           <pagination role="newpage"/>
@@ -86258,7 +86256,7 @@ We hope that a clear account of the open problems makes that revision easier, an
                       <tag role="typerefnum">3rd item</tag>
                     </tags>
                     <para xml:id="Ch17.Sx2.I1.i15.I1.i3.p1">
-                      <p>AR/VR/XR, Section <ref labelref="LABEL:sec:p4_s10_1"/> (with Bettina Schlager)</p>
+                      <p>AR/VR/XR, Section <ref labelref="LABEL:sec:p4_s10_1"/></p>
                     </para>
                   </item>
                 </itemize>
@@ -86505,7 +86503,7 @@ We hope that a clear account of the open problems makes that revision easier, an
                 <tag role="typerefnum">26th item</tag>
               </tags>
               <para xml:id="Ch17.Sx2.I1.i26.p1">
-                <p><text font="bold">Steven K. Feiner</text>, Columbia University: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+                <p><text font="bold">Heng Ji</text>, University of Illinois Urbana-Champaign: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
               </para>
             </item>
             <item xml:id="Ch17.Sx2.I1.i27">
@@ -86515,7 +86513,7 @@ We hope that a clear account of the open problems makes that revision easier, an
                 <tag role="typerefnum">27th item</tag>
               </tags>
               <para xml:id="Ch17.Sx2.I1.i27.p1">
-                <p><text font="bold">Jiebo Luo</text>, University of Rochester: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+                <p><text font="bold">Steven K. Feiner</text>, Columbia University: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
               </para>
             </item>
             <item xml:id="Ch17.Sx2.I1.i28">
@@ -86535,7 +86533,7 @@ We hope that a clear account of the open problems makes that revision easier, an
                 <tag role="typerefnum">29th item</tag>
               </tags>
               <para xml:id="Ch17.Sx2.I1.i29.p1">
-                <p><text font="bold">Shuicheng Yan</text>, National University of Singapore: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+                <p><text font="bold">Yong Jae Lee</text>, University of Wisconsin–Madison: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
               </para>
             </item>
             <item xml:id="Ch17.Sx2.I1.i30">
@@ -86545,7 +86543,7 @@ We hope that a clear account of the open problems makes that revision easier, an
                 <tag role="typerefnum">30th item</tag>
               </tags>
               <para xml:id="Ch17.Sx2.I1.i30.p1">
-                <p><text font="bold">Ming-Hsuan Yang</text>, University of California, Merced: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+                <p><text font="bold">Jiebo Luo</text>, University of Rochester: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
               </para>
             </item>
             <item xml:id="Ch17.Sx2.I1.i31">
@@ -86555,115 +86553,135 @@ We hope that a clear account of the open problems makes that revision easier, an
                 <tag role="typerefnum">31st item</tag>
               </tags>
               <para xml:id="Ch17.Sx2.I1.i31.p1">
+                <p><text font="bold">Shuicheng Yan</text>, National University of Singapore: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+              </para>
+            </item>
+            <item xml:id="Ch17.Sx2.I1.i32">
+              <tags>
+                <tag>•</tag>
+                <tag role="autoref">item </tag>
+                <tag role="typerefnum">32nd item</tag>
+              </tags>
+              <para xml:id="Ch17.Sx2.I1.i32.p1">
+                <p><text font="bold">Ming-Hsuan Yang</text>, University of California, Merced: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+              </para>
+            </item>
+            <item xml:id="Ch17.Sx2.I1.i33">
+              <tags>
+                <tag>•</tag>
+                <tag role="autoref">item </tag>
+                <tag role="typerefnum">33rd item</tag>
+              </tags>
+              <para xml:id="Ch17.Sx2.I1.i33.p1">
                 <p><text font="bold">Hao Fei</text>, University of Oxford:</p>
-                <itemize xml:id="Ch17.Sx2.I1.i31.I1">
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i1">
+                <itemize xml:id="Ch17.Sx2.I1.i33.I1">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i1">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">1st item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i1.p1">
-                      <p>Part I, Introduction and Background, Chapters <ref labelref="LABEL:chapter:intro"/>–<ref labelref="LABEL:chapter:structure"/><!--  %**** author˙contribution˙list.tex Line 175 **** --> (with Shengqiong Wu)</p>
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i1.p1">
+                      <p>Part I, Introduction and Background, Chapters <ref labelref="LABEL:chapter:intro"/>–<ref labelref="LABEL:chapter:structure"/> (with Shengqiong Wu)</p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i2">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i2">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">2nd item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i2.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i2.p1">
                       <p>Scene Classification, Section <ref labelref="LABEL:sec:scene_classification"/> (with Chengzu Li)</p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i3">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i3">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">3rd item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i3.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i3.p1">
                       <p>Pose Estimation, Section <ref labelref="LABEL:sec:object_pose"/></p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i4">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i4">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">4th item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i4.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i4.p1">
                       <p>Implicit Neural Spatial Reasoning, Section <ref labelref="LABEL:subsec:p3_s7_2_1"/> (with Chengzu Li)</p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i5">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i5">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">5th item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i5.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i5.p1">
                       <p>Explicit Structured Neural Reasoning, Section <ref labelref="LABEL:subsec:p3_s7_2_2"/> (with Chengzu Li)</p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i6">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i6">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">6th item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i6.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i6.p1">
                       <p>Geometry-aware Neural Spatial Reasoning, Section <ref labelref="LABEL:subsec:p3_s7_2_3"/> (with Chengzu Li)</p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i7">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i7">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">7th item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i7.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i7.p1">
                       <p>Code/DSL Generation for Spatial Reasoning, Section <ref labelref="LABEL:subsec:p3_s7_3_4"/> (with Chengzu Li)</p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i8">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i8">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">8th item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i8.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i8.p1">
                       <p>World-Model-based Spatial Reasoning, Section <ref labelref="LABEL:subsec:p3_s7_3_8"/> (with Ruining Li)</p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i9">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i9">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">9th item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i9.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i9.p1">
                       <p>World Modeling, Section <ref labelref="LABEL:sec:worldmodeling"/></p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i10">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i10">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">10th item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i10.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i10.p1">
                       <p>Wearable AI System, Section <ref labelref="LABEL:sec:p4_s9_3"/></p>
                     </para>
                   </item>
-                  <item xml:id="Ch17.Sx2.I1.i31.I1.i11">
+                  <item xml:id="Ch17.Sx2.I1.i33.I1.i11">
                     <tags>
                       <tag><text font="bold">–</text></tag>
                       <tag role="autoref">item </tag>
                       <tag role="typerefnum">11st item</tag>
                     </tags>
-                    <para xml:id="Ch17.Sx2.I1.i31.I1.i11.p1">
+                    <para xml:id="Ch17.Sx2.I1.i33.I1.i11.p1">
                       <p>Figures: drew part of the handbook’s illustrations, most notably the teaser figure</p>
                     </para>
                   </item>

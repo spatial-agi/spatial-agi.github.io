@@ -90,7 +90,18 @@ def generate():
         page=dest['page'] if dest else ''
         for lab in el.get('labels').split():
             labels[lab.removeprefix('LABEL:')]=dict(num=num,page=int(page) if page.isdigit() else None,anchor=anchor,title=title[:200])
-    aux=['\\bibcite{'+k+'}{{'+str(n)+'}{}{{}}{{}}}' for k,n in cites.items()]
+    # Keep existing PDF reference numbers stable. The newer TeX snapshot can
+    # cite works that do not yet appear in the supplied PDF; append those keys
+    # in source order instead of silently dropping them from reader pages.
+    content_cites = dict(cites)
+    for el in xml.xpath('//l:bibref', namespaces=NS):
+        for key in el.get('bibrefs', '').split(','):
+            key = key.strip()
+            if key and key not in content_cites:
+                content_cites[key] = len(content_cites) + 1
+    (data/'content_citations.json').write_text(json.dumps(content_cites,ensure_ascii=False))
+    (data/'supplemental_citations.json').write_text(json.dumps({k:n for k,n in content_cites.items() if k not in cites},ensure_ascii=False,indent=2))
+    aux=['\\bibcite{'+k+'}{{'+str(n)+'}{}{{}}{{}}}' for k,n in content_cites.items()]
     aux += ['\\newlabel{'+k+'}{{'+v['num']+'}{'+str(v['page'] or '')+'}{'+v['title'].replace('{','').replace('}','')+'}{'+v['anchor']+'}{}}' for k,v in labels.items()]
     (METADATA/'main.aux').write_text('\n'.join(aux))
     (data/'pdfinfo.txt').write_text(f'Pages: {len(reader.pages)}\n')

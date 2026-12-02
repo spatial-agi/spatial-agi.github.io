@@ -356,39 +356,41 @@
 
 
 \author{
-% Title-page order (updated 2026-11-09); part_6/author_contribution_list.tex follows this order.
+% Title-page order (updated 2026-11-25); part_6/author_contribution_list.tex follows this order.
 % Each row must stay narrower than the text width: the author block is an unwrapped tabular.
 \textbf{Shengqiong Wu}$^{1,\dagger}$, \,
 \textbf{Yu Zhao}$^{2}$, \,
 \textbf{Tianjie Ju}$^{2}$, \,
 \textbf{Jundong Xu}$^{2}$, \,
-\textbf{Bobo Li}$^{2}$, \\
-\textbf{Jingkang Yang}$^{3}$, \,
+\textbf{Bobo Li}$^{2}$, \,
+\textbf{Jingkang Yang}$^{3}$, \\
 \textbf{Shulin Tian}$^{3}$, \,
 \textbf{Daoan Zhang}$^{4}$, \,
 \textbf{Yanguang Zhao}$^{2}$, \,
-\textbf{Xuan Ju}$^{5}$, \\
+\textbf{Xuan Ju}$^{5}$, \,
 \textbf{Haoyu Zhao}$^{5}$, \,
-\textbf{Yuchen Zhou}$^{2}$, \,
+\textbf{Yuchen Zhou}$^{2}$, \\
 \textbf{Xiangtai Li}$^{3}$, \,
 \textbf{Zhedong Zheng}$^{6}$, \,
 \textbf{Joy Hsu}$^{7}$, \,
-\textbf{Xin Kong}$^{8}$, \\
+\textbf{Xin Kong}$^{8}$, \,
 \textbf{Ruining Li}$^{1}$, \,
-\textbf{Cheng Zhang}$^{9}$, \,
+\textbf{Cheng Zhang}$^{9}$, \\
 \textbf{Chengzu Li}$^{10}$, \,
 \textbf{Jiafei Duan}$^{2}$, \,
-\textbf{Yu (Bryan) Zhou}$^{11}$, \\
+\textbf{Yu (Bryan) Zhou}$^{11}$, \,
 \textbf{Kenneth Li}$^{12}$, \,
-\textbf{Chuanxia Zheng}$^{3}$, \,
+\textbf{Chuanxia Zheng}$^{3}$, \\
 \textbf{Lei Cui}$^{13}$, \,
 \textbf{Furu Wei}$^{13}$, \,
-\textbf{Ziwei Liu}$^{3}$, \\
-\textbf{Steven K. Feiner}$^{14}$, \,
+\textbf{Ziwei Liu}$^{3}$, \,
+\textbf{Heng Ji}$^{14}$, \,
+\textbf{Steven K. Feiner}$^{15}$, \,
+\textbf{Jianfei Cai}$^{9}$, \\
+\textbf{Yong Jae Lee}$^{16}$, \,
 \textbf{Jiebo Luo}$^{4}$, \,
-\textbf{Jianfei Cai}$^{9}$, \,
 \textbf{Shuicheng Yan}$^{2}$, \,
-\textbf{Ming-Hsuan Yang}$^{15}$, \,
+\textbf{Ming-Hsuan Yang}$^{17}$, \,
 \textbf{Hao Fei}$^{1,*}$
 \vspace{.5em}
 \\
@@ -405,8 +407,10 @@ $^{10}$University of Cambridge \\
 $^{11}$University of California, Los Angeles,
 $^{12}$Harvard University,
 $^{13}$Microsoft Research \\
-$^{14}$Columbia University,
-$^{15}$University of California, Merced
+$^{14}$University of Illinois Urbana-Champaign,
+$^{15}$Columbia University \\
+$^{16}$University of Wisconsin--Madison,
+$^{17}$University of California, Merced
 }
 % Uncomment to override  the `A preprint' in the header
 %\renewcommand{\headeright}{Technical Report}
@@ -428,9 +432,14 @@ pdfsubject={AI},
 
 \begin{document}
 
+\raggedbottom % title page: do not stretch the page glue (otherwise the shortfall opens gaps around the Abstract heading); \flushbottom restored before the preface
 \maketitle
+% Footnotes for the author-list marks (issued right after \maketitle so they land on the title page); \footnotetext[n] prints the n-th \fnsymbol (2 = dagger, 1 = *) without stepping the footnote counter.
+{\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+\footnotetext[2]{Contact: \href{mailto:shengqiongwu@gmail.com}{\texttt{shengqiongwu@gmail.com}}.}%
+\footnotetext[1]{Hao Fei leads the project. Contact: \href{mailto:haofei7419@gmail.com}{\texttt{haofei7419@gmail.com}}.}}
 
-\vspace{-6mm}
+\vspace{-9mm}
 
 
 
@@ -441,10 +450,6 @@ This handbook offers a systematic and forward-looking overview of spatial intell
 By synthesizing principles from AI, cognitive science, and spatial computing, this handbook aims to serve as both a comprehensive reference for researchers and a practical guide for system developers. We hope it will inspire innovative directions toward building agents and systems that are spatially aware, robustly generalizable, and deeply grounded in real-world interactions.
 % The homepage of the project is: \url{https://spatial-agi.github.io}.
 \end{abstract}
-% Footnotes for the author-list marks; \footnotetext[n] prints the n-th \fnsymbol (2 = dagger, 1 = *) without stepping the footnote counter.
-{\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
-\footnotetext[2]{Contact: \href{mailto:shengqiongwu@gmail.com}{\texttt{shengqiongwu@gmail.com}}.}%
-\footnotetext[1]{Hao Fei leads the project. Contact: \href{mailto:haofei7419@gmail.com}{\texttt{haofei7419@gmail.com}}.}}
 
 
 
@@ -493,6 +498,7 @@ By synthesizing principles from AI, cognitive science, and spatial computing, th
 
 
 
+\clearpage\flushbottom
 \input{preface}
 
 \setcounter{tocdepth}{2}

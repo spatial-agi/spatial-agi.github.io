@@ -57,7 +57,7 @@ Figure~\ref{fig:p3_s6_1_3_segmentation_overview} summarizes the method families 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section6/segmentation-method.pdf}
-    \caption{Methodological progression of image and video segmentation, from pre-deep-learning methods to foundation and promptable segmenters, with representative methods under each stage.}
+    \caption{Methodological progression of image and video segmentation, from pre-deep-learning methods to foundation and promptable segmenters, with representative methods under each stage. The horizontal arrow indicates broad historical progression rather than a computational pipeline; the fourth panel illustrates query-based mask prediction.}
     \label{fig:p3_s6_1_3_segmentation_overview}
 \end{figure}
 
@@ -117,14 +117,14 @@ Instance segmentation in 3D retraces the 2D history. PointGroup~\cite{jiang2020p
 Pascal VOC \cite{everingham2010pascal} & Generic & 21 & Variable & 1464 & 1449 & Private\\
 MS COCO \cite{lin2014microsoft} & Generic & 80+ & Variable & 82,783 & 40,504 & 81,434\\
 ADE20K \cite{zhou2017ade20k} & Generic & 150 & Variable & 20,210 & 2,000 & 3,000 \\
-COCO-stuff \cite{COCO-Stuff-CaesarUF18} & Generic & 172 & Variable & 118,000 & 5,000 & 20,000 \\
+COCO-Stuff \cite{COCO-Stuff-CaesarUF18} & Generic & 172 & Variable & 118,000 & 5,000 & 20,000 \\
 IDD \cite{IDD-VarmaSNCJ19} & Urban/Driving & 34 & Variable & 6,993 & 981 & 2,029\\
 Dark Zurich \cite{SakaridisDG19} & Urban/Driving & 19 & 1920$\times$1080& 8,377  & 50 & 151\\
 ACDC \cite{ACDC-SakaridisDG21} & Driving & 19 & 2048$\times$ 1024& 1,600  & 406 & 2,000\\
 PartImageNet \cite{PartImageNet-HeYYKYCLYYY22} & Generic-Part & 158 & Variable & 16,540 & 2,957 & 4,598\\
 SiftFlow \cite{SiftFlow-LiuYT09} & Outdoor & 33 & 256$\times$256 & 2,488 & - & 200\\
 BSDS300 \cite{BSD-MartinFTM01}& Boundary/Region & -- & Variable & 200 & - & 100 \\
-Youtube-Objects \cite{PrestLCSF12} & Generic/Video & 10 & 480$\times$360 & 126 & - & - \\
+YouTube-Objects \cite{PrestLCSF12} & Generic/Video & 10 & 480$\times$360 & 126 & - & - \\
 Cityscapes~\cite{cordts2016cityscapes}  & Urban & 30 (19) & 2048 $\times$1024 & 2975 & 500 & 1525\\
 CamVid \cite{CamVid-BrostowFC09} & Urban/Driving & 32 (11) & 960$\times$720 & 367 & 101 & 233 \\
 Mapillary Vistas~\cite{neuhold2017mapillary} & Street & 65 & - & 18,000 & - & - \\
@@ -165,7 +165,7 @@ For \emph{video object segmentation}, the DAVIS $\mathcal{J}\&\mathcal{F}$ metri
 \toprule
 \textbf{Method} & \textbf{Backbone} & \textbf{ADE20K mIoU} & \textbf{Cityscapes mIoU} & \textbf{COCO Mask AP} & \textbf{COCO PQ} & \textbf{Year} \\
 \midrule
-\rowcolor{lightgrey}\multicolumn{7}{l}{$\bullet$\emph{FCN family and dilated convolution}} \\
+\rowcolor{lightgrey}\multicolumn{7}{l}{$\bullet$ \emph{FCN family and dilated convolution}} \\
 FCN-8s~\cite{long2015fcn}                  & VGG-16        & 29.4 & 62.7 & --   & --   & 2015 \\
 PSPNet~\cite{zhao2017pspnet}               & R101          & 43.3 & 80.2 & --   & --   & 2017 \\
 DeepLab v3+~\cite{chen2018deeplabv3plus}   & Xception-65   & 45.6 & 82.1 & --   & --   & 2018 \\

@@ -2,14 +2,14 @@
 \label{subsec:p3_s7_3_6}
 \label{ssec:memory_spatial_reasoning}
 
-Retrieval- and memory-augmented spatial reasoning is best understood through a \emph{Planner-Memory-Retriever} decomposition. The Planner $\mathcal{P}$ decides what spatial information is needed for the current instruction; the Memory Bank $\mathcal{M}$ stores an external, updateable state of the world; and the Retriever $\mathcal{R}$ selects the subset of that memory that should condition the next reasoning or action step. Unlike one-shot retrieval-augmented generation, spatial memory must also support \emph{write} and \emph{update}: an agent may discover that a door is blocked, that an object has moved, or that a previous topological belief was wrong, and the memory state must change accordingly.
+Retrieval- and memory-augmented spatial reasoning is best understood through a \emph{Planner-Memory-Retriever} decomposition. The Planner $\mathcal{P}$ decides what spatial information is needed for the current instruction; the Memory Bank $\mathcal{M}$ stores an external, updateable state of the world; and the Retriever $\mathcal{R}$ selects the subset of that memory that should condition the next reasoning or action step. Unlike one-shot retrieval-augmented generation, spatial memory must also support \emph{write} and \emph{update}: an agent may discover that a door is blocked, that an object has moved, or that a previous topological belief was wrong, and the memory state must change accordingly (Figure~\ref{fig:p3_s7_3_6_memory_formulation}).
 
 The memory bank is therefore not merely a text corpus. In spatial domains, $\mathcal{M}$ may contain vector embeddings of views and instructions, metric maps and voxel belief states, dynamic 3D scene graphs, frontier snapshots, past trajectories, user preferences, and brain-inspired episodic archives. The central problem is to make these heterogeneous memories queryable: semantic retrieval must locate relevant objects and events, while geometric retrieval must preserve relations such as containment, support, reachability, and path connectivity.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section7/retrieval_memory_augmented_spatial_reasoning.pdf}
-    \caption{Retrieval- and memory-augmented spatial reasoning: (i) a query and a memory bank of vector records, spatial scene graphs, and episodic archives, (ii) retrieval and update via spatial RAG, dynamic 3D scene graphs, or layered memory, and (iii) alternative output forms rather than joint outputs of one query. In the example, the keys were on the kitchen counter five minutes ago and are in the hallway now. Scenes and retrieval diagrams are illustrative, not measured similarity scores.}
+    \caption{Retrieval- and memory-augmented spatial reasoning: (i) a query and a memory bank of vector records, spatial scene graphs, and episodic archives, (ii) retrieval and update via spatial RAG, dynamic 3D scene graphs, or layered memory, and (iii) alternative output forms rather than joint outputs of one query. In the example, the keys were on the kitchen counter five minutes ago and are in the hallway now.}
     \label{fig:p3_s7_3_6_memory_formulation}
 \end{figure}
 

@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote
 from lxml import html
 from book_source import DIST, HERE, SITE_ROOT
+from integrate_updated_figures_20261202 import ASSETS as APPROVED_ASSETS
 
 
 def verify():
@@ -19,8 +20,10 @@ def verify():
         if not target or int(target['page'])!=s['page']:errors.append(('section pagination',s))
     expected_sections={k[len('section.'):] for k in pdf if re.fullmatch(r'section\.\d+\.\d+', k)}
     if {s['num'] for s in sections}!=expected_sections:errors.append(('section inventory',len(sections),len(expected_sections)))
-    refs=json.loads((DIST/'data/refs.json').read_text());pdfcites=json.loads((HERE/'data/pdf_citations.json').read_text())
+    refs=json.loads((DIST/'data/refs.json').read_text());pdfcites=json.loads((HERE/'data/content_citations.json').read_text())
     if {k:v['n'] for k,v in refs.items()}!=pdfcites:errors.append(('bibliography numbering mismatch',))
+    printed=json.loads((HERE/'data/pdf_citations.json').read_text())
+    if any(pdfcites.get(k)!=n for k,n in printed.items()):errors.append(('existing PDF reference numbers changed',))
     documents={}
     for p in DIST.rglob('*.html'):
         documents['/'+str(p.relative_to(DIST))]=html.parse(str(p))
@@ -50,8 +53,22 @@ def verify():
     for folder in ['css','js','fonts','img']:
         for p in (DIST/'assets'/folder).rglob('*'):
             if p.is_file():
+                if str(p.relative_to(DIST/'assets')) in APPROVED_ASSETS:continue
                 source=SITE_ROOT/'assets'/folder/p.relative_to(DIST/'assets'/folder)
                 if source.exists() and hashlib.sha256(p.read_bytes()).digest()!=hashlib.sha256(source.read_bytes()).digest():errors.append(('visual asset changed',str(source)))
+    for rel in APPROVED_ASSETS:
+        generated=DIST/'assets'/rel
+        maintained=HERE.parent/'src'/rel
+        if not generated.is_file() or generated.read_bytes()!=maintained.read_bytes():
+            errors.append(('approved figure asset not synchronized',rel))
+    installed=json.loads((HERE/'data/updated_figures_20261202.json').read_text())
+    for item in installed:
+        matches=[d for d in documents.values() if d.xpath('//*[@id=$id]',id=item['id'])]
+        if len(matches)!=1:
+            errors.append(('approved figure missing or duplicated',item['id']));continue
+        figure=matches[0].xpath('//*[@id=$id]',id=item['id'])[0]
+        if len(figure.xpath('.//*[@class="uf-zone"]'))!=item['regions']:
+            errors.append(('approved interaction group count',item['id']))
     result=dict(parts=len(toc['parts']),chapters=len(chapters),sections=len(sections),references=len(refs),preserved_figures=len(actual),html_pages=len(documents),errors=errors)
     (HERE/'build/content_validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False,indent=2)[:14000])

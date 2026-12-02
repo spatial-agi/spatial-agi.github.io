@@ -57,7 +57,7 @@ This chapter proceeds along that gradient, from the most explicit geometric enco
 \label{sec:rep_language}
 
 \FramedInitial{U}{nlike} the visual and geometric representations of the previous sections, which encode space explicitly through pixels, points, or surfaces, language represents space \emph{symbolically}, naming entities and stating the relations among them (\eg, ``the chair is next to the table'' or ``the store is across the street from the park'') and thereby capturing relational, topological, and functional structure that metric representations leave implicit. 
-The question this section pursues is not how language \emph{describes} space, which is self-evident, but whether models trained only on language come to \emph{encode} it. 
+The question this section pursues is not how language \emph{describes} space, which is self-evident, but whether models trained only on language come to \emph{encode} it (Figure~\ref{fig:p2_s4_1_language-representation}). 
 Answering that requires first understanding how language representations are learned at all, so the section moves from the evolution of language representation learning, from masked-language pretraining to large autoregressive models, to the more surprising finding that such sequence-only training induces latent, spatially structured world models rather than mere text statistics. 
 The scope here is language in isolation; how language is \emph{aligned} with visual, 3D, and audio modalities is deferred to Chapter~\ref{chapter:cross_modality}.
 
@@ -127,14 +127,14 @@ Computational models formalize these perceptual cues through structured acoustic
 Head-related transfer functions (HRTFs)~\cite{wightman1989headphone} capture listener-specific spectral filtering and are foundational to perceptual research and spatial audio rendering.
 In parallel, spherical-harmonics–based ambisonics representations~\cite{zotter2019ambisonics} provide a scene-centric encoding of the sound field around a point in space, with controllable angular resolution.
 Together, these representations describe how sound interacts with the body and the environment, enabling principled approaches to spatial reasoning, source localization, and scene reconstruction.
-Taken together, the ability of the auditory system to integrate binaural, monaural, and environmental cues demonstrates that sound carries rich implicit structure about the spatial configuration of sources and the surrounding environment.
+Taken together, the ability of the auditory system to integrate binaural, monaural, and environmental cues (Figure~\ref{fig:p2_s4_4_audio-representation}) demonstrates that sound carries rich implicit structure about the spatial configuration of sources and the surrounding environment.
 
 
 
 \begin{figure}[!ht]
     \centering
     \includegraphics[width=\linewidth]{figures/part2/audio_representation.pdf}
-    \caption{Three families of acoustic spatial cues: binaural cues (ITD, ILD), monaural spectral cues (direction-dependent filtering by torso, head, and pinnae, summarized by the HRTF), and environmental reverberation (room impulse response).}
+    \caption{Three families of acoustic spatial cues: binaural cues (ITD, ILD), monaural spectral cues (direction-dependent filtering by torso, head, and pinnae, summarized by the HRTF), and environmental reverberation (room impulse response). Curves and propagation paths are schematic rather than measured responses.}
     \label{fig:p2_s4_4_audio-representation}
 \end{figure}
 

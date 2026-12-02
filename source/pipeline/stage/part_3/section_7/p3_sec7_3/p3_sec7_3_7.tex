@@ -3,12 +3,12 @@
 
 Agentic spatial reasoning asks how a model organizes \emph{interaction} with space. The core object is not a single chain-of-thought prompt, tool call, memory store, VLA policy, or world model, but an orchestration policy that repeatedly decides what to perceive, what to infer, what to do, and how to revise its state after feedback. In this closed-loop view, a wall is not only a geometric plane but also a constraint on motion; a cup is not only an object category but also a potential affordance; and a failed action is not only an error but also evidence that should reshape the next plan.
 
-``Agentic'' is therefore a composition principle: the rationales, programs, tools, memory, VLA policies, and world models of the preceding subsections become resources inside a perceive--reason--act--reflect loop, and the research question is how the loop is scheduled and corrected: when should the agent gather more evidence, retrieve memory, call a geometric tool, simulate a future, ask another agent, or execute an action?
+``Agentic'' is therefore a composition principle: the rationales, programs, tools, memory, VLA policies, and world models of the preceding subsections become resources inside a perceive--reason--act--reflect loop (Figure~\ref{fig:p3_s7_3_7_agentic_formulation}), and the research question is how the loop is scheduled and corrected: when should the agent gather more evidence, retrieve memory, call a geometric tool, simulate a future, ask another agent, or execute an action?
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section7/agentic_spatial_reasoning.pdf}
-    \caption{Agentic spatial reasoning as closed-loop orchestration. Top: (i) instruction, observation, robot state, tools, and memory, (ii) the perceive--reason--act--reflect loop under planning core $\mathcal{P}$ and policy $\pi$, and (iii) complementary, not simultaneous, output forms; the door-state sequence is a prediction and the failed counter search is feedback from a different step. Bottom: (a)--(d) mechanisms that support the loop. The scene is a generated illustration, not an experimental observation.}
+    \caption{Agentic spatial reasoning as closed-loop orchestration. Top: (i) instruction, observation, robot state, tools, and memory, (ii) the perceive--reason--act--reflect loop under planning core $\mathcal{P}$ and policy $\pi$, and (iii) complementary, not simultaneous, output forms; the door-state sequence is a prediction and the failed counter search is feedback from a different step. Bottom: (a)--(d) mechanisms that support the loop.}
     \label{fig:p3_s7_3_7_agentic_formulation}
 \end{figure}
 
@@ -47,9 +47,9 @@ A \emph{spatial theory of mind} adds the ability to model another agent's geomet
 
 \paragraph{Orchestrating Action and World-Model Modules.}
 Generalist VLA policies and world models are components of agentic systems, but they do not by themselves define agency; they become agentic when an orchestration policy uses them inside the loop, with a VLA module executing a sub-goal, a world model predicting the consequence of a candidate action, and a reflection module deciding whether to retry, replan, or gather more evidence.
-What makes an action representation useful to a loop is that it exposes intermediate commitments the loop can inspect, revise, or hand to a controller: beyond the unified action interfaces of RT-2~\cite{zitkovich2023rt2}, Gato~\cite{reed2022generalist}, and Octo~\cite{team2024octo}, world-language-action models~\cite{yang2026wla} jointly predict textual subtasks, subgoal images, and robot actions, and ACoT-VLA~\cite{zhong2026acotvla} reasons through coarse action intents before fine-grained control.
+What makes an action representation useful to a loop is that it exposes intermediate commitments the loop can inspect, revise, or hand to a controller: beyond the unified action interfaces of RT-2~\cite{zitkovich2023rt2}, Gato~\cite{reed2022generalist}, and Octo~\cite{team2024octo}, world-language-action (WLA) models~\cite{yang2026wla} jointly predict textual subtasks, subgoal images, and robot actions, and ACoT-VLA~\cite{zhong2026acotvla} reasons through coarse action intents before fine-grained control.
 Cross-embodiment transfer (§\ref{subsec:p3_s7_3_2}; RoboCat's self-improvement cycles adapt to new bodies~\cite{bousmalis2023robocat}) becomes an orchestration problem too, since the same high-level plan may require different perception checks, affordance tests, and recovery routines on different bodies.
-World models (§\ref{subsec:p3_s7_3_8}), from DreamerV3~\cite{hafner2023mastering} and Genie~\cite{genie3} to WorldPilot-style prediction inside planning loops~\cite{lin2026worldpilot}, serve the loop as cognitive simulators: the agentic use is not video generation for its own sake but closed-loop decision support, in which the agent imagines, critiques, and then acts.
+World models (§\ref{subsec:p3_s7_3_8}), from DreamerV3~\cite{hafner2023mastering} and Genie~3~\cite{genie3} to WorldPilot-style prediction inside planning loops~\cite{lin2026worldpilot}, serve the loop as cognitive simulators: the agentic use is not video generation for its own sake but closed-loop decision support, in which the agent imagines, critiques, and then acts.
 
 
 

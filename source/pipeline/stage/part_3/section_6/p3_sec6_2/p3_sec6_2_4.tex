@@ -37,7 +37,7 @@ This made monocular video supervision scalable, but the geometry remains bound t
 
 \paragraph{Hybrid learned geometry and differentiable optimization.}
 The most successful learned systems keep geometric optimization and learn the parts that are hard to hand-design.
-Learned features and matchers (SuperPoint~\cite{detone2018superpoint}, SuperGlue~\cite{sarlin2020superglue}, LoFTR~\cite{Sun2021LoFTR}) improve the correspondence front end, and VGG-SfM~\cite{Vggsfm} and ACE0~\cite{acezero} push learned features and scene-coordinate learning into SfM and relocalization.
+Learned features and matchers (SuperPoint~\cite{detone2018superpoint}, SuperGlue~\cite{sarlin2020superglue}, LoFTR~\cite{Sun2021LoFTR}) improve the correspondence front end, and VGGSfM~\cite{Vggsfm} and ACE0~\cite{acezero} push learned features and scene-coordinate learning into SfM and relocalization.
 DROID-SLAM~\cite{teed2021droid} is the representative differentiable-optimization system, coupling dense correspondence, depth, and camera motion through recurrent updates and a dense bundle-adjustment layer, and LEAP-VO~\cite{chen2024leap} stabilizes motion over longer windows through long-term point tracking.
 
 \paragraph{Relocalization and map-based pose estimation.}
@@ -106,7 +106,7 @@ Pairwise matching and feed-forward pose methods report rotation error and transl
 
 \begin{table*}[!t]
     \centering
-    \caption{Representative methods under two shared protocols. \textit{Top}: monocular SLAM / VO, absolute trajectory error [m] averaged over the 11 EuRoC MAV sequences and the 9 TUM-RGBD freiburg1 sequences, as reported in DROID-SLAM~\cite{teed2021droid} (``fails $k$'' = lost tracking on $k$ sequences, so no average is defined). \textit{Bottom}: multi-view camera pose, AUC@30 on RealEstate10K (unseen) and CO3Dv2, as reported in VGGT~\cite{wang2025vggt}; the learned methods were trained on CO3Dv2 but not RealEstate10K. Numbers are from the cited evaluating paper and are comparable only within a block.}
+    \caption{Representative methods under two shared protocols. \textit{Top}: monocular SLAM / VO, absolute trajectory error [m] averaged over the 11 EuRoC MAV sequences and the 9 TUM RGB-D freiburg1 sequences, as reported in DROID-SLAM~\cite{teed2021droid} (``fails $k$'' = lost tracking on $k$ sequences, so no average is defined). \textit{Bottom}: multi-view camera pose, AUC@30 on RealEstate10K (unseen) and CO3Dv2, as reported in VGGT~\cite{wang2025vggt}; the learned methods were trained on CO3Dv2 but not RealEstate10K. Numbers are from the cited evaluating paper and are comparable only within a block.}
     \label{tab:vo_pose_performance}
     \fontsize{9}{11}\selectfont
     \setlength{\tabcolsep}{1.5mm}

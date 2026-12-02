@@ -8,6 +8,9 @@ SITE_ROOT = HERE.parents[1]
 _candidates = list(SITE_ROOT.parent.glob('Spatial_Intelligence_Book_2025_v*'))
 _candidates = [p for p in _candidates if p.is_dir()]
 _default = max(_candidates, key=lambda p: int(re.search(r'_v(\d+)$', p.name).group(1))) if _candidates else SITE_ROOT.parent / 'Spt-Intell-share-paper'
+_snapshot = SITE_ROOT.parent / '68a98c88a08bb7df63ab76fb'
+if _snapshot.is_dir():
+    _default = _snapshot
 BOOK = Path(os.environ.get('BOOK_SOURCE', str(_default))).expanduser().resolve()
 PDF = Path(os.environ.get('BOOK_PDF', str(SITE_ROOT.parent / 'spatial-intelligence-handbook.pdf'))).expanduser().resolve()
 METADATA = HERE / 'build' / 'print_metadata'

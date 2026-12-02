@@ -226,7 +226,7 @@ def fix_figures(root, page):
                                    url=page_url(page) + "#" + fig.get("id"))
 
 
-WIDGETS = {}     # Fig. 1.3 is now drawn natively (fig13.py); the explore timeline keeps the dot-chart widget
+WIDGETS = {"fig:p1_s1_2_milestones": "timeline"}
 
 # figures drawn natively for the web (pipeline/webfigs.py): the print image is replaced by live SVG / artwork + text.
 # lxml's HTML parser mangles inline SVG, so a slot goes into the tree and the markup is swapped in after serialisation.
@@ -244,7 +244,6 @@ OPENER_TARGETS = {
 def native_figs(root):
     import site_data as SD_
     import webfigs as WF
-    import fig13 as F13
     from figure61 import fig61 as WF61
     from figure62 import fig62 as WF62
     from figure63 import fig63 as WF63
@@ -300,9 +299,7 @@ def native_figs(root):
     from figures41_42_native import install_slots as install_figures41_42
     jobs = {"fig:p1_s1_1_si_covering_shifts": lambda cap: WF.fig11(), "fig:p1_s2_1_intro": lambda cap: WF.fig21(SD_.OPERATORS),
             "web:rl_overview": lambda cap: WF713(),
-            "fig:p1_s1_2_si_evolution": lambda cap: WF.fig12(),
-            "fig:p1_s1_2_milestones": lambda cap: F13.fig13(json.loads((DATA / "refs.json").read_text()), SD_.eras(),
-                                                            "#" + next((x for x, labs in labels_of.items() if "tab:p1_s1_2_eras" in labs), ""))}
+            "fig:p1_s1_2_si_evolution": lambda cap: WF.fig12()}
     for k, lab in OPENER_LABELS.items():
         jobs[lab] = (lambda k_: lambda cap: WF.fig3opener() if k_ == 3 else WF.opener(k_, OPENER_TARGETS[k_], alt=cap))(k)
     for lab, make in jobs.items():
@@ -1083,8 +1080,7 @@ order = [s for s in order if s in front] + [s for s in order if s not in front a
 # ------------------------------------------------------------------ render
 env = Environment(loader=FileSystemLoader(str(SRC / "templates")), autoescape=False, trim_blocks=True, lstrip_blocks=True)
 PDF_SRC = HERE / "build" / "handbook-web.pdf"
-# GitHub Pages does not serve Git LFS objects; link to the actual PDF content.
-PDF_URL = "https://media.githubusercontent.com/media/spatial-agi/spatial-agi.github.io/main/assets/spatial-intelligence-handbook.pdf" if PDF_SRC.exists() else None
+PDF_URL = "/assets/spatial-intelligence-handbook.pdf" if PDF_SRC.exists() else None
 SITE = dict(pdf_url=PDF_URL, pdf_size=f"{PDF_SRC.stat().st_size / 1e6:.0f} MB" if PDF_SRC.exists() else None,
             title="Spatial Intelligence", subtitle="Foundations, Architectures, Methodologies, Applications and Challenges",
             url="https://spatial-agi.github.io", parts=toc, pdf_pages=pdf_pages, n_refs=len(refs),
@@ -1104,6 +1100,9 @@ def preserve_approved_figures(markup):
 
 def out(path, html):
     html = preserve_approved_figures(html)
+    if 'class="uf-stage"' in html:
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/updated-figures-20261202.css?v=approved1">\n</head>', 1)
+        html = html.replace('</body>', '<script type="module" src="/assets/js/updated-figures-20261202.js?v=approved2"></script>\n</body>', 1)
     if path == "/read/13.1/":
         targets = {k: v["url"] for k, v in xref.items() if k.startswith("Ch13.") and v.get("url")}
         compatibility = """<script>(function(){var h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^Ch13\\.S1\\.SS([1-7])(.*)$/),u;
@@ -1276,9 +1275,7 @@ LOGO_OF = {"University of Oxford": "oxford", "National University of Singapore":
            "University of Rochester": "rochester", "The Chinese University of Hong Kong": "cuhk", "University of Macau": "macau",
            "Stanford University": "stanford", "Imperial College London": "imperial", "Monash University": "monash",
            "University of Cambridge": "cambridge", "University of California, Los Angeles": "ucla", "Harvard University": "harvard",
-           "Microsoft Research": "msr", "Columbia University": "columbia",
-           "University of California, Merced": "ucmerced", "University of Illinois Urbana-Champaign": "uiuc",
-           "University of Wisconsin–Madison": "uwmadison"}
+           "Microsoft Research": "msr", "Columbia University": "columbia"}
 
 
 def logo(name):
@@ -1299,29 +1296,10 @@ def logo(name):
 
 
 SITE["inst_logos"] = [logo(i) for i in INSTITUTIONS]
-# as few rows as fit the band (~1100 px), split so the widest row is as narrow as possible (rows keep title-page order)
+# two rows of similar width on wide screens: break where the longer row is shortest
 _w = [l["w"] + 34 for l in SITE["inst_logos"]]
-_rows = -(-sum(_w) // 1060)
-
-
-def _split(ws, r):
-    """Contiguous split of ws into r groups minimising the widest group; returns the end index of each group but the last."""
-    best = (float("inf"), [])
-    def go(start, left, cuts, worst):
-        nonlocal best
-        if worst >= best[0]:
-            return
-        if left == 1:
-            best = min(best, (max(worst, sum(ws[start:])), cuts))
-            return
-        for e in range(start + 1, len(ws) - left + 2):
-            go(e, left - 1, cuts + [e], max(worst, sum(ws[start:e])))
-    go(0, r, [], 0)
-    return best[1]
-
-
-for _e in _split(_w, _rows):
-    SITE["inst_logos"][_e - 1]["br"] = True
+_k = min(range(1, len(_w)), key=lambda k: max(sum(_w[:k]), sum(_w[k:])))
+SITE["inst_logos"][_k - 1]["br"] = True
 MAP = dict(canal1=[0.49, 0.3465, 0.185, 0.1215], road=[0.49, 0.355, 0.2525, 0.165], canal2=[0.49, 0.36, 0.33, 0.218],
            sea=[0.5, 0.37, 0.515, 0.40])
 PIN_AT = {4: (0.385, 0.385), 5: (0.555, 0.285), 6: (0.5, 0.125), 7: (0.655, 0.47), 8: (0.275, 0.445), 9: (0.725, 0.125),
@@ -1370,8 +1348,8 @@ XP = {
     "hub": dict(id="hub", title="Resources for the field", tpl="explore_hub.html",
                 lede="Everything the handbook cites, compares and builds on, organised so that newcomers can find their footing and experts can find the exact paper, dataset or tool."),
     "literature": dict(id="literature", title="Literature", side=True, placeholder="Search titles, authors, venues, years…",
-                       sorts=[("num", "PDF order [n]"), ("year", "Newest first"), ("cited", "Most cited in the book")],
-                       lede=f"All {len(refs):,} works cited in the handbook, numbered as in the PDF. Filter by the part or chapter that cites them, by type or by year, and jump straight to the citing sections."),
+                       sorts=[("num", "Reference number [n]"), ("year", "Newest first"), ("cited", "Most cited in the book")],
+                       lede=f"All {len(refs):,} works cited in the handbook, with existing PDF reference numbers retained and newer TeX citations added. Filter by the part or chapter that cites them, by type or by year, and jump straight to the citing sections."),
     "datasets": dict(id="datasets", title="Datasets & benchmarks", side=True, placeholder="Search datasets, benchmarks, tasks, modalities…",
                      sorts=[("book", "Book order"), ("name", "Name A–Z")],
                      lede=f"{len(DATASETS)} datasets and benchmarks collected from {len(DTABLES)} comparison tables of the handbook, with their properties as the tables report them and a link back to each table."),

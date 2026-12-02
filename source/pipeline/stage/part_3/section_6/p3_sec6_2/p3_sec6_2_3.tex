@@ -26,7 +26,7 @@ Monocular prediction from one RGB image is the canonical benchmark setting; RGB-
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section6/surface_normal_estimation.pdf}
-    \caption{Surface normal estimation. \textit{Top}: an RGB, video, or multi-view input is mapped by a dense prediction network ((a) ViT-like or (b) diffusion variant) to a per-pixel unit normal field $\hat{\mathbf{n}}\in\mathbb{S}^2$, scored by angular error. \textit{Bottom}: method timelines along three threads: joint depth--normal prediction, intrinsic/shading decomposition, and backbone architecture.}
+    \caption{Surface normal estimation. \textit{Top}: an RGB, video, or multi-view input is mapped by a dense prediction network ((a) ViT-like or (b) diffusion variant) to a per-pixel unit normal field $\hat{\mathbf{n}}\in\mathbb{S}^2$, scored by angular error. \textit{Bottom}: method timelines along three threads: joint depth--normal prediction, intrinsic/shading decomposition, and backbone architecture. Arrows along these timelines denote broad historical progression rather than computational dependencies; the scene and normal-color field are schematic.}
     \label{fig:p3_s6_2_3_normal_overview}
 \end{figure}
 
@@ -146,7 +146,7 @@ Protocol details move rankings: depth-derived normals are unstable at discontinu
     \end{tabular}
 \end{table}
 
-Table~\ref{tab:normal_performance} makes two things visible. Across the reported settings, camera-aware models achieve low angular errors: DSINE roughly halves the median error of the 2015 baseline, and Metric3Dv2 reaches $13.3^\circ$ mean error zero-shot, so projective inductive bias and large camera-diverse pretraining still pay off even with strong backbones. Diffusion-based estimators trail these numbers on NYU Depth v2 under the StableNormal protocol, but they trade accuracy on clean indoor scenes for coherence in textureless or ambiguous regions and for a usable uncertainty, which the single-frame benchmark does not reward; the post-GeoWizard line has accordingly shifted the target from single-frame accuracy toward stable, usable geometry, StableNormal controlling diffusion variance and NormalCrafter~\cite{wang2025normalcrafter} enforcing temporal coherence.
+Table~\ref{tab:normal_performance} makes two things visible. Across the reported settings, camera-aware models achieve low angular errors: DSINE cuts the median error of the 2015 baseline by more than a third, and Metric3Dv2 reaches $13.3^\circ$ mean error zero-shot, so projective inductive bias and large camera-diverse pretraining still pay off even with strong backbones. Diffusion-based estimators trail these numbers on NYU Depth v2 under the StableNormal protocol, but they trade accuracy on clean indoor scenes for coherence in textureless or ambiguous regions and for a usable uncertainty, which the single-frame benchmark does not reward; the post-GeoWizard line has accordingly shifted the target from single-frame accuracy toward stable, usable geometry, StableNormal controlling diffusion variance and NormalCrafter~\cite{wang2025normalcrafter} enforcing temporal coherence.
 
 \subsubsection{Challenges}
 

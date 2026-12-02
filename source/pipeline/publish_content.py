@@ -4,6 +4,7 @@ import re
 import shutil
 from pathlib import Path
 from book_source import DIST, SITE_ROOT, HERE
+from integrate_updated_figures_20261202 import ASSETS as APPROVED_ASSETS
 
 
 def publish():
@@ -11,6 +12,7 @@ def publish():
         for source in (DIST/'assets'/folder).rglob('*'):
             if not source.is_file():continue
             target=SITE_ROOT/'assets'/folder/source.relative_to(DIST/'assets'/folder)
+            if str(source.relative_to(DIST/'assets')) in APPROVED_ASSETS:continue
             if target.exists() and source.read_bytes()!=target.read_bytes():
                 raise ValueError(f'Content-only publication would change a visual asset: {target}')
     approved=json.loads((HERE/'data/approved_figure_bodies.json').read_text())
@@ -20,6 +22,12 @@ def publish():
             if 'ltx_figure' in m[1]:figures[m[2]]=m[1]+m[3]
     if approved!=figures:
         raise ValueError('Approved figure renderings differ from the content build')
+    for rel in APPROVED_ASSETS:
+        source=DIST/'assets'/rel
+        if not source.is_file():raise FileNotFoundError(source)
+        target=SITE_ROOT/'assets'/rel
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(source,target)
     files=list(DIST.rglob('*.html'))+list((DIST/'data').glob('*.json'))
     # Only generated site HTML is selected; the build contains no preview or source HTML.
     for source in files:

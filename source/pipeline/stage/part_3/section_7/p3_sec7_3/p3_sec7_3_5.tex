@@ -1,7 +1,7 @@
 \subsection{Tool-augmented Reasoning}
 \label{subsec:p3_s7_3_5}
 \label{ssec:tool-augmented}
-Tool-augmented reasoning in spatial intelligence is the paradigm in which an LLM or VLM acts not as an isolated solver but as an orchestrator over a catalogue of external operators.
+Tool-augmented reasoning in spatial intelligence is the paradigm in which an LLM or VLM acts not as an isolated solver but as an orchestrator over a catalogue of external operators (Figure~\ref{fig:p3_s7_3_5_tool_formulation}).
 These operators may be planners, renderers, CAD systems, physics simulators, retrieval engines, perception modules, or metric estimators.
 The section boundary is deliberately operational: tools are treated as black boxes with input--output contracts, and the central research problem is the orchestration policy that decides when to call them, how to parameterize the call, and how much to trust the returned result.
 When the executable program itself becomes the reasoning trace, the detailed treatment belongs to code / DSL generation (§\ref{subsec:p3_s7_3_4}); when persistent external memory becomes the learned object, it belongs to retrieval- and memory-augmented reasoning (§\ref{subsec:p3_s7_3_6}); when the loop becomes closed-loop control, it becomes agentic spatial reasoning (§\ref{subsec:p3_s7_3_7}); and when the tool is a learned predictive simulator, the specialized discussion is world-model-based reasoning (§\ref{subsec:p3_s7_3_8}).
@@ -9,7 +9,7 @@ When the executable program itself becomes the reasoning trace, the detailed tre
 \begin{figure}[t]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section7/tool_augmented_spatial_reasoning.pdf}
-    \caption{Tool-augmented spatial reasoning as iterative orchestration over black-box tools: (i) scene, instruction, and tool catalogue $\mathcal{T}$, (ii) an LLM/VLM that selects tool $i_t$ with arguments $q_t$, receives result $r_t$, and appends to history $h_t$ until STOP, and (iii) the answer or plan with its tool-call trace. Execution, representation, validation, and memory are tool roles, not sequential stages. Solid and dashed boxes mark the selected cube and target compartment; the scene is a generated illustration with annotated, not detected, overlays.}
+    \caption{Tool-augmented spatial reasoning as iterative orchestration over black-box tools: (i) scene, instruction, and tool catalogue $\mathcal{T}$, (ii) an LLM/VLM that selects tool $i_t$ with arguments $q_t$, receives result $r_t$, and appends to history $h_t$ until STOP, and (iii) the answer or plan with its tool-call trace. Execution, representation, validation, and memory are tool roles, not sequential stages. Solid and dashed boxes mark the selected cube and target compartment.}
     \label{fig:p3_s7_3_5_tool_formulation}
 \end{figure}
 
@@ -47,7 +47,7 @@ Recent spatial-tool agents make the evidence acquisition active: PERIA~\cite{li2
 \paragraph{Validation-Augmented Reasoning.}
 Validation tools check whether intermediate outputs are logically, causally, geometrically, or physically consistent: the orchestrator translates a candidate answer or plan into a verifiable representation and queries a planner, solver, judge, or simulator.
 % symbolic planners
-Generated spatial plans can be encoded as constraint-satisfaction problems or PDDL specifications and validated by symbolic planners or SMT solvers~\cite{liu2023llmp,hao2023reasoning,yang2023coupling}, which checks preconditions, geometric relations, and causal effects;
+Generated spatial plans can be encoded as constraint-satisfaction problems or PDDL specifications and validated by symbolic planners or SMT solvers~\cite{liu2023llmp,hao2023reasoning,yang2023coupling}, which check preconditions, geometric relations, and causal effects;
 % physics simulators as verifiers
 physics simulators such as MuJoCo~\cite{todorov2012mujoco} and Isaac Sim\footnote{\url{https://developer.nvidia.com/isaac/sim}} act as physical oracles for the feasibility of proposed movements, collisions, and trajectories~\cite{liu2022mindseye,huang2023voxposer,chen2024spatialvlm};
 % Neuro-symbolic methods

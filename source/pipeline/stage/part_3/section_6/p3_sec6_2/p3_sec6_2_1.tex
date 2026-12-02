@@ -54,7 +54,7 @@ Active sensors measure depth rather than infer it. Time-of-flight systems time t
 Data-driven depth began in the mid-2000s with monocular estimation. Saxena \etal~\cite{saxena2005learning} regressed depth from hand-crafted multi-scale features with a Markov random field enforcing spatial coherence, and Make3D~\cite{saxena2008make3d} extended the model to the 3D position and orientation of scene patches while releasing a laser-scanned outdoor dataset that served as an early benchmark.
 
 \paragraph{Supervised CNN Regression.}
-Eigen \etal~\cite{eigen2014depth} first applied CNNs to monocular depth with a coarse-to-fine two-scale network, and their evaluation protocol became the standard; a follow-up~\cite{eigen2015predicting} showed that the same architecture predicts depth, normals, and semantic labels with minor changes. Deep Convolutional Neural Fields~\cite{liu2015deep} paired CNN unaries with a continuous CRF, FCRN~\cite{laina2016deeper} introduced a fully convolutional encoder--decoder with efficient upsampling of ResNet features, and DORN~\cite{fu2018deep} recast depth as ordinal regression over a spacing-increasing discretization.
+Eigen \etal~\cite{eigen2014depth} first applied CNNs to monocular depth with a coarse-to-fine two-scale network, and their evaluation protocol became the standard; a follow-up~\cite{eigen2015predicting} showed that the same architecture predicts depth, normals, and semantic labels with minor changes. Deep Convolutional Neural Fields~\cite{liu2015deep} paired CNN unaries with a continuous CRF; later work unrolled multi-scale continuous CRFs as sequential deep networks~\cite{xu2017multiscalecrf} and gated the CRF message passing with structured attention~\cite{xu2018structuredattention}. FCRN~\cite{laina2016deeper} introduced a fully convolutional encoder--decoder with efficient upsampling of ResNet features, and DORN~\cite{fu2018deep} recast depth as ordinal regression over a spacing-increasing discretization.
 
 \paragraph{Learned Stereo and Multi-View Stereo.}
 Learning entered the geometric pipelines first as a replacement for individual components: MC-CNN~\cite{zbontar2015computing} computed stereo matching costs with a Siamese network in place of hand-crafted similarity. Mayer \etal~\cite{mayer2016large} then showed that networks can regress disparity and scene flow end to end, and GC-Net~\cite{kendall2017end} and PSMNet~\cite{chang2018pyramid} embedded the cost volume and its regularization inside the network. The same move reached multi-view geometry with SurfaceNet~\cite{ji2017surfacenet} and MVSNet~\cite{yao2018mvsnet}, which infer depth from several posed images, and R-MVSNet~\cite{yao2019recurrent} and CasMVSNet~\cite{gu2020cascade} improved their memory footprint and resolution.
@@ -85,7 +85,7 @@ Table~\ref{tab:depth_estimation_datasets} groups the main datasets into Type I, 
 \toprule
 \textbf{Name} & \textbf{Year} & \textbf{Scene} & \textbf{Type} & \textbf{Metric} & \textbf{Setup} & \textbf{Volume} & \textbf{Data Source} \\
 \midrule
-\rowcolor{lightgrey} \multicolumn{8}{l}{$\bullet$ \textit{Type I: Datasets with Explicit Depth Maps (Direct Supervision})} \\
+\rowcolor{lightgrey} \multicolumn{8}{l}{$\bullet$ \textit{Type I: Datasets with Explicit Depth Maps (Direct Supervision)}} \\
 Make3D~\cite{saxena2008make3d} & 2009 & Outdoor & Real & Metric & Mono & 534 & Laser Scanner \\
 NYU Depth v2~\cite{silberman2012nyudv2} & 2012 & Indoor & Real & Metric & Mono & 1.4K & Kinect (SL) \\
 TUM RGB-D~\cite{Sturm2012TUMRGBD} & 2012 & Indoor & Real & Metric & Mono & 39 Seqs & Kinect (SL) \\
@@ -113,7 +113,7 @@ WildRGB-D~\cite{xia2024rgbd} & 2024 & Varied & Real & Metric & Mono & 20K & RGB-
 KITTI (Raw)~\cite{Geiger2013KITTI} & 2012 & Outdoor & Real & Metric & Stereo & 42K & LiDAR (Velodyne) \\
 Cityscapes~\cite{cordts2016cityscapes} & 2016 & Outdoor & Real & Metric & Stereo & 25K & Stereo Camera \\
 Scene Flow~\cite{mayer2016large} & 2016 & Varied & Syn & Metric & Stereo & 39K & Simulation (Blender) \\
-NuScenes~\cite{caesar2020nuscenes} & 2019 & Outdoor & Real & Metric & Multi-V & 1.4M & LiDAR \\
+nuScenes~\cite{caesar2020nuscenes} & 2019 & Outdoor & Real & Metric & Multi-V & 1.4M & LiDAR \\
 Waymo Open~\cite{WaymoOpen-SunKDCPTGZCCVHN20} & 2019 & Outdoor & Real & Metric & Multi-V & 200K & LiDAR \\
 Mannequin~\cite{li2019learning} & 2019 & Varied & Real & Relative & Mono & 170K & Internet + SfM \\
 KITTI-360~\cite{liao2022kitti360} & 2020 & Outdoor & Real & Metric & Stereo & 100K+ & LiDAR + Stereo \\

@@ -28,3 +28,7 @@ cd source/pipeline
 ```
 
 Output goes to `dist/`, which is what this branch contains at its root.
+
+The current content build uses the adjacent `68a98c88a08bb7df63ab76fb` TeX
+snapshot. See `source/src/README.md` for the maintained content-only rebuild and
+publication workflow and the December 2026 approved figure bundle.

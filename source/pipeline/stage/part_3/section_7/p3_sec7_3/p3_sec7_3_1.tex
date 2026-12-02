@@ -4,12 +4,12 @@
 % [202511] Deconstructing Spatial Intelligence in Vision-Language Models
 % [ICML2025] Why Is Spatial Reasoning Hard for VLMs? An Attention Mechanism Perspective on Focus Areas
 
-Large language and vision-language models have become a default substrate for spatial reasoning, not because they compute geometry explicitly, but because large-scale pretraining leaves them with a usable, if imperfect, prior over how objects are arranged, oriented, and related. This subsection examines that prior directly: what spatial competence text-only LLMs acquire from language alone, how visual grounding sharpens it in VLMs, and where both still fall short of the metric, viewpoint-consistent reasoning that physical tasks demand. The methods are organized by the intervention used to elicit or strengthen this competence, from prompting to architectural change.
+Large language and vision-language models have become a default substrate for spatial reasoning, not because they compute geometry explicitly, but because large-scale pretraining leaves them with a usable, if imperfect, prior over how objects are arranged, oriented, and related. This subsection examines that prior directly: what spatial competence text-only LLMs acquire from language alone, how visual grounding sharpens it in VLMs, and where both still fall short of the metric, viewpoint-consistent reasoning that physical tasks demand. The methods are organized by the intervention used to elicit or strengthen this competence, from prompting to architectural change (Figure~\ref{fig:p3_s7_3_1_llm_vlm_formulation}).
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section7/LLM_VLM-centric_spatial_reasoning.pdf}
-    \caption{LLM/VLM-centric spatial reasoning, illustrated by the query ``Which object is left of the lamp?'': (i) text-only or visual inputs with optional spatial evidence, (ii) a pretrained LLM/VLM with four complementary, not sequential, intervention strategies (prompt, training, data, model), and (iii) the answer, other task outputs, and evaluation categories. Shading marks the queried region, not a measured attention map.}
+    \caption{LLM/VLM-centric spatial reasoning, illustrated by the query ``Which object is left of the lamp?'': (i) text-only or visual inputs with optional spatial evidence, (ii) a pretrained LLM/VLM with four complementary, not sequential, intervention strategies (prompt, training, data, model), and (iii) the answer, other task outputs, and evaluation categories. Shading marks the queried region.}
     \label{fig:p3_s7_3_1_llm_vlm_formulation}
 \end{figure}
 
@@ -70,7 +70,7 @@ A recent alternative internalizes 3D awareness through auxiliary supervision ins
 
 Evaluation has moved from general VQA to benchmarks that probe spatial capability along four levels~\cite{liu2025deconstructing}.
 Intrinsic-attribute benchmarks test perceptual precision on single objects, with EgoOrientBench~\cite{jung2025right} evaluating object orientation from an egocentric viewpoint and GeoMeter~\cite{azad2025understanding} metric distance and dimension, and they show that even state-of-the-art models are weak at reference-free perception.
-Relational benchmarks, the most populated class, test the parsing of spatial relations through vision-centric questions such as relative position (CV-Bench~\cite{tong2024cambrian}, What's Up~\cite{KamathHC23a}), and this is where general-purpose VLMs peak.
+Relational benchmarks, the most populated class, test the parsing of spatial relations through vision-centric questions such as relative position (CV-Bench~\cite{tong2024cambrian}, What's Up~\cite{KamathHC23a}), and this is where general-purpose VLMs peak. The Flickr30k-Positions benchmark from CounterCurate~\cite{zhang-etal-2024-countercurate} tests whether models distinguish left from right and above from below in image--caption pairs.
 Deep-spatial-logic benchmarks go beyond visible relations: SRBench~\cite{stogiannidis2025mind} evaluates mental rotation and navigation, and MindCube~\cite{yin2025spatial} the construction of an internal 3D mental model from multiple views.
 Comprehensive suites such as RealWorldQA~\cite{xai2024grok15v} and OmniSpatial~\cite{jia2025omnispatial} cover all levels at once; a wider coverage map of these static probes appears in Table~\ref{tab:spatial_reasoning_benchmark} of §\ref{subsec:p3_s7_3_7}.
 

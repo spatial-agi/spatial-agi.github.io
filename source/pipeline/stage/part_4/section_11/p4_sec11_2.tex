@@ -33,13 +33,13 @@ GeoAI supplies the maps and predictions this requires through the complementary 
     \label{fig:p4_s11_2_agriculture}
 \end{figure}
 
-\textbf{Crops Mapping.} Crop mapping turns a time series of satellite or UAV imagery into a per-pixel crop-type label, and the accuracy gains in recent work track the richness of the temporal signal.
+\textbf{Crop Mapping.} Crop mapping turns a time series of satellite or UAV imagery into a per-pixel crop-type label, and the accuracy gains in recent work track the richness of the temporal signal.
 Han \etal~\cite{han2023spatio} combine a ResNet feature extractor with cross-attention and spatio-temporal self-attention over Sentinel-1 SAR series, reaching 96\% overall accuracy on the Brandenburg benchmark.
 3D convolutional networks over Sentinel-2~\cite{gallo2023season} and Landsat~\cite{MOHAMMADI2023272} series treat time as a third convolution axis, and fusing Sentinel-1 SAR with Sentinel-2 optical data maps rice phenological stages within the season~\cite{tiwari2024automated}.
 Multi-season and SAR--optical inputs consistently beat single-date classification, in part because SAR sees through the cloud that interrupts optical series.
 At the other end of the resolution range, UAV imagery supports row-level segmentation, where U-Net outperforms LinkNet and PSPNet on sugarcane crop lines~\cite{ribeiro2024automated}.
 
-\textbf{Yields Prediction.} Yield prediction regresses a continuous productivity estimate from the same imagery, and the usual design has two stages: extract a vegetation index or phenotype, then regress.
+\textbf{Yield Prediction.} Yield prediction regresses a continuous productivity estimate from the same imagery, and the usual design has two stages: extract a vegetation index or phenotype, then regress.
 Random forests over Sentinel-2, RTK GPS, and LiDAR variables predict cotton yield~\cite{carneiro2023soil}, and an ensemble over Landsat-8 NDVI and agro-meteorological data reports R$^2$ 0.99 for tea yield on its test set~\cite{ramzan2023multimodal}.
 UAV imagery earns its extra cost where the target is a fine-grained phenotype: Mask R-CNN extracts wheat-spike phenotypes that feed a yield regressor~\cite{PengWZYLRLSX23}, and a linear mixed-effect model on fixed-wing UAV multispectral imagery estimates rice leaf-area index and biomass~\cite{rs11111371}.
 
@@ -71,7 +71,7 @@ A static quantity such as urban solar exposure needs no temporal model; a feed-f
 Flow forecasting is temporal: bus arrival times are predicted from a traffic-density matrix with recurrent and convolutional models~\cite{PanovskiZ20}, a hybrid GRU--LSTM forecasts traffic from OpenStreetMap and GIS features~\cite{ZafarHSCM22}, IODRNN decomposes its outputs incrementally to remove the lag in GNSS-based forecasts~\cite{LuMPXC24}, and itinerary recommendation adds a denoising autoencoder with collaborative learning~\cite{ChenZCWC20}.
 Infrastructure mapping is a segmentation problem: open LiDAR point clouds inventory rockfall-prone road slopes~\cite{RuaNAM23}, SegNet on RapidEye imagery updates rural road networks~\cite{kearney2020maintaining}, and U-Net with PointNet++ performs panoptic segmentation of railway environments from multimodal LiDAR~\cite{grandio2023multimodal}.
 
-\textbf{Green Infrastructure and Bio Security.} Vegetation monitoring moves from coverage to function to threat, and each step demands finer spatial and spectral resolution than the last.
+\textbf{Green Infrastructure and Biosecurity.} Vegetation monitoring moves from coverage to function to threat, and each step demands finer spatial and spectral resolution than the last.
 A semi-supervised DeepLabv3+ maps urban tree cover nationwide from high-resolution satellite imagery~\cite{guo2023nationwide}; a Faster R-CNN tree inventory identifies seven canopy species and, through geographically weighted regression, their effect on land-surface temperature~\cite{das2022geoai}; and biosecurity surveillance of invasive forest pests uses multispectral aerial imagery, where an instance-segmentation model reached an F1-score of 79\% against 58\% for a tile classifier~\cite{carnegie2023airborne}.
 
 \subsection{Pivotal Task-3: Environmental Monitoring}
@@ -175,7 +175,7 @@ Exposure assessment is only as sharp as the coarser of the two spatial scales.
 \centering
 \fontsize{8}{10}\selectfont
 \setlength{\tabcolsep}{1.0mm}
-\caption{Representative data sources and methods for GeoAI, one or two per pivotal task. Numbers are each paper's own test set and are not comparable across rows; cells without a number name the metric the paper reports.}
+\caption{Representative data sources and methods for GeoAI, one or two per pivotal task. Numbers are from each paper's own test set and are not comparable across rows; cells without a number name the metric the paper reports.}
 \label{tab:p4_s11_2_benchmarks}
 \begin{tabular}{L{0.20\textwidth} L{0.24\textwidth} L{0.28\textwidth} L{0.20\textwidth}}
 \toprule

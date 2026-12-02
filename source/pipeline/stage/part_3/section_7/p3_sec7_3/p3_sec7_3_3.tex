@@ -3,14 +3,14 @@
 \label{ssec:cot-reasoning}
 
 Spatial reasoning poses unique challenges for large language models (LLMs), as it requires the manipulation of geometric relations, perspective-taking, and dynamic transformations: skills that are not purely symbolic but grounded in embodied cognition.
-Chain-of-Thought (CoT) prompting~\cite{wei2022chain}, originally developed as a mechanism to elicit intermediate reasoning steps in arithmetic and commonsense tasks, has therefore been imported into spatial reasoning not as a generic recipe for longer answers, but as a way to externalize the intermediate spatial commitments that a model must keep consistent: which object is left of which, which frame of reference is active, which action changes the scene, and which hypothesized 3D configuration explains the observation.
+Chain-of-Thought (CoT) prompting~\cite{wei2022chain}, originally developed as a mechanism to elicit intermediate reasoning steps in arithmetic and commonsense tasks, has therefore been imported into spatial reasoning not as a generic recipe for longer answers, but as a way to externalize the intermediate spatial commitments that a model must keep consistent: which object is left of which, which frame of reference is active, which action changes the scene, and which hypothesized 3D configuration explains the observation (Figure~\ref{fig:p3_s7_3_3_cot_formulation}).
 The evidence is mixed.
 In some settings, explicit rationales help decompose a spatial query into auditable subgoals; in others, they induce a fluent but ungrounded verbal trace that makes spatial performance worse~\cite{kancheti2026cotdegrades}.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section7/chain-of-thought_spatial_reasoning.pdf}
-    \caption{Spatial reasoning tasks (top) and intermediate-trace structures (bottom). Top: (a) textual deduction in a north-up frame, (b) visual counting, where the boxed red cube is the only one left of the green sphere, and (c) embodied planning revised by new observations. Bottom: CoT, ToT, and GoT differ in trace topology; PoT and CoA ground the trace in program execution and environment interaction. $\tau=(t_1,\ldots,t_L)$ is the intermediate trace and $\hat y=g(c,q,\tau)$ the final answer. Scenes and trace diagrams are illustrative, not recorded model computation.}
+    \caption{Spatial reasoning tasks (top) and intermediate-trace structures (bottom). Top: (a) textual deduction in a north-up frame, (b) visual counting, where the boxed red cube is the only one left of the green sphere, and (c) embodied planning revised by new observations. Bottom: CoT, ToT, and GoT differ in trace topology; PoT and CoA ground the trace in program execution and environment interaction. $\tau=(t_1,\ldots,t_L)$ is the intermediate trace and $\hat y=g(c,q,\tau)$ the final answer.}
     \label{fig:p3_s7_3_3_cot_formulation}
 \end{figure}
 
@@ -49,7 +49,7 @@ CoT-style subgoals support long-horizon planning in navigation~\cite{lin2025navc
 
 \subsubsection{Benchmarks}
 Evaluation mirrors the three use cases.
-Spatial puzzles, relative-position QA, and textual maze navigation are evaluated with prompt-based CoT on the suites of~\cite{hu2023chain,zhang2025mitigating}; visual question answering and scene-grounded compositional queries are evaluated under CoT with program execution (§\ref{subsec:p3_s7_3_4}), where the rationale's correctness is mediated by program output rather than by the rationale string; and long-horizon planning with sensory feedback is evaluated through CoT-augmented navigation (NavCoT~\cite{lin2025navcot}, NavR1~\cite{liu2025navr1}), CoT-augmented instruction following (ThinkBot~\cite{lu2023thinkbot}, EmbodiedGPT~\cite{mu2023embodiedgpt}), visual- and action-trace supervision for VLA models~\cite{zhao2025cotvla,zhong2026acotvla}, and scene-graph-augmented embodied reasoning~\cite{zhang2025embodiedvsr}.
+Spatial puzzles, relative-position QA, and textual maze navigation are evaluated with prompt-based CoT on the suites of~\cite{hu2023chain,zhang2025mitigating}; visual question answering and scene-grounded compositional queries are evaluated under CoT with program execution (§\ref{subsec:p3_s7_3_4}), where the rationale's correctness is mediated by program output rather than by the rationale string; and long-horizon planning with sensory feedback is evaluated through CoT-augmented navigation (NavCoT~\cite{lin2025navcot}, Nav-R1~\cite{liu2025navr1}), CoT-augmented instruction following (ThinkBot~\cite{lu2023thinkbot}, EmbodiedGPT~\cite{mu2023embodiedgpt}), visual- and action-trace supervision for VLA models~\cite{zhao2025cotvla,zhong2026acotvla}, and scene-graph-augmented embodied reasoning~\cite{zhang2025embodiedvsr}.
 
 
 \subsubsection{Challenges and Trends}

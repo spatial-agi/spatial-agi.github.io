@@ -42,3 +42,23 @@ assets must match the served site before `publish_content.py` will publish a
 content-only build. Author profiles and verified tools are retained in pipeline
 metadata. The book source, site styles and native figure code are read-only
 inputs to this workflow.
+
+## December 2, 2026 content and approved figure update
+
+The default TeX source is now the adjacent `68a98c88a08bb7df63ab76fb` snapshot;
+`BOOK_SOURCE` still overrides it. Existing PDF citation numbers are retained,
+and citations introduced by the newer TeX are appended in source order.
+`data/pdf_citations.json` remains the PDF record; `data/content_citations.json`
+records the complete reader numbering.
+
+Seven approved reconstructions are saved in `data/approved_figure_bodies.json`.
+`integrate_updated_figures_20261202.py` imports their reviewed bodies and scoped
+CSS/JS. The pose preview labelled 6.11 is matched by its TeX label to reader
+Figure 6.12. `build_site.py` includes the new bundle only on pages that use it;
+all SVG IDs are unique across figures. Publication permits just those two
+approved new assets while retaining checks on existing visual assets. Ordinary
+rebuilds use the stored approved bodies without regenerating the previews.
+
+The original-versus-redraw previews remain under
+`example/updated-figures-20261202/`. See `reports/content-sync-2026-12-02.md`
+for the update and verification record.
