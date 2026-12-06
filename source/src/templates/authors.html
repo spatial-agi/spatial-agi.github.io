@@ -16,7 +16,7 @@
         </div>
       </div>
       {% for pr in a.profiles if pr.expertise %}<div class="au-topics"><span>Expertise{% if a.profiles|length > 1 %} · {{ pr.name.split()[0] }}{% endif %}</span>{% for t in pr.expertise %}<em>{{ t }}</em>{% endfor %}</div>{% endfor %}
-      {% if not (a.profiles|selectattr('expertise')|list or a.profiles|selectattr('homepage')|list or a.profiles|selectattr('em_u')|list) %}<p class="au-pending">Profile details coming soon.</p>{% endif %}
+      {% if not (a.profiles|selectattr('expertise')|list or a.profiles|selectattr('homepage')|list) %}<p class="au-pending">Profile details coming soon.</p>{% endif %}
       <div class="au-links">
         {% for pr in a.profiles %}
           {% set who = (' (' ~ pr.name.split()[0] ~ ')') if a.profiles|length > 1 else '' %}
@@ -24,8 +24,6 @@
           {% if pr.scholar %}<a href="{{ pr.scholar }}" target="_blank" rel="noopener">Google Scholar{{ who }}</a>{% endif %}
           {% if pr.openreview and not pr.homepage %}<a href="{{ pr.openreview }}" target="_blank" rel="noopener">OpenReview{{ who }}</a>{% endif %}
         {% endfor %}
-        {% for pr in a.profiles if pr.em_u %}<a class="au-mail" data-u="{{ pr.em_u }}" data-d="{{ pr.em_d }}" href="#">E-mail{{ (' (' ~ pr.name.split()[0] ~ ')') if a.profiles|length > 1 else '' }}</a>{% endfor %}
-        {% if a.email %}<a href="mailto:{{ a.email }}">{{ a.email }}</a>{% endif %}
       </div>
       {% if a.entries %}
       <details class="au-more">
@@ -39,10 +37,5 @@
     {% endfor %}
   </div>
 </div>
-<script>
-document.querySelectorAll('.au-mail').forEach(a => {
-  const r = s => s.split('').reverse().join(''), addr = r(a.dataset.u) + '@' + r(a.dataset.d);
-  a.href = 'mailto:' + addr; a.textContent = addr; a.classList.add('is-mail');
-});
-</script>
+
 {% endblock %}

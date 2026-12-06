@@ -1406,15 +1406,12 @@ for a0 in AUTHORS:
                           initials="".join(w[0] for w in c["names"][0].replace("(", "").split()[:1] + c["names"][0].split()[-1:]),
                           color=PART_COLORS[ROMAN.index(main_part)] if main_part else "#6A7189"))
 # Hao Fei's entry lists his drafted parts; mark him as lead even if the block sits at the end
-# metadata: verified homepage / Scholar / stated interests (data/author_profiles.json), e-mails only where the book prints them
+# Metadata: verified homepages, Scholar links and stated interests.  E-mail addresses are
+# deliberately excluded from the public site and from the generated author data.
 prof_file = DATA / "author_profiles.json"
-PROFILES = {p["name"]: p for p in json.loads(prof_file.read_text())} if prof_file.exists() else {}
-mail_file = DATA / "author_emails.json"
-for m in (json.loads(mail_file.read_text()) if mail_file.exists() else []):
-    if m.get("email") and m["name"] in PROFILES:
-        PROFILES[m["name"]]["email"] = m["email"].strip()
+PROFILES = {p["name"]: {k: v for k, v in p.items() if k not in {"email", "em_u", "em_d"}}
+            for p in json.loads(prof_file.read_text())} if prof_file.exists() else {}
 PATCHES = yaml.safe_load((HERE / "author_patches.yaml").read_text()) or {}
-BOOK_EMAILS = {"Shengqiong Wu": "shengqiongwu@gmail.com", "Hao Fei": "haofei7419@gmail.com"}
 for a in authors_v:
     profs = []
     for n in a["names"]:
@@ -1427,21 +1424,17 @@ for a in authors_v:
         pr["name"] = n
         profs.append(pr)
     a["profiles"] = profs
-    # e-mail per person: patch file > address printed in the book > address the person publishes on their own page
+    # Public author profiles intentionally contain no e-mail or mailto data.
     for pr in profs:
-        n = pr["name"]
-        pr["email"] = (PATCHES.get(n, {}) or {}).get("email") or BOOK_EMAILS.get(n) or pr.get("email")
-        if pr["email"]:     # rendered by JS from two parts, so the address is not plain text in the HTML
-            user, _, dom = pr["email"].partition("@")
-            pr["em_u"], pr["em_d"] = user[::-1], dom[::-1]
-    a["email"] = None
+        pr.pop("email", None)
+        pr.pop("em_u", None)
+        pr.pop("em_d", None)
+    a.pop("email", None)
 out("/team/", env.get_template("authors.html").render(site=SITE, authors=authors_v))
 
 UPDATES = [dict(date="2026-11-08", text="New website: the full handbook online with PDF-identical numbering, an interactive map of the book, and explorers for the literature, datasets and benchmarks, tools, milestones, figures and glossary.")]
 REPO = "https://github.com/spatial-agi/spatial-agi.github.io"
-CONTACT = [("Hao Fei", "haofei7419@gmail.com"), ("Shengqiong Wu", "shengqiongwu@gmail.com")]
-out("/contribute/", env.get_template("contribute.html").render(site=SITE, updates=UPDATES, repo=REPO,
-    contact=[dict(name=n, u=e.partition("@")[0][::-1], d=e.partition("@")[2][::-1]) for n, e in CONTACT]))
+out("/contribute/", env.get_template("contribute.html").render(site=SITE, updates=UPDATES, repo=REPO))
 # old routes keep working
 REDIRECT = '<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{0}"><meta http-equiv="refresh" content="0; url={0}"><script>location.replace("{0}" + location.hash)</script><a href="{0}">{0}</a>'
 out("/authors/", REDIRECT.format("/team/"))

@@ -27,6 +27,29 @@ def verify():
     documents={}
     for p in DIST.rglob('*.html'):
         documents['/'+str(p.relative_to(DIST))]=html.parse(str(p))
+    # Author metadata and contact privacy must remain correct after every rebuild.
+    from site_data import authors as book_authors
+    expected_authors, expected_institutions = book_authors()
+    expected_names = [a['name'] for a in expected_authors]
+    team = documents.get('/team/index.html')
+    actual_names = [' '.join(n.itertext()).strip() for n in team.xpath('//article[@class="au"]//h2')] if team is not None else []
+    if actual_names != expected_names:
+        errors.append(('team author order differs from title page', actual_names, expected_names))
+    home = documents.get('/index.html')
+    citation = ' '.join(home.xpath('//*[@id="bib-plain"]/text()')) if home is not None else ''
+    if any(name not in citation for name in expected_names):
+        errors.append(('home citation is missing authors',))
+    expected_count = f'Developed by {len(expected_names)} researchers from {len(expected_institutions)} institutions'
+    if home is None or expected_count not in ' '.join(home.getroot().itertext()):
+        errors.append(('home author/institution counts differ from title page',))
+    address = re.compile(r'[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}')
+    for path, doc in documents.items():
+        markup = html.tostring(doc, encoding='unicode')
+        if address.search(markup) or 'mailto:' in markup.lower() or doc.xpath('//a[@data-u and @data-d]'):
+            errors.append(('author contact data in public HTML', path))
+    for path in (DIST/'data').glob('*.json'):
+        if address.search(path.read_text()) or 'mailto:' in path.read_text().lower():
+            errors.append(('author contact data in public JSON', path.name))
     ids={p:set(d.xpath('//@id')) for p,d in documents.items()}
     for path,doc in documents.items():
         for a in doc.xpath('//a[@href]|//link[@href]|//script[@src]|//img[@src]'):
