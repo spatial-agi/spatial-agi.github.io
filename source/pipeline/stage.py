@@ -5,6 +5,18 @@ import shutil
 from pathlib import Path
 
 from book_source import BOOK
+
+
+def strip_author_contacts(text):
+    """Keep author credits, but exclude title-page email contacts from the web copy."""
+    text = re.sub(
+        r"Contact:\s*\\href\{mailto:[^}]+\}\{(?:\\texttt\{[^}]*\}|[^{}]*)\}\.?",
+        "", text,
+    )
+    text = re.sub(r"(?m)^[ \t]*\\footnotetext(?:\[\d+\])?\{\}[ \t]*%?[ \t]*\n", "", text)
+    text = re.sub(r"(?m)^%[^\n]*\\email\{[^}]*@[^}]*\}[^\n]*(?:\n|$)", "", text)
+    return text
+
 STAGE = Path(__file__).resolve().parent / "stage"
 if STAGE.exists():
     shutil.rmtree(STAGE)
@@ -25,6 +37,8 @@ for src in BOOK.rglob("*.tex"):
     if rel.parts[0] in ("figures",) and "tikz" not in rel.name:
         continue
     text = src.read_text(encoding="utf-8", errors="replace")
+    if rel == Path("main.tex"):
+        text = strip_author_contacts(text)
     for pat, rep in REWRITES:
         text = re.sub(pat, rep, text, flags=re.S)
     out = STAGE / rel
@@ -42,7 +56,7 @@ for name in ("notations.tex", "glossary.tex"):
     (STAGE / name).write_text(t)
 
 # document body, from the preface to the end, without TOC, notation/glossary tables and bibliography commands
-main = (BOOK / "main.tex").read_text()
+main = (STAGE / "main.tex").read_text()
 body = main[main.index("\\input{preface}"):main.index("\\end{document}")]
 keep = []
 for line in body.splitlines():
