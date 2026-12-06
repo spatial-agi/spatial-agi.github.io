@@ -32,3 +32,15 @@ Output goes to `dist/`, which is what this branch contains at its root.
 The current content build uses the adjacent `68a98c88a08bb7df63ab76fb` TeX
 snapshot. See `source/src/README.md` for the maintained content-only rebuild and
 publication workflow and the December 2026 approved figure bundle.
+
+## GitHub Pages deployment
+
+`.github/workflows/pages.yml` publishes the checked-in public pages using GitHub
+Actions. It fetches the published PDF from Git LFS and runs
+`source/pipeline/package_pages.py` before uploading the Pages artifact. Select
+**GitHub Actions** as the Pages build source in the repository settings.
+
+The package excludes `source/`, reports, and `assets/figures/elements/` (extraction
+work files; native figures use `assets/img/figs/`). This avoids shipping local build
+symlinks and duplicate reconstruction assets. Packaging refuses Team email links,
+missing LFS PDF content, or a site larger than 1 GB.

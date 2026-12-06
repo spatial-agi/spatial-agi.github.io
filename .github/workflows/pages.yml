@@ -1,0 +1,38 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Fetch published PDF from Git LFS
+        run: git lfs pull --include="assets/spatial-intelligence-handbook.pdf" --exclude=""
+      - name: Package public website and check Team contacts
+        run: python3 source/pipeline/package_pages.py --output "$RUNNER_TEMP/handbook-pages"
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload public website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/handbook-pages
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
