@@ -1379,7 +1379,7 @@ for c in CONTRIB:
     for n in c["names"]:
         block_of[n] = c
 for a0 in AUTHORS:
-    c = block_of.get(a0["name"], dict(names=[a0["name"]], aff="", items=[], advisory=False))
+    c = block_of.get(a0["name"], dict(names=[a0["name"]], aff="", items=[], advisory=a0.get("advisory", False)))
     coauth = [n for n in c["names"] if n != a0["name"]]
     c = dict(c, names=[a0["name"]])
     items, parts = [], set()

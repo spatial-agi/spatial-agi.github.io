@@ -1,9 +1,10 @@
 """Structured data from the book source for the non-reader pages: authors, institutions, eras (Table 1.1),
 definition, operators, BibTeX."""
+import json
 import re
 from pathlib import Path
 
-from book_source import BOOK
+from book_source import BOOK, HERE
 
 
 def authors():
@@ -15,6 +16,16 @@ def authors():
     for name, sup in names:
         nums = [int(x) for x in re.findall(r"\d+", sup)]
         out.append(dict(name=name, affs=[affs[n] for n in nums if n in affs], lead="*" in sup, first="\\dagger" in sup))
+    # Supplementary author cards added after the TeX snapshot was frozen; the latest PDF is authoritative.
+    additions = HERE / "data" / "author_additions.json"
+    if additions.exists():
+        for item in json.loads(additions.read_text()):
+            author = dict(name=item["name"], affs=[item["affiliation"]], lead=False, first=False,
+                          advisory=bool(item.get("advisory")))
+            index = next((i for i, existing in enumerate(out) if existing["name"] == item["after"]), None)
+            if index is None:
+                raise ValueError(f"Author insertion point not found: {item['after']}")
+            out.insert(index + 1, author)
     return out, [affs[k] for k in sorted(affs)]
 
 
