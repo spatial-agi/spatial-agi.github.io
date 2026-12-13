@@ -21,7 +21,6 @@
           {% if pr.homepage %}<a href="{{ pr.homepage }}" target="_blank" rel="noopener">Homepage{{ who }}</a>{% endif %}
           {% if pr.scholar %}<a href="{{ pr.scholar }}" target="_blank" rel="noopener">Google Scholar{{ who }}</a>{% endif %}
           {% if pr.openreview and not pr.homepage %}<a href="{{ pr.openreview }}" target="_blank" rel="noopener">OpenReview{{ who }}</a>{% endif %}
-          {% if pr.em_u %}<a class="au-mail" href="#" data-u="{{ pr.em_u }}" data-d="{{ pr.em_d }}">Email{{ who }}</a>{% endif %}
         {% endfor %}
       </div>
       {% if a.entries %}
@@ -34,10 +33,4 @@
     {% endfor %}
   </div>
 </div>
-<script>
-document.querySelectorAll('.au-mail').forEach(a => {
-  const m = [...a.dataset.u].reverse().join('') + '@' + [...a.dataset.d].reverse().join('');
-  a.href = 'mailto:' + m; a.title = m;
-});
-</script>
 {% endblock %}

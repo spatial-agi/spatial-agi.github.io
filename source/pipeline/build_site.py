@@ -1443,8 +1443,8 @@ for i, a in enumerate(authors_v):
     _bag.remove(pick)
     a["color"] = pick
 # Hao Fei's entry lists his drafted parts; mark him as lead even if the block sits at the end
-# Metadata: verified homepages, Scholar links, stated interests and the e-mail address each person
-# publishes on their own pages (written reversed into the page and assembled by a script, against scrapers).
+# Metadata: verified homepages, Scholar links and stated interests.  E-mail addresses are
+# deliberately excluded from the public site and from the generated author data.
 prof_file = DATA / "author_profiles.json"
 PROFILES = {p["name"]: p for p in json.loads(prof_file.read_text())} if prof_file.exists() else {}
 PATCHES = yaml.safe_load((HERE / "author_patches.yaml").read_text()) or {}
@@ -1460,11 +1460,10 @@ for a in authors_v:
         pr["name"] = n
         profs.append(pr)
     a["profiles"] = profs
+    # Public author profiles contain no e-mail or mailto data (the Pages package refuses them).
     for pr in profs:
-        em = pr.pop("email", None)
-        if em:
-            u, d = em.split("@")
-            pr["em_u"], pr["em_d"] = u[::-1], d[::-1]
+        for k in ("email", "em_u", "em_d"):
+            pr.pop(k, None)
 out("/team/", env.get_template("authors.html").render(site=SITE, authors=authors_v))
 
 UPDATES = [dict(date="2026-11-08", text="New website: the full handbook online with PDF-identical numbering, an interactive map of the book, and explorers for the literature, datasets and benchmarks, tools, milestones, figures and glossary.")]
