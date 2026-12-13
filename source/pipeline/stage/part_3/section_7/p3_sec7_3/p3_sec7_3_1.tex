@@ -51,6 +51,7 @@ Existing 2D/3D datasets are re-annotated with explicit spatial relations, metric
 Architectural changes target the fine-grained visual-spatial features that mainstream encoders miss.
 Because CLIP-style encoders~\cite{radford2021learning} prioritize global semantics over local geometry, higher-resolution encoders or fused features from multiple visual experts (SAM~\cite{kirillov2023sam, ravi2024sam2, carion2025sam}, DINOv2~\cite{dinov2}) sharpen the perception of shape and position; region-of-interest features or scene graphs supplied as additional input tokens decouple objects from their relationships and tighten fine-grained alignment~\cite{guo2024regiongpt}; and for 3D reasoning, models ingest point clouds, voxel grids, or depth maps directly~\cite{wangspatial} or lift 2D features into implicit 3D representations from multi-view images~\cite{zhu2024llava}.
 A recent alternative internalizes 3D awareness through auxiliary supervision instead of extra inputs: SpatialSV~\cite{tang2026spatialsv} forces hidden visual features to predict explicit 3D targets (depth, ray maps, point clouds) during training, injecting geometric priors at no inference cost.
+A training-free alternative supplies only coarse 3D structure: SandboxVLM~\cite{liu2026abstract3d} builds abstract multi-view proxies of the scene and has the VLM reason over them, improving zero-shot spatial reasoning without reconstructing fine geometry.
 
 
 

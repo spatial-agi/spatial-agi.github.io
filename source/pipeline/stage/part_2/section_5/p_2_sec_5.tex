@@ -15,6 +15,7 @@ These choices are not independent, and the chapter first makes them explicit as 
 \label{sec:cross_modal_overview}
 
 \FramedInitial{W}{e} define four axes that structure this cross-modal representation learning problem, which we use to organize the remainder of the chapter. 
+General taxonomies of multimodal learning organize the field around representation, alignment, fusion, and the interactions between modalities~\cite{BaltrusaitisAM19, liang2024foundations}; those interactions can be quantified information-theoretically~\cite{liang2023quantifying} and benchmarked across many modality pairs~\cite{liang2021multibench}. The four axes below specialize that view to spatial structure.
 The first axis is the \textit{alignment strategy}, which we categorize into contrastive alignment, generative alignment, and programmatic alignment. 
 Contrastive alignment learns a shared embedding space by pushing together paired samples and pulling away negative samples. 
 Such alignment scales to weakly paired data and enables retrieval and coarse grounding, but often needs additional spatial supervision to understand fine-grained relations grounded to specific visual regions. 
@@ -22,7 +23,7 @@ In contrast, generative alignment predicts across modalities (\eg, captioning fr
 Finally, programmatic alignment aligns visual entities to explicit symbols (\eg, attributes, relation graphs, or concepts in domain-specific languages), which define spatial semantics and naturally interface with program-based, verifiable reasoning, but often requires stronger supervision and trades off expressiveness for structure.
 
 The second axis is \textit{spatial modality}, which ranges from view-aligned 2D to world-aligned 4D. Here, two-dimensional tokens (\eg, pixels, patches) are expressive and broadly applicable, but rely on some form of geometric structure to capture faithful spatial relationships. 
-Three-dimensional tokens (\eg, points, meshes, implicit fields, Gaussian primitives) better encode metric scale and rigid-body invariance (\ie SE(3) consistency: rotations and translations of the scene do not change the underlying semantics), so that linguistic queries are grounded in world coordinates rather than in image projections. 
+Three-dimensional tokens (\eg, points, meshes, implicit fields, Gaussian primitives) make it possible to represent metric scale and rigid-body invariance (\ie SE(3) consistency: rotations and translations of the scene do not change the underlying semantics), so that linguistic queries are grounded in world coordinates rather than in image projections. 
 However, they are less ubiquitous and often rely on partial and noisy reconstructions of geometry. 
 Extending 3D through time yields 4D traces (\eg, tracks), that bind actions to expressive motion and change, but significantly increase computational complexity and require reliable alignment data, while being sensitive to tracking errors such as identity switches.
 These different spatial modalities correspond to and build upon the single-modality representations of Chapter~\ref{chapter:single_modality}.
@@ -70,7 +71,7 @@ Models that learn 2D vision-language representations now increasingly combine al
 
 \section{3D-text}
 \label{cross_modality_3d_text}
-\FramedInitial{M}{oving} from the image plane to the scene itself removes the projection gap that limits 2D-text alignment: language is now bound to geometry expressed in world coordinates, so that metric scale and the invariance of meaning under rotation and translation become properties the representation can actually enforce. 
+\FramedInitial{M}{oving} from the image plane to the scene itself removes the projection gap that limits 2D-text alignment: language is now bound to geometry expressed in world coordinates, so that metric scale and the invariance of meaning under rotation and translation become properties the representation can express. Whether a given model actually has them depends on how it is built and trained, as discussed at the end of this section. 
 The difficulty shifts accordingly, from recovering relations that pixels hide to obtaining and aligning 3D structure that is often partial, noisy, and expensive to annotate. 
 As before, the representation families and the alignment objectives acting on them jointly organize the section. 
 Two complementary families of representations have emerged in this domain. First, object-centric and scene-centric encoders learn world-aligned tokens, then align them to language via contrastive or generative objectives. 
@@ -85,7 +86,7 @@ These methods build on advances in explicit 3D primitives and real-time renderin
 
 In this 3D-text domain, objectives also follow the representation choices. Contrastive alignment remains common, for example, ULIP trains with InfoNCE~\cite{oord2018representation} over point clouds-images-text, while OpenShape scales both data and hard-negative mining. 
 Projection-based approaches transfer contrastive objectives to depth and multi-view renders to align point clouds with text labels. 
-Grounded objectives enforce explicit 3D correspondence between language and geometry. 
+Grounded objectives supervise explicit 3D correspondence between language and geometry. 
 3D referring expression datasets and models (\eg, ScanRefer~\cite{chen2020scanrefer}, ReferIt3D~\cite{achlioptas2020referit3d}, 3D-VisTA~\cite{zhu20233d}, BUTD-DETR~\cite{jain2022bottom}, NS3D~\cite{hsu2023ns3d}, InstanceRefer~\cite{yuan2021instancerefer}) localize targets from language descriptions and learn to understand complex relations dependent on viewpoints.
 
 Here, geometry-aware representations are critical for aligning language with the physical world. 
@@ -93,6 +94,10 @@ Ideal 3D-text representations should respect SE(3) structure (\eg, rotations and
 To this end, priors from equivariant architectures, such as the SE(3)-Transformer~\cite{fuchs2020se} and Vector Neurons~\cite{deng2021vector}, can be integrated into 3D-text models. 
 Implicit fields enable different options; while NeRF-based language fields are not strictly equivariant, multi-view consistency and cross-view regularization can improve their spatial coherence. 
 Alternatively, Gaussian splatting uses a canonical world frame and enables efficient supervision during language-field optimization. 
+These mechanisms differ in how strong a guarantee they give.
+Equivariant layers make SE(3) behavior hold by construction (§\ref{subsec:p3_s7_2_3}).
+A shared world frame and multi-view rendering losses encourage consistency without guaranteeing it, and metric scale is only as reliable as the calibration or depth of the input.
+Contrastive alignment, as in ULIP and OpenShape, learns invariance only to the extent that the training data and augmentations cover the relevant transformations.
 Overall, these representation choices and objectives give rise to a wide range of approaches for 3D-text alignment, from tri-modal contrastive pretraining to implicit or splat-based language fields.
 
 \section{Audio-text}
@@ -125,11 +130,11 @@ Here, commonly used frameworks include COLMAP for SfM~\cite{schonberger2016struc
 Learning-based reconstructions build upon this direction by back-projecting per-view features into a 3D volume and predicting TSDF or occupancy directly from posed images, for example, as in NeuralRecon~\cite{sun2021neuralrecon}. 
 Though components may differ, all of these approaches output view-agnostic scene tokens that can later be guided by linguistic supervision and queries.
 
-Projecting 3D back to 2D provides self-supervision. Differentiable rendering in neural fields anchors world-aligned tokens to multiview observations, and enforces cross-view consistency~\cite{mildenhall2021nerf}. 
+Projecting 3D back to 2D provides self-supervision. Differentiable rendering in neural fields anchors world-aligned tokens to multiview observations, and encourages cross-view consistency~\cite{mildenhall2021nerf}. 
 Distilling 2D foundation features into 3D fields adds semantic knowledge without manual, expensive 3D labels. Here, works typically transfer 2D features into a co-registered 3D feature volume, which can be rendered to any view~\cite{shen2023distilled, ye2023featurenerf}. 
 In addition, distillation is not limited to 2D language targets alone; for example, ImageBind~\cite{girdhar2023imagebind} proposes a multisensor feature target (image-text-audio-depth-thermal-IMU), which enables transfer of cross-sensor semantics even when there are few explicit labels. 
 Although these distillations are vision-vision processes, they are explicitly designed for language alignment later. The key benefit is that now vision-language alignment is conducted on a geometry-consistent representation, rather than directly on view-specific features.
 
 Audio-visual alignment can further constrain this vision-vision world model; self-supervised objectives have been designed to enforce consistency between audio and visual motion, which allows models to localize sound sources and disambiguate co-occurring events~\cite{arandjelovic2017look, owens2018audio, zhao2018sound}. 
 Such cues provide directional or timing semantics that help anchor linguistic queries to specific world-aligned entities, especially in cases with multiple candidate entities. 
-Across this variety of approaches, vision-vision representation learning methods all aim to learn a persistent world model that is geometrically and temporally consistent before adding any linguistic supervision, therefore making downstream cross-modal alignment more data-efficient and spatially faithful to the physical world.
+Across this variety of approaches, vision-vision representation learning methods all aim to learn a persistent world model that is geometrically and temporally consistent before adding any linguistic supervision, with the goal of making downstream cross-modal alignment more data-efficient and spatially faithful to the physical world.

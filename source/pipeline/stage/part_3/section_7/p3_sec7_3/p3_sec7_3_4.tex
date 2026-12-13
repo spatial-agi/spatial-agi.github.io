@@ -32,6 +32,7 @@ The same recipe lifts to 3D: LLM-Grounder~\cite{yang2024llmgrounder} decomposes 
 Beyond static understanding, the generated code can serve as a policy that acts in an environment, with the LLM as high-level planner and the interpreter handling deterministic low-level execution.
 Code as Policies~\cite{liang2023code} has the LLM write Python that calls a robot's control API, so that ``put the apple in the bowl'' becomes \textit{robot.pick('apple')} followed by \textit{robot.place('bowl')}, with implicit steps and preconditions supplied by the model's common sense.
 In simulation, Voyager~\cite{wang2023voyager} explores Minecraft by writing, executing, and refining its own code: it prompts the LLM for code to achieve a goal, receives environment feedback (success, failure, new inventory items), debugs accordingly, and adds successful routines to a growing library of reusable skills.
+CodeAct~\cite{wang2024codeact} takes the argument beyond any single environment: executable Python is a better action space for an LLM agent than JSON or free-text tool calls, because control flow lets it compose several tools in one action and the interpreter's output returns as the next observation, from which the agent revises its code over multiple turns.
 
 
 \subsubsection{Benchmarks}

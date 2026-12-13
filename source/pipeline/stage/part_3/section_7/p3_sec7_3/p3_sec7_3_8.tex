@@ -21,7 +21,7 @@
 
 
 A world model is a neural simulator of how world states transition, conditioned on an agent's actions and/or external multi-modal context.
-Trained on large-scale episode trajectories, it acquires a generalizable, latent model of environment dynamics.
+Trained on large-scale episode trajectories, it learns a latent model of environment dynamics that is meant to generalize beyond its training data.
 This subsection treats that model as a \emph{tool}: the object of study is the spatial-reasoning task, and the world model is the instrument used to solve it.
 Its defining capability is that it \emph{simulates} the world and can therefore return a predictive feedback signal, a rollout of imagined futures or a dynamics-aware latent, that a reasoner consumes to answer a spatial query or to plan.
 We accordingly organize the discussion by \emph{how the world model is queried and what feedback it returns}, rather than by how it is built.
@@ -74,6 +74,7 @@ When the goal is to \emph{act}, the world model is queried as a simulator: candi
 The paradigm originates with Ha and Schmidhuber~\cite{ha2018world}, who introduced the term ``world model'' in its current sense, training a generative recurrent model of future observations and using it as an internal simulator for policy search, and with Dreamer~\cite{hafner2019dreamer}, which learned the simulator in a compact latent space and optimized the policy purely on imagined rollouts.
 Scaling this recipe, UniSim~\cite{yang2023learning} builds a video-diffusion simulator from which real-world manipulation policies can be extracted, and DreamGen~\cite{jang2025dreamgen} uses video world models as trajectory generators, pseudo-labeling the synthesized rollouts with an inverse-dynamics model to train policies that generalize to new behaviors and environments.
 Most recently, VAGEN~\cite{wang2025vagen} turns this feedback back onto the reasoner itself, using reinforcement learning to \emph{supervise} a vision-language agent's internal world-model reasoning: it decomposes that reasoning into state estimation (``what is the current state?'') and transition modeling (``what comes next?'') and rewards accurate latent prediction.
+The simulator need not be visual: in text-based environments an LLM trained for next-state prediction can play the world model, and Li \etal~\cite{li2026wordworld} find that such models keep a coherent latent state and help the agent through action verification, synthetic trajectories, and warm-started reinforcement learning, with gains that hold only as far as the training data cover the agent's behavior.
 
 \paragraph{Latent-Representation Feedback.}
 A final family dispenses with generation entirely and consumes the world model's \emph{predictive latent} as the spatial signal.

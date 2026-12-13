@@ -667,7 +667,7 @@ From this perspective, most existing work can be understood as instantiating or 
 
 A large body of research in computer vision, graphics, and extended reality focuses primarily on the \emph{representation layer} of spatial intelligence.
 Tasks such as 3D reconstruction, neural rendering, scene synthesis, video generation, and emerging 4D spatiotemporal modeling concentrate on learning expressive spatial representations $\mathcal{R}_{\mathcal{S}}$, often with little or no emphasis on action, task execution, or long-term interaction.
-Within our framework, these approaches can be viewed as developing increasingly powerful instantiations of world-centered spatial representations, while largely abstracting away the agent $\mathcal{S}$ and the functional operators that connect representation to behavior.
+Within our framework, these approaches can be viewed as developing increasingly powerful candidates for world-centered spatial representations, while largely abstracting away the agent $\mathcal{S}$ and the functional operators that connect representation to behavior.
 Their contributions lie in advancing the expressiveness, continuity, and generative capacity of spatial representations, even if they remain largely offline or perception-centric.
 
 
@@ -692,5 +692,18 @@ Viewed through this unified lens, existing spatial intelligence research does no
 Different communities emphasize representation learning, perception, reasoning, prediction, or action to varying degrees.
 Our framework provides a common conceptual structure that makes these emphases explicit, clarifies their limitations, and reveals how advances in one area can be systematically integrated with others.
 In this sense, the framework is not a replacement for existing approaches, but a scaffold for understanding how they collectively contribute to, and fall short of, world-centered spatial intelligence.
+
+\vspace{4mm}
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=black,
+    title=\textbf{Spatial Conditioning and Spatial Intelligence}
+]
+Many generative models accept spatial conditions such as boxes, layouts, depth maps, camera paths, or edit masks, and produce outputs that follow them.
+Following such a condition shows that the model can be controlled by spatial cues.
+It does not show that the model maintains a spatial representation in the sense of our definition, that is, one that persists across time and viewpoints, carries metric scale, and can be used to predict the effects of actions.
+Results on spatial conditioning, especially in Chapter~\ref{sec:generation}, should be read with this distinction in mind.
+Evidence of spatial intelligence requires further tests, for example that a revisited place looks the same, that recovered distances are correct in metric units, or that the predicted outcome of an action matches what happens.
+\end{tcolorbox}
 
 

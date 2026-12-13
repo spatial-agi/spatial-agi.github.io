@@ -20,6 +20,10 @@
         <div><dt>Figures</dt><dd>{{ site.n_figures }}</dd></div>
         <div><dt>References</dt><dd>{{ "{:,}".format(site.n_refs) }}</dd></div>
       </dl>
+      {% if updates %}<section class="hero-news" id="news" aria-labelledby="news-h">
+        <h2 id="news-h">News</h2>
+        <ul class="news-list">{% for u in updates %}<li><time datetime="{{ u.date }}">{{ u.date }}</time><p>{{ u.text }}</p></li>{% endfor %}</ul>
+      </section>{% endif %}
     </div>
     <div class="hero-map">
       <figure class="worldmap" data-worldmap>

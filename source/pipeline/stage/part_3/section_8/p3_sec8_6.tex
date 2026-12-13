@@ -127,6 +127,7 @@ Models such as Dynalang~\cite{lin2023learning} demonstrate that natural language
 LLMs also exhibit emergent knowledge of commonsense physics, intuitive causality, and human behavior derived from massive text corpora.
 However, their limitations remain clear: they are trained on symbolic descriptions rather than direct interaction with the physical world; their internal dynamics reflect linguistic statistics more than physical laws; and their world representations tend to be sparse, fragmented, and disconnected from geometric or temporal continuity.
 Thus, while LLMs can be interpreted as language-driven world models, their predictive capacity is primarily symbolic and semantic, rather than grounded in spatial or physical understanding.
+That reading has begun to be tested directly: Li \etal~\cite{li2026wordworld} train LLMs for next-state prediction in text-based environments and find that, given enough interaction data, they keep a coherent latent state and scale predictably with data and model size, although the benefit to agents shrinks as environments grow more complex and as the agent's behavior moves beyond what the training trajectories cover.
 
 
 
@@ -183,14 +184,15 @@ and (2) 3D/4D asset generation methods that directly model spatially structured 
 
 \paragraph{Video-centric Generative World Models.}
 Recent advances in video generation have renewed interest in the idea of a ``world simulator''.
-Video models are intrinsically suited to encoding spatiotemporal structure, and when they produce sequences that are not only visually coherent but also consistent with basic physical intuition, they begin to resemble implicit world models.
+Video models are intrinsically suited to encoding spatiotemporal structure, and when they produce sequences that are not only visually coherent but also consistent with basic physical intuition, they are sometimes described as implicit world models.
 This became especially prominent with the release of OpenAI Sora~\cite{sora2024}, whose generated videos demonstrate strong temporal consistency, long-horizon stability, and apparent physical plausibility, prompting the community to reconsider whether deep video generation might be converging towards a form of physical world modeling.
+A temporally coherent clip can still show physically impossible events (§\ref{subsec:p3_s8_3_6}), so visual plausibility alone does not establish that a model represents physics.
 Subsequently, Google DeepMind's Genie~3~\cite{genie3} extended video generation from passive ``watchable'' content to interactive experiences: the model updates the generated world in response to user actions, enabling agent-in-the-loop, closed-loop world simulation, complementing the action-conditioned scene generators surveyed in §\ref{subsec:p3_s8_2_2}.
 World Labs' RTFM~\cite{worldlabs_rtfm} further highlights real-time performance, achieving high frame-rate and low-latency prediction. Systems such as Wan~\cite{wan2025wan}, Emu3.5~\cite{cui2025emu35}, OpenAI Sora~2~\cite{sora2}, and Veo~3~\cite{veo3} continue this trajectory, gradually pushing video generation from mere visual fidelity towards world coherence, physical consistency, and interactivity.
 Action-conditioned diffusion has also turned games into testbeds: GameNGen~\cite{valevski2024diffusion} simulates the game DOOM interactively in real time, and DIAMOND~\cite{alonso2024diffusionworldmodelingvisual} trains reinforcement-learning agents entirely inside a diffusion world model of Atari games, while NVIDIA's Cosmos~\cite{nvidia2025cosmos} offers pretrained video world foundation models intended to be post-trained as simulators for robotics and driving.
 
 Video world models are particularly promising in autonomous driving. GAIA-1~\cite{hu2023gaia} proposes a generative world model tailored for driving scenarios, built around a spatiotemporal Transformer that generates future multi-view scenes based on past observations.
-By implicitly capturing traffic patterns, pedestrian behavior, scene geometry, and multi-agent motion, GAIA-1 can support closed-loop evaluation, behavior prediction, and synthetic data generation, thereby reducing the cost and risk of traditional real-world testing.
+To the extent that it implicitly captures traffic patterns, pedestrian behavior, scene geometry, and multi-agent motion, GAIA-1 can support closed-loop evaluation, behavior prediction, and synthetic data generation, thereby reducing the cost and risk of traditional real-world testing.
 
 
 

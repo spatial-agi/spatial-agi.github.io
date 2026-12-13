@@ -81,6 +81,12 @@ As the distance between assistant and human shrinks, spatial intelligence must b
     \label{fig:p4_s13_1_collaborating}
 \end{figure}
 
+\textbf{From observed cues to interaction decisions.} To yield, hand over an object, or offer help, the assistant must estimate what a nearby person is doing and is likely to do next, and it has to do so from indirect evidence: body pose and motion (§\ref{sec:keypoint_landmark}, §\ref{sec:action_detection}), gaze (§\ref{subsec:p4-sec10-1-pivotal-task-2-egocentric-human-sensing-and-spatial-interaction}), facial behavior, speech (§\ref{sec:av_localization}), and the surrounding scene.
+What a person does, such as turning toward a door, can be observed; what they intend, such as leaving, is an inference about a mental state, and one motion can fit several intentions, a problem studied directly in pedestrian crossing-intention prediction~\cite{zhou2023pit}.
+The assistant should therefore keep a distribution over likely goals and update it as evidence arrives, as in the shared-autonomy formulation below.
+When one reading clearly dominates, it can act on it, for instance by yielding early; when none does, it should slow down, keep more distance, wait, or ask.
+These readings also depend on culture and data: norms for personal distance differ across cultures~\cite{hall1966hidden}, and models trained on data from particular populations may misread people outside them.
+
 \textbf{Socially-aware navigation.} Moving through a populated space is not collision avoidance; it is adherence to the unwritten contracts of proxemics. The classical account is the social force model \cite{helbing1995social}, which casts pedestrian motion as attraction to a goal under repulsion from others, operationalizing Hall's anthropological zones of personal space. 
 Data-driven successors learn the interaction directly: Social LSTM \cite{alahi2016social} couples per-person recurrent predictors through a social-pooling layer to forecast jointly plausible trajectories, and deep reinforcement-learning planners such as the attention-based crowd-robot model \cite{chen2019crowdrobot} weigh neighbors to navigate dense crowds while avoiding the ``freezing robot'' failure that purely reactive planners suffer \cite{trautman2010unfreezing}. 
 Progress is measured on human-demonstration corpora such as SCAND \cite{karnan2022socially}, which records hours of socially compliant teleoperation for imitation and inverse reinforcement learning. 

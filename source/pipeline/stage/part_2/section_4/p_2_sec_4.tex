@@ -78,13 +78,13 @@ Language representation learning has evolved rapidly over the past decade, throu
 Across this progression, a recurring observation is that representation quality scales with model size, data size, and the sophistication of the pretraining objective~\cite{srivastava2022beyond}, and that pretrained representations encode richer structure than the surface text statistics they were trained on~\cite{tenney2019bert,hewitt2019structural}.
 This last property, that language-only training produces representations carrying structure beyond text, is what makes language representations load-bearing for spatial intelligence, as the next subsection makes explicit.
 
-\subsection{Language Representation Learning Induces Spatial Intelligence}
+\subsection{Spatial Structure Emerging from Language Representation Learning}
 \label{subsec:p-2-sec-4-language-representation-learning-induces-spatial-intelligence}
 
 Although LLMs are optimized for sequence prediction, recent work suggests that they can develop structured internal representations that resemble world models~\cite{li2021implicit,patel2022mapping,abdou2021can}. 
 One particularly pertinent demonstration of this on spatial intelligence is Othello-GPT, a transformer trained solely on sequences of legal moves from the board game Othello~\cite{li2023emergent}.
 
-Despite receiving no prior knowledge of the board layout or game rules, Othello-GPT achieves near-perfect accuracy in predicting legal moves (actions in a physical space). 
+Despite receiving no prior knowledge of the board layout or game rules, Othello-GPT achieves near-perfect accuracy in predicting legal moves (moves on a spatial grid). 
 Probing experiments reveal that nonlinear~\cite{alain2016understanding,tenney2019bert,belinkov2016probing} classifiers can reliably reconstruct the entire board state from hidden activations~\cite{li2023emergent}. 
 Crucially, interventional studies show that manipulating internal representations of specific tiles alters the model’s predictions in a way consistent with counterfactual board states, providing causal evidence of spatial encoding \cite{li2023emergent}.
 
@@ -94,7 +94,7 @@ Work on chess transcripts similarly shows that LMs can track board positions wit
 Compared to systems like AlphaZero, which are built with strong inductive biases and explicit access to board states~\cite{silver2018general,mcgrath2021acquisition}, Othello-GPT highlights the surprising extent to which sequence-only training can lead to emergent spatial reasoning.
 
 In sum, it has been demonstrated that spatially structured representations can emerge in LMs trained only on symbolic sequences. 
-This suggests that autoregressive sequence prediction is sufficient, in certain domains, to induce latent world models that encode spatial relations and can causally drive action predictions.
+This suggests that autoregressive sequence prediction is sufficient, in board games such as Othello, to induce latent world models that encode spatial relations and can causally drive action predictions.
 
 
 

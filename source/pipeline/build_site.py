@@ -1357,7 +1357,8 @@ import webfigs as WF
 SITE["fig21"] = WF.fig21(SD.OPERATORS)
 home_json = json.dumps(dict(map=MAP, pins=pins, eraPins=era_pins, operators=SD.OPERATORS, eras=eras,
                             partColors={ROMAN[k]: v for k, v in PART_COLORS.items()}), ensure_ascii=False)
-out("/", env.get_template("home.html").render(site=SITE, home_json=home_json.replace("</", "<\\/")))
+UPDATES = [dict(date="2026-11-08", text="New website: the full handbook online with PDF-identical numbering, an interactive map of the book, and explorers for the literature, datasets and benchmarks, tools, milestones, figures and glossary.")]
+out("/", env.get_template("home.html").render(site=SITE, updates=UPDATES, home_json=home_json.replace("</", "<\\/")))
 (DIST / "data" / "widgets.json").write_text(home_json)
 print("home ok")
 
@@ -1395,10 +1396,11 @@ print("explore ok")
 # ------------------------------------------------------------------ authors, cite, contents, 404
 CONTRIB = SD.contributions()
 ADVISORY = json.loads((DATA / "advisory_contributions.json").read_text())
+EXTRA = json.loads((DATA / "extra_contributions.json").read_text())
 CARD_COLORS = ["#C53030", "#C05621", "#A8722A", "#6F7D1F", "#2F855A", "#0F8A6A", "#11899A",
                "#2B6CB0", "#3646F0", "#5A3FC0", "#8E3FCF", "#B83280", "#C0436E"]
 aff_of = {a["name"]: a for a in AUTHORS}
-num_of = lambda lab: aux.get(lab, aux.get(lab.replace("_", " "), {})).get("num") or "?"
+num_of = lambda lab: (aux.get(lab) or aux.get(lab.replace(" ", "_")) or aux.get(lab.replace("_", " ")) or {}).get("num") or "?"
 authors_v = []
 # one card per person, in title-page order; a joint contribution block is shown on each co-author's card
 block_of = {}
@@ -1429,6 +1431,8 @@ for a0 in AUTHORS:
     main_part = sorted(parts, key=lambda r: ROMAN.index(r))[0] if parts else None
     if not items and c["advisory"]:
         items = [dict(it) for it in ADVISORY.get(a0["name"], [])] + [dict(ADVISORY["_closing"])]
+    have = {it["text"] for it in items}
+    items = [dict(it) for it in EXTRA.get(a0["name"], []) if it["text"] not in have] + items
     role = "Project lead" if a0.get("lead") else None
     authors_v.append(dict(names=c["names"], aff=", ".join(a0.get("affs", [])) or c["aff"], entries=items, advisory=c["advisory"],
                           parts=sorted(parts), role=role,
@@ -1466,9 +1470,8 @@ for a in authors_v:
             pr.pop(k, None)
 out("/team/", env.get_template("authors.html").render(site=SITE, authors=authors_v))
 
-UPDATES = [dict(date="2026-11-08", text="New website: the full handbook online with PDF-identical numbering, an interactive map of the book, and explorers for the literature, datasets and benchmarks, tools, milestones, figures and glossary.")]
-REPO = "https://github.com/spatial-agi/spatial-agi.github.io"
-out("/contribute/", env.get_template("contribute.html").render(site=SITE, updates=UPDATES, repo=REPO))
+REPO = "https://github.com/spatial-agi/awesome-spatial-intelligence"
+out("/contribute/", env.get_template("contribute.html").render(site=SITE, repo=REPO))
 # old routes keep working
 REDIRECT = '<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{0}"><meta http-equiv="refresh" content="0; url={0}"><script>location.replace("{0}" + location.hash)</script><a href="{0}">{0}</a>'
 out("/authors/", REDIRECT.format("/team/"))

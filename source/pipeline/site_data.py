@@ -20,6 +20,8 @@ def authors():
     additions = HERE / "data" / "author_additions.json"
     if additions.exists():
         for item in json.loads(additions.read_text()):
+            if any(existing["name"] == item["name"] for existing in out):
+                continue
             author = dict(name=item["name"], affs=[item["affiliation"]], lead=False, first=False,
                           advisory=bool(item.get("advisory")))
             index = next((i for i, existing in enumerate(out) if existing["name"] == item["after"]), None)
