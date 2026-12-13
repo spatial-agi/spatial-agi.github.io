@@ -32,15 +32,53 @@
     </article>
   </div>
 
-  <section class="ct-flow" aria-label="What happens to a contribution">
-    <h2>What happens next</h2>
-    <ol>
-      <li><b>Reviewed</b><span>The editors check every report and proposal against the source and the cited work.</span></li>
-      <li><b>Fixed in the source</b><span>Accepted changes are made in the LaTeX source of the handbook, never only on the website.</span></li>
-      <li><b>Rebuilt</b><span>The site and the PDF are regenerated together, so section, figure and reference numbers stay identical.</span></li>
-      <li><b>Logged</b><span>Each release is listed under <a href="#updates">Updates</a>.</span></li>
-    </ol>
+  <section class="ct-contact" id="contact">
+    <h2>Contact us</h2>
+    <div class="ct-people">
+      <div class="ct-person"><span class="ct-av" aria-hidden="true">SW</span><div><b>Shengqiong Wu</b><span>First author · University of Oxford</span><a href="mailto:shengqiongwu@gmail.com">shengqiongwu@gmail.com</a></div></div>
+      <div class="ct-person"><span class="ct-av" aria-hidden="true">HF</span><div><b>Hao Fei</b><span>Project lead · University of Oxford</span><a href="mailto:haofei7419@gmail.com">haofei7419@gmail.com</a></div></div>
+    </div>
+    <details class="ct-write">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Write to us</summary>
+      <form class="ct-form" action="https://formsubmit.co/haofei7419@gmail.com" method="POST">
+        <input type="hidden" name="_cc" value="shengqiongwu@gmail.com">
+        <input type="hidden" name="_subject" value="Spatial Intelligence Handbook: message from the website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://spatial-agi.github.io/contribute/#contact">
+        <input class="ct-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="ct-row">
+          <label>Name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label>Subject<input type="text" name="subject"></label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <div class="ct-send"><button class="btn btn-solid" type="submit">Send</button><span class="ct-status" role="status" aria-live="polite"></span></div>
+      </form>
+    </details>
   </section>
+<script>
+(() => {
+  const f = document.querySelector('.ct-form'); if (!f) return;
+  const st = f.querySelector('.ct-status'), btn = f.querySelector('button');
+  const to = 'haofei7419@gmail.com', cc = 'shengqiongwu@gmail.com';
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d._honey) return;
+    if (d.subject) d._subject = 'Spatial Intelligence Handbook: ' + d.subject;
+    btn.disabled = true; st.className = 'ct-status'; st.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + to, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
+      const j = await r.json();
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      f.reset(); st.classList.add('ok'); st.textContent = 'Sent. Thank you, we will reply by email.';
+    } catch (err) {
+      const m = 'mailto:' + to + '?cc=' + cc + '&subject=' + encodeURIComponent(d._subject) + '&body=' + encodeURIComponent((d.message || '') + '\n\n' + (d.name || ''));
+      st.classList.add('err'); st.innerHTML = 'The message could not be sent from here. <a href="' + m + '">Open it in your email app</a> instead.';
+    } finally { btn.disabled = false; }
+  });
+})();
+</script>
 
   <section id="updates" class="ct-updates">
     <h2>Updates</h2>

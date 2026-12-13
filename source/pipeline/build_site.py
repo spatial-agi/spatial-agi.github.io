@@ -3,6 +3,7 @@ cross-references against the print build, render templates, copy assets. Output:
 import copy
 import html as H
 import json
+import random
 import re
 import shutil
 from collections import OrderedDict, defaultdict
@@ -1196,8 +1197,8 @@ shutil.copy2(SRC / "img" / "favicon.ico", DIST / "favicon.ico")
 (DIST / "site.webmanifest").write_text(json.dumps(dict(
     name="Spatial Intelligence Handbook", short_name="Spatial Intelligence", start_url="/", display="standalone",
     background_color="#ffffff", theme_color="#3646F0",
-    icons=[dict(src="/assets/img/icon-192.png", sizes="192x192", type="image/png"),
-           dict(src="/assets/img/icon-512.png", sizes="512x512", type="image/png")])))
+    icons=[dict(src="/assets/img/si-icon-192.png", sizes="192x192", type="image/png"),
+           dict(src="/assets/img/si-icon-512.png", sizes="512x512", type="image/png")])))
 for junk in (DIST / "assets" / "img" / "logos").glob("*.md"):
     junk.unlink()
 if PDF_SRC.exists():
@@ -1393,6 +1394,9 @@ print("explore ok")
 
 # ------------------------------------------------------------------ authors, cite, contents, 404
 CONTRIB = SD.contributions()
+ADVISORY = json.loads((DATA / "advisory_contributions.json").read_text())
+CARD_COLORS = ["#C53030", "#C05621", "#A8722A", "#6F7D1F", "#2F855A", "#0F8A6A", "#11899A",
+               "#2B6CB0", "#3646F0", "#5A3FC0", "#8E3FCF", "#B83280", "#C0436E"]
 aff_of = {a["name"]: a for a in AUTHORS}
 num_of = lambda lab: aux.get(lab, aux.get(lab.replace("_", " "), {})).get("num") or "?"
 authors_v = []
@@ -1423,17 +1427,26 @@ for a0 in AUTHORS:
                 lo, hi = ROMAN.index(r[0]), ROMAN.index(r[1]) if r[1] else ROMAN.index(r[0])
                 parts.update(ROMAN[lo:hi + 1])
     main_part = sorted(parts, key=lambda r: ROMAN.index(r))[0] if parts else None
-    role = "First author" if a0.get("first") else ("Project lead" if a0.get("lead") else None)
+    if not items and c["advisory"]:
+        items = [dict(it) for it in ADVISORY.get(a0["name"], [])] + [dict(ADVISORY["_closing"])]
+    role = "Project lead" if a0.get("lead") else None
     authors_v.append(dict(names=c["names"], aff=", ".join(a0.get("affs", [])) or c["aff"], entries=items, advisory=c["advisory"],
                           parts=sorted(parts), role=role,
-                          initials="".join(w[0] for w in c["names"][0].replace("(", "").split()[:1] + c["names"][0].split()[-1:]),
-                          color=PART_COLORS[ROMAN.index(main_part)] if main_part else "#6A7189"))
+                          initials="".join(w[0] for w in c["names"][0].replace("(", "").split()[:1] + c["names"][0].split()[-1:])))
+# card colours: drawn at random (fixed seed, so rebuilds are stable), never repeating within three neighbours
+_rng, _bag = random.Random(20261213), []
+for i, a in enumerate(authors_v):
+    recent = {b["color"] for b in authors_v[max(0, i - 3):i]}
+    if not _bag:
+        _bag = _rng.sample(CARD_COLORS, len(CARD_COLORS))
+    pick = next((c for c in _bag if c not in recent), _bag[0])
+    _bag.remove(pick)
+    a["color"] = pick
 # Hao Fei's entry lists his drafted parts; mark him as lead even if the block sits at the end
-# Metadata: verified homepages, Scholar links and stated interests.  E-mail addresses are
-# deliberately excluded from the public site and from the generated author data.
+# Metadata: verified homepages, Scholar links, stated interests and the e-mail address each person
+# publishes on their own pages (written reversed into the page and assembled by a script, against scrapers).
 prof_file = DATA / "author_profiles.json"
-PROFILES = {p["name"]: {k: v for k, v in p.items() if k not in {"email", "em_u", "em_d"}}
-            for p in json.loads(prof_file.read_text())} if prof_file.exists() else {}
+PROFILES = {p["name"]: p for p in json.loads(prof_file.read_text())} if prof_file.exists() else {}
 PATCHES = yaml.safe_load((HERE / "author_patches.yaml").read_text()) or {}
 for a in authors_v:
     profs = []
@@ -1447,12 +1460,11 @@ for a in authors_v:
         pr["name"] = n
         profs.append(pr)
     a["profiles"] = profs
-    # Public author profiles intentionally contain no e-mail or mailto data.
     for pr in profs:
-        pr.pop("email", None)
-        pr.pop("em_u", None)
-        pr.pop("em_d", None)
-    a.pop("email", None)
+        em = pr.pop("email", None)
+        if em:
+            u, d = em.split("@")
+            pr["em_u"], pr["em_d"] = u[::-1], d[::-1]
 out("/team/", env.get_template("authors.html").render(site=SITE, authors=authors_v))
 
 UPDATES = [dict(date="2026-11-08", text="New website: the full handbook online with PDF-identical numbering, an interactive map of the book, and explorers for the literature, datasets and benchmarks, tools, milestones, figures and glossary.")]

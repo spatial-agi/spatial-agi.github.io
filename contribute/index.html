@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://spatial-agi.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="icon" href="/assets/img/si-icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/img/si-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="/" aria-label="Spatial Intelligence handbook home">
-<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="17" rx="14.2" ry="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".38"/><ellipse cx="16" cy="17" rx="9.2" ry="6.4" fill="none" stroke="currentColor" stroke-width="1.7" opacity=".7"/><path d="M16 9.6l4.4 2.5v5l-4.4 2.5-4.4-2.5v-5z" fill="currentColor"/><path d="M16 14.6l4.4-2.5M16 14.6v5M16 14.6l-4.4-2.5" stroke="#fff" stroke-width=".9" opacity=".75" fill="none"/></svg>      <span class="brand-text"><span class="brand-name">Spatial Intelligence</span></span>
+<img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt="">      <span class="brand-text"><span class="brand-name">Spatial Intelligence</span></span>
     </a>
     <nav class="mainnav" aria-label="Main">
       <a class="nav-read" href="/read/" ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 5-1 7 .8 2-1.8 4.5-1.8 7-.8v11c-2.5-1-5-1-7 .8-2-1.8-4.5-1.8-7-.8z"/><path d="M10 5.3v11"/></svg>Read</a>
@@ -84,15 +84,53 @@
     </article>
   </div>
 
-  <section class="ct-flow" aria-label="What happens to a contribution">
-    <h2>What happens next</h2>
-    <ol>
-      <li><b>Reviewed</b><span>The editors check every report and proposal against the source and the cited work.</span></li>
-      <li><b>Fixed in the source</b><span>Accepted changes are made in the LaTeX source of the handbook, never only on the website.</span></li>
-      <li><b>Rebuilt</b><span>The site and the PDF are regenerated together, so section, figure and reference numbers stay identical.</span></li>
-      <li><b>Logged</b><span>Each release is listed under <a href="#updates">Updates</a>.</span></li>
-    </ol>
+  <section class="ct-contact" id="contact">
+    <h2>Contact us</h2>
+    <div class="ct-people">
+      <div class="ct-person"><span class="ct-av" aria-hidden="true">SW</span><div><b>Shengqiong Wu</b><span>First author · University of Oxford</span><a href="mailto:shengqiongwu@gmail.com">shengqiongwu@gmail.com</a></div></div>
+      <div class="ct-person"><span class="ct-av" aria-hidden="true">HF</span><div><b>Hao Fei</b><span>Project lead · University of Oxford</span><a href="mailto:haofei7419@gmail.com">haofei7419@gmail.com</a></div></div>
+    </div>
+    <details class="ct-write">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Write to us</summary>
+      <form class="ct-form" action="https://formsubmit.co/haofei7419@gmail.com" method="POST">
+        <input type="hidden" name="_cc" value="shengqiongwu@gmail.com">
+        <input type="hidden" name="_subject" value="Spatial Intelligence Handbook: message from the website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://spatial-agi.github.io/contribute/#contact">
+        <input class="ct-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="ct-row">
+          <label>Name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label>Subject<input type="text" name="subject"></label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <div class="ct-send"><button class="btn btn-solid" type="submit">Send</button><span class="ct-status" role="status" aria-live="polite"></span></div>
+      </form>
+    </details>
   </section>
+<script>
+(() => {
+  const f = document.querySelector('.ct-form'); if (!f) return;
+  const st = f.querySelector('.ct-status'), btn = f.querySelector('button');
+  const to = 'haofei7419@gmail.com', cc = 'shengqiongwu@gmail.com';
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d._honey) return;
+    if (d.subject) d._subject = 'Spatial Intelligence Handbook: ' + d.subject;
+    btn.disabled = true; st.className = 'ct-status'; st.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + to, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
+      const j = await r.json();
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      f.reset(); st.classList.add('ok'); st.textContent = 'Sent. Thank you, we will reply by email.';
+    } catch (err) {
+      const m = 'mailto:' + to + '?cc=' + cc + '&subject=' + encodeURIComponent(d._subject) + '&body=' + encodeURIComponent((d.message || '') + '\n\n' + (d.name || ''));
+      st.classList.add('err'); st.innerHTML = 'The message could not be sent from here. <a href="' + m + '">Open it in your email app</a> instead.';
+    } finally { btn.disabled = false; }
+  });
+})();
+</script>
 
   <section id="updates" class="ct-updates">
     <h2>Updates</h2>
@@ -104,8 +142,8 @@
 <footer class="footer">
   <div class="footer-in">
     <div class="footer-brand">
-      <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="17" rx="14.2" ry="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".38"/><ellipse cx="16" cy="17" rx="9.2" ry="6.4" fill="none" stroke="currentColor" stroke-width="1.7" opacity=".7"/><path d="M16 9.6l4.4 2.5v5l-4.4 2.5-4.4-2.5v-5z" fill="currentColor"/><path d="M16 14.6l4.4-2.5M16 14.6v5M16 14.6l-4.4-2.5" stroke="#fff" stroke-width=".9" opacity=".75" fill="none"/></svg><span class="brand-text"><span class="brand-name">Spatial Intelligence</span></span></a>
-      <p>Foundations, Architectures, Methodologies, Applications and Challenges. Developed by 37 researchers from 19 institutions.</p>
+      <a class="brand" href="/"><img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt=""><span class="brand-text"><span class="brand-name">Spatial Intelligence</span></span></a>
+      <p>Foundations, Architectures, Methodologies, Applications and Challenges. Developed by 38 researchers from 19 institutions.</p>
     </div>
     <div class="footer-cols">
       <div><h4>Read</h4><a href="/read/">Contents</a><a href="/read/preface/">Preface</a><a href="/read/part-i/">Part I</a><a href="/read/part-ii/">Part II</a><a href="/read/part-iii/">Part III</a><a href="/read/part-iv/">Part IV</a><a href="/read/part-v/">Part V</a></div>
@@ -113,7 +151,7 @@
       <div><h4>About</h4><a href="/team/">Team</a><a href="/#cite">Cite</a><a href="/contribute/">Contribute</a><a href="/contribute/#updates">Updates</a></div>
     </div>
   </div>
-  <div class="footer-base"><span>© 2026 The authors of <em>Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges</em>.</span><span>Built from the LaTeX source of the handbook.</span></div>
+  <div class="footer-base"><span>© 2026 The team of <em>Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges</em>.</span><span>Rendered with LaTeXML, MathML, SVG and vanilla JavaScript; search by Pagefind.</span></div>
 </footer>
 <div class="search-overlay" hidden data-search>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
