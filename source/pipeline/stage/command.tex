@@ -2,8 +2,6 @@
 
 \newenvironment{abstract}{}{}
 \usepackage{abstract}
-% \usepackage[T1]{fontenc} % 疑似修改点
-% \usepackage{newpxtext,newpxmath} % 疑似修改点
 \usepackage{arxiv}
 \usepackage[square,numbers]{natbib}
 
@@ -14,10 +12,6 @@
 
 \usepackage[utf8]{inputenc} % allow utf-8 input
 \usepackage[T1]{fontenc}    % use 8-bit T1 fonts
-% \usepackage{tgpagella}
-% \usepackage{mathpazo}
-% \usepackage{tgtermes}
-% \usepackage{newtxmath}
 \usepackage[english]{babel}
 \usepackage{dsfont} %
 \usepackage{xcolor}
@@ -58,16 +52,13 @@
 \usepackage{graphicx}
 
 
-%\usepackage[landscape,a4paper]{geometry}
 \usepackage{colortbl}
 \newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
 \usepackage{longtable}
 
 \usepackage{titlesec}
-% 四级标题
 \titleformat{\paragraph}[runin]{\normalsize\bfseries}{\theparagraph}{1em}{}
 \titlespacing*{\paragraph}{0pt}{6pt}{4pt}
-% 五级标题
 \titleformat{\subparagraph}[runin]{\normalsize\itshape}{\thesubparagraph}{1em}{}
 \titlespacing*{\subparagraph}{0pt}{4pt}{3pt}
 \renewcommand\theparagraph{\thesubsubsection.\arabic{paragraph}}
@@ -75,11 +66,9 @@
 \setcounter{secnumdepth}{4}
 \setcounter{secnumdepth}{5} % 允许显示五级标题的序号
 
-%\usepackage[numbers]{natbib}
-% \usepackage[margin=1in]{geometry}
+
 \usepackage{tikz}
 \usetikzlibrary{trees, tikzmark, shadows, arrows.meta, positioning, calc}
-%\usepackage{forest}
 
 % draw the tree
 \usepackage[edges]{forest}
@@ -238,40 +227,7 @@
 \definecolor{sealblue}{HTML}{173F67}
 \definecolor{sealgold}{HTML}{B08B3E}
 
-% =============
-% \DeclareRobustCommand{\FramedGlyph}[1]{%
-%   \tikz[baseline=(Letter.base)]{%
-%     \node[
-%       rounded corners=1.5pt,
-%       fill=sealblue,
-%       draw=sealgold,
-%       double=white,
-%       double distance=1.2pt,
-%       line width=0.7pt,
-%       minimum width=1.02cm,
-%       minimum height=1.12cm,
-%       inner sep=0pt
-%     ] (Frame) {};%    
-%     \node[
-%       font=\fontsize{29}{29}\selectfont\bfseries,
-%       text=white,
-%       inner sep=0pt,
-%       yshift=-4pt
-%     ] (Letter) at (Frame.center) {#1};%
-%   }%
-% }
 
-% \newcommand{\FramedInitial}[2]{%
-%   \lettrine[
-%     lines=3,
-%     lraise=0.02,
-%     lhang=0.00,
-%     loversize=0,
-%     findent=0.35em,
-%     nindent=0.60em,
-%     refstring=T
-%   ]{\FramedGlyph{#1}}{#2}%
-% }
 
 \DeclareRobustCommand{\FramedGlyph}[1]{%
   \raisebox{0.10\baselineskip}{%
