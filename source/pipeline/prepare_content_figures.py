@@ -1,4 +1,4 @@
-"""Reuse approved web assets during content-only builds, preserving their pixels."""
+"""Index synchronized book figures while preserving approved interactive renderings."""
 import json
 from pathlib import Path
 from lxml import etree
@@ -23,4 +23,4 @@ if missing:raise FileNotFoundError(missing)
 (HERE/'data/figures.json').write_text(json.dumps(figmap,ensure_ascii=False,indent=2))
 cache=HERE/'build/figures'
 if not cache.exists():cache.symlink_to(SITE_ROOT/'assets/figures',target_is_directory=True)
-print('Reused',len(figmap),'unchanged figure assets')
+print('Reused',len(figmap),'synchronized figure assets')

@@ -15,6 +15,14 @@ def publish():
             if str(source.relative_to(DIST/'assets')) in APPROVED_ASSETS:continue
             if target.exists() and source.read_bytes()!=target.read_bytes():
                 raise ValueError(f'Content-only publication would change a visual asset: {target}')
+    # Publish build-time assets that are absent from the served tree as well.
+    # Existing visual files have already passed the byte-for-byte guard above.
+    for folder in ['css','js','fonts','img']:
+        for source in (DIST/'assets'/folder).rglob('*'):
+            target=SITE_ROOT/'assets'/folder/source.relative_to(DIST/'assets'/folder)
+            if source.is_file() and not target.exists():
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(source,target)
     approved=json.loads((HERE/'data/approved_figure_bodies.json').read_text())
     figures={}
     for source in (DIST/'read').glob('*/index.html'):

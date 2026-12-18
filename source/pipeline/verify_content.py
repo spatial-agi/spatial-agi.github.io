@@ -32,7 +32,7 @@ def verify():
     expected_authors, expected_institutions = book_authors()
     expected_names = [a['name'] for a in expected_authors]
     team = documents.get('/team/index.html')
-    actual_names = [' '.join(n.itertext()).strip() for n in team.xpath('//article[@class="au"]//h2')] if team is not None else []
+    actual_names = [' '.join(''.join(n.xpath('text()')).split()) for n in team.xpath('//article[@class="au"]//h2')] if team is not None else []
     if actual_names != expected_names:
         errors.append(('team author order differs from title page', actual_names, expected_names))
     home = documents.get('/index.html')
@@ -45,7 +45,12 @@ def verify():
     address = re.compile(r'[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}')
     for path, doc in documents.items():
         markup = html.tostring(doc, encoding='unicode')
-        if address.search(markup) or 'mailto:' in markup.lower() or doc.xpath('//a[@data-u and @data-d]'):
+        # The remote Contact us page intentionally exposes these two project
+        # contacts; Team cards and other pages must remain contact-free.
+        if path == '/contribute/index.html':
+            for contact in ('shengqiongwu@gmail.com', 'haofei7419@gmail.com'):
+                markup = markup.replace('mailto:' + contact, '').replace(contact, '')
+        if address.search(markup) or (path != '/contribute/index.html' and 'mailto:' in markup.lower()) or doc.xpath('//a[@data-u and @data-d]'):
             errors.append(('author contact data in public HTML', path))
     for path in (DIST/'data').glob('*.json'):
         if address.search(path.read_text()) or 'mailto:' in path.read_text().lower():

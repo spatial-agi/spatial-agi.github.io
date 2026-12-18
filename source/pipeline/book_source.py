@@ -12,6 +12,8 @@ _snapshot = SITE_ROOT.parent / '68a98c88a08bb7df63ab76fb'
 if _snapshot.is_dir():
     _default = _snapshot
 BOOK = Path(os.environ.get('BOOK_SOURCE', str(_default))).expanduser().resolve()
-PDF = Path(os.environ.get('BOOK_PDF', str(SITE_ROOT.parent / 'spatial-intelligence-handbook.pdf'))).expanduser().resolve()
+_print_pdf = HERE / 'build' / 'book-print.pdf'
+_default_pdf = _print_pdf if _print_pdf.is_file() else SITE_ROOT.parent / 'spatial-intelligence-handbook.pdf'
+PDF = Path(os.environ.get('BOOK_PDF', str(_default_pdf))).expanduser().resolve()
 METADATA = HERE / 'build' / 'print_metadata'
 DIST = Path(os.environ.get('SITE_OUTPUT', str(SITE_ROOT / 'source' / 'dist'))).expanduser().resolve()

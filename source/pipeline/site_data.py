@@ -9,17 +9,17 @@ from book_source import BOOK, HERE
 
 def authors():
     m = (BOOK / "main.tex").read_text()
-    start = m.index("\\author{")
-    depth, end = 0, None
-    for i in range(start + len("\\author"), len(m)):
-        if m[i] == "{" and m[i - 1] != "\\":
+    start = m.index("\\author{") + len("\\author{")
+    depth, end = 1, start
+    while depth and end < len(m):
+        if m[end] == "{" and (end == 0 or m[end - 1] != "\\"):
             depth += 1
-        elif m[i] == "}" and m[i - 1] != "\\":
+        elif m[end] == "}" and (end == 0 or m[end - 1] != "\\"):
             depth -= 1
-            if depth == 0:
-                end = i
-                break
-    block = m[start:end]
+        end += 1
+    if depth:
+        raise ValueError("Unclosed author command in main.tex")
+    block = m[start:end - 1]
     names = re.findall(r"\\textbf\{([^}]*)\}\$\^\{([^}]*)\}\$", block)
     affs = dict((int(n), a.strip().rstrip(",").replace("--", "–")) for n, a in re.findall(r"\$\^\{(\d+)\}\$([^$\\\n]+)", block))
     out = []

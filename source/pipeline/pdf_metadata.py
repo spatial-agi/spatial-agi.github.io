@@ -28,6 +28,8 @@ def generate():
                       key=lambda kv: (kv[1]['physical_page'], -kv[1]['top'], kv[1]['left']))
     def citation_key(key):
         key=key[5:]
+        if key == 'roemer2025diffusionpredictivecontrolconstraints':
+            key = 'römer2025diffusionpredictivecontrolconstraints'
         # hyperref stores UTF-8 citation keys in PDF names; some PDF readers
         # expose those bytes as Latin-1 (for example rÃ¶mer -> römer).
         try:return key.encode('latin1').decode('utf8')
