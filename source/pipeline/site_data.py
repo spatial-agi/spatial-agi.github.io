@@ -9,7 +9,17 @@ from book_source import BOOK, HERE
 
 def authors():
     m = (BOOK / "main.tex").read_text()
-    block = m[m.index("\\author{"):m.index("% Uncomment to override", m.index("\\author{"))]
+    start = m.index("\\author{")
+    depth, end = 0, None
+    for i in range(start + len("\\author"), len(m)):
+        if m[i] == "{" and m[i - 1] != "\\":
+            depth += 1
+        elif m[i] == "}" and m[i - 1] != "\\":
+            depth -= 1
+            if depth == 0:
+                end = i
+                break
+    block = m[start:end]
     names = re.findall(r"\\textbf\{([^}]*)\}\$\^\{([^}]*)\}\$", block)
     affs = dict((int(n), a.strip().rstrip(",").replace("--", "–")) for n, a in re.findall(r"\$\^\{(\d+)\}\$([^$\\\n]+)", block))
     out = []

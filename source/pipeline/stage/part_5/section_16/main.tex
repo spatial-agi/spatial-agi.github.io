@@ -2,22 +2,16 @@
 \label{chapter:p5_challenges}
 
 
-% \lettrine[lines=3]{\initfamily\textcolor{darkgreen}{F}}{uture}
-% Vision-based ranger involves leveraging geometric principles to calculate distance.
-% A vision-based ranger could use one or multiple cameras.
-% The monocular camera ranger requires prior knowledge (\eg the size of a reference object), and can only estimating in a rough distance.
-
 \FramedInitial{T}{he} problems in this chapter are widely acknowledged and concern missing methods, inadequate measurements, and systems that work in the laboratory but not yet in open environments.
 Section~\ref{sec:p5_gaps} describes research gaps along the loop of Figure~\ref{fig:p1_s2_1_intro}, Section~\ref{sec:p5_benchmarks} gaps in how progress is measured, Section~\ref{sec:p5_deployment} bottlenecks in deployment, and Section~\ref{sec:p5_directions} directions for future work.
 
 Chapter~\ref{chapter:p5_discussions} asked why these problems are hard in principle; this chapter asks where current systems fail, how the failures can be measured, and which methods could be tested against them.
 Four themes are its own: competence at tabletop or room scale does not transfer to buildings and cities; correct spatial judgments do not reliably become completed long-horizon actions; much evaluation does not measure the abilities it is named for; and deployed systems face latency, distribution shift, security, data scarcity, and multi-agent synchronization that research systems rarely confront.
-Where a failure has a principled explanation in the preceding chapter, we point to it rather than repeat it.
 
 \section{Research Gaps along the Loop}
 \label{sec:p5_gaps}
 
-\FramedInitial{M}{ost} of the following gaps are invisible in single-step evaluations and appear only when a system must integrate many views, revise its memory, act over many steps, or operate beyond room scale.
+\FramedInitial{M}{ost} of the following gaps are invisible in single-step evaluations, where a model answers one question about one input, and appear only when a system must integrate many views, revise its memory, act over many steps, or operate beyond the scale of a room.
 
 \paragraph{Models recognize scenes without relating views to one another.}
 Multimodal models can name nearly every object in a room yet cannot reliably say where the objects are; Chapter~\ref{chapter:3:sec:6} found them strong on contextual and functional relations and weak on distances, sizes, and angles (Section~\ref{sec:spatial_relation_extraction}).
@@ -40,7 +34,7 @@ Video world models predict pixels, while a controller needs the quantities that 
 A pixel loss spends most of a model's capacity on lighting and texture, pixel predictions drift over long horizons (Section~\ref{subsec:p3_s8_3_6}), and a model can score well on tasks with incorrect dynamics \cite{gonzalezlaiz2026limits}.
 The objective rewards appearance; the use requires outcomes.
 World-action models that predict compact encodings of future observations match generative ones at much lower cost \cite{yu2026jam}, following the predictive-embedding principle of the JEPA family (Section~\ref{subsec:p3_s8_6_rep}), and a further step is to predict physical quantities directly, estimated through pushing, lifting, or probing.
-Whether such predictions hold under intervention is the question of Section~\ref{sec:p5_validity}; the gap here is that these quantities are rarely prediction targets at all.
+Whether such predictions hold under intervention is the question of Section~\ref{sec:p5_validity}; the gap here is that they are rarely predicted at all.
 
 \paragraph{Correct perception does not carry through to completed actions.}
 Chapter~\ref{sec:reasoning} described the gap between spatial judgment and action as instructions interpreted correctly and executed incorrectly (Section~\ref{subsec:p3_s7_3_2}).
@@ -52,15 +46,13 @@ Closing it requires training and evaluating the act--observe--correct loop as a 
 \paragraph{Room-scale results say little about larger spaces.}
 Most results in this handbook concern single rooms or tabletops.
 At street and city scale, models revert to landmark recognition even over a single kilometer \cite{mahendran2026kilometervision}, geospatial models trained on one region or sensor degrade on another (Section~\ref{sec:p4_s11_2}), aerial and ground robots must align views from very different heights (Section~\ref{sec:p4_s9_4}), and skills learned on one robot body transfer poorly to another (Section~\ref{sec:p4_s9_1}).
-Scale changes more than the size of the numbers: the dominant representation shifts from local metric geometry to routes and topology and then to georeferenced coordinates, the sensing from egocentric views to aerial imagery, most of the state from seen to remembered or inferred, and the rate of change from seconds to years.
+Scale changes more than the size of the numbers: representation shifts from metric geometry to routes and topology and then to georeferenced coordinates, sensing from egocentric to aerial views, the state from mostly seen to mostly remembered or inferred, and change from seconds to years.
 
 Geographic information systems handle scale by nesting reference frames, placing an object in a room, the room in a building, and the building in a georeferenced map, each level with its own coordinates and precision.
 Learned spatial models rarely represent such nesting.
 We expect nested frames to be part of the solution, together with benchmarks that pose the same question at several scales (Section~\ref{sec:p5_benchmarks}), and we regard cross-scale transfer as a challenge in its own right.
 
 Each of these gaps appears where one part of the loop depends on another's output, which is why evaluating each part on its own misses them.
-
-
 
 
 \section{Benchmarking Gaps}
@@ -88,7 +80,7 @@ Controls that remove the image or shuffle the input are inexpensive and should b
 Static benchmarks supply the evidence; deployed systems must collect it.
 Deciding where to look, when to move, and when to ask is a skill in its own right, and the active--passive gap of Section~\ref{sec:p5_agency} shows that current models lack it.
 We propose reporting accuracy as a function of an interaction budget, the number of views, moves, or queries a model may use, which places passive and active evaluation on one scale and rewards models that reach correct answers with little effort.
-In deployment the budget has a direct cost in time and energy.
+In deployment the budget costs time and energy, so embedded systems should report power use and on-device data movement (in bits times millimeters) with accuracy and be compared by Pareto fronts~\cite{davison2026computational}.
 
 \paragraph{Spatial failures unfold over time.}
 Most benchmark questions refer to a single moment, while many failures in Section~\ref{sec:p5_gaps} emerge only over time.
@@ -102,14 +94,12 @@ Posing the same spatial question at the scale of a table, a building, and a city
 \paragraph{Generated worlds should be judged by what an agent can do in them.}
 Generated and reconstructed worlds are still evaluated mainly by appearance, which Chapter~\ref{sec:generation} showed to be misleading.
 Video metrics do not register physically impossible motion (Section~\ref{subsec:p3_s8_3_6}), rendered-view similarity cannot distinguish a solid object from a cut-out that matches the training views (Section~\ref{subsec:p3_s8_2_1}), no standard protocol exists for the physical correctness or long-term stability of world models (Section~\ref{subsec:p3_s8_6_discussion}), and vision-language judges share the blind spots of the models they evaluate (Section~\ref{sec:p3_s8_8}).
-A more informative test asks whether an agent that plans or trains in the generated world succeeds in the real one, complemented by the interventional tests of Section~\ref{sec:p5_validity}.
+A better test asks whether an agent that plans or trains in the generated world succeeds in the real one, alongside the interventional tests of Section~\ref{sec:p5_validity}.
 
 \paragraph{Benchmarks should borrow construct validity from psychometrics.}
 Spatial benchmarks adopted tasks from psychometrics, from mental rotation to perspective taking (Chapter~\ref{chapter:definition}), but not its standards.
 A psychometric test reports the distribution of human performance, establishes reliability across repeated testing, and checks construct validity through agreement with other tests of the same ability and divergence from tests of different ones; most AI benchmarks report at most a single human score.
-A benchmark whose questions can be answered from text alone does not measure spatial ability, and automatically generated benchmarks, now common, need such checks all the more.
-
-
+A benchmark answerable from text alone does not measure spatial ability, and automatically generated ones need such checks most.
 
 
 \section{Deployment Bottlenecks}
@@ -117,7 +107,7 @@ A benchmark whose questions can be answered from text alone does not measure spa
 
 \FramedInitial{M}{ost} spatial systems that operate reliably in deployment do so by restricting the world they must handle, a pattern that recurs across Part~\ref{part:applications}.
 Driving systems are approved for a restricted operational design domain and add sensors and fallbacks to stay within it (Section~\ref{sec:p4_s9_2}); warehouse robots work in sites with fixed item sets and layouts (Section~\ref{sec:p4_s9_5}); surgical robots are mostly teleoperated and planetary rovers act within ground-supervised workflows (Sections~\ref{sec:p4_s12_1} and~\ref{sec:p4_s11_3}); headsets track most reliably in previously mapped rooms, and the first home robots rely on remote operators for tasks they cannot yet perform (Sections~\ref{sec:p4_s10_1} and~\ref{sec:p4_s13_1}).
-When the domain is widened, the world state is typically the first component to fail.
+When the domain widens, the world state typically fails first.
 
 \paragraph{Guarantees end at the edge of the model.}
 A constraint-based planner certifies collision avoidance only for the obstacles it knows about, and a driving system is validated only on anticipated scenarios (Sections~\ref{sec:p4_s9_1} and~\ref{sec:p4_s9_2}).
@@ -129,6 +119,7 @@ Legal responsibility is bounded the same way, since under conditional automation
 A headset must respond to head motion within tens of milliseconds, a robot arm must update its state estimate at control rate, a drone must detect small objects in real time on onboard hardware, and a spacecraft must do similar work on radiation-hardened processors far weaker than ground computers (Sections~\ref{sec:p4_s10_1}, \ref{sec:p4_s9_1}, \ref{sec:p4_s9_4}, and~\ref{sec:p4_s11_3}).
 Large foundation models are much slower, even after work that accelerates them by predicting geometry internally and compressing spatial tokens \cite{li2026geothinkerf}.
 A practical architecture lets a small, fast component keep the world state current at sensor rate and lets the large model consult it when time permits, mirroring the fast--slow division that Section~\ref{subsec:p3_s7_3_5} described for tool-augmented reasoning.
+Latency is only part of the constraint. A design target for all-day glasses is under one watt at roughly the weight of ordinary spectacles~\cite{davison2026computational}, so the fast component must also be frugal with energy, and on such devices moving data between sensors, memory, and processors costs more than computing on it (Section~\ref{sec:p5_directions}).
 Whether that state is explicit, learned, or mixed is the question of Section~\ref{sec:p5_persistence}; the deployment constraint is only that it be maintained at sensor rate and remain consultable.
 
 \paragraph{A map starts going stale as soon as it is made.}
@@ -145,8 +136,6 @@ Simulations built from real measurements, data engines that target rare cases, a
 \paragraph{A persistent map is also an attack surface.}
 Geospatial data raise issues of sovereignty and adversarial manipulation (Section~\ref{sec:p4_s11_2}), a compromised digital-twin server exposes the layout and vulnerabilities of the asset it mirrors (Section~\ref{sec:p4_s11_1}), and world-action models can be attacked through their visual inputs, with small perturbations producing large changes in behavior \cite{wu2026pasakv}.
 These risks grow with the persistence of a map and the number of parties sharing it, turning the privacy concerns of Section~\ref{sec:p5_agency} into security concerns.
-
-
 
 
 \section{Future Directions}
@@ -176,16 +165,26 @@ The target is an agent that builds as accurate a world state from its own explor
 Neural networks are difficult to verify, whereas objects, poses, and programs can be checked against constraints.
 The Algebraic World Model turns exploration into hypotheses checked by machine-verified proofs \cite{pan2026algebraic}, and uncertainty can be verified once its calibration is matched to the policy actually executed \cite{mittal2026calibrated}.
 The alternative is to verify latent states indirectly, through probes and faithfulness tests \cite{gonzalezlaiz2026limits}, which is cheaper and yields statistical rather than logical guarantees.
-In either case the obstacle is perception, since any guarantee about the state inherits the errors of its estimate from sensor data.
+In either case the obstacle is perception, since any guarantee about the state inherits the errors of its estimate.
 A machine-checked property, such as a bound on collision probability, holding for a learned agent over a deployment-scale domain would change the situation of Section~\ref{sec:p5_deployment}; no current system provides one.
 
 \paragraph{A shared world state needs the machinery of version control.}
 When several agents and people maintain one world state, they need a common reference frame, stable object identities, a record of changes, a procedure for resolving conflicts, and permissions on who may read and write what.
 Version control solved the analogous problems for shared code, and multi-agent systems that build cognitive maps already record changes as atomic commits and cross-check one another \cite{zhang2026cocosi}.
 Embodied teams add difficulty, since ground and aerial robots must first align very different viewpoints (Section~\ref{sec:p4_s9_4}) and city-scale and planetary digital twins supply the georeferenced frames into which local maps must fit (Sections~\ref{sec:p4_s11_1} and~\ref{sec:p4_s11_2}); permissions are also where the privacy requirements of Section~\ref{sec:p5_agency} can be enforced.
-A suitable test is a team of heterogeneous robots and a person who maintain one consistent world state of a building over several days, each able to query how the others currently perceive it.
+A suitable test has several different robots and a person maintain one world state of a building over several days, each able to query the others' view.
+
+\paragraph{Computation can be organized around the graph structure of the world state.}
+The directions above concern what a world state should hold; the FutureMapping program asks how its computation should be organized~\cite{davison2018futuremapping,davison2026computational}.
+Serial processor speed has stopped rising, and a device worn all day or a consumer robot has a power budget of a few watts or less, so the dominant cost is moving data between memory and processors rather than arithmetic.
+The world state offers structure to exploit: observations tie nearby poses and entities strongly and distant ones weakly, so the state is a sparse graph, and much of the work of maintaining it (smoothing, segmentation, loop-closure optimization, abstraction toward objects) can run locally on that graph.
+Gaussian belief propagation performs inference on a factor graph by passing messages only between neighboring nodes, with no global schedule~\cite{davison2019futuremapping2}; mapped onto a graph processor whose cores each hold their own memory, it solved bundle adjustment problems more than an order of magnitude faster than a CPU solver~\cite{ortiz2020bundle}, and the same machinery divides one factor graph among robots that exchange messages asynchronously and tolerate dropped links~\cite{murai2024robotweb}.
+The idea extends to the sensor: a camera that receives the model's prediction need only report where its input departs from it, a generalization of the event camera.
+The alternative is the dense, centralized computation on which foundation models run, which benefits from mature hardware and training pipelines.
+The hypothesis is that for an always-on device under a fixed power budget, a graph-structured design keeps a world state of a given quality current with less energy and less on-device data movement; it is refuted if a dense model distilled to the same budget matches it on the revisit and change protocols of Section~\ref{sec:p5_benchmarks}.
+The deciding experiment is a wearable or small robot that maps a building all day within about one watt, reporting energy, data movement, and accuracy.
 
 \paragraph{A theory of spatial representation has a concrete agenda.}
 Section~\ref{sec:p5_sufficiency} proposed sufficiency relative to tasks and actions as the criterion for a representation.
-Turning it into a theory requires identifiability results stating which world-state variables are recoverable from a given set of modalities and actions, extending the sensor-specific analyses of Chapter~\ref{chapter:3:sec:6}; sufficiency results stating which variables must be preserved for a task family under every action the agent may take, of which equivariance to rigid motion (Section~\ref{subsec:p3_s7_2_3}) is the one case already worked out; faithfulness tests deciding, for any architecture, whether a latent state's dynamics follow the environment's \cite{gonzalezlaiz2026limits}; and a specification of which parts of a representation must be explicit for inspection and verification.
-Such results would let the world-centered property required by Chapter~\ref{chapter:definition} be tested for any system, regardless of architecture.
+Turning it into a theory requires identifiability results stating which world-state variables are recoverable from given modalities and actions, extending the sensor-specific analyses of Chapter~\ref{chapter:3:sec:6}; sufficiency results stating which variables must be preserved for a task family under every action the agent may take, of which equivariance to rigid motion (Section~\ref{subsec:p3_s7_2_3}) is the one case worked out; faithfulness tests deciding, for any architecture, whether a latent state's dynamics follow the environment's \cite{gonzalezlaiz2026limits}; and a specification of which parts of a representation must be explicit for verification.
+Such results would let the world-centered property required by Chapter~\ref{chapter:definition} be tested for any architecture.

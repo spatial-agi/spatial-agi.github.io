@@ -18,7 +18,7 @@ Figure~\ref{fig:p3_s6_3_3_layout_overview} shows the inputs and output represent
 \subsubsection{Task Definition}
 Given an image $\mathbf{I}\in\mathbb{R}^{H\times W\times 3}$ (a perspective view, a $360^\circ$ panorama, or a multi-view or video capture), layout estimation recovers the dominant surfaces that bound the navigable volume of a room as a \emph{room layout}
 $\mathcal{L}=\{P_k\}_{k=1}^{K}$, where each $P_k$ is a planar polygon in 3D; equivalently the output may be plane parameters $(\mathbf{n}_k,d_k)$ or a per-pixel structural-surface label map. Under a vertical-wall model, the layout compresses to a floor-plan polygon with floor and ceiling heights $y_f, y_c$. Outdoor road-layout methods instead predict road regions and vehicle occupancy in bird's-eye view.
-Room parsing adds per-object instance masks $\{m_i\}$ or boxes with class labels, drawn from a fixed ontology or, in the open-vocabulary setting, from free-form language.
+Room parsing adds per-object instance masks $\{m_i\}$ or boxes with class labels, from a fixed ontology or, in the open-vocabulary setting, free-form language.
 
 \subsubsection{Methodology}
 
@@ -44,7 +44,7 @@ Later deep estimators are best organized by input modality and geometric represe
 \end{figure}
 
 \textbf{(i) Perspective-image corner and edge predictors.}
-RoomNet~\cite{lee2017roomnet} regresses an ordered set of room corners with a recurrent encoder--decoder conditioned on one of 11 predefined cuboid topologies, and LayoutNet~\cite{ZouCSH18} predicts corner and boundary probability maps and fits a cuboid to them. The topology constraint simplifies reconstruction, but a single perspective view often leaves part of the room outside the frame.
+RoomNet~\cite{lee2017roomnet} regresses an ordered set of room corners with a recurrent encoder--decoder conditioned on one of 11 predefined cuboid topologies, and LayoutNet~\cite{ZouCSH18} predicts corner and boundary probability maps and fits a cuboid to them. The topology constraint simplifies reconstruction, but a single view often leaves part of the room outside the frame.
 
 \textbf{(ii) Panorama-based methods.}
 A $360^\circ$ equirectangular panorama removes the field-of-view truncation of a perspective image, though not occlusion. LayoutNet~\cite{ZouCSH18} predicts 2D corner and boundary maps from a gravity-aligned panorama; HorizonNet~\cite{sun2019horizonnet} compresses the layout into three 1D per-column signals (floor-wall boundary, ceiling-wall boundary, and wall-wall corner indicator), adds Pano Stretch augmentation, and reconstructs general Manhattan layouts as well as cuboids; HoHoNet~\cite{sun2021hohonet} learns latent horizontal features decodable into layout, depth, and semantics; and LED2-Net~\cite{wang2021led2net} supervises the layout through differentiable depth rendering, comparing depth rendered from the predicted layout with the target geometry.
@@ -86,7 +86,7 @@ Metrics follow the output representation. Perspective benchmarks (Hedau, LSUN) r
 
 \begin{table}[!t]
     \centering
-    \caption{Panorama-based layout estimation, 3D IoU (\%) on PanoContext, Stanford 2D-3D-S, and the 2,295-panorama Matterport3D layout subset (overall), as reported in the comparison of LED2-Net~\cite{wang2021led2net}. Higher is better.}
+    \caption{Panorama-based layout estimation, 3D IoU (\%) on PanoContext, Stanford 2D-3D-S, and the 2,295-panorama Matterport3D layout subset (overall), as reported by LED2-Net~\cite{wang2021led2net}. Higher is better.}
     \label{tab:layout_performance}
     \fontsize{9}{11}\selectfont
     \setlength{\tabcolsep}{1.5mm}

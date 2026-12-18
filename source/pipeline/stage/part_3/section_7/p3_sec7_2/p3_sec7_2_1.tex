@@ -3,7 +3,6 @@
 \label{subsec:p3_s7_2_1}
 
 
-
 We define \emph{implicit neural spatial reasoning} as the family of neural approaches in which spatial relations are encoded in learned feature representations, attention patterns, latent object interactions, or architectural inductive biases, rather than specified through hand-written rules, symbolic programs, or fully explicit relational graphs.
 \emph{Implicit} does not mean that these models never use boxes, masks, object proposals, or task-level labels; it means that the reasoning procedure itself is never given as a symbolic program, so the model must learn spatial dependencies from end-to-end or weakly structured supervision.
 Several families below (latent scene graphs, capsule networks) expose partly inspectable structure, yet remain implicit in that their reasoning representations are learned rather than fixed by hand-written symbolic rules.
@@ -18,18 +17,14 @@ Figure~\ref{fig:p3_s7_2_1_implicit_formulation} shows the representative tasks.
 \end{figure}
 
 
-
-
 \subsubsection{Task Definition}
-Given one or more images $I$, optionally paired with a language query or task goal $q$ (and possibly boxes, masks, or proposals as features), an implicit reasoner computes a latent spatial representation and a task output,
+Given one or more images $I$, optionally paired with a language query or task goal $q$ (and possibly boxes, masks, or proposals), an implicit reasoner computes a latent spatial representation and a task output,
 \begin{equation}
   z=f_\theta(I,q),\qquad y=h_\psi(z),
 \end{equation}
 where $z$ encodes the relations relevant to the task and $y$ is an answer label, a caption, or a relation label.
 In a purely implicit setting, supervision reaches the model through $y$; semi-explicit variants may additionally use object or relation labels without prescribing a symbolic reasoning program.
 The methods below differ in the mechanism by which $z$ is formed (Figure~\ref{fig:p3_s7_2_1_implicit_method}).
-
-
 
 
 \begin{figure}[!th]
@@ -85,7 +80,5 @@ The more fundamental limit is the \emph{2D-to-3D} gap: these methods reason over
 Two responses run through the rest of this section.
 The explicit-structured methods of §\ref{subsec:p3_s7_2_2} reintroduce programs and graphs over learned features, recovering inspectability while keeping the representational power of deep networks; the geometry-aware methods of §\ref{subsec:p3_s7_2_3} answer the 2D-to-3D gap directly by building the symmetry group into the architecture, where it is known.
 Whether web-scale pretraining alone closes the systematic-generalization gap, or explicit structure remains necessary, is the open question that §\ref{sec:p3_s7_3} takes up.
-
-
 
 

@@ -59,7 +59,7 @@ Figure~\ref{fig:p3_s8_2_5_mechanisms} schematizes the five families and how each
 
 \paragraph{2D-lifted Iterative Editing.}
 A dominant paradigm inherits from instruction-based NeRF editing~\cite{bao2023sine,khalid2024latenteditor,mikaeili2023sked,zhou2023repaintnerf}: the method iterates between rendering views from the current scene, applying a 2D diffusion-based editor to them, and updating the 3D representation to match the edited guidance under geometric regularization.
-Formally, this family instantiates $E_\theta$ of Eq.~\eqref{eq:p3_s8_2_5_objective} as a \emph{per-scene} optimization that drives the rendered views toward the output of a \emph{frozen} 2D editor $\mathcal{E}_{\text{2D}}$ (the InstructPix2Pix-style operator of §\ref{subsec:p3_s8_1_3}),
+This family instantiates $E_\theta$ of Eq.~\eqref{eq:p3_s8_2_5_objective} as a \emph{per-scene} optimization that drives the rendered views toward the output of a \emph{frozen} 2D editor $\mathcal{E}_{\text{2D}}$ (the InstructPix2Pix-style operator of §\ref{subsec:p3_s8_1_3}),
 \begin{equation}
 \hat{\mathbf{r}} = \arg\min_{\mathbf{r}\in\mathcal{R}} \sum_{v} \big\| \mathrm{Render}(\mathbf{r},\pi_v) - \mathcal{E}_{\text{2D}}\!\big(\mathrm{Render}(\mathbf{r}^{\text{in}},\pi_v),\,\mathbf{c}\big) \big\|^2 + \lambda\,\Omega(\mathbf{r}),
 \label{eq:p3_s8_2_5_lift}
@@ -103,7 +103,7 @@ ShapeLLM-Omni~\cite{ye2025shapellmOmni} casts 3D editing as language-grounded re
 A complementary line~\cite{ma2025feedforward3DEditing} uses the LLM to guide or parameterize image-to-3D or text-to-3D backbones in a feed-forward setting rather than a per-scene optimization, and LLMs also serve as coordination agents for global consistency~\cite{huang2024blenderalchemy,zhang2025scenelanguage}: \citet{xia2025towardsConsistent} show that reasoning over object identities, relations, and edit dependencies reduces the conflicts that arise in purely diffusion- or optimization-based pipelines when several objects and attributes must be edited at once.
 
 \paragraph{Efficient and Training-free Editing.}
-A final trend reduces test-time cost through feed-forward reconstruction or reuse of pretrained models~\cite{erkocc2025preditor3d,li2025voxhammer}. These strategies are distinct: a training-free editing pipeline can still involve iterative diffusion inference. The amortized feed-forward case evaluates the editing operator of Eq.~\eqref{eq:p3_s8_2_5_objective} directly,
+A final trend reduces test-time cost through feed-forward reconstruction or reuse of pretrained models~\cite{erkocc2025preditor3d,li2025voxhammer}. The two are distinct: a training-free pipeline can still need iterative inference. The amortized feed-forward case evaluates the operator of Eq.~\eqref{eq:p3_s8_2_5_objective} directly,
 \begin{equation}
 \hat{\mathbf{r}} = E_\theta\big(\mathbf{r}^{\text{in}},\,\kappa(\mathbf{c})\big) \quad \text{(amortized, no per-scene optimization)},
 \label{eq:p3_s8_2_5_ff}

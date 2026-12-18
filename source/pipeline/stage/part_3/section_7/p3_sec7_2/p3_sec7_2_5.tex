@@ -69,7 +69,7 @@ In each case the learned value function is constrained to follow spatially struc
 \end{figure}
 
 \paragraph{Policy-Based RL.}
-Policy-based methods~\cite{williams1992simple,zhang2021sampleefficientreinforcement} parameterize a policy $\pi_\theta(a|s)$ directly and maximize expected return,
+These methods~\cite{williams1992simple,zhang2021sampleefficientreinforcement} optimize a policy $\pi_\theta(a|s)$ directly for expected return,
 \begin{equation}
 J(\theta) = \mathbb{E}_{\pi_\theta} \left[ \sum_{t=0}^{\infty} \gamma^t r_t \right],
 \end{equation}
@@ -97,8 +97,7 @@ A_{\phi}(s_t,a_t) \approx r_t + \gamma V_{\phi}(s_{t+1}) - V_{\phi}(s_t),
 \end{equation}
 or, when a Q-function is learned as well, $A_{\phi}(s_t,a_t) = Q_{\phi}(s_t,a_t) - V_{\phi}(s_t)$, and the advantage replaces the raw return $R_t$ in the policy-gradient update.
 The asynchronous advantage actor-critic (A3C)~\cite{mnih2016asynchronous} made this stable and scalable and became a standard backbone for embodied navigation and spatial control: target-driven visual navigation~\cite{zhu2017target} conditions an A3C agent on an image of the goal and reaches semantically specified targets in unseen indoor scenes, and Neural SLAM~\cite{zhang2017neuralslam} gives an A3C agent a differentiable map memory.
-The separation between actor and critic matches the structure of spatial tasks, with the actor responsible for geometry-aware decisions and the critic supplying global, long-horizon value signals, which is why actor--critic methods dominate navigation benchmarks that require memory, planning, and partial observability~\cite{mirowski2016learningnavigate}.
-
+The separation between actor and critic matches the structure of spatial tasks, with the actor responsible for geometry-aware decisions and the critic supplying long-horizon value signals, which is why they dominate navigation benchmarks that require memory, planning, and partial observability~\cite{mirowski2016learningnavigate}.
 
 
 \begin{figure}[!ht]
@@ -138,7 +137,6 @@ Direct Preference Optimization (DPO)~\cite{rafailov2023directpo} learns a policy
 \end{equation}
 where $\pi_{\text{ref}}$ is a fixed reference policy and $\beta$ controls the deviation from it.
 Developed for language-model alignment, DPO applies to spatial reasoning whenever supervision takes the form of trajectory preferences, plan rankings, or human judgments of spatial behavior~\cite{liang2025structuredpreference,huang2024making,qiu2025spatialPreference}, which arise naturally in navigation, manipulation, and interactive tasks where dense rewards are hard to specify.
-
 
 
 \begin{figure}[!ht]

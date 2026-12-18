@@ -21,6 +21,28 @@ Table~\ref{tab:p4_s11_2_benchmarks} samples representative data sources, methods
     \label{fig:p4_s11_2_overview}
 \end{figure}
 
+\begin{table}[!th]
+\centering
+\fontsize{8}{10}\selectfont
+\setlength{\tabcolsep}{1.0mm}
+\caption{Data sources and methods for GeoAI, one or two per pivotal task. Numbers are from each paper's own test set and are not comparable across rows; cells without a number name the reported metric.}
+\label{tab:p4_s11_2_benchmarks}
+\begin{tabular}{L{0.20\textwidth} L{0.24\textwidth} L{0.28\textwidth} L{0.20\textwidth}}
+\toprule
+\textbf{Pivotal task} & \textbf{Representative data source} & \textbf{Representative method} & \textbf{Headline metric} \\
+\midrule
+Precision agriculture & Sentinel-1 SAR & STMA~\cite{han2023spatio} & 96\% OA (Brandenburg) \\
+Precision agriculture & Landsat-8 NDVI + meteorology & Ensemble~\cite{ramzan2023multimodal} & R$^2$ 0.99 \\
+Urban planning & UC Merced land use & EfficientNet (fine-tuned)~\cite{AlemK22} & accuracy \\
+Environmental monitoring & Landsat, 1988--2018 & Deep LUCC mapping on GEE~\cite{lou2023deep} & LUCC accuracy \\
+Water resources & GRACE / precipitation & CNN--LSTM~\cite{seo2021predicting} & RMSE 44.92\,mm/month \\
+Disaster (flood) & Sentinel-1 SAR & Attention U-Net~\cite{LiWCWJG22} & precision / recall / F1 \\
+Disaster (forest fire) & PlanetScope (RGB+NIR) & U-Net~\cite{ChoPKKLS23} & F1 0.94 \\
+Healthcare & CDC / Google Flu / climate & Multi-stage LSTM~\cite{DBLP:journals/access/VennaTGRMN19} & RMSE / MAPE \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Pivotal Task-1: Precision Agriculture}
 \label{subsec:p4-sec11-2-pivotal-task-1-precision-agriculture}
 Precision agriculture tailors irrigation, fertilization, and pest control to the conditions of each field, or each plant, instead of managing a field uniformly.
@@ -49,7 +71,7 @@ The other controls water locally: a drone system fuses RGB, thermal-infrared, an
 
 \subsection{Pivotal Task-2: Urban Planning, Logistics, and Transport}
 \label{subsec:p4-sec11-2-pivotal-task-2-urban-planning-logistics-and-transport}
-The second task turns GeoAI on the built environment. Figure~\ref{fig:p4_s11_2_urban} presents five complementary tasks on a shared urban context, from built structure and temporal change to services, transport, and green infrastructure.
+The second task turns GeoAI on the built environment. Figure~\ref{fig:p4_s11_2_urban} presents five complementary tasks, from built structure and temporal change to services, transport, and green infrastructure.
 
 \begin{figure}[!ht]
     \centering
@@ -59,20 +81,20 @@ The second task turns GeoAI on the built environment. Figure~\ref{fig:p4_s11_2_u
 \end{figure}
 
 \textbf{Urban Data Extraction.} Land use and built form are classified from overhead and street-level imagery, and fusing the two views resolves ambiguities that neither settles alone.
-A fine-tuned EfficientNet classifies the 21 land-use classes of the UC Merced set~\cite{AlemK22}, while a dual-branch network that pairs dilated convolutions on Google Earth imagery with an attention-based multi-view network on Street View detects informal urban villages~\cite{ChenFNYGYGL22}.
+A fine-tuned EfficientNet classifies the 21 land-use classes of the UC Merced set~\cite{AlemK22}, while a dual-branch network that pairs dilated convolutions on Google Earth imagery with an attention-based network on Street View detects urban villages~\cite{ChenFNYGYGL22}.
 
 \textbf{Urban Dynamics.} Temporal models capture how urban form changes over time.
 An LSTM with attention simulates urban densification from land-use rasters of 2000, 2010, and 2020~\cite{el2023long}, and a pix2pix GAN predicts land-use and land-cover change by conditioning Landsat imagery on planning indicators~\cite{SunMFWH21}.
 A static quantity such as urban solar exposure needs no temporal model; a feed-forward network on building geometry, occupancy, and orientation suffices~\cite{tehrani2024predicting}.
 
-\textbf{Smart Cities.} The service layer turns these representations into live operation: video georeferencing and small-object detection inside an urban digital twin~\cite{HuLYHCYLY23}, LSTM parking-occupancy prediction served to a mobile application~\cite{CanliT21}, and detection of commercial signage in Street View imagery to map urban commerce~\cite{YeWKXC19}.
+\textbf{Smart Cities.} The service layer turns these representations into live operation: video georeferencing and small-object detection inside an urban digital twin~\cite{HuLYHCYLY23}, LSTM parking-occupancy prediction served to a mobile application~\cite{CanliT21}, and detection of commercial signage in Street View imagery~\cite{YeWKXC19}.
 
 \textbf{Logistics and Transport.} Movement through the city splits into two problems with different tools.
 Flow forecasting is temporal: bus arrival times are predicted from a traffic-density matrix with recurrent and convolutional models~\cite{PanovskiZ20}, a hybrid GRU--LSTM forecasts traffic from OpenStreetMap and GIS features~\cite{ZafarHSCM22}, IODRNN decomposes its outputs incrementally to remove the lag in GNSS-based forecasts~\cite{LuMPXC24}, and itinerary recommendation adds a denoising autoencoder with collaborative learning~\cite{ChenZCWC20}.
 Infrastructure mapping is a segmentation problem: open LiDAR point clouds inventory rockfall-prone road slopes~\cite{RuaNAM23}, SegNet on RapidEye imagery updates rural road networks~\cite{kearney2020maintaining}, and U-Net with PointNet++ performs panoptic segmentation of railway environments from multimodal LiDAR~\cite{grandio2023multimodal}.
 
 \textbf{Green Infrastructure and Biosecurity.} Vegetation monitoring moves from coverage to function to threat, and each step demands finer spatial and spectral resolution than the last.
-A semi-supervised DeepLabv3+ maps urban tree cover nationwide from high-resolution satellite imagery~\cite{guo2023nationwide}; a Faster R-CNN tree inventory identifies seven canopy species and, through geographically weighted regression, their effect on land-surface temperature~\cite{das2022geoai}; and biosecurity surveillance of invasive forest pests uses multispectral aerial imagery, where an instance-segmentation model reached an F1-score of 79\% against 58\% for a tile classifier~\cite{carnegie2023airborne}.
+A semi-supervised DeepLabv3+ maps urban tree cover nationwide from high-resolution satellite imagery~\cite{guo2023nationwide}; a Faster R-CNN tree inventory identifies seven canopy species and, through geographically weighted regression, their effect on land-surface temperature~\cite{das2022geoai}; and surveillance of invasive forest pests uses multispectral aerial imagery, where an instance-segmentation model reached an F1 of 79\% against 58\% for a tile classifier~\cite{carnegie2023airborne}.
 
 \subsection{Pivotal Task-3: Environmental Monitoring}
 \label{subsec:p4-sec11-2-pivotal-task-3-environmental-monitoring}
@@ -94,7 +116,7 @@ Nitrogen dioxide is the most studied target, estimated hourly from Sentinel-5P, 
 A convolutional autoencoder coupled to WRF-Chem models volcanic SO$_2$ dispersion~\cite{opio2023modeling}, AQNet fuses Sentinel-2 and Sentinel-5P to predict NO$_2$, O$_3$, and PM$_{10}$~\cite{rowley2023predicting}, an LSTM forecasts five pollutants from ground-station series~\cite{seng2021spatiotemporal}, and a deep network derives aerosol absorption from the OMI ultraviolet aerosol index, validated against AERONET~\cite{SunVVL21}.
 
 \textbf{Environmental Impacts.} Impact assessment links land-use change to ecological outcomes, and it is judged not only on accuracy but on whether it can name the responsible driver, which is why explainability recurs here.
-Neural networks on multi-temporal Landsat land-cover maps assess urban ecological quality~\cite{alqadhi2024applying}; multiscale geographically weighted regression, random forests, and SHAP relate agricultural land to PM$_{2.5}$ concentrations~\cite{gianquintieri2024implementation}; and interpretable ensembles measure the effect of climate change on agricultural land suitability~\cite{ShevchenkoLTBGKNSKM24}.
+Neural networks on multi-temporal Landsat land-cover maps assess urban ecological quality~\cite{alqadhi2024applying}; multiscale geographically weighted regression, random forests, and SHAP relate agricultural land to PM$_{2.5}$~\cite{gianquintieri2024implementation}; and interpretable ensembles measure climate-change effects on agricultural suitability~\cite{ShevchenkoLTBGKNSKM24}.
 
 \subsection{Pivotal Task-4: Water Resources Management and Precipitation Forecasting}
 \label{subsec:p4-sec11-2-pivotal-task-4-water-resources-management-and-precipitation-forecasting}
@@ -103,7 +125,7 @@ The fourth task addresses four complementary aspects of water resources in Figur
 \begin{figure}[!ht]
     \centering
     \includegraphics[width=0.98\linewidth]{figures/part4/section11/geoai-water.pdf}
-    \caption{Four GeoAI tasks for water resources: (a) surface hydrology, (b) groundwater from GRACE storage anomalies and auxiliary data, (c) water quality calibrated against in-situ samples, and (d) radar-based precipitation nowcasting. The panels are parallel tasks, not successive stages of the water cycle; all values are schematic.}
+    \caption{Four GeoAI tasks for water resources: (a) surface hydrology, (b) groundwater from GRACE storage anomalies and auxiliary data, (c) water quality calibrated against in-situ samples, and (d) radar-based precipitation nowcasting. The panels are parallel tasks, not stages of the water cycle; all values are schematic.}
     \label{fig:p4_s11_2_water}
 \end{figure}
 
@@ -113,7 +135,7 @@ At basin scale, where streamflow depends on several precipitation products (MODI
 
 \textbf{Groundwater.} No optical sensor sees the water table, so groundwater models work from proxy variables and gravimetry.
 Static delineation of recharge or shallow-groundwater zones uses tree ensembles and deep networks over hydrogeological and remote-sensing variables~\cite{al2024hybrid,sahour2022identification,nhu2024new}.
-GRACE/GRACE-FO measures total-water-storage changes; isolating groundwater requires auxiliary estimates of other water-storage components. Storage forecasting uses these gravity-derived anomalies, which a CNN--LSTM forecasts with an RMSE of 44.92\,mm/month~\cite{seo2021predicting} and which machine-learning regressors downscale to catchment resolution~\cite{sabzehee2023enhancing}.
+GRACE/GRACE-FO measures total-water-storage changes; isolating groundwater requires auxiliary estimates of other water-storage components. A CNN--LSTM forecasts these gravity-derived anomalies with an RMSE of 44.92\,mm/month~\cite{seo2021predicting} and machine-learning regressors downscale them to catchment resolution~\cite{sabzehee2023enhancing}.
 
 \textbf{Water Quality.} Water quality is regressed from spectral reflectance against in-situ samples, and accuracy follows the optical signature of the constituent.
 Pigments with a clear signature are tractable: fusion of data and classifiers through higher-order SVD estimates chlorophyll-a in Lake Nicaragua~\cite{sun2021ensemble}, and on UAV multispectral and hyperspectral data of a karst wetland, transformers and gradient boosting predict phycocyanin, dissolved oxygen, and chlorophyll-a, interpreted with SHAP~\cite{yang2023monitoring}.
@@ -144,12 +166,12 @@ Inundation mapping falls to SAR segmentation, which sees through cloud, as in an
 
 \textbf{Forest Fires.} Fire has the fullest lifecycle.
 Susceptibility is predicted from drone imagery with temperature and humidity sensing~\cite{rathod2023multipurpose}, or from elevation, vegetation indices, and hydrometeorology with a neuro-fuzzy system tuned by an artificial bee colony~\cite{PHAM2024102392}.
-Detection is trained on drone RGB and infrared imagery such as the FLAME 2 dataset~\cite{ChenHWOARFCRW22} and can be distributed across sites with federated learning~\cite{SiddiqueADBAA24}.
-Burn scars are delineated afterward by a U-Net on PlanetScope RGB and near-infrared imagery, with F1 up to 0.94~\cite{ChoPKKLS23}.
+Detection is trained on drone RGB and infrared imagery such as the FLAME 2 dataset~\cite{ChenHWOARFCRW22} and can be distributed with federated learning~\cite{SiddiqueADBAA24}.
+Burn scars are delineated by a U-Net on PlanetScope RGB and near-infrared imagery, with F1 up to 0.94~\cite{ChoPKKLS23}.
 
 \subsection{Pivotal Task-6: Healthcare}
 \label{subsec:p4-sec11-2-pivotal-task-6-healthcare}
-The sixth task brings GeoAI to public health, where spatial signals couple disease and environment (Figure~\ref{fig:p4_s11_2_health}).
+The sixth task brings GeoAI to public health, coupling disease and environment (Figure~\ref{fig:p4_s11_2_health}).
 
 \begin{figure}[!ht]
     \centering
@@ -171,34 +193,12 @@ On the mobility side, mobile health uses wireless devices for clinical and publi
 On the pollutant side, a geographically weighted gradient-boosting machine~\cite{zhan2017spatiotemporal} and a neural network over MODIS aerosol optical depth and land-use features~\cite{di2016assessing} map daily PM$_{2.5}$ across China and the United States.
 Exposure assessment is only as sharp as the coarser of the two spatial scales.
 
-\begin{table}[!th]
-\centering
-\fontsize{8}{10}\selectfont
-\setlength{\tabcolsep}{1.0mm}
-\caption{Representative data sources and methods for GeoAI, one or two per pivotal task. Numbers are from each paper's own test set and are not comparable across rows; cells without a number name the metric the paper reports.}
-\label{tab:p4_s11_2_benchmarks}
-\begin{tabular}{L{0.20\textwidth} L{0.24\textwidth} L{0.28\textwidth} L{0.20\textwidth}}
-\toprule
-\textbf{Pivotal task} & \textbf{Representative data source} & \textbf{Representative method} & \textbf{Headline metric} \\
-\midrule
-Precision agriculture & Sentinel-1 SAR & STMA~\cite{han2023spatio} & 96\% OA (Brandenburg) \\
-Precision agriculture & Landsat-8 NDVI + meteorology & Ensemble~\cite{ramzan2023multimodal} & R$^2$ 0.99 \\
-Urban planning & UC Merced land use & EfficientNet (fine-tuned)~\cite{AlemK22} & accuracy \\
-Environmental monitoring & Landsat, 1988--2018 & Deep LUCC mapping on GEE~\cite{lou2023deep} & LUCC accuracy \\
-Water resources & GRACE / precipitation & CNN--LSTM~\cite{seo2021predicting} & RMSE 44.92\,mm/month \\
-Disaster (flood) & Sentinel-1 SAR & Attention U-Net~\cite{LiWCWJG22} & precision / recall / F1 \\
-Disaster (forest fire) & PlanetScope (RGB+NIR) & U-Net~\cite{ChoPKKLS23} & F1 0.94 \\
-Healthcare & CDC / Google Flu / climate & Multi-stage LSTM~\cite{DBLP:journals/access/VennaTGRMN19} & RMSE / MAPE \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \subsection{Established Tools and Systems}
 \label{subsec:p4-sec11-2-established-tools-and-systems}
 
 \textbf{Cloud geospatial platforms} provide planetary-scale storage and analysis next to the data. Google Earth Engine\footnote{\url{https://earthengine.google.com/}} offers a petabyte-scale archive of satellite imagery with server-side analysis, Microsoft's Planetary Computer\footnote{\url{https://planetarycomputer.microsoft.com/}} pairs open Earth-observation data with a Python/STAC API, and commercial providers such as Esri ArcGIS\footnote{\url{https://www.arcgis.com/}} and Descartes Labs\footnote{\url{https://www.descarteslabs.com/}} deliver hosted GeoAI pipelines for enterprise and government users.
 
-\textbf{Open-source GIS and ML toolkits} carry the modeling layer. QGIS\footnote{\url{https://qgis.org/}} is the de facto open desktop GIS, while deep-learning libraries tailored to raster geospatial data, such as TorchGeo\footnote{\url{https://github.com/microsoft/torchgeo}} and Raster Vision\footnote{\url{https://rastervision.io/}}, bridge PyTorch to satellite imagery, and Sentinel Hub\footnote{\url{https://www.sentinel-hub.com/}} streamlines on-demand access and processing of Copernicus archives.
+\textbf{Open-source GIS and ML toolkits} carry the modeling layer. QGIS\footnote{\url{https://qgis.org/}} is the de facto open desktop GIS, while deep-learning libraries tailored to raster geospatial data, such as TorchGeo\footnote{\url{https://github.com/microsoft/torchgeo}} and Raster Vision\footnote{\url{https://rastervision.io/}}, bridge PyTorch to satellite imagery, and Sentinel Hub\footnote{\url{https://www.sentinel-hub.com/}} streamlines access to Copernicus archives.
 
 \textbf{Open Earth-observation programmes} supply the data foundation: the European Copernicus programme's Sentinel constellation and NASA/USGS Landsat provide free, calibrated, multi-decadal imagery, complemented by gravimetric (GRACE/GRACE-FO), atmospheric (OMI, Sentinel-5P), and high-resolution commercial (WorldView, PlanetScope) sources that recur throughout the methods above.
 
@@ -216,6 +216,6 @@ Most of the methods above were trained and tested in one region on one sensor, a
 
 \paragraph{Data Heterogeneity and Quality.} Geospatial workflows combine imagery, sensor streams, vector layers, and crowdsourced inputs that differ in resolution, revisit time, and reliability, and the volume of these archives makes curation itself demanding~\cite{boutayeb2024geoai}. Open-access data needs quality control before it can serve as training labels. Geospatial data is also strategically sensitive, which raises questions of data sovereignty, and adversarial manipulation of inputs is a threat that none of the methods above addresses.
 
-\paragraph{Scale and Latency.} Operational services such as flood mapping during an event, precipitation nowcasting, and traffic forecasting must ingest new acquisitions continuously and update their models as satellites deliver data, which strains pipelines built around one-off training runs. When several models are chained in one workflow, validation and deployment cost grow with each link, pushing systems toward distributed, modular architectures.
+\paragraph{Scale and Latency.} Operational services such as flood mapping during an event, precipitation nowcasting, and traffic forecasting must update their models as satellites deliver data, which strains pipelines built around one-off training runs. When several models are chained in one workflow, validation and deployment cost grow with each link, pushing systems toward distributed, modular architectures.
 
 \paragraph{Open Problems for Geospatial Foundation Models.} The foundation models of the previous subsection bring problems of their own: pretraining that fuses radar, optical, and hyperspectral sensors at very different resolutions; evaluation benchmarks that test geospatial reasoning rather than image-level recognition; and grounding language output in physically consistent, georeferenced coordinates, which dialogue systems such as GeoChat~\cite{kuckreja2024geochat} do not yet guarantee.

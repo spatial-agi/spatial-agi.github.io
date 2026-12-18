@@ -7,13 +7,6 @@ Conversely, purely perceptual or vision-based systems, such as those combining v
 These limitations have motivated a growing body of work advocating for a hybrid paradigm of spatial reasoning: integrating heterogeneous modules with distinct capabilities (perception, world modeling, memory, and action) so as to jointly leverage low-level spatial and physical cues together with high-level cognitive reasoning capabilities.
 A perceptual or physics-informed module supplies geometry, relations, affordances, and dynamics; a symbolic or neural module plans, infers, and abstracts over them; memory and history extend the pipeline to multi-step, multi-view, and temporally extended tasks; and because no single modality, task, or dataset carries the whole system, the composition transfers across vision-only, language-only, embodied, and multimodal settings.
 
-% 在空间推理 (spatial reasoning) 的研究中，传统单一范式存在显著局限性。以仅依赖语言/符号推理 (symbolic reasoning) 的系统为例，它们往往缺乏对真实世界视觉／物理结构 (geometry / physics / continuity) 的感知与空间记忆，难以处理跨视角 (cross-view)、跨时 (temporal) 和物理连贯 (physical consistency) 的复杂情境；另一方面，仅依赖感知或视觉模块 (例如视觉识别 + 规则几何推理) 的系统，则可能缺乏高阶抽象推理 (abstract reasoning)、规划 (planning)、长程记忆 (long-term memory) 以及交互式决策 (interactive decision) 的能力。
-% 因此，很多工作主张一种 “混合 (hybrid)”空间推理 (spatial reasoning) 的研究范式 — 即通过整合异构 (heterogeneous) 模块 (perception, world-model, reasoning, memory, action) —— 以同时兼顾空间结构感知、几何 / 物理一致性、跨视角／跨模态理解、长期规划与推理。
-% 这种混合范式的优点包括但不限于：
-% 感知 + 抽象推理：底层视觉 / 物理世界模型 (world-model) 提供空间结构与物体关系 (spatial relationships / affordances / dynamics)，而高层符号 /语言 /逻辑推理 (symbolic or neural reasoning) 提供规划、决策、归纳／演绎等能力；
-% 长期记忆与交互能力：通过将 memory / history / context 纳入 world-model + reasoning pipeline，使系统能够处理长期任务 (multi-step, multi-view, temporally-extended)；
-% 泛化与灵活性 (generalization & flexibility)：混合模块使系统不依赖单一任务或单一数据集 (\eg pure 3D supervision, or pure NL reasoning)，从而更具拓展性 (scalability) 与适应性 (adaptability)。
-
 
 \subsection{Task Definition}
 \label{subsec:p3-sec7-4-task-definition}
@@ -32,7 +25,7 @@ Five hybridization patterns recur in the literature, distinguished by which modu
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section7/foundation_rl_hybrid.pdf}
-    \caption{The foundation-model + reinforcement-learning hybrid pattern: an LLM/VLM hypothesis generator coupled with an RL controller and with a physics engine or symbolic solver for verification. The RL controller's policy (written $\pi$ in the figure) is $\pi_{\mathrm{RL}}$ in the text; the bottom bar is the orchestration function $\pi$ of Eq.~\eqref{eq:p3_s7_4_hybrid}.}
+    \caption{The foundation-model + reinforcement-learning hybrid pattern: an LLM/VLM hypothesis generator coupled with an RL controller and with a physics engine or symbolic solver for verification. The RL controller's policy (written $\pi$ in the figure) is $\pi_{\mathrm{RL}}$ in the text; the bottom bar is $\pi$ of Eq.~\eqref{eq:p3_s7_4_hybrid}.}
     \label{fig:p3_s7_4_foundation_rl_hybrid}
 \end{figure}
 
@@ -50,7 +43,7 @@ LLMPhy~\cite{cherian2024llmphy} is the clearest instance: the LLM writes Python 
 DiffGen~\cite{jin2024diffgen} makes the loop differentiable, generating robot demonstrations by descending gradients through a differentiable simulator, a differentiable renderer, and a vision--language model until the rendered outcome matches the language instruction in embedding space.
 PhysVLM~\cite{zhou2025physvlm} moves the physics into the input instead: a robot's reachable workspace is abstracted into a robot-agnostic space-physical reachability map that the VLM consumes alongside the image, trained on Phys100K and evaluated on the EQA-phys benchmark.
 At the far end, ChronoLLM~\cite{wang2025chronollm} fine-tunes LLMs to write PyChrono multibody-simulation scripts, from a single pendulum to a full vehicle on deformable terrain; here the model authors the simulation rather than reasoning inside it, which places it at the boundary with the code-generation paradigm of §\ref{subsec:p3_s7_3_4}.
-What the simulator contributes is an inductive bias that stays valid for unseen objects and configurations, so the hybrid extrapolates where a purely statistical model would not.
+The simulator contributes an inductive bias valid for unseen objects and configurations, so the hybrid extrapolates where a purely statistical model would not.
 
 \paragraph{Foundation Models with Symbolic Reasoning.}
 A third pattern inserts an explicit symbolic layer (logical constraints, relational predicates, or formal planning specifications) between natural-language reasoning and executable spatial inference, replacing the hand-crafted parsers of §\ref{sec:p3_s7_1} with foundation-model-generated symbolic structure.
@@ -70,7 +63,7 @@ In each case the foundation model keeps high-level inference, instruction follow
 
 \begin{figure}[!ht]
     \centering
-    \includegraphics[width=0.8\linewidth]{figures/part3/section7/agentic_hybrid_orchestration.pdf}
+    \includegraphics[width=0.72\linewidth]{figures/part3/section7/agentic_hybrid_orchestration.pdf}
     \caption{Illustration of the agentic hybrid orchestration pattern: a foundation-model controller dynamically selects perception, world-modeling, symbolic-reasoning, memory, and action tools within a closed-loop perceive--reason--act--reflect cycle.}
     \label{fig:p3_s7_4_agentic_hybrid}
 \end{figure}
@@ -83,17 +76,6 @@ VADAR~\cite{marsili2025visual} (§\ref{subsec:p3_s7_3_4}) is the program-synthes
 \citet{manh2025mindmeetspace} arrive at the same module inventory from neuroscience, arguing that such a controller should sit over multimodal sensing, multisensory integration, egocentric--allocentric conversion, a cognitive map, spatial memory, and spatial reasoning.
 The gain is compositionality and long-horizon consistency that no static architecture provides; the cost is the latency and attribution problems discussed below.
 
-% 之后
-% 具体地，今年来，研究者越来越倾向于将大型基础模型 (foundation models) 与强化学习 (reinforcement learning, RL) 结合，以构建具备 spatial reasoning 能力的混合系统。
-% 例如，最新工作 Embodied-R: Collaborative Framework for Activating Embodied Spatial Reasoning in Foundation Models via Reinforcement Learning (简称 Embodied-R) 就是一个典型代表。该工作将大型视觉—语言模型 (VLM) 用于感知 (visual observation) —— 提取视觉特征与空间线索；同时用较小的语言模型 (LM) 作为推理 /决策模块 (reasoner / planner)，并通过强化学习训练 (设计 reward 考量 think-answer 逻辑一致性) 实现 “slow-thinking” (慢思考) 的空间推理。
-% 这些工作表明：将基础模型 (VLM / LLM) 与 world-model + RL 结合，是当前实现混合空间推理的最有前景路径之一 — 尤其适合应对复杂、动态、物理 /几何约束强的现实场景 (例如 3D 布局、具身导航、物体交互、场景理解等)。
-% 此外，从更理论／宏观层面来看，有分析指出当前基础模型 (foundation models) 在决策 (decision-making) 与空间 /世界智能 (world-model) 方面存在结构性空缺。因此，通过 RL、world-model、模块化 /混合架构 (hybrid architecture) 来弥补这一空缺，有助于未来构建真正具有空间智能 (spatial intelligence) 的通用系统 (general-purpose agents / embodied AI / spatially-aware AI)。
-
-%   通过将混合架构纳入智能体 (agent) 或规划 + 行动 (planning + action) 回路 (loop) 中，我们可以构造更为通用、灵活、可扩展 (scalable) 的空间智能系统。这种 “Agentic Hybrid Orchestration” 的设计核心包括以下几个关键维度：
-% LLM / VLM 作为 Orchestrator (协调者／指挥者)：高层语言 /符号 /规划模块 (LLM) 负责决定 “何时感知 (perceive)”、 “如何构建或更新 world-model (scene graph / layout / spatial representation)”、 “何时进行推理 /规划 (plan)” 以及 “何时发起行动 /布局 /生成 / manipulation”。
-% 工具选择 (tool selection) 与顺序 (sequencing)：系统可以预定义或动态维护一组 “工具 (tools)” —— 比如视觉感知模块、world-model builder、符号 /语言推理模块、布局 /渲染 模块 —— LLM 负责根据当前任务与上下文选择合适工具并安排调用顺序。
-% 反馈驱动 (feedback-driven) 的迭代 (iterative) 推理 (reasoning)：通过 RL (或其他优化方式) 将最终目标 (task success, spatial consistency, physical plausibility, layout realism / utility) 的反馈 (reward / loss) 传播回 orchestrator 和各工具调用决策。
-% 这种 Agentic Hybrid Orchestration 的好处是，它将混合架构系统转化为一个动态、交互式、多轮 (multi-step) 的代理 (agent) 回路 (loop)，从而具备长期规划、空间结构一致性、物理可行性、泛化 与适应性 — 正是混合空间推理 (Hybrid Spatial Reasoning) 的目标。
 
 \subsection{Benchmarks}
 \label{subsec:p3-sec7-4-benchmarks}

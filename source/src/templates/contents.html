@@ -29,6 +29,6 @@
     {% endfor %}
   </section>
   {% endfor %}
-  <div class="front-links"><a href="/read/acknowledgements/">Acknowledgements</a><a href="/read/references/">References ({{ "{:,}".format(site.n_refs) }})</a><a href="/read/contributions/">Author contributions</a></div>
+  <div class="front-links">{% if site.has_ack %}<a href="/read/acknowledgements/">Acknowledgements</a>{% endif %}<a href="/read/references/">References ({{ "{:,}".format(site.n_refs) }})</a><a href="/read/contributions/">Author contributions</a></div>
 </div>
 {% endblock %}

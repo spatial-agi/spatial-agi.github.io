@@ -1,8 +1,5 @@
 \subsection{LLM/VLM-centric Spatial Reasoning}
 \label{subsec:p3_s7_3_1}
-    % - Focus: the llm/vlm model for spatial reasoning
-% [202511] Deconstructing Spatial Intelligence in Vision-Language Models
-% [ICML2025] Why Is Spatial Reasoning Hard for VLMs? An Attention Mechanism Perspective on Focus Areas
 
 Large language and vision-language models have become a default substrate for spatial reasoning, not because they compute geometry explicitly, but because large-scale pretraining leaves them with a usable, if imperfect, prior over how objects are arranged, oriented, and related. This subsection examines that prior directly: what spatial competence text-only LLMs acquire from language alone, how visual grounding sharpens it in VLMs, and where both still fall short of the metric, viewpoint-consistent reasoning that physical tasks demand. The methods are organized by the intervention used to elicit or strengthen this competence, from prompting to architectural change (Figure~\ref{fig:p3_s7_3_1_llm_vlm_formulation}).
 
@@ -23,15 +20,9 @@ For text-only LLMs the spatial prior is built from statistical patterns in massi
 VLMs ground the same prior by aligning the LLM with a visual encoder, and spatial competence then extends beyond recognizing objects and their intrinsic attributes to reasoning about relations among objects and to \emph{spatial extrapolation}, inferring unseen states or running mental simulations from what is perceived~\cite{liu2025deconstructing,chen2024spatialvlm}.
 
 
-
-
 \subsubsection{Methodology}
-% Training-free Prompting
-% Model-Centric Architecture
-% Explicit Spatial Injection
-% Data-Centric Approaches
 
-Interventions against the spatial deficiencies of foundation models fall into four levels, in increasing order of invasiveness: prompt engineering leaves the model untouched, training strategies update its weights, data-centric augmentation changes what it learns from, and model-centric enhancement alters the architecture.
+Remedies for the spatial deficiencies of foundation models fall into four levels of increasing invasiveness: prompt engineering leaves the model untouched, training strategies update its weights, data-centric augmentation changes what it learns from, and model-centric enhancement alters the architecture.
 
 \paragraph{Prompt Engineering.}
 Prompting elicits latent spatial ability at inference time without weight updates.
@@ -54,27 +45,14 @@ A recent alternative internalizes 3D awareness through auxiliary supervision ins
 A training-free alternative supplies only coarse 3D structure: SandboxVLM~\cite{liu2026abstract3d} builds abstract multi-view proxies of the scene and has the VLM reason over them, improving zero-shot spatial reasoning without reconstructing fine geometry.
 
 
-
 \subsubsection{Benchmarks}
-% [EgoOrientBench]: Is 'right' right? enhancing object orientation understanding in multimodal large language models through egocentric instruction tuning
 
-% [GeoMeter]: Understanding depth and height perception in large visual-language models
-% [CV-Bench]: Cambrian-1: A fully open, vision-centric exploration of multimodal llms
-% [What's Up]: What's" up" with vision-language models? investigating their struggle with spatial reasoning
-% [SEED-Bench]: Seed-bench: Benchmarking multimodal llms with generative comprehension
-% [SRBench]: Mind the gap: Benchmarking spatial reasoning in vision-language models
-% [MINDCUBE]: Spatial mental modeling from limited views
-% [RealWorldQA]: Grok-1.5v vision preview
-% [OmniSpatial]: Omnispatial: Towards comprehensive spatial reasoning benchmark for vision language models
-
-% \cite{jung2025right,azad2025understanding,tong2024cambrian,KamathHC23a,li2023seed,stogiannidis2025mind,yin2025spatial,jia2025omnispatial}
 
 Evaluation has moved from general VQA to benchmarks that probe spatial capability along four levels~\cite{liu2025deconstructing}.
 Intrinsic-attribute benchmarks test perceptual precision on single objects, with EgoOrientBench~\cite{jung2025right} evaluating object orientation from an egocentric viewpoint and GeoMeter~\cite{azad2025understanding} metric distance and dimension, and they show that even state-of-the-art models are weak at reference-free perception.
 Relational benchmarks, the most populated class, test the parsing of spatial relations through vision-centric questions such as relative position (CV-Bench~\cite{tong2024cambrian}, What's Up~\cite{KamathHC23a}), and this is where general-purpose VLMs peak. The Flickr30k-Positions benchmark from CounterCurate~\cite{zhang-etal-2024-countercurate} tests whether models distinguish left from right and above from below in image--caption pairs.
 Deep-spatial-logic benchmarks go beyond visible relations: SRBench~\cite{stogiannidis2025mind} evaluates mental rotation and navigation, and MindCube~\cite{yin2025spatial} the construction of an internal 3D mental model from multiple views.
-Comprehensive suites such as RealWorldQA~\cite{xai2024grok15v} and OmniSpatial~\cite{jia2025omnispatial} cover all levels at once; a wider coverage map of these static probes appears in Table~\ref{tab:spatial_reasoning_benchmark} of §\ref{subsec:p3_s7_3_7}.
-
+Comprehensive suites such as RealWorldQA~\cite{xai2024grok15v} and OmniSpatial~\cite{jia2025omnispatial} cover all levels; a wider map of these static probes appears in Table~\ref{tab:spatial_reasoning_benchmark} of §\ref{subsec:p3_s7_3_7}.
 
 
 \subsubsection{Challenges and Trends}
@@ -85,6 +63,6 @@ Spatial reference is ambiguous: ``to the left'' may mean the viewer's left (egoc
 
 Two directions respond to these.
 Reinforcement learning with process rewards such as GRPO moves training from static VQA toward interaction, letting the model acquire spatial logic by trial and error in simulation or the real world~\cite{wu2025reinforcing}.
-World-model-informed pretraining attacks the 2D-to-3D gap directly, learning physical regularities (gravity, collision) alongside image-text correspondence from synthetic corpora with exact geometric ground truth~\cite{yang2026mindjourney,tang2024sparkle,chen2024spatialvlm}; the use of such world models at inference time is the subject of §\ref{subsec:p3_s7_3_8}.
+World-model-informed pretraining attacks the 2D-to-3D gap directly, learning physical regularities (gravity, collision) alongside image-text correspondence from synthetic corpora with exact geometric ground truth~\cite{yang2026mindjourney,tang2024sparkle,chen2024spatialvlm}; inference-time world models are the subject of §\ref{subsec:p3_s7_3_8}.
 
 

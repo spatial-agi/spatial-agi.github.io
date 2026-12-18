@@ -25,7 +25,7 @@ G_\theta:\mathcal{E}\rightarrow\mathcal{Z},\qquad \hat{\mathbf{z}}\sim p_\theta\
 \end{equation}
 so that, after decoding, the resulting image $\hat{\mathbf{y}}=D(\hat{\mathbf{z}})$ is both photorealistic and semantically aligned with the prompt $\mathbf{x}$.
 The three paradigms covered below differ chiefly in how the conditional distribution $p_\theta(\mathbf{z}\mid\phi(\mathbf{x}))$ is parameterized and optimized; the autoencoder pair $(E,D)$ and the text encoder $\phi$ are largely shared design choices across paradigms.
-Figure~\ref{fig:p3_s8_1_1_framework} schematizes this paradigm-agnostic pipeline and the substrate that the three paradigms share.
+Figure~\ref{fig:p3_s8_1_1_framework} schematizes this paradigm-agnostic pipeline and the shared substrate.
 
 \begin{figure}[!ht]
 \centering
@@ -51,7 +51,7 @@ Training follows the two-player game of \citet{goodfellow2014gan}, pitting the g
 in which $D_\psi$ scores both photorealism and text-image consistency.
 The result is sharp high-frequency detail and single-pass inference, bought at the price of unstable training and mode collapse.
 Within this framework, StackGAN~\cite{stackgan2017} generated a low-resolution image first and refined it with a second GAN conditioned on both the text and the coarse image; AttnGAN~\cite{attngan2018} let the generator attend to individual words while rendering different regions, with an auxiliary image-text matching loss (DAMSM) that reduced attribute errors such as wrongly colored objects; XMC-GAN~\cite{xmcgan2021} replaced that loss with cross-modal contrastive learning and improved multi-object prompts.
-By 2021 diffusion models had overtaken these systems on COCO, chiefly because they train stably and cover more of the image distribution, and research attention moved on; the GAN emphasis on high-frequency detail survives in hybrid and adversarially fine-tuned samplers.
+By 2021 diffusion models had overtaken these systems on COCO, because they train stably and cover more of the image distribution, and research moved on; the GAN emphasis on high-frequency detail survives in hybrid and adversarially fine-tuned samplers.
 
 \paragraph{Autoregressive Models.}\label{para:p3_s8_1_1_ar}
 Autoregressive (AR) models discretize the latent space: the autoencoder $E$ is realized as a vector-quantized variational autoencoder (VQ-VAE) whose output is a sequence of discrete tokens $\mathbf{z}=(z_1,\dots,z_N)\in\mathcal{V}^N$ over a learned codebook $\mathcal{V}$, and $G_\theta$ is factorized in causal raster order,
@@ -154,7 +154,7 @@ WISE~\cite{niu2025wise}           & 2025 & 1{,}000 & World-knowledge-informed se
 Metrics fall into four tiers.
 Distributional metrics compare the generated and real image populations and say nothing about any individual prompt: the Fr\'echet Inception Distance (FID)~\cite{heusel2017gans} is the Wasserstein-2 distance between Gaussian fits of Inception-V3 features of generated and real images, the Inception Score rewards images that are individually confidently classified yet collectively diverse, and generative precision/recall~\cite{sajjadi2018assessing,kynkaanniemi2019improved} separate quality from coverage through neighborhood tests in feature space.
 Alignment metrics score one image against its prompt; CLIPScore~\cite{hessel2021clipscore}, the cosine similarity between the CLIP embeddings of $\hat{\mathbf{y}}$ and $\mathbf{x}$, is cheap and reference-free but inherits CLIP's insensitivity to attribute binding, counting, and spatial relations.
-Learned preference models, HPSv2~\cite{wu2023hpsv2}, ImageReward~\cite{xu2023imagereward} (fit to $137$K human comparisons), and PickScore~\cite{kirstain2023pickapic} (fit to the ${\sim}500$K real-user comparisons of Pick-a-Pic), regress a scalar that correlates with average user preference, bundling realism, alignment, and aesthetics; they have become the default automatic ranking while inheriting their raters' biases and degrading out of distribution.
+Learned preference models, HPSv2~\cite{wu2023hpsv2}, ImageReward~\cite{xu2023imagereward} (fit to $137$K human comparisons), and PickScore~\cite{kirstain2023pickapic} (fit to the ${\sim}500$K real-user comparisons of Pick-a-Pic), regress a scalar that correlates with user preference, bundling realism, alignment, and aesthetics; they are now the default automatic ranking but inherit their raters' biases and degrade out of distribution.
 
 The newest tier uses a vision-language model as judge.
 TIFA~\cite{hu2023tifa} has a language model write verification questions from the prompt and a VQA model answer them against the image, the score being the fraction answered correctly; VQAScore~\cite{lin2024evaluating} collapses this to a single yes/no probability under a fine-tuned CLIP-FlanT5 model and reports the best human correlation on compositional suites; VIEScore~\cite{ku2023viescore} and LLMScore~\cite{lu2023llmscore} prompt a multimodal LLM with a structured rubric and return per-axis scores with brief rationales, and direct prompting of frontier VLMs with custom rubrics has become routine for ad-hoc capability probes.
@@ -175,5 +175,5 @@ As GenEval and T2I-CompBench become standard, their prompts risk leaking into we
 
 \textbf{Societal concerns} follow the data.
 Models inherit demographic bias from their corpora and will produce unsafe content on request; prompt classifiers, safety filters, and fine-tuning on curated subsets reduce but do not remove the problem, and photorealistic synthesis raises misinformation and intellectual-property questions that watermarking and data curation address only in part.
-The extension of these priors along the time axis, where identity and motion must stay consistent across frames, is the subject of §\ref{sec:p3_s8_3}; the next two subsections stay in the image plane and ask how the prior can be made to obey spatial constraints and local edits.
+The extension of these priors along the time axis, where identity and motion must stay consistent across frames, is the subject of §\ref{sec:p3_s8_3}; the next two subsections stay in the image plane and ask how the prior can obey spatial constraints and local edits.
 

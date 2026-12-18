@@ -2,7 +2,6 @@
 
 \subsection{Action Detection}
 \label{sec:action_detection}
-% \wsq{人体动作行为识别与时序定位}
 
 Action detection (AD) finds human actions in untrimmed video: for each action instance it returns the time interval $[t_s, t_e]$ in which it occurs and its category $c$. Where action recognition classifies a clip that has already been trimmed to one action, detection must also decide when actions start and end, in streams that contain many of them.
 It belongs to spatial structure construction because it organizes the entities and relations of a scene along the time axis into events, the temporal counterpart of the scene graphs above and the basis of video SGG and human--object interaction.
@@ -50,7 +49,7 @@ Query-based detection~\cite{wu2021towards,shi2022react,kim2023self,zhu2024dual} 
 Across the three, anchors give dense parallel scoring but coarse boundaries, boundary methods give precise boundaries but complex matching, and query methods give the simplest end-to-end pipeline; all three keep moving toward longer-range context, continuous temporal representations, and less frame-level annotation.
 
 \subsubsection{Datasets and Metrics}
-Table~\ref{tab:action_detection_dataset} lists the benchmarks by role. UCF101~\cite{soomro2012ucf101} and HMDB51~\cite{kuehne2011hmdb} are trimmed-clip classification sets; AVA~\cite{gu2018ava} adds spatio-temporal boxes on movie footage. THUMOS'14~\cite{jiang2014thumos}, whose 20 classes carry dense temporal boundaries, and ActivityNet~\cite{caba2015activitynet}, with 200 classes over 20K untrimmed videos, are the standard TAL and TAD benchmarks, extended in scale and granularity by HACS Segments~\cite{zhao2019hacs} and FineAction~\cite{liu2022fineaction}. MultiTHUMOS~\cite{yeung2018every}, Charades~\cite{sigurdsson2016hollywood}, and TVSeries~\cite{de2016online} supply dense, multi-label, overlapping actions in sports, homes, and television; Breakfast~\cite{kuehne2014language}, 50Salads~\cite{stein2013combining}, MPII Cooking 2~\cite{rohrbach2016recognizing}, and COIN~\cite{tang2019coin} cover procedural cooking and instructional activity for segmentation and step detection; and MEVA~\cite{corona2021meva} (thousands of hours of surveillance) and MoVi~\cite{ghorbani2021movi} (motion-captured actors) sit at the large-scale and controlled extremes.
+Table~\ref{tab:action_detection_dataset} lists the benchmarks by role. UCF101~\cite{soomro2012ucf101} and HMDB51~\cite{kuehne2011hmdb} are trimmed-clip classification sets; AVA~\cite{gu2018ava} adds spatio-temporal boxes on movie footage. THUMOS'14~\cite{jiang2014thumos}, whose 20 classes carry dense temporal boundaries, and ActivityNet~\cite{caba2015activitynet}, with 200 classes over 20K untrimmed videos, are the standard TAL and TAD benchmarks, extended in scale and granularity by HACS Segments~\cite{zhao2019hacs} and FineAction~\cite{liu2022fineaction}. MultiTHUMOS~\cite{yeung2018every}, Charades~\cite{sigurdsson2016hollywood}, and TVSeries~\cite{de2016online} supply dense, multi-label, overlapping actions in sports, homes, and television; Breakfast~\cite{kuehne2014language}, 50Salads~\cite{stein2013combining}, MPII Cooking 2~\cite{rohrbach2016recognizing}, and COIN~\cite{tang2019coin} cover cooking and instructional activity for segmentation and step detection; and MEVA~\cite{corona2021meva} (thousands of hours of surveillance) and MoVi~\cite{ghorbani2021movi} (motion capture) mark the large-scale and controlled extremes.
 
 \begin{table}[!t]
 \centering
@@ -88,7 +87,7 @@ Each setting has its own metric. Action classification reports Top-1 accuracy, $
     \mathrm{tIoU}(I_p, I_g) =
     \frac{|I_p \cap I_g|}{|I_p \cup I_g|},
 \end{equation}
-a prediction counting as correct above a threshold $\tau$; TAL reports average precision at one or several thresholds. TAD scores detections $(I_p, \hat{y}, s)$ with confidence $s$ by mean average precision over classes and thresholds,
+a prediction counting as correct above a threshold $\tau$; TAL reports AP at one or several thresholds. TAD scores detections $(I_p, \hat{y}, s)$ with confidence $s$ by mean average precision over classes and thresholds,
 \begin{equation}
     \mathrm{mAP} = \frac{1}{|\mathcal{C}|}
     \sum_{c \in \mathcal{C}}
@@ -125,10 +124,10 @@ which penalizes misclassification, loose boundaries, and duplicates together; TH
     \end{tabular}
 \end{table*}
 
-Table~\ref{tab:ad_performance} shows how far the two settings have diverged. Trimmed-clip classification on UCF101 was effectively solved once Kinetics-pretrained 3D networks arrived, with I3D and R(2+1)D within a point of each other near 98\%. Detection on THUMOS'14 tells a different story: mAP@0.5 moved from 19.0 (S-CNN) to 36.9 (BSN) over the anchor-to-boundary transition, jumped to 55.5 with anchor-free salient-boundary features (AFSD), and reached 70.4 with query-based decoding (DualDETR), while the best weakly supervised method (CoLA, 32.2) matches fully supervised accuracy of only a few years earlier, which quantifies what video-level labels still cost.
+Table~\ref{tab:ad_performance} shows how far the two settings have diverged. Trimmed-clip classification on UCF101 was effectively solved once Kinetics-pretrained 3D networks arrived, with I3D and R(2+1)D within a point of each other near 98\%. Detection on THUMOS'14 tells a different story: mAP@0.5 moved from 19.0 (S-CNN) to 36.9 (BSN) over the anchor-to-boundary transition, jumped to 55.5 with anchor-free salient-boundary features (AFSD), and reached 70.4 with query-based decoding (DualDETR), while the best weakly supervised method (CoLA, 32.2) matches fully supervised accuracy of only a few years earlier, the price of video-level labels.
 
 
 \subsubsection{Challenges}
 Fully supervised TAD depends on densely annotated boundaries, which scale poorly to long, loosely structured real-world video; weakly and semi-supervised methods relax this with video-level labels or sparse temporal cues~\cite{zhao2025pose,ghoddoosian2023weakly}, at the accuracy cost the table above makes visible.
 Actions are also still detected in isolation. Coupling TAD with structured temporal representations such as scene graphs or event schemas~\cite{wu2025universal,lu2025benchmarking} would let a system infer boundaries, temporal relations, and higher-level activity structure jointly, which matters most in instructional video, driving, and human--robot interaction.
-Finally, benchmarks and detectors remain visual and closed-set, whereas real action understanding draws on audio, language, gaze, and context and must handle actions outside a fixed vocabulary~\cite{zhou2024learning,bao2025exploiting,liu2026synergistic}; multimodal temporal detection, where audio or language sharpens boundaries and disambiguates semantics, and open-vocabulary formulations that loosen the classification-centric setup are the directions large multimodal video corpora now make feasible.
+Finally, benchmarks and detectors remain visual and closed-set, whereas real action understanding draws on audio, language, gaze, and context and must handle actions outside a fixed vocabulary~\cite{zhou2024learning,bao2025exploiting,liu2026synergistic}; multimodal temporal detection, where audio or language sharpens boundaries and semantics, and open-vocabulary formulations beyond the classification-centric setup are directions large multimodal video corpora now enable.

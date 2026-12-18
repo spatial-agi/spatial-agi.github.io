@@ -9,17 +9,15 @@ Data provenance splits the field. Simulators, the sources behind SpatialVLM~\cit
 The resulting practice is sim-to-real: pre-train on large synthetic corpora for general spatial logic, then fine-tune on the scarcer real data.
 Annotated 3D data remain scarce and fine-grained metric estimation remains hard for large models; both limits recur throughout Table~\ref{tab:benchmark_comparison}.
 
-% \wsq{总结现有的有关spatial reasoning 相关的benchmarks}
-
 
 \subsection{Comparative Analysis}
 \label{subsec:p3-sec7-5-comparative-analysis}
 
 Table~\ref{tab:benchmark_comparison} compiles 61 spatial-reasoning benchmarks across four categories (physical-focused, rooted in §\ref{subsec:p3_s7_1_2}; vision-based, overlapping with §\ref{subsec:p3_s7_3_1}; 3D-focused, rooted in §\ref{subsec:p3_s7_3_6} and §\ref{subsec:p3_s7_3_8}; and robot-environment, rooted in §\ref{subsec:p3_s7_3_7} and §\ref{sec:p3_s7_4}).
-A narrower 15-row subset focused specifically on agentic spatial reasoning is provided in Table~\ref{tab:spatial_reasoning_benchmark} of §\ref{subsec:p3_s7_3_7}; this subset filters Table~\ref{tab:benchmark_comparison} to image-and-video benchmarks that exercise agentic deployments.
+A narrower 15-row subset focused on agentic spatial reasoning is provided in Table~\ref{tab:spatial_reasoning_benchmark} of §\ref{subsec:p3_s7_3_7}; it filters Table~\ref{tab:benchmark_comparison} to image-and-video benchmarks that exercise agentic deployments.
 
 \begin{table*}[!t]
-  \caption{Spatial-reasoning benchmarks surveyed in this chapter, grouped by what they test. \texttt{Number} is the evaluation-set size where the source paper documents one (train / test when both are given, scene counts for simulators, $\sim$ for approximate figures). \texttt{Perspective} marks explicitly designed ego (first-person) and exo (third-person) settings; \textit{Undeclared} marks attributes the source paper does not state. \texttt{Data Source} and \texttt{Task Type} follow the source papers.}
+  \caption{Spatial-reasoning benchmarks surveyed in this chapter, grouped by what they test. \texttt{Number} is the evaluation-set size where the source paper documents one (train / test when both are given, scene counts for simulators, $\sim$ for approximate figures). \texttt{Perspective} marks explicitly designed ego (first-person) and exo (third-person) settings; \textit{Undeclared} marks attributes the source paper does not state.}
   \label{tab:benchmark_comparison}
   \centering
   \fontsize{9}{10}\selectfont
@@ -122,15 +120,15 @@ A narrower 15-row subset focused specifically on agentic spatial reasoning is pr
 \label{subsec:p3-sec7-5-future-directions}
 
 \paragraph{Unified Spatial-Cognition Benchmark.}
-No single benchmark in Table~\ref{tab:benchmark_comparison} exercises a model along all of perception fidelity, symbolic precision, memory persistence, and long-horizon action conditioning simultaneously. 
+No single benchmark in Table~\ref{tab:benchmark_comparison} exercises a model along all of perception fidelity, symbolic precision, memory persistence, and long-horizon action conditioning simultaneously.
 A unified benchmark covering all four §\ref{sec:reasoning} paradigms (§\ref{sec:p3_s7_1} rule-based, §\ref{sec:p3_s7_2} learning-based, §\ref{sec:p3_s7_3} foundation-model-driven, §\ref{sec:p3_s7_4} hybrid) would close the evaluation-attribution challenge flagged under Challenges and Trends in §\ref{sec:p3_s7_4}.
 
 \paragraph{Cross-Modal Evaluation.}
-The current axes (Modality, View, Perspective, Data Source, Task Type) under-specify the cross-modal demand of contemporary spatial reasoning. 
+The current axes (Modality, View, Perspective, Data Source, Task Type) under-specify the cross-modal demand of contemporary spatial reasoning.
 Future benchmarks should explicitly probe modality-to-modality transfer (\eg, 2D-trained models evaluated on 3D queries; text-conditioned policies evaluated on video-grounded tasks), so that the modality-mismatch challenge flagged in §\ref{subsec:p3_s7_3_6} (text-vs.-image-vs.-3D retrieval) becomes a first-class evaluation axis rather than a per-paper case study.
 
 \paragraph{Embodied Long-Horizon Coverage.}
-The Robot block in Table~\ref{tab:benchmark_comparison} covers navigation thoroughly but under-represents long-horizon manipulation and multi-room interactive tasks. 
+The Robot block in Table~\ref{tab:benchmark_comparison} covers navigation thoroughly but under-represents long-horizon manipulation and multi-room interactive tasks.
 The §\ref{subsec:p3_s7_3_7} 15-row subset (Table~\ref{tab:spatial_reasoning_benchmark}) further restricts attention to image-and-video benchmarks; the embodied long-horizon suites ALFWorld and VirtualHome (§\ref{subsec:p3_s7_3_4}) and cross-embodiment evaluation on Open X-Embodiment (§\ref{subsec:p3_s7_3_2}) are the nearest existing coverage, and standardizing on them would close the long-horizon-spatiotemporal-coherence challenge flagged under Challenges and Trends in §\ref{subsec:p3_s7_3_7}.
 
 \paragraph{From Descriptive to Interactive Spatial Reasoning.}

@@ -3,8 +3,8 @@
 \label{subsec:p3_s8_2_4}
 
 3D panorama synthesis occupies a distinctive position in spatial generation: rather than producing a 3D representation directly, it generates a complete 360-degree omnidirectional image as a structured \emph{intermediate} from which a full 3D environment can then be lifted.
-The panorama gives embodied agents, AR / VR pipelines, and world models a holistic spatial context with minimal occlusion anchored at one observation point, and it bridges the mature 2D generative prior of §\ref{sec:p3_s8_1} with the 3D substrate on which the rest of §\ref{sec:p3_s8_2} operates.
-Four method families trace the path from a single omnidirectional snapshot to an explorable world: panoramic image synthesis, panoramic video generation, panoramic 3D reconstruction, and panorama-based 3D scene generation.
+The panorama gives embodied agents, AR / VR pipelines, and world models a holistic spatial context with minimal occlusion anchored at one observation point, and it bridges the 2D generative prior of §\ref{sec:p3_s8_1} with the 3D substrate on which the rest of §\ref{sec:p3_s8_2} operates.
+Four method families lead from a single snapshot to an explorable world: panoramic image synthesis, panoramic video generation, panoramic 3D reconstruction, and 3D scene generation.
 
 
 \subsubsection{Task Definition}
@@ -13,7 +13,7 @@ Four method families trace the path from a single omnidirectional snapshot to an
 Panorama synthesis generates a complete 360-degree environment conditioned on text, a reference panorama or NFoV image, a spatial layout, or a specified viewpoint; unlike object-centric or narrow-field-of-view (NFoV) generation, it covers the whole environment around the observer at once rather than a fragment of it.
 Formally, we cast it as the omnidirectional-intermediate counterpart of the generative frameworks of §\ref{subsec:p3_s8_2_1} and §\ref{subsec:p3_s8_2_2}.
 Let $\mathcal{P}$ denote the space of panoramic images (functions defined on the sphere $\mathbb{S}^2$ and encoded through a projection operator $\Pi\in\{\text{ERP},\text{cubemap},\text{tangent},\text{fisheye}\}$ onto a processable 2D array) and let $\mathbf{c}\in\mathcal{C}\supseteq\{\text{text},\text{reference panorama / NFoV image},\text{layout},\text{viewpoint / camera trajectory}\}$ be the conditioning.
-Panorama synthesis first learns a panoramic generator and then optionally lifts its output into 3D,
+Panorama synthesis learns a panoramic generator and optionally lifts its output into 3D,
 \begin{equation}
 G_\theta^{\text{pano}}:\mathcal{C}'\rightarrow\mathcal{P},
 \qquad
@@ -99,7 +99,7 @@ Formally, this family extends the static generator of Eq.~\eqref{eq:p3_s8_2_4_im
 \label{eq:p3_s8_2_4_video}
 \end{equation}
 where $\mathcal{W}^{\text{t}}$ enforces frame-to-frame motion consistency on top of the per-frame 360-degree wrap-around continuity; Figure~\ref{fig:p3_s8_2_4_paradigms}(b) depicts this temporally-extended pathway.
-The methods share this generator but differ in the conditioning argument $\mathbf{c}$ supplied to Eq.~\eqref{eq:p3_s8_2_4_video}, which separates them into three input modalities,
+The methods share this generator but differ in the conditioning argument $\mathbf{c}$ supplied to Eq.~\eqref{eq:p3_s8_2_4_video}, giving three input modalities,
 \begin{equation}
 \mathbf{c}=
 \begin{cases}
@@ -109,7 +109,7 @@ P_0 & \text{(image-to-video)},\\
 \end{cases}
 \label{eq:p3_s8_2_4_video_cond}
 \end{equation}
-where $\mathbf{x}$ is a text prompt, $P_0$ a static panorama anchor reused as the first frame, and $(I_t,\mathcal{M}_t)$ an NFoV frame paired with its visibility mask. The difficulty grows down the list: as the conditioning becomes spatially sparser, the model must hallucinate progressively more of the sphere while preserving the temporal coherence of Eq.~\eqref{eq:p3_s8_2_4_video}.
+where $\mathbf{x}$ is a text prompt, $P_0$ a static panorama anchor reused as the first frame, and $(I_t,\mathcal{M}_t)$ an NFoV frame paired with its visibility mask. The difficulty grows down the list: as the conditioning becomes sparser, the model must hallucinate more of the sphere while preserving the coherence of Eq.~\eqref{eq:p3_s8_2_4_video}.
 
 $\blacktriangleright$ \textit{Text-to-panoramic video generation.} 360DVD~\cite{wang2024360dvd} adapts a pretrained text-to-video model to the ERP domain through adapter modules, keeping wrap-around consistency across frames but struggling to balance text alignment against spherical geometry and to vary style under several control conditions.
 TiP4GEN~\cite{xing2025tip4gen} adopts a dual-branch panoramic-and-perspective architecture in the spirit of PanFusion and lifts the generated video into a geometry-aligned 4D Gaussian scene.
@@ -124,7 +124,7 @@ GenEx~\cite{lu2024genex} generates a 3D-consistent imaginative environment from 
 For explicit control, PanFlow~\cite{panflow} conditions on synthetic optical flow as a scene-agnostic motion signal and warps noise spherically so that camera and object motion can be controlled separately while the seam stays consistent; OmniDrag~\cite{li2026omnidrag} adds drag-style interaction at scene and object level through a spherical motion estimator; and PanoWorld-X~\cite{yin2025panoworld} reprojects ERP features onto the sphere inside a Sphere-Aware Diffusion Transformer to follow diverse camera trajectories.
 
 $\blacktriangleright$ \textit{Perspective-to-panoramic video generation.} Expanding an NFoV video to a full 360-degree video requires coherent hallucination in space and time at once, under visibility masks that change with camera motion.
-VidPanos~\cite{ma2024vidpanos} frames the task as space-time outpainting and uses a generative video model to fill the regions a panning camera never observed; Imagine360~\cite{tan2024imagine360} combines a global panoramic branch with local perspective priors and an elevation-aware design for the moving masks; and Beyond the Frame~\cite{beyondtheframe} adds geometry-aware modules and motion-aware conditioning to improve realism and motion consistency in the outpainted regions.
+VidPanos~\cite{ma2024vidpanos} frames the task as space-time outpainting and uses a generative video model to fill the regions a panning camera never observed; Imagine360~\cite{tan2024imagine360} combines a global panoramic branch with local perspective priors and an elevation-aware design for the moving masks; and Beyond the Frame~\cite{beyondtheframe} adds geometry-aware modules and motion-aware conditioning to improve realism and motion consistency.
 
 
 \paragraph{Panoramic 3D Reconstruction and Generation.}
@@ -214,7 +214,7 @@ Text-to-panorama generation reports CLIP-Score between prompt and output~\cite{t
 Layout-conditioned synthesis measures adherence by 3D and 2D IoU against layouts recovered with HorizonNet~\cite{sun2019horizonnet}, following PanFusion~\cite{zhang2024taming}.
 
 $\blacktriangleright$ \textit{Panorama-specific consistency.} Projection-induced distortion and boundary discontinuities call for metrics of their own.
-JoPano~\cite{feng2025jopano} scores cubemap seams with Seam-SSIM (SSIM between adjacent edge pixels of neighboring faces) and Seam-Sobel (gradient discontinuity along the seam); PanoDecouple~\cite{zheng2025panorama} introduces Distort-CLIP, a CLIP variant trained to detect panoramic distortion, so that the ``visual cheating'' of models that improve image quality while degrading geometry becomes measurable; and loop consistency across the 360-degree wrap-around is assessed by PSNR in overlapping regions~\cite{tang2023MVDiffusion} or across the left--right boundary~\cite{panflow,xia2025panowan}.
+JoPano~\cite{feng2025jopano} scores cubemap seams with Seam-SSIM (SSIM between adjacent edge pixels of neighboring faces) and Seam-Sobel (gradient discontinuity along the seam); PanoDecouple~\cite{zheng2025panorama} introduces Distort-CLIP, a CLIP variant trained to detect panoramic distortion, so that models that improve image quality while degrading geometry are exposed; and loop consistency across the 360-degree wrap-around is assessed by PSNR in overlapping regions~\cite{tang2023MVDiffusion} or across the left--right boundary~\cite{panflow,xia2025panowan}.
 
 $\blacktriangleright$ \textit{Reconstruction and novel-view synthesis.} Because pixel density on the sphere is non-uniform, WS-PSNR (Weighted Spherical PSNR) weights pixels by latitude and replaces plain PSNR for equirectangular outputs~\cite{pansplat,chen2023panogrf}, complemented by SSIM and LPIPS~\cite{yang2024layerpano3d,pansplat,yang2025matrix}.
 

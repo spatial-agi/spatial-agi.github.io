@@ -1,14 +1,6 @@
 
 \subsection{Segmentation}
 \label{sec:segmentation}
-% logic: (xiangtai li)
-% 1, definition of various segmentation (two or three paragraph)
-% 2, methods before deep learning.
-% 3, methods using deep learning (FCN-based/U-Net based)
-% 4, transformer-based methods.
-%    image/video/3D segmentation (transformers)
-% 5, datasets.
-% 6，trends and challenges.
 
 Segmentation partitions an image, a video, or a 3D scan into meaningful regions. Before deep learning it was a mid-level grouping problem, clustering pixels by similarity somewhere between low-level edge detection and high-level recognition; learned models turned it into dense prediction, with class labels, instance identities, and temporal consistency attached to every region.
 Figure~\ref{fig:p3_s6_1_3_segmentation_examples} shows the principal segmentation map types produced on a common scene.
@@ -61,14 +53,12 @@ Figure~\ref{fig:p3_s6_1_3_segmentation_overview} summarizes the method families 
     \label{fig:p3_s6_1_3_segmentation_overview}
 \end{figure}
 
-% \noindent
 \paragraph{Before Deep Learning.}
 Classical segmentation grouped pixels either by appearance or by minimizing an energy. The first family includes \emph{thresholding} of pixel intensities~\cite{otsu1979threshold}, \emph{region growing} that merges similar neighbors~\cite{adams1994region}, \emph{$k$-means clustering} in feature space~\cite{macqueen1967kmeans}, and the \emph{watershed} transform, which treats the image as a topographic surface and segments by catchment basins~\cite{vincent1991watersheds}. The second family includes \emph{active contours (snakes)} that evolve a curve toward object boundaries~\cite{kass1988snakes}, \emph{graph cuts} that solve certain segmentation energies to global optimality~\cite{boykov2001graphcuts}, and \emph{Markov} and \emph{conditional random fields} that impose spatial coherence probabilistically~\cite{geman1984mrf,lafferty2001crf}; the last of these carried over directly into early learning-based segmenters.
 
 
-
 \paragraph{Fully Convolutional Networks.}
-FCNs~\cite{long2015fcn} replace fully connected layers with convolutions, enabling end-to-end dense prediction at arbitrary input size. U-Net~\cite{ronneberger2015unet} adds a symmetric encoder--decoder with skip connections that fuse low- and high-level features, SegNet~\cite{badrinarayanan2017segnet} reuses max-pooling indices for cheap upsampling and boundary recovery, and PSPNet~\cite{zhao2017pspnet} aggregates global and local context through pyramid pooling.
+FCNs~\cite{long2015fcn} replace fully connected layers with convolutions, enabling end-to-end dense prediction at arbitrary input size. U-Net~\cite{ronneberger2015unet} adds a symmetric encoder--decoder with skip connections fusing low- and high-level features, SegNet~\cite{badrinarayanan2017segnet} reuses pooling indices for upsampling and boundary recovery, and PSPNet~\cite{zhao2017pspnet} aggregates global and local context by pyramid pooling.
 
 \paragraph{Dilated and Multi-Scale Context Modeling (DeepLab Series).}
 The DeepLab series introduces atrous (dilated) convolution to enlarge the receptive field without losing resolution (v1~\cite{chen2015deeplab}), Atrous Spatial Pyramid Pooling for multi-scale context (v2~\cite{chen2017deeplabv2}, refined with batch normalization and stronger backbones in v3~\cite{chen2017deeplabv3}), and an encoder--decoder that recovers boundary detail from low-level features (v3+~\cite{chen2018deeplabv3plus}).
@@ -77,8 +67,6 @@ The DeepLab series introduces atrous (dilated) convolution to enlarge the recept
 Mask R-CNN~\cite{he2017mask} extends Faster R-CNN with a parallel mask branch and ROIAlign, which removes the quantization error of ROI pooling and makes pixel-accurate masks possible. PANet~\cite{liu2018panet}, Hybrid Task Cascade~\cite{chen2019htc}, and PointRend~\cite{kirillov2020pointrend} refine it through better feature flow, cascaded box--mask prediction, and point-wise boundary rendering respectively; this two-stage, region-based family dominated instance segmentation until transformers arrived.
 
 
-
-% \noindent
 \paragraph{Transformer Backbones and Representation Learning.}
 Transformer-based segmentation, following DETR, favors unified query-based formulations that bridge detection and segmentation, predict masks end-to-end without hand-crafted post-processing, and allow joint learning across tasks and modalities. The first step was the backbone: SETR~\cite{zheng2021setr} applies a pure ViT to semantic segmentation with a simple decoder, SegFormer~\cite{xie2021segformer} pairs a lightweight hierarchical transformer with an MLP decoder for a favorable accuracy--efficiency trade-off, and Swin Transformer~\cite{liu2021swin} uses shifted-window attention to produce CNN-like multi-scale features and has become a default segmentation backbone. Self-supervised pretraining such as MAE~\cite{he2022masked} supplies ViT backbones that transfer well to dense prediction.
 
@@ -99,10 +87,9 @@ Point-cloud segmenters split by how they impose structure on the points (Section
 Instance segmentation in 3D retraces the 2D history. PointGroup~\cite{jiang2020pointgroup} predicts per-point offsets toward instance centers and clusters the shifted points, a bottom-up grouping; Mask3D~\cite{schult2023mask3d} applies Mask2Former-style queries to sparse voxel features and predicts instance masks directly. Because 3D labels remain scarce, open-vocabulary 3D segmentation mostly borrows from 2D foundation models: OpenScene~\cite{peng2023openscene} distills CLIP-aligned pixel features into points, and OpenMask3D~\cite{takmaz2023openmask3d} classifies class-agnostic 3D instance masks with CLIP features aggregated over multi-view images.
 
 
-
 \begin{table*}[!t]
 \centering
-\caption{Summary of representative segmentation datasets across 2D and 3D modalities; split sizes count images, scans, or video sequences as indicated. Parenthesized class counts denote common reduced evaluation label sets.}
+\caption{Representative segmentation datasets across 2D and 3D modalities; split sizes count images, scans, or video sequences as indicated. Parenthesized class counts denote reduced evaluation sets.}
 \label{tab:segmentation_dataset}
 \fontsize{9}{11}\selectfont
 \setlength{\tabcolsep}{3.7mm}
@@ -110,7 +97,6 @@ Instance segmentation in 3D retraces the 2D history. PointGroup~\cite{jiang2020p
 \toprule
 \multirow{2}{*}{\textbf{Dataset}}   & \multirow{2}{*}{\textbf{Purpose}}   & \multirow{2}{*}{\textbf{Classes}} & \multirow{2}{*}{\textbf{Resolution}} & \multicolumn{3}{c}{\textbf{Samples}}  \\
 \cmidrule(r){5-7}
-% \cmidrule(r){5-6}\cmidrule(r){7-8}
   & & & & \textbf{Train} & \textbf{Valid} & \textbf{Test} \\
 \midrule
 \rowcolor{lightgrey}\multicolumn{7}{l}{$\bullet$ \textit{2D}}\\
@@ -139,7 +125,6 @@ SemanticKITTI~\cite{SemanticKITTI-BehleyGMQBSG19} & LiDAR/Driving & 28 & Point c
 \end{tabular}
 \end{table*}
 
-% \noindent
 \subsubsection{Datasets and Metrics}
 Table~\ref{tab:segmentation_dataset} summarizes the main benchmarks. \textbf{PASCAL VOC}~\cite{everingham2010pascal} anchored the classical semantic-segmentation era with 20 foreground classes plus background. \textbf{MS COCO}~\cite{lin2014microsoft}, with semantic, instance, box, and panoptic annotations over complex object-centric scenes, is the shared testbed for all three modern task types. \textbf{Cityscapes}~\cite{cordts2016cityscapes} and \textbf{Mapillary Vistas}~\cite{neuhold2017mapillary} specialize to street scenes, the latter stressing long-tail classes and diverse geographies, and \textbf{ADE20K}~\cite{zhou2017ade20k} targets holistic scene parsing over 150 object and stuff classes. The 3D rows of the table cover indoor RGB-D scans (NYU-D V2, SUN RGB-D, ScanNet) and outdoor LiDAR (SemanticKITTI), and S3DIS~\cite{armeni2016s3dis} is a further indoor standard.
 
@@ -148,7 +133,7 @@ Segmentation evaluation reuses IoU (Section~\ref{sec:6-1-2}) with masks in place
 \mathrm{mIoU} = \frac{1}{C} \sum_{k=1}^{C} \frac{\mathrm{TP}_k}{\mathrm{TP}_k + \mathrm{FP}_k + \mathrm{FN}_k},
 \end{equation}
 where $C$ is the number of classes and $\mathrm{TP}_k$, $\mathrm{FP}_k$, $\mathrm{FN}_k$ count the true-positive, false-positive, and false-negative pixels for class $k$.
-Because the average is unweighted, mIoU is sensitive to rare classes, which is one motivation behind ADE20K and Mapillary Vistas; pixel accuracy is dominated by frequent classes (\eg, sky, road) and is less informative.
+Being unweighted, mIoU is sensitive to rare classes, one motivation behind ADE20K and Mapillary Vistas; pixel accuracy is dominated by frequent classes (\eg, sky, road) and less informative.
 
 For \emph{instance segmentation}, the COCO mask-AP protocol matches predictions to ground truth by mask IoU and averages AP over IoU thresholds $0.5$--$0.95$.
 For \emph{panoptic segmentation}, \emph{Panoptic Quality}~\cite{kirillov2019panoptic} is $\mathrm{PQ} = \mathrm{SQ} \times \mathrm{RQ}$, the average IoU of matched segments times the F1 score over matched, false-positive, and false-negative segments, treating things and stuff uniformly.
@@ -157,7 +142,7 @@ For \emph{video object segmentation}, the DAVIS $\mathcal{J}\&\mathcal{F}$ metri
 
 \begin{table*}[!t]
 \centering
-\caption{Reported performance of representative segmentation methods on standard benchmarks: ADE20K mIoU and Cityscapes mIoU (semantic), COCO Mask AP (instance), and COCO PQ (panoptic). Numbers follow each paper's own protocol (split, single-/multi-scale) and are indicative only; ``--'' marks a metric not reported.}
+\caption{Reported performance of representative segmentation methods on standard benchmarks: ADE20K mIoU and Cityscapes mIoU (semantic), COCO Mask AP (instance), and COCO PQ (panoptic). Numbers follow each paper's own protocol (split, single-/multi-scale) and are indicative only; ``--'': not reported.}
 \label{tab:segmentation_results}
 \fontsize{9}{11}\selectfont
 \setlength{\tabcolsep}{1.4mm}
@@ -189,11 +174,9 @@ Mask2Former~\cite{cheng2022mask2former}    & Swin-L        & 57.7 & --   & 50.1 
 Table~\ref{tab:segmentation_results} reports results across these four protocols. The clearest trend is on semantic segmentation, where ADE20K mIoU has roughly doubled in under a decade, from FCN-8s's $29.4$ to Mask2Former's $57.7$; the largest single jumps track two shifts, first to transformer backbones (SETR, SegFormer, Swin-L) and then to universal query-based formulations. That second shift is what unifies the table: MaskFormer is the first entry to report semantic mIoU and panoptic PQ within one framework, and Mask2Former extends the same architecture to all three tasks with competitive results on each. Instance segmentation followed a partly separate path, climbing from Mask R-CNN ($35.4$) and HTC ($38.4$) on R50-FPN to $50.1$ once Mask2Former is paired with a Swin-L backbone, which confirms that transformer backbones lift mask quality at the instance level as well, not only semantic accuracy.
 
 
-% \noindent
 \subsubsection{Challenges}
 The cost of self-attention at high resolution, over long video, and on dense 3D data sharpens the accuracy--speed tension noted for detection, and two problems are specific to segmentation.
 \textbf{Long-video, multi-object consistency is hard.} Holding spatial precision and temporal coherence together remains difficult in cluttered scenes, particularly for video panoptic segmentation and segmentation-based multi-object tracking, where objects enter, leave, and occlude one another over long horizons.
 \textbf{Segmentation is moving toward the open world.} The field is shifting from fixed label sets to class-agnostic, open-vocabulary, and multimodal settings, in which language and other auxiliary signals are folded in to improve spatial reasoning and adaptability, a direction that SAM, X-Decoder, and OMGSeg already anticipate.
-
 
 

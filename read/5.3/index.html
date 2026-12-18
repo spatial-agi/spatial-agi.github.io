@@ -166,7 +166,6 @@
     </details>
   </div>
   <div class="toc-group">
-    <a class="toc-link toc-front " href="/read/acknowledgements/">Acknowledgements</a>
     <a class="toc-link toc-front " href="/read/references/">References</a>
     <a class="toc-link toc-front " href="/read/contributions/">Author Contributions</a>
   </div>
@@ -179,7 +178,7 @@
         <div class="kicker"><a href="/read/chapter-5/">Chapter 5 · Cross-Modal Spatial Representation</a></div>
         <h1><span class="secnum">5.3</span>3D-text</h1>
       <div class="meta">
-<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=76" title="Open this page in the PDF">PDF p. 76</a><span class="dot">·</span>        <span>3 min read</span>
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=73" title="Open this page in the PDF">PDF p. 73</a><span class="dot">·</span>        <span>3 min read</span>
       </div>
     </header>
     <article class="prose" data-pagefind-body data-pagefind-meta="title:5.3 3D-text">
@@ -188,26 +187,26 @@
 The difficulty shifts accordingly, from recovering relations that pixels hide to obtaining and aligning 3D structure that is often partial, noisy, and expensive to annotate.
 As before, the representation families and the alignment objectives acting on them jointly organize the section.
 Two complementary families of representations have emerged in this domain. First, object-centric and scene-centric encoders learn world-aligned tokens, then align them to language via contrastive or generative objectives.
-ULIP <cite class="cites">[<a class="cite" href="/read/references/#ref-361" data-k="xue2023ulip">361</a>]</cite> instantiates this paradigm by aligning point-cloud features to an image-text space, scaling supervision through synthetic triplets.
-OpenShape <cite class="cites">[<a class="cite" href="/read/references/#ref-362" data-k="liu2023openshape">362</a>]</cite> extends this direction further with curated 3D corpora and hard negative mining to support open-world 3D retrieval, and OpenScene <cite class="cites">[<a class="cite" href="/read/references/#ref-38" data-k="peng2023openscene">38</a>]</cite> co-embeds dense features for 3D scenes with text and image pixels in CLIP feature space.
-Additional projection strategies have also been explored, for example, adapting 2D vision-language models to 3D by rendering depth or multi-view images and transferring CLIP’s alignment to point clouds; PointCLIP <cite class="cites">[<a class="cite" href="/read/references/#ref-363" data-k="zhang2022pointclip">363</a>]</cite> and CLIP2Point <cite class="cites">[<a class="cite" href="/read/references/#ref-364" data-k="huang2023clip2point">364</a>]</cite> do so and enable adapters for cross-modal transfer.</p>
+ULIP <cite class="cites">[<a class="cite" href="/read/references/#ref-362" data-k="xue2023ulip">362</a>]</cite> instantiates this paradigm by aligning point-cloud features to an image-text space, scaling supervision through synthetic triplets.
+OpenShape <cite class="cites">[<a class="cite" href="/read/references/#ref-363" data-k="liu2023openshape">363</a>]</cite> extends this direction further with curated 3D corpora and hard negative mining to support open-world 3D retrieval, and OpenScene <cite class="cites">[<a class="cite" href="/read/references/#ref-38" data-k="peng2023openscene">38</a>]</cite> co-embeds dense features for 3D scenes with text and image pixels in CLIP feature space.
+Additional projection strategies have also been explored, for example, adapting 2D vision-language models to 3D by rendering depth or multi-view images and transferring CLIP’s alignment to point clouds; PointCLIP <cite class="cites">[<a class="cite" href="/read/references/#ref-364" data-k="zhang2022pointclip">364</a>]</cite> and CLIP2Point <cite class="cites">[<a class="cite" href="/read/references/#ref-365" data-k="huang2023clip2point">365</a>]</cite> do so and enable adapters for cross-modal transfer.</p>
 </div>
 <div id="Ch5.S3.p2" class="ltx_para">
-<p class="ltx_p">A second family binds language to implicit scene fields. Here, LERF <cite class="cites">[<a class="cite" href="/read/references/#ref-365" data-k="kerr2023lerf">365</a>]</cite> optimizes a dense 3D language field inside NeRF <cite class="cites">[<a class="cite" href="/read/references/#ref-118" data-k="mildenhall2021nerf">118</a>]</cite> by rendering CLIP embeddings across views, enabling open-vocabulary queries that return relevancy volumes.
-CLIP-Fields <cite class="cites">[<a class="cite" href="/read/references/#ref-366" data-k="shafiullah2022clip">366</a>]</cite> similarly distills 2D vision-language cues into 3D implicit maps to support semantic search and view localization.
-In addition, replacing NeRF with 3D Gaussian Splatting <cite class="cites">[<a class="cite" href="/read/references/#ref-120" data-k="kerbl20233d">120</a>]</cite> yields efficient language fields; for example, LangSplat <cite class="cites">[<a class="cite" href="/read/references/#ref-367" data-k="qin2024langsplat">367</a>]</cite> combines CLIP features with Gaussians for fast, precise open-vocabulary querying.
+<p class="ltx_p">A second family binds language to implicit scene fields. Here, LERF <cite class="cites">[<a class="cite" href="/read/references/#ref-366" data-k="kerr2023lerf">366</a>]</cite> optimizes a dense 3D language field inside NeRF <cite class="cites">[<a class="cite" href="/read/references/#ref-110" data-k="mildenhall2021nerf">110</a>]</cite> by rendering CLIP embeddings across views, enabling open-vocabulary queries that return relevancy volumes.
+CLIP-Fields <cite class="cites">[<a class="cite" href="/read/references/#ref-367" data-k="shafiullah2022clip">367</a>]</cite> similarly distills 2D vision-language cues into 3D implicit maps to support semantic search and view localization.
+In addition, replacing NeRF with 3D Gaussian Splatting <cite class="cites">[<a class="cite" href="/read/references/#ref-112" data-k="kerbl20233d">112</a>]</cite> yields efficient language fields; for example, LangSplat <cite class="cites">[<a class="cite" href="/read/references/#ref-368" data-k="qin2024langsplat">368</a>]</cite> combines CLIP features with Gaussians for fast, precise open-vocabulary querying.
 These methods build on advances in explicit 3D primitives and real-time rendering to maintain high-fidelity representations while training efficiently.</p>
 </div>
 <div id="Ch5.S3.p3" class="ltx_para">
-<p class="ltx_p">In this 3D-text domain, objectives also follow the representation choices. Contrastive alignment remains common, for example, ULIP trains with InfoNCE <cite class="cites">[<a class="cite" href="/read/references/#ref-368" data-k="oord2018representation">368</a>]</cite> over point clouds-images-text, while OpenShape scales both data and hard-negative mining.
+<p class="ltx_p">In this 3D-text domain, objectives also follow the representation choices. Contrastive alignment remains common, for example, ULIP trains with InfoNCE <cite class="cites">[<a class="cite" href="/read/references/#ref-369" data-k="oord2018representation">369</a>]</cite> over point clouds-images-text, while OpenShape scales both data and hard-negative mining.
 Projection-based approaches transfer contrastive objectives to depth and multi-view renders to align point clouds with text labels.
 Grounded objectives supervise explicit 3D correspondence between language and geometry.
-3D referring expression datasets and models (<span class="ltx_font_italic">e.g.,</span> , ScanRefer <cite class="cites">[<a class="cite" href="/read/references/#ref-369" data-k="chen2020scanrefer">369</a>]</cite>, ReferIt3D <cite class="cites">[<a class="cite" href="/read/references/#ref-370" data-k="achlioptas2020referit3d">370</a>]</cite>, 3D-VisTA <cite class="cites">[<a class="cite" href="/read/references/#ref-371" data-k="zhu20233d">371</a>]</cite>, BUTD-DETR <cite class="cites">[<a class="cite" href="/read/references/#ref-372" data-k="jain2022bottom">372</a>]</cite>, NS3D <cite class="cites">[<a class="cite" href="/read/references/#ref-373" data-k="hsu2023ns3d">373</a>]</cite>, InstanceRefer <cite class="cites">[<a class="cite" href="/read/references/#ref-374" data-k="yuan2021instancerefer">374</a>]</cite>) localize targets from language descriptions and learn to understand complex relations dependent on viewpoints.</p>
+3D referring expression datasets and models (<span class="ltx_font_italic">e.g.,</span> , ScanRefer <cite class="cites">[<a class="cite" href="/read/references/#ref-370" data-k="chen2020scanrefer">370</a>]</cite>, ReferIt3D <cite class="cites">[<a class="cite" href="/read/references/#ref-371" data-k="achlioptas2020referit3d">371</a>]</cite>, 3D-VisTA <cite class="cites">[<a class="cite" href="/read/references/#ref-372" data-k="zhu20233d">372</a>]</cite>, BUTD-DETR <cite class="cites">[<a class="cite" href="/read/references/#ref-373" data-k="jain2022bottom">373</a>]</cite>, NS3D <cite class="cites">[<a class="cite" href="/read/references/#ref-374" data-k="hsu2023ns3d">374</a>]</cite>, InstanceRefer <cite class="cites">[<a class="cite" href="/read/references/#ref-375" data-k="yuan2021instancerefer">375</a>]</cite>) localize targets from language descriptions and learn to understand complex relations dependent on viewpoints.</p>
 </div>
 <div id="Ch5.S3.p4" class="ltx_para">
 <p class="ltx_p">Here, geometry-aware representations are critical for aligning language with the physical world.
 Ideal 3D-text representations should respect SE(3) structure (<span class="ltx_font_italic">e.g.,</span> , rotations and translations should not spuriously change semantics), yet cross-modal alignment should still encode view-dependent language (<span class="ltx_font_italic">e.g.,</span> , “the chair to the left of the table”).
-To this end, priors from equivariant architectures, such as the SE(3)-Transformer <cite class="cites">[<a class="cite" href="/read/references/#ref-375" data-k="fuchs2020se">375</a>]</cite> and Vector Neurons <cite class="cites">[<a class="cite" href="/read/references/#ref-376" data-k="deng2021vector">376</a>]</cite>, can be integrated into 3D-text models.
+To this end, priors from equivariant architectures, such as the SE(3)-Transformer <cite class="cites">[<a class="cite" href="/read/references/#ref-376" data-k="fuchs2020se">376</a>]</cite> and Vector Neurons <cite class="cites">[<a class="cite" href="/read/references/#ref-377" data-k="deng2021vector">377</a>]</cite>, can be integrated into 3D-text models.
 Implicit fields enable different options; while NeRF-based language fields are not strictly equivariant, multi-view consistency and cross-view regularization can improve their spatial coherence.
 Alternatively, Gaussian splatting uses a canonical world frame and enables efficient supervision during language-field optimization.
 These mechanisms differ in how strong a guarantee they give.
@@ -230,7 +229,7 @@ Overall, these representation choices and objectives give rise to a wide range o
         <button type="button" data-cite-section data-title="5.3 3D-text" data-url="/read/5.3/">Cite this section</button>
         <button type="button" data-copy-link>Copy link</button>
         <div class="fontsize" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Larger text">A+</button></div>
-        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%205.3%203D-text&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/5.3/%20%28PDF%20p.%2076%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%205.3%203D-text&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/5.3/%20%28PDF%20p.%2073%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
       </div>
     </div>
   </aside>

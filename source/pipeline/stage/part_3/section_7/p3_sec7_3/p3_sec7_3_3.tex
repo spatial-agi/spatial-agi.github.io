@@ -16,7 +16,7 @@ In some settings, explicit rationales help decompose a spatial query into audita
 
 
 \subsubsection{Task Definition}
-The task is to answer a spatial query $q$ about a scene or environment, given context $c$ that may be purely textual, visual, 3D, temporal, or embodied.
+The task is to answer a spatial query $q$ about a scene, given context $c$ that may be purely textual, visual, 3D, temporal, or embodied.
 A CoT-style reasoner augments the answer with an intermediate trace
 \begin{equation}
     \tau = (t_1,\ldots,t_L), \qquad \hat{y}=g(c,q,\tau),
@@ -36,7 +36,7 @@ The use cases below organize how these traces are deployed.
 \paragraph{Text-Only Spatial Deduction.}
 In linguistic spatial puzzles, route descriptions, and relative-position QA, the model must maintain a latent arrangement without visual feedback.
 CoT can expose intermediate bindings (\eg, ``A is north of B; C is west of A'') and reduce one-shot relational confusion~\cite{hu2023chain}, while ToT-style branching can preserve competing layouts until enough constraints have been applied.
-The persistent failure mode is coordinate drift: even with explicit steps, LLMs lose track of the origin, orientation, or accumulated displacement in textual mazes and grid-navigation tasks~\cite{zhang2025mitigating}, so text-only CoT is most reliable when the trace is tied to a compact symbolic artifact (a table, coordinate sketch, or adjacency list) rather than to unconstrained prose.
+The persistent failure mode is coordinate drift: even with explicit steps, LLMs lose track of the origin, orientation, or accumulated displacement in textual mazes and grids~\cite{zhang2025mitigating}, so text-only CoT is most reliable when the trace is tied to a compact symbolic artifact (a table, coordinate sketch, or adjacency list) rather than to free prose.
 
 \paragraph{Multimodal Scene Reasoning.}
 In image- or video-grounded QA, a CoT trace must bind language to perceptual evidence: which object instance is referred to, what relation is visible, which is occluded, and which viewpoint assumption is made.
@@ -45,7 +45,7 @@ Here ToT and GoT serve less as generic search algorithms than as hypothesis-mana
 
 \paragraph{Embodied Planning and VLA Reasoning.}
 In navigation, manipulation, and vision-language-action tasks, spatial reasoning unfolds over time, and the trace must connect perceptual state, subgoal choice, action feasibility, and feedback from the environment.
-CoT-style subgoals support long-horizon planning in navigation~\cite{lin2025navcot,liu2025navr1}, embodied instruction following~\cite{lu2023thinkbot,mu2023embodiedgpt}, and VLA models that expose intermediate visual or action commitments: CoT-VLA pairs reasoning with predicted visual states~\cite{zhao2025cotvla}, ACoT-VLA formulates the trace in action space through coarse action intents and reference trajectories~\cite{zhong2026acotvla}, and scene graphs stabilize the trace by giving the model a persistent substrate for object identities and relations~\cite{zhang2025embodiedvsr}.
+CoT-style subgoals support long-horizon planning in navigation~\cite{lin2025navcot,liu2025navr1}, embodied instruction following~\cite{lu2023thinkbot,mu2023embodiedgpt}, and VLA models that expose intermediate visual or action commitments: CoT-VLA pairs reasoning with predicted visual states~\cite{zhao2025cotvla}, ACoT-VLA formulates the trace in action space through coarse action intents and reference trajectories~\cite{zhong2026acotvla}, and scene graphs stabilize the trace by keeping object identities and relations persistent~\cite{zhang2025embodiedvsr}.
 
 \subsubsection{Benchmarks}
 Evaluation mirrors the three use cases.

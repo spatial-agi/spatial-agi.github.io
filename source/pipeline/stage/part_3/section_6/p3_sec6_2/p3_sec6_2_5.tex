@@ -2,10 +2,6 @@
 
 \subsection{Pose Estimation}
 \label{sec:object_pose}
-% Author intent (Hao Fei): image to human-pose or 3D pose.
-% Scope decision: §6.2.5 covers 6-DoF rigid-object pose;
-% sparse landmark detection on humans, hands, and animals is owned by
-% §6.1.1, and camera-frame pose is owned by §6.2.4.
 
 6-DoF object pose estimation recovers a rigid transformation
 \begin{equation}
@@ -26,11 +22,11 @@ Three axes organize the literature. The \emph{assumption axis} runs from instanc
 \subsubsection{Task Definition}
 The input is an RGB image, an RGB-D image, or a short multi-view burst of a scene containing one or more rigid objects, together with object-specific priors that depend on the setting: a CAD mesh or a small reference image set per object (instance-level and model-free), or a category label with a canonical frame (category-level), optionally with camera intrinsics and an upstream 2D detection or mask.
 The output is a pose $\mathbf{T}_o\in SE(3)$ per detected object in the camera frame, augmented in the category-level setting with a metric size vector $\mathbf{s}\in\mathbb{R}_{+}^3$ (9-DoF pose and size).
-For symmetric objects the prediction is properly an equivalence class of poses under the object's symmetry group, which the ADD-S and BOP metrics below account for.
+For symmetric objects the prediction is an equivalence class of poses under the object's symmetry group, which the ADD-S and BOP metrics account for.
 
 \subsubsection{Methodology}
 
-Figure~\ref{fig:p3_s6_2_5_pose_overview} schematizes the task and the three method-family trajectories, which recent methods often straddle.
+Figure~\ref{fig:p3_s6_2_5_pose_overview} shows the task and the three method families, which recent methods often straddle.
 
 \begin{figure}[!t]
     \centering
@@ -45,7 +41,7 @@ PoseCNN~\cite{xiang2017posecnn} set the modern baseline by regressing an object'
 A second family decouples the network from the geometric solver by predicting projections of sparse 3D keypoints and solving PnP with RANSAC; PVNet~\cite{peng2019pvnet} votes per pixel for each keypoint, which makes it robust to occlusion, while SSD-6D~\cite{kehl2017ssd6d} folds a discretized viewpoint classification into a detector and skips PnP entirely.
 DenseFusion~\cite{Wang2019DenseFusion} fuses RGB-D features per pixel and directly regresses poses with iterative refinement. A third family uses dense surface correspondences instead of sparse keypoints: GDR-Net~\cite{wang2021gdrnet} couples dense coordinate regression with a geometry-guided PnP layer, ZebraPose~\cite{su2022zebrapose} encodes the surface with a coarse-to-fine binary code, and SurfEmb~\cite{haugaard2022surfemb} learns continuous correspondence distributions that stay robust under symmetry and occlusion; EPro-PnP~\cite{chen2022epro} replaces the non-differentiable PnP solver with a probabilistic surrogate so the whole pipeline trains end to end.
 A fourth family refines by render-and-compare: DeepIM~\cite{li2018deepim} iteratively minimizes the residual between a rendered CAD view and the image, and CosyPose~\cite{Labbe2020CosyPose} extends this to consistent multi-view, multi-object refinement and led the BOP 2020 leaderboard.
-The same machinery reaches far from the tabletop, for example spacecraft pose under extreme scale variation~\cite{hu2021widedepthrange}.
+The same machinery also handles spacecraft pose under extreme scale variation~\cite{hu2021widedepthrange}.
 
 \paragraph{Category-Level 6-DoF + Size: Canonical Frame Recovery.}
 Without a per-instance mesh but with a category that admits a canonical frame, pose is recovered up to that frame together with three-dimensional object size, a 9-DoF prediction.
@@ -67,7 +63,7 @@ Across these axes, the input modality fixes which supervisory signals exist and 
 \subsubsection{Datasets and Metrics}
 \label{sec:pose_datasets}
 
-Table~\ref{tab:pose_datasets} lists the recurring benchmarks. Instance-level evaluation grew from LINEMOD~\cite{hinterstoisser2012linemod}, the largely texture-poor early benchmark that introduced the ADD metric, through its occlusion-heavy re-annotation LINEMOD-Occluded~\cite{brachmann2014lmo}, which modern methods report as the more informative of the two, to the video setting of YCB-Video~\cite{xiang2017posecnn} and the texture-less, symmetric industrial parts of T-LESS~\cite{Hodan2017TLESS}, where symmetry handling decides the ranking; HomebrewedDB~\cite{kaskman2019hbdb} serves as an out-of-distribution test for methods trained on the BOP core data, and SPEED~\cite{Sharma2019SpacecraftPE} stretches the task to spacecraft under scale and illumination ranges no tabletop set covers. NOCS-REAL275 with its synthetic companion CAMERA~\cite{Wang0HVSG19} is the category-level standard. The BOP Challenge~\cite{hodan2018bop,hodan2020bop,sundermeyer2023bop} consolidates the instance-level datasets under one protocol and has been the field's headline leaderboard since 2017; its 2023 edition distinguishes seen-object and unseen-object settings, with 3D mesh models provided in both. BOP results cited in this section run through the 2024 edition~\cite{nguyen2024bopchallenge}. The 2025 edition added industrial datasets on which single-view and multi-view methods are both evaluated\footnote{\url{https://bop.felk.cvut.cz/challenges/}}, and the 2026 edition turned to monocular 3D and 2D object grounding~\cite{hodan2026boprefer}\footnote{\url{https://cmp.felk.cvut.cz/sixd/workshop_2026/}}; the BOP website posts later updates. Modern papers report at minimum on LINEMOD-Occluded, YCB-Video, and a BOP-core subset, novel-object methods add the BOP unseen-object track, and category-level methods center on REAL275.
+Table~\ref{tab:pose_datasets} lists the recurring benchmarks. Instance-level evaluation grew from LINEMOD~\cite{hinterstoisser2012linemod}, the largely texture-poor early benchmark that introduced the ADD metric, through its occlusion-heavy re-annotation LINEMOD-Occluded~\cite{brachmann2014lmo}, which modern methods report as the more informative of the two, to the video setting of YCB-Video~\cite{xiang2017posecnn} and the texture-less, symmetric industrial parts of T-LESS~\cite{Hodan2017TLESS}, where symmetry handling decides the ranking; HomebrewedDB~\cite{kaskman2019hbdb} serves as an out-of-distribution test for methods trained on the BOP core data, and SPEED~\cite{Sharma2019SpacecraftPE} stretches the task to spacecraft under scale and illumination ranges no tabletop set covers. NOCS-REAL275 with its synthetic companion CAMERA~\cite{Wang0HVSG19} is the category-level standard. The BOP Challenge~\cite{hodan2018bop,hodan2020bop,sundermeyer2023bop} consolidates the instance-level datasets under one protocol and has been the field's headline leaderboard since 2017; its 2023 edition distinguishes seen-object and unseen-object settings, with 3D mesh models provided in both. BOP results cited in this section run through the 2024 edition~\cite{nguyen2024bopchallenge}. The 2025 edition added industrial datasets on which single-view and multi-view methods are both evaluated\footnote{\url{https://bop.felk.cvut.cz/challenges/}}, and the 2026 edition turned to monocular 3D and 2D object grounding~\cite{hodan2026boprefer}\footnote{\url{https://cmp.felk.cvut.cz/sixd/workshop_2026/}}. Modern papers report at minimum on LINEMOD-Occluded, YCB-Video, and a BOP-core subset, novel-object methods add the BOP unseen-object track, and category-level methods center on REAL275.
 
 \begin{table*}[!t]
     \centering
@@ -97,8 +93,8 @@ The Average Distance of Model Points (ADD) is the standard for asymmetric object
     \mathrm{ADD} = \frac{1}{|\mathcal{M}|} \sum_{\mathbf{x} \in \mathcal{M}}
     \left\| (\mathbf{R}\mathbf{x} + \mathbf{t}) - (\hat{\mathbf{R}}\mathbf{x} + \hat{\mathbf{t}}) \right\|,
 \end{equation}
-and a pose counts as correct when $\mathrm{ADD} < 0.1\,d$ for object diameter $d$, the ADD-0.1d threshold introduced with LINEMOD~\cite{hinterstoisser2012linemod}.
-For symmetric objects ADD-S replaces direct vertex correspondence with nearest-neighbor matching,
+and a pose is correct when $\mathrm{ADD} < 0.1\,d$ for object diameter $d$, the threshold introduced with LINEMOD~\cite{hinterstoisser2012linemod}.
+For symmetric objects ADD-S replaces vertex correspondence with nearest-neighbor matching,
 \begin{equation}
     \mathrm{ADD\text{-}S} = \frac{1}{|\mathcal{M}|} \sum_{\mathbf{x}_1 \in \mathcal{M}}
     \min_{\mathbf{x}_2 \in \mathcal{M}}
@@ -118,25 +114,23 @@ The BOP Challenge~\cite{hodan2018bop} averages recall over three symmetry-aware 
     \mathrm{AR} = \tfrac{1}{3} \bigl( \mathrm{AR}_{\mathrm{VSD}} + \mathrm{AR}_{\mathrm{MSSD}} + \mathrm{AR}_{\mathrm{MSPD}} \bigr),
 \end{equation}
 averaged over the BOP core datasets.
-ADD and ADD-S remain the default for LINEMOD-style instance-level work, BOP-AR for cross-dataset comparison, and projection error for AR; the metrics persist side by side because no single norm captures both strict pose error and the equivalence-class structure that VSD and MSSD make explicit.
+ADD and ADD-S remain the default for LINEMOD-style instance-level work, BOP-AR for cross-dataset comparison, and projection error for AR; the metrics coexist because no single norm captures both strict pose error and the equivalence classes that VSD and MSSD expose.
 
 \begin{table}[!t]
     \centering
     \caption{Representative 6-DoF object pose results on LINEMOD-Occluded (higher is better). ADD(-S)-0.1d anchors the RGB methods; BOP-AR is reported for the refinement and foundation-era systems. The two columns are different metrics and are not directly comparable.}
     \label{tab:pose_benchmark}
     \fontsize{9}{11}\selectfont
-    \setlength{\tabcolsep}{4pt}
+    \setlength{\tabcolsep}{3.5pt}
     \begin{tabular}{lllllcc}
         \toprule
-        \textbf{Method} & \textbf{Family} & \textbf{Modality} & \textbf{Train assumption} & \textbf{Year} & \textbf{ADD(-S)-0.1d} $\uparrow$ & \textbf{BOP-AR} $\uparrow$ \\
+        \textbf{Method} & \textbf{Family} & \textbf{Modality} & \textbf{Train assumption} & \textbf{Year} & \textbf{ADD(-S)} $\uparrow$ & \textbf{BOP-AR} $\uparrow$ \\
         \midrule
         PoseCNN~\cite{xiang2017posecnn}             & Instance / direct         & RGB   & per-object   & 2017 & 24.9 & --   \\
         PVNet~\cite{peng2019pvnet}                  & Instance / keypoint+PnP   & RGB   & per-object   & 2019 & 40.8 & --   \\
         GDR-Net~\cite{wang2021gdrnet}               & Instance / coord. reg.    & RGB   & per-object   & 2021 & 62.2 & --   \\
-        % 需核查: 63.3 is CosyPose's RGB single-view LM-O result (BOP 2020); the RGB-D refined variant scores higher.
         CosyPose~\cite{Labbe2020CosyPose}           & Instance / refinement     & RGB   & per-object   & 2020 & --   & 63.3 \\
         SurfEmb~\cite{haugaard2022surfemb}          & Instance / dense corr.    & RGB-D & per-object   & 2022 & --   & 75.8 \\
-        % 需核查: MegaPose LM-O BOP-AR value and modality to be confirmed against the BOP leaderboard.
         MegaPose~\cite{labbe2022megapose}           & Novel-object / render\&comp. & RGB-D & cross-object & 2022 & --   & 58.3 \\
         FoundationPose~\cite{wen2024foundationpose} & Novel-object / found.       & RGB-D & cross-object & 2024 & --   & 78.8 \\
         \bottomrule
@@ -146,14 +140,14 @@ ADD and ADD-S remain the default for LINEMOD-style instance-level work, BOP-AR f
 Table~\ref{tab:pose_benchmark} reports LINEMOD-Occluded, the most widely used instance-level benchmark under the BOP protocol.
 Among RGB methods scored by ADD(-S)-0.1d, explicit geometry steadily closes the gap over direct regression: PoseCNN's 24.9 rises to 40.8 with per-pixel keypoint voting (PVNet) and to 62.2 with geometry-guided dense coordinate regression (GDR-Net).
 On the symmetry-aware BOP-AR, the render-and-compare CosyPose (63.3) and the dense-correspondence SurfEmb (75.8) are now matched or exceeded by novel-object systems without per-object training, FoundationPose reaching 78.8 against MegaPose's earlier 58.3; this is the 2023--2024 shift that made novel-object pose a deployment target rather than a research curiosity.
-The gap between the two families is widest on the symmetric objects of T-LESS, where losses that model symmetry (BOP-AR-aware objectives, ADD-S optimization) generalize better than those assuming a single asymmetric pose.
+The gap between the two families is widest on the symmetric objects of T-LESS, where losses that model symmetry (BOP-AR-aware objectives, ADD-S optimization) generalize better than those assuming a single pose.
 
 \subsubsection{Challenges}
 
 \textbf{The onboarding bottleneck has shifted from pose to detection.}
 Moving to novel objects relocated the limiting stage rather than removing it.
 On the BOP Challenge 2024~\cite{nguyen2024bopchallenge}, 6-DoF \emph{localization} of unseen objects has nearly caught up with the seen-object regime (the strongest training-free entry, a FreeZe variant~\cite{caraffa2024freeze}, trails the best seen-object method by a few points of average recall), whereas 2D \emph{detection} of unseen objects still lags its seen-object counterpart by roughly a third and is now the largest error source in the novel-object stack.
-The open problem is zero-shot detection and segmentation of a never-seen instance in clutter, together with the cost of \emph{onboarding} it: BOP 2024 added a track in which an object is registered from a short reference video, Any6D~\cite{lee2025any6d} registers from a single RGB-D anchor image, and how few views, or whether a single image or a text prompt, suffice is the defining frontier question. The same challenge pivoted toward high-resolution AR/VR headset recordings, a signal that the benchmark-realism gap, including articulated and deformable objects, open-vocabulary targets named rather than modeled (POPE~\cite{fan2023pope}), and egocentric capture, is now a first-order concern.
+The open problem is zero-shot detection and segmentation of a never-seen instance in clutter, together with the cost of \emph{onboarding} it: BOP 2024 added a track in which an object is registered from a short reference video, Any6D~\cite{lee2025any6d} registers from a single RGB-D anchor image, and how few views, or whether a single image or a text prompt, suffice is the defining frontier question. The same challenge pivoted toward AR/VR headset recordings, a signal that the benchmark-realism gap, including articulated and deformable objects, open-vocabulary targets named rather than modeled (POPE~\cite{fan2023pope}), and egocentric capture, is now central.
 
 \textbf{Absolute metric scale remains ambiguous for model-free targets.}
 The true size of an unseen object is under-determined from RGB alone, since scale and depth trade off along the viewing ray.

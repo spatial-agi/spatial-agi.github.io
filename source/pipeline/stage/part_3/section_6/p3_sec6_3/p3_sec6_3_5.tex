@@ -8,7 +8,6 @@ Doing so from on-board sensors requires the agent to localize itself inside the 
 Figure~\ref{fig:p3_s6_3_5_slam_modules} depicts the pipeline from sensors through front-end odometry and back-end optimization to the final map.
 
 
-
 \begin{figure}[!ht]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section6/slam.pdf}
@@ -31,7 +30,7 @@ Read historically, the field moved from feature-based geometry (PTAM, ORB-SLAM) 
 \begin{figure}[!ht]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section6/slam_method.pdf}
-    \caption{SLAM module data flow. Sensor observations feed odometry and place recognition; odometry constraints and verified revisit constraints enter back-end optimization. Mapping registers raw observations using optimized poses and landmarks, producing a map and trajectory. The blue edge in the pose graph is a loop-closure constraint between previously visited poses, not an execution-loop arrow. Map representations are alternatives.}
+    \caption{SLAM module data flow. Sensor observations feed odometry and place recognition; odometry constraints and verified revisit constraints enter back-end optimization. Mapping registers raw observations using optimized poses and landmarks, producing a map and trajectory. The blue edge in the pose graph is a loop-closure constraint between previously visited poses. Map representations are alternatives.}
     \label{fig:p3_s6_3_5_slam_modules}
 \end{figure}
 
@@ -77,12 +76,6 @@ Table~\ref{tab:mapping_slam_dataset} groups the benchmarks by what they stress. 
 Evaluation covers trajectory, map, rendering, and system cost. Trajectory accuracy uses the absolute trajectory error and relative pose error defined in \S\ref{sec:visual_odometry}, after aligning the estimated trajectory to the ground truth by a rigid or, for monocular systems, similarity transform; RMSE is the usual summary, with mean, median, and standard deviation also reported.
 Dense maps are scored by \emph{accuracy} (mean distance from reconstructed points to the nearest ground-truth point) and \emph{completeness} (the reverse), summarized by an F-score at a distance threshold, with Chamfer distance common for neural and 3DGS maps. Neural implicit and 3DGS maps add novel-view-synthesis metrics (PSNR, SSIM, LPIPS) on held-out views of the same trajectory. Memory footprint, tracking and mapping frame rates, and end-to-end latency decide embedded deployment~\cite{Guadagnino2025KISSSLAM}.
 Mature evaluation tools such as EVO\footnote{\url{https://github.com/MichaelGrupp/evo}} and the RPG Trajectory Evaluation toolbox\footnote{\url{https://github.com/uzh-rpg/rpg_trajectory_evaluation}} implement these protocols.
-
-
-
-
-
-
 
 
 \subsubsection{Challenges}

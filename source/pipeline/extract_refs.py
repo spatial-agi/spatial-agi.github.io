@@ -85,6 +85,18 @@ for e in db.entries:
         "arxiv": arxiv, "doi": clean(e.get("doi")) or None, "url": url, "github": gh.group(0) if gh else None,
     }
 
+# The book's bibliography dropped url/doi fields for print; the web keeps the earlier links
+# for the same work (same key and title) so references stay clickable.
+_links = json.loads((OUT / "ref_links.json").read_text()) if (OUT / "ref_links.json").exists() else {}
+_norm = lambda t: re.sub(r"[^a-z0-9]", "", (t or "").lower())
+for key, r in refs.items():
+    old = _links.get(key)
+    if not old or _norm(old.get("title")) != _norm(r["title"]):
+        continue
+    for f in ("arxiv", "doi", "url", "github"):
+        if not r[f] and old.get(f):
+            r[f] = old[f]
+
 missing = [k for k in cites if k not in refs]
 OUT.mkdir(exist_ok=True)
 (OUT / "labels.json").write_text(json.dumps(labels, indent=0, ensure_ascii=False))

@@ -92,13 +92,13 @@ The fourth paradigm adds \emph{temporal} coherence to the viewpoint variety of t
 \end{equation}
 treating the scene as the implicit 3D structure of a coherent video and the camera trajectory $\{\pi_v\}$ as an explicit conditioning channel.
 Where the feed-forward reconstructors of §\ref{para:p3_s8_2_1_lrm} output a static asset in one pass, the video paradigm trades static 3D for temporally coherent multi-frame output that mirrors the navigability requirement of a scene more directly.
-CameraCtrl~\cite{he2024cameractrl} and MotionCtrl~\cite{wang2024motionctrl} condition video generation on camera trajectories directly; ViewCrafter~\cite{yu2024viewcrafter} and Gen3C~\cite{ren2025gen3c} add geometric guidance by unprojecting observed views into an intermediate 3D representation and reprojecting it to the target viewpoints, which improves pose fidelity; and CAT4D~\cite{wu2025cat4d} and 4DiM~\cite{watson2024controlling} train jointly on posed static multi-view data and on temporal video data, so that viewpoint variation and temporal dynamics are modeled together for 4D scene synthesis.
+CameraCtrl~\cite{he2024cameractrl} and MotionCtrl~\cite{wang2024motionctrl} condition video generation on camera trajectories directly; ViewCrafter~\cite{yu2024viewcrafter} and Gen3C~\cite{ren2025gen3c} add geometric guidance by unprojecting observed views into an intermediate 3D representation and reprojecting it to the target viewpoints, which improves pose fidelity; and CAT4D~\cite{wu2025cat4d} and 4DiM~\cite{watson2024controlling} train jointly on posed static multi-view data and on temporal video data, modeling viewpoint and time together for 4D scene synthesis.
 
 
 \subsubsection{Benchmarks}
 \label{subsubsec:p3_s8_2_2_benchmarks}
 
-The four paradigms draw on different training corpora and report on different metric panels, each inherited from a precursor task.
+The four paradigms use different training corpora and metric panels, each inherited from a precursor task.
 
 \paragraph{Training Corpora.}
 Table~\ref{tab:p3_s8_2_2_corpora} lists the corpora in use.
@@ -134,7 +134,6 @@ Video-model-based methods add FVD and a camera-trajectory-adherence metric, the 
 \paragraph{Constraint-specific Metrics.}
 Four axes mirror the scene tuple of Eq.~\eqref{eq:p3_s8_2_2_objective}: \textbf{layout adherence} (object-count agreement, pairwise-relation accuracy on $\mathbf{G}$, and bounding-box IoU between requested and synthesized placements); \textbf{geometric fidelity} where ground truth exists (Chamfer Distance, F-score, and depth and normal consistency against held-out views); \textbf{photometric quality} (PSNR / SSIM / LPIPS against ground-truth views, FID / KID against held-out scene distributions, and FVD for video outputs); and \textbf{camera-pose adherence}, most relevant for P4 (translation and rotation error of poses recovered by structure-from-motion or a learned pose regressor).
 A paper reports the subset of axes its paradigm can be scored on, which is why comparison across paradigms remains difficult.
-% (§\ref{subsec:p3_s8_2_summary}).
 
 
 \subsubsection{Challenges and Trends}
@@ -159,7 +158,6 @@ ViewCrafter~\cite{yu2024viewcrafter}'s unprojection and reprojection scaffold, G
 
 \paragraph{Evaluation.}
 A P1 layout-adherence score and a P3 PSNR cannot be ranked against each other, no single dataset evaluates layout faithfulness, geometric fidelity, photometric quality, and pose adherence jointly, and no human-aligned evaluator analogous to HyperScore~\cite{zhang2025mate3d} has been validated on scene outputs.
-% ; the cross-subfield picture is drawn in §\ref{subsec:p3_s8_2_summary}.
 
 \paragraph{Trends: Toward 4D and World Models.}
 Scene synthesis targets static geometry conditioned on camera poses, but the same formulation is being extended toward 4D synthesis and action-conditioned world modeling: Dreamer~\cite{hafner2019dreamer}, GameNGen~\cite{valevski2024diffusion}, DIAMOND~\cite{alonso2024diffusionworldmodelingvisual}, RTFM~\cite{worldlabs_rtfm}, and Genie~3~\cite{genie3} move from static view or video synthesis toward open-ended environment generation in which spatial structure, temporal evolution, and interaction are modeled together.

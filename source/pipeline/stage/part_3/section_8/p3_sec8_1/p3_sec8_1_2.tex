@@ -3,7 +3,7 @@
 \emph{2D spatial-aware image generation} synthesizes images that are faithful not only to a text prompt but to explicit spatial constraints in the image plane: where objects appear, how large they are, what shape they take, and how they relate to one another (\emph{left of}, \emph{on}, \emph{behind}).
 The constraint may be a set of boxes or a scene layout, an instance or semantic mask, an edge or sketch map, a depth or normal map, 2D keypoints, a scene graph, or a phrase bound to a region, and the pipelines that honor it are almost all diffusion models augmented with a conditioning pathway or a guidance term.
 The tension that organizes the subfield is three-way: \emph{adherence} to spatial constraints against \emph{perceptual realism} and \emph{diversity}, and both against \emph{compositionality} when many small or occluding objects carry discrete relations.
-Depth and normal maps enter here as structural guides for occlusion ordering and surface orientation, not as metric measurements; recovering true distance belongs to reconstruction (§\ref{sec:p3_s8_2}).
+Depth and normal maps enter as structural guides for occlusion order and surface orientation, not metric measurements; true distance belongs to reconstruction (§\ref{sec:p3_s8_2}).
 
 
 \subsubsection{Task Definition}
@@ -19,7 +19,7 @@ G_\theta:\mathcal{E}\times\mathcal{C}'\rightarrow\mathcal{Z},\qquad \hat{\mathbf
 and the generated image $\hat{\mathbf{y}}=D(\hat{\mathbf{z}})$ is required to be (i) photorealistic, (ii) semantically aligned with $\mathbf{x}$, and (iii) faithful to the structural condition $\mathbf{c}$ in placement, scale, shape, and pairwise relation.
 The unconditional limit $\mathbf{c}=\varnothing$ recovers pure T2I generation as in §\ref{subsec:p3_s8_1_1}; the substance of the present subsection lies in how $\kappa$ is realized for each conditioning channel and how its output is injected into $G_\theta$.
 Which channel populates $\mathbf{c}$, and how densely, ranges from pixel-level maps (masks, edges, depth) through coordinate-level scaffolds (boxes, keypoints) to discrete symbols (scene graphs, region phrases); the modality survey below follows that ordering.
-Interactive constraints supplied by dragging handles during generation belong to the editing regime of §\ref{subsec:p3_s8_1_3}.
+Interactive constraints from dragged handles belong to the editing regime of §\ref{subsec:p3_s8_1_3}.
 
 
 \subsubsection{Methodology}
@@ -81,7 +81,7 @@ The ground truth is a \emph{structural annotation} (a layout, a mask, a keypoint
 
 \paragraph{Training Corpora.}
 Spatial-aware models are typically trained on corpora that pair images with rich structural annotations: COCO Captions~\cite{lin2014microsoft} for layouts and captions; ADE20K~\cite{zhou2017ade20k} ($20$K images, $150$ classes) for semantic and instance masks; Visual Genome~\cite{krishna2017visual} for object boxes, attributes, and pairwise relations supporting scene-graph conditioning; RefCOCO / RefCOCO+ / RefCOCOg~\cite{yu2016modeling} for phrase grounding; and PhraseCut~\cite{wu2020phrasecut} for region-prompt mask supervision.
-Additional structure (canny edges, depth, normals, OpenPose skeletons) is typically derived on the fly from these base corpora by running pretrained predictors over each image, producing the paired image--condition data on which ControlNet-style and adapter-style pipelines are trained.
+Additional structure (canny edges, depth, normals, OpenPose skeletons) is typically derived on the fly from these base corpora by running pretrained predictors over each image, producing the paired data that train ControlNet- and adapter-style pipelines.
 
 \paragraph{Evaluation Benchmark Suites.}
 Most of the suites surveyed in §\ref{subsec:p3_s8_1_1} (Table~\ref{tab:p3_s8_1_1_eval_benchmarks}) include axes that probe spatial-aware generation directly and serve as its primary out-of-the-box benchmarks.

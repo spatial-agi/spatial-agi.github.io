@@ -16,7 +16,7 @@ The variants differ in what is assumed known.
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\linewidth]{figures/part3/section6/visual_odometry_and_camera_pose_estimation.pdf}
-    \caption{Visual odometry and camera pose estimation. \textit{Top}: a video or unordered image set is mapped to relative motion $\Delta\mathbf{T}_{i\rightarrow j}$, an absolute pose $\mathbf{T}_q$ in a known scene, or camera poses $\{\mathbf{T}_t\}$ jointly with scene structure. \textit{Bottom}: method lanes (a) geometry-first, (b) learned and self-supervised VO, (c) hybrid learned--geometric, (d) relocalization, and (e) feed-forward foundation models. Mechanism arrows indicate operations; dated timelines summarize representative methods in publication order, with non-proportional spacing and no implied computational dependency. The dashed warp-feedback path denotes self-supervised training.}
+    \caption{Visual odometry and camera pose estimation. \textit{Top}: a video or unordered image set is mapped to relative motion $\Delta\mathbf{T}_{i\rightarrow j}$, an absolute pose $\mathbf{T}_q$ in a known scene, or camera poses $\{\mathbf{T}_t\}$ jointly with scene structure. \textit{Bottom}: method lanes (a) geometry-first, (b) learned and self-supervised VO, (c) hybrid learned--geometric, (d) relocalization, and (e) feed-forward foundation models. Mechanism arrows indicate operations; dated timelines summarize representative methods in publication order, with non-proportional spacing and no implied dependency. The dashed warp-feedback path denotes self-supervised training.}
     \label{fig:p3_s6_2_4_vo_overview}
 \end{figure}
 
@@ -28,7 +28,7 @@ Figure~\ref{fig:p3_s6_2_4_vo_overview} summarizes five method families, ordered 
 Classical pipelines detect repeatable features, match them across views, fit epipolar geometry with robust estimators, and refine poses and 3D points by bundle adjustment~\cite{triggs2000bundle,agarwal2010bundle}.
 COLMAP~\cite{schonberger2016structure} made this recipe robust enough for internet photo collections, and GLOMAP~\cite{pan2024glomap} revisits the pose-graph and averaging components of global SfM for large-scale reconstruction.
 For sequential input, geometric VO and SLAM track camera motion, with SLAM systems additionally maintaining maps and often closing loops: MonoSLAM~\cite{davison2007monoslam}, PTAM~\cite{KleinMurray2007PTAM}, and ORB-SLAM~\cite{mur2015orb} define the feature-based branch, LSD-SLAM~\cite{engel2014lsd} and DSO~\cite{engel2017direct} the direct branch.
-Explicit geometric consistency is the family's strength; weak texture, dynamic objects, rolling shutter, illumination shifts, and small-baseline or planar degeneracies are its failure modes.
+Geometric consistency is its strength; weak texture, dynamic objects, rolling shutter, lighting shifts, and small-baseline or planar degeneracies are its weaknesses.
 
 \paragraph{Learned VO and self-supervised view synthesis.}
 End-to-end VO regresses camera motion from image pairs or short windows, DeepVO~\cite{Wang2017DeepVO} being the standard early example with convolutional features and recurrent temporal modeling.
@@ -82,7 +82,7 @@ DL3DV-10K~\cite{ling2024dl3dv} & 2024 & Large-scale scenes & Multi-view video / 
 Table~\ref{tab:vo_pose_datasets} shows three kinds of benchmark serving three different questions.
 Trajectory benchmarks (KITTI Odometry~\cite{KITTI-GeigerLU12}, TUM RGB-D~\cite{Sturm2012TUMRGBD}, EuRoC MAV~\cite{Burri2016EuRoC}) measure drift under a fixed sensor setup and cover a narrow slice of deployment: urban driving, small rooms, micro-aerial-vehicle flights.
 Relocalization benchmarks (7-Scenes~\cite{Scene_Coordinate}, Cambridge Landmarks~\cite{kendall2015posenet}) ask whether a query can be placed in a known scene and favor methods with scene-specific maps, retrieval, or scene-coordinate regression, so they are not comparable to online VO.
-Large internet and video corpora (MegaDepth~\cite{li2018megadepth}, RealEstate10K~\cite{zhou2018stereo}, ScanNet~\cite{dai2017scannet}, DL3DV-10K~\cite{ling2024dl3dv}) serve mostly as training data for generalizable geometry models, which need diverse baselines, unknown intrinsics, unordered images, dynamic content, and dense reconstruction targets.
+Large internet and video corpora (MegaDepth~\cite{li2018megadepth}, RealEstate10K~\cite{zhou2018stereo}, ScanNet~\cite{dai2017scannet}, DL3DV-10K~\cite{ling2024dl3dv}) mostly train generalizable geometry models, which need diverse baselines, unknown intrinsics, unordered images, dynamic content, and dense reconstruction targets.
 
 Evaluation is correspondingly layered.
 With $\mathbf{T}_i$ and $\hat{\mathbf{T}}_i$ the ground-truth and estimated poses, the absolute trajectory error measures global discrepancy after a rigid or similarity alignment $\mathbf{S}$,

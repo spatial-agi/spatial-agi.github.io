@@ -166,7 +166,6 @@
     </details>
   </div>
   <div class="toc-group">
-    <a class="toc-link toc-front " href="/read/acknowledgements/">Acknowledgements</a>
     <a class="toc-link toc-front " href="/read/references/">References</a>
     <a class="toc-link toc-front " href="/read/contributions/">Author Contributions</a>
   </div>
@@ -179,7 +178,7 @@
         <div class="kicker"><a href="/read/chapter-5/">Chapter 5 · Cross-Modal Spatial Representation</a></div>
         <h1><span class="secnum">5.5</span>Vision-vision</h1>
       <div class="meta">
-<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=78" title="Open this page in the PDF">PDF p. 78</a><span class="dot">·</span>        <span>2 min read</span>
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=75" title="Open this page in the PDF">PDF p. 75</a><span class="dot">·</span>        <span>2 min read</span>
       </div>
     </header>
     <article class="prose" data-pagefind-body data-pagefind-meta="title:5.5 Vision-vision">
@@ -189,21 +188,21 @@ Concretely, the goal of vision-vision representation learning is to fuse visual 
 Here, we discuss three broad families of approaches: lifting 2D features into 3D scene tokens, projecting these 3D tokens back into 2D for supervision, and using audiovisual correspondence to add constraints that further anchor the world model.</p>
 </div>
 <div id="Ch5.S5.p2" class="ltx_para">
-<p class="ltx_p">Lifting 2D to 3D follows two complementary directions. The most classical and canonical approach first estimates camera poses and geometry with structure-from-motion (SfM) and simultaneous localization and mapping (SLAM), then adds semantics to the generated map.
-Here, commonly used frameworks include COLMAP for SfM <cite class="cites">[<a class="cite" href="/read/references/#ref-114" data-k="schonberger2016structure">114</a>]</cite>, KinectFusion and ElasticFusion for dense RGB-D mapping <cite class="cites">[<a class="cite" href="/read/references/#ref-113" data-k="newcombe2011kinectfusion">113</a>, <a class="cite" href="/read/references/#ref-388" data-k="whelan2015elasticfusion">388</a>]</cite>, and ORB-SLAM2 for SLAM <cite class="cites">[<a class="cite" href="/read/references/#ref-389" data-k="mur2017orb">389</a>]</cite>.
-Learning-based reconstructions build upon this direction by back-projecting per-view features into a 3D volume and predicting TSDF or occupancy directly from posed images, for example, as in NeuralRecon <cite class="cites">[<a class="cite" href="/read/references/#ref-390" data-k="sun2021neuralrecon">390</a>]</cite>.
-Though components may differ, all of these approaches output view-agnostic scene tokens that can later be guided by linguistic supervision and queries.</p>
+<p class="ltx_p">Lifting 2D to 3D follows two complementary directions. The classical approach first estimates camera poses and geometry with structure-from-motion (SfM) and simultaneous localization and mapping (SLAM), then adds semantics to the generated map.
+Here, commonly used frameworks include COLMAP for SfM <cite class="cites">[<a class="cite" href="/read/references/#ref-106" data-k="schonberger2016structure">106</a>]</cite>, KinectFusion and ElasticFusion for dense RGB-D mapping <cite class="cites">[<a class="cite" href="/read/references/#ref-105" data-k="newcombe2011kinectfusion">105</a>, <a class="cite" href="/read/references/#ref-389" data-k="whelan2015elasticfusion">389</a>]</cite>, and ORB-SLAM2 for SLAM <cite class="cites">[<a class="cite" href="/read/references/#ref-390" data-k="mur2017orb">390</a>]</cite>.
+Learning-based reconstructions build upon this direction by back-projecting per-view features into a 3D volume and predicting TSDF or occupancy directly from posed images, as in NeuralRecon <cite class="cites">[<a class="cite" href="/read/references/#ref-391" data-k="sun2021neuralrecon">391</a>]</cite>.
+All of these approaches output view-agnostic scene tokens that linguistic supervision can later guide.</p>
 </div>
 <div id="Ch5.S5.p3" class="ltx_para">
-<p class="ltx_p">Projecting 3D back to 2D provides self-supervision. Differentiable rendering in neural fields anchors world-aligned tokens to multiview observations, and encourages cross-view consistency <cite class="cites">[<a class="cite" href="/read/references/#ref-118" data-k="mildenhall2021nerf">118</a>]</cite>.
-Distilling 2D foundation features into 3D fields adds semantic knowledge without manual, expensive 3D labels. Here, works typically transfer 2D features into a co-registered 3D feature volume, which can be rendered to any view <cite class="cites">[<a class="cite" href="/read/references/#ref-391" data-k="shen2023distilled">391</a>, <a class="cite" href="/read/references/#ref-392" data-k="ye2023featurenerf">392</a>]</cite>.
-In addition, distillation is not limited to 2D language targets alone; for example, ImageBind <cite class="cites">[<a class="cite" href="/read/references/#ref-393" data-k="girdhar2023imagebind">393</a>]</cite> proposes a multisensor feature target (image-text-audio-depth-thermal-IMU), which enables transfer of cross-sensor semantics even when there are few explicit labels.
-Although these distillations are vision-vision processes, they are explicitly designed for language alignment later. The key benefit is that now vision-language alignment is conducted on a geometry-consistent representation, rather than directly on view-specific features.</p>
+<p class="ltx_p">Projecting 3D back to 2D provides self-supervision. Differentiable rendering in neural fields anchors world-aligned tokens to multiview observations, and encourages cross-view consistency <cite class="cites">[<a class="cite" href="/read/references/#ref-110" data-k="mildenhall2021nerf">110</a>]</cite>.
+Distilling 2D foundation features into 3D fields adds semantic knowledge without manual, expensive 3D labels. Here, works typically transfer 2D features into a co-registered 3D feature volume, which can be rendered to any view <cite class="cites">[<a class="cite" href="/read/references/#ref-392" data-k="shen2023distilled">392</a>, <a class="cite" href="/read/references/#ref-393" data-k="ye2023featurenerf">393</a>]</cite>.
+In addition, distillation is not limited to 2D language targets alone; for example, ImageBind <cite class="cites">[<a class="cite" href="/read/references/#ref-394" data-k="girdhar2023imagebind">394</a>]</cite> proposes a multisensor feature target (image-text-audio-depth-thermal-IMU), which transfers cross-sensor semantics even with few explicit labels.
+Although these distillations are vision-vision processes, they are explicitly designed for language alignment later. The benefit is that vision-language alignment then operates on a geometry-consistent representation rather than on view-specific features.</p>
 </div>
 <div id="Ch5.S5.p4" class="ltx_para">
-<p class="ltx_p">Audio-visual alignment can further constrain this vision-vision world model; self-supervised objectives have been designed to enforce consistency between audio and visual motion, which allows models to localize sound sources and disambiguate co-occurring events <cite class="cites">[<a class="cite" href="/read/references/#ref-394" data-k="arandjelovic2017look">394</a>, <a class="cite" href="/read/references/#ref-395" data-k="owens2018audio">395</a>, <a class="cite" href="/read/references/#ref-396" data-k="zhao2018sound">396</a>]</cite>.
-Such cues provide directional or timing semantics that help anchor linguistic queries to specific world-aligned entities, especially in cases with multiple candidate entities.
-Across this variety of approaches, vision-vision representation learning methods all aim to learn a persistent world model that is geometrically and temporally consistent before adding any linguistic supervision, with the goal of making downstream cross-modal alignment more data-efficient and spatially faithful to the physical world.</p>
+<p class="ltx_p">Audio-visual alignment can further constrain this vision-vision world model; self-supervised objectives enforce consistency between audio and visual motion, which lets models localize sound sources and disambiguate co-occurring events <cite class="cites">[<a class="cite" href="/read/references/#ref-395" data-k="arandjelovic2017look">395</a>, <a class="cite" href="/read/references/#ref-396" data-k="owens2018audio">396</a>, <a class="cite" href="/read/references/#ref-397" data-k="zhao2018sound">397</a>]</cite>.
+Such cues provide directional or timing semantics that help anchor linguistic queries to specific world-aligned entities, especially when several are candidates.
+Across these approaches, vision-vision methods learn a persistent, geometrically and temporally consistent world model before any linguistic supervision, making later alignment more data-efficient and spatially faithful.</p>
 </div>
 
     </article>
@@ -219,7 +218,7 @@ Across this variety of approaches, vision-vision representation learning methods
         <button type="button" data-cite-section data-title="5.5 Vision-vision" data-url="/read/5.5/">Cite this section</button>
         <button type="button" data-copy-link>Copy link</button>
         <div class="fontsize" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Larger text">A+</button></div>
-        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%205.5%20Vision-vision&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/5.5/%20%28PDF%20p.%2078%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%205.5%20Vision-vision&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/5.5/%20%28PDF%20p.%2075%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
       </div>
     </div>
   </aside>

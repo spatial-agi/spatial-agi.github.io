@@ -18,7 +18,7 @@ The four pivotal tasks treated below are complementary stages of this loop.
 \textbf{spacecraft detection, segmentation, and parts recognition} enrich that anchor with structural semantics, identifying what the target is and which functional components it exposes;
 \textbf{operator agents} lift this perceptual state into high-level reasoning, planning, and human-facing decision support; and
 \textbf{planetary robotics} closes the loop on the surface, coupling perception, localization, and planning into physical exploration and sampling.
-Table~\ref{tab:p4_s11_3_benchmarks}, after Task-4, consolidates representative benchmarks and metrics across all four.
+Table~\ref{tab:p4_s11_3_benchmarks} consolidates representative benchmarks and metrics across all four.
 
 \begin{figure}[!th]
     \centering
@@ -28,12 +28,33 @@ Table~\ref{tab:p4_s11_3_benchmarks}, after Task-4, consolidates representative b
 \end{figure}
 
 
+\begin{table}[!ht]
+\centering
+\caption{Representative benchmarks and headline metrics for the four pivotal aerospace tasks. The headline column names the standard evaluation axis, not a single best score.}
+\label{tab:p4_s11_3_benchmarks}
+\fontsize{8}{10}\selectfont
+\setlength{\tabcolsep}{1.0mm}
+\begin{tabular}{L{0.18\textwidth} L{0.24\textwidth} L{0.30\textwidth} L{0.20\textwidth}}
+\toprule
+\textbf{Pivotal task} & \textbf{Benchmark} & \textbf{Representative method / system} & \textbf{Headline metric} \\
+\midrule
+Pose estimation & SPEED / SPEED+~\cite{Sharma2019SpacecraftPE,park2022speed+} & Multi-task / domain-adaptive CNN~\cite{park2024robustspacecraftposeestimation} & Translation + rotation error \\
+Pose estimation & CubeSat-CDT~\cite{musallam2022cubesatcdt} & Cross-domain regression~\cite{garcia2021lspnet} & 2D reprojection error \\
+Detection \& parts & Adelaide / SPARK~\cite{dung2021spacecraftdataset,musallam2021spacecraft} & Encoder-decoder segmentation~\cite{zhao20223dnoncooperativespacecraft} & mAP \\
+Detection \& parts & NCSTP~\cite{liu2025largencstp} & SAM-based prompt segmentation~\cite{zhang2024automaticspacetarget} & mAP / IoU \\
+Operator agents & KSPDG / SpaceGym~\cite{allen2023spacegym} & Fine-tuned LLM agent~\cite{carrasco2025llmAutonomousSpacecraft} & Maneuver success rate \\
+Operator agents & Deep Space 1 flight experiment~\cite{bernard1998designremoteagent} & Symbolic planner / diagnosis~\cite{pell1997autonomousspacecraftagent} & Task completion \\
+Planetary robotics & Mars rover traverses~\cite{toupet2025enav} & Visual odometry~\cite{maimone2007two} & Localization drift \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Pivotal Task-1: Satellite Pose Estimation}
 \label{subsec:p4-sec11-3-pivotal-task-1-satellite-pose-estimation}
 
 Vision-based satellite pose estimation predicts the 6-DoF relative position and orientation of a target spacecraft from monocular or multi-view imagery; it is the geometric anchor of the autonomy loop and a prerequisite for rendezvous, docking, and on-orbit servicing.
 It specializes the 6-DoF estimation problem of Chapter~\ref{chapter:3:sec:6} to a hostile setting: harsh illumination, specular reflections, little texture, and a severe gap between the synthetic images models are trained on and the real images they meet in orbit.
-Figure~\ref{fig:p4_s11_3_pose} traces the pipeline from method to evaluation.
+Figure~\ref{fig:p4_s11_3_pose} traces the pipeline.
 
 \begin{figure}[!t]
     \centering
@@ -49,7 +70,7 @@ Hybrid pipelines estimate a coarse pose with a deep model and refine it with geo
 
 SPEED~\cite{Sharma2019SpacecraftPE} and SPEED+~\cite{park2022speed+} are the standard testbeds (Table~\ref{tab:ssa_datasets}): both pair a large synthetic training set with laboratory hardware-in-the-loop test images, so that the synthetic-to-real gap is measured rather than assumed, and the Satellite Pose Estimation Challenge built on them fixed common training regimes, input formats, and metrics~\cite{kisantal2020satellitechallenge}.
 CubeSat-CDT~\cite{musallam2022cubesatcdt} adds trajectories of a symmetric target, so that temporal methods and pose ambiguity can be evaluated.
-Evaluation reports translation and rotation error as defined for SPEED~\cite{Sharma2019SpacecraftPE}, often with 2D reprojection or keypoint error~\cite{garcia2021lspnet}; results are given separately on synthetic and real test sets, and robustness to illumination, occlusion, and background clutter is probed explicitly~\cite{park2024robustspacecraftposeestimation}.
+Evaluation reports translation and rotation error as defined for SPEED~\cite{Sharma2019SpacecraftPE}, often with 2D reprojection or keypoint error~\cite{garcia2021lspnet}; results are given separately on synthetic and real test sets, and robustness to illumination, occlusion, and clutter is probed~\cite{park2024robustspacecraftposeestimation}.
 
 \begin{table}[!ht]
 \centering
@@ -94,7 +115,7 @@ The stack runs from coarse presence to fine structure: detection localizes the s
 Convolutional and transformer architectures now carry all three stages~\cite{shao2023satellite}.
 Detection is formulated as bounding-box or keypoint localization, with lightweight saliency-driven detectors for onboard compute, while encoder--decoder networks, pyramid attention modules, and hybrid 2D/3D architectures delineate silhouettes and component boundaries~\cite{zhao20223dnoncooperativespacecraft}.
 Parts recognition (solar panels, antennas, thrusters, reflectors) often adds semantic priors or 3D geometric reasoning to stay robust under occlusion.
-Two recent lines reduce the dependence on manual labels: prompt-guided Segment Anything (SAM) automates the annotation of space targets~\cite{zhang2024automaticspacetarget}, and diffusion priors support few-shot segmentation and adaptation to unseen spacecraft~\cite{li2025exploitingdiffusion}.
+Two recent lines reduce the dependence on manual labels: prompt-guided Segment Anything (SAM) annotates space targets~\cite{zhang2024automaticspacetarget}, and diffusion priors support few-shot segmentation and adaptation to unseen spacecraft~\cite{li2025exploitingdiffusion}.
 
 The datasets in Table~\ref{tab:satellite_datasets_datasetwise} differ along a few axes.
 Labels range from whole-object masks (SwissCube~\cite{hu2021widedepthrange}, a pose dataset that also provides CubeSat masks, and SPARK~\cite{musallam2021spacecraft}) and object-level boxes (STAR-24K~\cite{zhang2022star24K}) to component labels, from a single component (the solar panels of the Tsinghua dataset~\cite{li2020noncooperativeobjectdetection}) up to nine (Spacecraft-DS~\cite{cao2024spacecraftds}).
@@ -153,7 +174,7 @@ Large language models changed the design: recent work~\cite{rodriguez2024languag
 Evaluation environments followed the same path.
 The Remote Agent Experiment~\cite{bernard1998designremoteagent} supplied real mission scenarios for onboard planning and diagnosis, and multi-agent planning studies~\cite{colby2016autonomousmultiagent} supply constellation-level scheduling, resource-allocation, and communication constraints.
 LLM agents are tested in simulation, chiefly in KSP~\cite{carrasco2025llmAutonomousSpacecraft} and in the KSPDG suite of SpaceGym~\cite{allen2023spacegym}, a set of multi-agent pursuit--evasion differential games built in the KSP engine.
-Classical agents are scored on planning optimality, constraint satisfaction, fault-diagnosis accuracy, and task completion; LLM agents are additionally judged on adherence to safety constraints, robustness to shifts in telemetry or mission context, and the interpretability of their decisions, which is why uncertainty estimation and human-in-the-loop verification recur throughout this work.
+Classical agents are scored on planning optimality, constraint satisfaction, fault-diagnosis accuracy, and task completion; LLM agents are also judged on adherence to safety constraints, robustness to shifts in telemetry or mission context, and the interpretability of their decisions, which is why uncertainty estimation and human-in-the-loop verification recur throughout.
 
 
 \subsection{Pivotal Task-4: Planetary Robotics}
@@ -181,28 +202,6 @@ Hierarchical frameworks decompose behavior across temporal and functional layers
 Vision-guided manipulation supports sample collection and instrument deployment by coupling image-based pose estimation with position-controlled or compliant manipulation suited to contact with natural terrain~\cite{nickels2010visionplanetaryrobotics}.
 Learning-based methods are increasingly explored for terrain classification, slip prediction, and traversability estimation, but model-based perception, localization, and planning remain central: safety requirements are stringent, mission-representative labeled data is scarce, onboard computation is constrained, and purely data-driven methods are hard to validate for mission-critical use.
 Evaluation therefore combines physics-based simulators, mission-derived datasets, and laboratory or analogue-field testbeds that model illumination, dust, wheel--soil interaction, and communication delay, and it reports localization accuracy, map quality, hazard-aware traversal, task completion, and energy use.
-
-\begin{table}[!ht]
-\centering
-\caption{Representative benchmarks and headline metrics for the four pivotal aerospace tasks. The headline column names the standard evaluation axis, not a single best score.}
-\label{tab:p4_s11_3_benchmarks}
-\fontsize{8}{10}\selectfont
-\setlength{\tabcolsep}{1.0mm}
-\begin{tabular}{L{0.18\textwidth} L{0.24\textwidth} L{0.30\textwidth} L{0.20\textwidth}}
-\toprule
-\textbf{Pivotal task} & \textbf{Benchmark} & \textbf{Representative method / system} & \textbf{Headline metric} \\
-\midrule
-Pose estimation & SPEED / SPEED+~\cite{Sharma2019SpacecraftPE,park2022speed+} & Multi-task / domain-adaptive CNN~\cite{park2024robustspacecraftposeestimation} & Translation + rotation error \\
-Pose estimation & CubeSat-CDT~\cite{musallam2022cubesatcdt} & Cross-domain regression~\cite{garcia2021lspnet} & 2D reprojection error \\
-Detection \& parts & Adelaide / SPARK~\cite{dung2021spacecraftdataset,musallam2021spacecraft} & Encoder-decoder segmentation~\cite{zhao20223dnoncooperativespacecraft} & mAP \\
-Detection \& parts & NCSTP~\cite{liu2025largencstp} & SAM-based prompt segmentation~\cite{zhang2024automaticspacetarget} & mAP / IoU \\
-Operator agents & KSPDG / SpaceGym~\cite{allen2023spacegym} & Fine-tuned LLM agent~\cite{carrasco2025llmAutonomousSpacecraft} & Maneuver success rate \\
-Operator agents & Deep Space 1 flight experiment~\cite{bernard1998designremoteagent} & Symbolic planner / diagnosis~\cite{pell1997autonomousspacecraftagent} & Task completion \\
-Planetary robotics & Mars rover traverses~\cite{toupet2025enav} & Visual odometry~\cite{maimone2007two} & Localization drift \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 
 \subsection{Established Tools and Systems}
 \label{subsec:p4-sec11-3-established-tools-and-systems}

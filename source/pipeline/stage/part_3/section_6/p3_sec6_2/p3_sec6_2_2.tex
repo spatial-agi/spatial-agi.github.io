@@ -3,7 +3,7 @@
 \label{sec:height_distance}
 Height and distance estimation recovers absolute, real-world lengths: the dimensions of an object (the height of a person), the separation between scene entities (the gap between two vehicles), or the distance traveled by a moving object over a known time interval, from which average speed follows.
 Whereas depth estimation (\S\ref{sec:depth_estimation}) recovers a dense per-pixel distance from the sensor to every visible surface, height and distance estimation targets a few metric quantities defined between scene entities rather than relative to the sensor, and is therefore tied to specific object instances and to a downstream measurement requirement.
-Radar, ultrasonic, and radio ranging measure such distances directly and are mature; this subsection covers the vision-based problem.
+Radar, ultrasonic, and radio ranging measure these directly and are mature; we cover the vision-based problem.
 
 \subsubsection{Task Definition}
 The input is one or more images or a video together with a specification of what to measure: the height of an object, the distance between two objects, or the distance an object travels. The output is a length in physical units, or a traveled distance over a known time interval, whose ratio gives average speed (\textbf{speed estimation}).
@@ -36,7 +36,7 @@ Beyond calibration, geometric pipelines rely on a small set of recurring interme
 \end{figure}
 
 \subsubsection{Methodology}
-Vision-based height and distance estimation is organized along two axes: the sensor configuration (stereo versus monocular), which decides whether metric depth is available by triangulation, and the inference paradigm (geometry-based versus learning-based), which decides whether scene geometry is solved from projective constraints or inferred from data. Figure~\ref{fig:p3_s6_2_2_method_overview} lays out the resulting families; it draws the uncalibrated case as a third branch for readability, but it is best read as the weakly constrained regime of monocular or stereo inference in which some geometric information is missing and must be supplied by priors.
+Vision-based height and distance estimation is organized along two axes: the sensor configuration (stereo versus monocular), which decides whether metric depth is available by triangulation, and the inference paradigm (geometry-based versus learning-based), which decides whether scene geometry is solved from projective constraints or inferred from data. Figure~\ref{fig:p3_s6_2_2_method_overview} lays out the resulting families; it draws the uncalibrated case as a third branch for readability, but it is best read as the weakly constrained regime of monocular or stereo inference in which some geometry is missing and must come from priors.
 
 \paragraph{Stereo Vision.}
 A calibrated stereo rig recovers metric depth directly from disparity, $Z = fB/d$ with focal length $f$, baseline $B$, and disparity $d$.
@@ -88,7 +88,7 @@ Table~\ref{tab:height_distance_estimate_benchmark} summarizes the benchmarks, wh
     \end{tabular}
 \end{table*}
 
-Each sub-task is scored with the same triplet: an absolute error in physical units, a relative error for cross-range comparison, and a threshold accuracy for downstream binary decisions. For object size, the metric is the mean absolute error in physical units (centimeters for human height, millimeters for category-level pose),
+Each sub-task is scored with the same triplet: an absolute error in physical units, a relative error for cross-range comparison, and a threshold accuracy for binary decisions. For object size, the metric is the mean absolute error in physical units (centimeters for human height, millimeters for category-level pose),
 \begin{equation}
     \mathrm{MAE} = \frac{1}{N}\sum_{i=1}^{N} |\hat{s}_i - s_i|,
 \end{equation}
@@ -97,6 +97,5 @@ with the mean absolute percentage error $\mathrm{MAPE} = \tfrac{1}{N}\sum_i |\ha
 Performance is sub-task specific. Category-level size recovery on REAL275~\cite{Wang0HVSG19} remains far from millimeter accuracy in cluttered scenes. On BrnoCompSpeed~\cite{SochorJSMSHZ17}, calibration-aware pipelines reach low single-digit km/h errors on the original sessions but degrade when transferred to unseen camera placements, exposing the brittleness of fixed-camera homography assumptions, and on the AI City 2018 speed track~\cite{Naphade_2018_CVPR_Workshops} the leading entries pair strong detection-and-tracking front ends with multi-frame speed regression, so the S1 score reflects detection recall as much as raw speed accuracy. Across all three sub-tasks the bottleneck is calibration, of the camera and of the scene-plane reference, rather than the regression backbone.
 
 \subsubsection{Challenges}
-% 说明这个问题其实在当前的空间理解中，是非常重要的一个任务评估形式，它主要在与空间理解相关的下游任务中，作为一个重要的评估指标，来衡量模型对于空间理解的能力。比如在自动驾驶领域，车辆的速度估计是一个非常重要的任务，它直接关系到车辆的安全性和行驶效率；在室内场景中，物体尺寸的估计也是一个重要的任务，它可以帮助机器人更好地与环境进行交互。因此，准确的高度和距离估计对于提升空间理解模型的实用性和可靠性具有重要意义。
 Calibration sensitivity is the dominant open problem: small errors in intrinsics or in the scene-plane reference propagate non-linearly into every recovered length, and methods that treat focal length and reference size as latent variables, or refine calibration online from multi-view consistency, generalize across camera setups where fixed-calibration pipelines fail. The second gap is coverage: benchmarks are confined to indoor tabletop size estimation and vehicle-traffic speed, leaving pedestrian speed in crowds, package dimensions in logistics, and indoor inter-object distance essentially unmeasured. Fusing visual estimates with LiDAR, radar, or inertial sensing would lift robustness in low light and under occlusion, but the vision-only setting treated here still lacks a benchmark that scores metric accuracy jointly with calibration uncertainty.
 

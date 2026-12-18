@@ -2,31 +2,17 @@
 \subsection{Spatial Relation Extraction}
 \label{sec:spatial_relation_extraction}
 
-% Task definition
-%  - Motivation & Importance
-%  - Formal Task Definition
-%  - Subtasks, if have:
 
-% Part 2: Method taxonomy.
-% modality
-%
-
-% Task Definition
-%  - Motivation & Importance
-% ,liu2024edge，liu2025boost
 Spatial Relation Extraction (SRE) identifies the relative spatial configuration of objects, such as ``table-left-of-chair'' or ``car-behind-bus''.
 It turns detections or segmentations into spatial relation knowledge that feeds reasoning, scene graph generation~\cite{xu2025llava,li2024pixels,wu2025universal}, autonomous driving~\cite{malawade2022roadscene2vec,zhou2023pit,liu2024edge,liu2025boost}, and embodied AI~\cite{SongBTTSB25,zhang2025vlabench}.
 It is narrower than Scene Graph Generation (SGG), which runs the full pipeline from detection to relation prediction and includes non-spatial predicates (``person-holding-book''); here SRE covers only geometric, topological, and projective spatial predicates.
 
 
-%  - Formal Task Definition
 \subsubsection{Task Definition}
 Given a visual scene (a 2D image, a video, a point cloud, or an RGB-D stream) and two target object instances specified by tags, boxes, or masks, SRE outputs their spatial relationship either as a triplet $(s, p, o)$ with $p$ drawn from a spatial predicate vocabulary, or as a natural-language sentence describing the relation and its context.
 Three subtasks differ in output granularity. \textbf{Visual Spatial Classification (VSC)}~\cite{yang2019spatialsense, zhao2024acm} predicts a predicate from a closed label set (``on'', ``in'', ``next to'') or verifies whether a given predicate holds for the object pair. \textbf{Visual Spatial Description (VSD)}~\cite{zhao2022visual, zhao2023generating} generates a free-form sentence that can carry attributes and context beyond the bare predicate. \textbf{Quantitative spatial understanding}~\cite{cheng2024spatialrgpt,chen2024spatialvlm} replaces qualitative predicates with metric quantities (distances, absolute sizes, 3D orientations), which navigation and manipulation require. The field has moved through these three in order, from closed-set classification to generation to metric quantification.
 
 
-% Part 2: Method taxonomy.
-% (Focus on giving a comprehensive but structured overview; no need to cover every paper in depth.) 规则+学习
 \subsubsection{Methodology}
 
 Figure~\ref{fig:p3_s6_3_1_sre_overview} summarizes the task and the three method families surveyed below.
@@ -40,7 +26,7 @@ Figure~\ref{fig:p3_s6_3_1_sre_overview} summarizes the task and the three method
 
 \paragraph{Rule-based approaches.}
 Rule-based pipelines~\cite{malawade2022roadscene2vec,zhao2022visual,zhou2024hktsg} first run off-the-shelf perception (a 2D detector with a bird's-eye-view transform~\cite{liu2008bird}, or a 3D scene extractor~\cite{nie2020total3dunderstanding}) to obtain each object's 3D position, size, orientation, and appearance in a camera-centered frame whose vertical axis is aligned with gravity, and then apply deterministic geometric rules to the centroids to produce $(O_1, p, O_2)$ triplets~\cite{zhao2022visual}.
-Let $(x_{O_i}, y_{O_i}, z_{O_i})$ denote the centroid of object $O_i$ in this shared camera-centered frame, with $x$ pointing right and $y$ pointing upward. Then
+Let $(x_{O_i}, y_{O_i}, z_{O_i})$ denote the centroid of object $O_i$ in this frame, with $x$ pointing right and $y$ up. Then
 \begin{equation}
 \begin{aligned}
 \Delta x &= |x_{O_1} - x_{O_2}|, \quad
@@ -62,17 +48,16 @@ Zhao \etal~\cite{zhao2022visual} decoupled spatial relation generation from gene
 Multimodal large language models carried the line from image-level predicates toward finer and more metric grounding.
 SpatialVLM~\cite{chen2024spatialvlm} used monocular-depth-derived spatial QA supervision to train a vision-language model so the model answers metric queries such as ``How far is A from B?'', outperforming GPT-4V on spatial VQA.
 SpatialBot~\cite{cai2024spatialbot} exposes pixel-level depth queries through a depth API and trains progressively, translating spatial reasoning into higher robotic grasping success.
-SpatialRGPT~\cite{cheng2024spatialrgpt} sharpens granularity from the whole image to regions, accepting boxes or masks and auto-generating 8.7M region-level spatial samples through scene-subgraph sampling (S$^3$).
-SpatialLLM~\cite{ma2025spatialllm} pairs a hybrid CLIP--DINOv2 encoder with staged data injection to hold qualitative and quantitative capabilities in one model.
+SpatialRGPT~\cite{cheng2024spatialrgpt} moves from the whole image to regions, accepting boxes or masks and auto-generating 8.7M region-level spatial samples through scene-subgraph sampling (S$^3$).
+SpatialLLM~\cite{ma2025spatialllm} pairs a CLIP--DINOv2 encoder with staged data injection to combine qualitative and quantitative capabilities.
 
 
-% Part 3: Benchmarks & metrics.
 \subsubsection{Datasets and Metrics}
 Table~\ref{tab:sre_dataset} lists the benchmarks. They differ mainly in how relations were collected: manual labeling of robot-captured lab scenes in SpatialAwareRobot~\cite{wang2025spatial}; adversarial crowdsourcing in SpatialSense~\cite{yang2019spatialsense}, where annotators propose relations that fool a baseline and only those count, which makes the dataset deliberately hard; the merge of SpatialSense and Visual Genome~\cite{krishna2017visual} into VSD~\cite{zhao2022visual}, whose VSD-v1 version contains over 143K descriptions; the 34-preposition, English--French annotations of SpatialVOC2K~\cite{belz2018spatialvoc2k}; and the automatically generated, depth-aware SpaceSGG~\cite{xu2025llava}, released as 10K scene descriptions, 20K question--answer pairs, and 20K multi-turn conversations over 20K scenes.
 
 \begin{table}[!t]
 \centering
-\caption{Benchmark datasets for spatial relation extraction. ``--'' marks an open vocabulary without a fixed category count.}
+\caption{Benchmark datasets for spatial relation extraction. ``--'' marks an open vocabulary.}
 \label{tab:sre_dataset}
 \fontsize{9}{11}\selectfont
 \setlength{\tabcolsep}{3mm}

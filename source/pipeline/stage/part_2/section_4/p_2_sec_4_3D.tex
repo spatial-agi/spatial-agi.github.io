@@ -27,16 +27,10 @@ They differ in what they store (surfaces vs.\ volumes, explicit primitives vs.\ 
 \end{figure}
 
 
-% \bigskip
-
 \begin{table}[!t]
 \centering
-% \small
-% \setlength{\tabcolsep}{4pt} % Adjust column spacing for a better fit
 \caption{Qualitative comparison of 3D representations (relative ratings, not measured values).}
 \label{tab:p2_s4_1_3d_comparison}
-% \fontsize{9}{11}\selectfont
-% \setlength{\tabcolsep}{2.5mm}
 \resizebox{\linewidth}{!}{
 \begin{tabular}{l|ccccc}
 \toprule
@@ -74,11 +68,6 @@ However, a significant limitation is its view-dependent nature; an RGB-D image r
 Despite this, its real-time acquisition and processing capabilities make it indispensable in robotics for navigation~\cite{desouza2002vision} and grasping~\cite{bicchi2000robotic,saxena2006robotic,zhao2025towards}, in augmented reality (AR) for scene interaction, and as a foundational input for 3D reconstruction pipelines that fuse multiple frames into a complete model~\cite{newcombe2011kinectfusion}.
 
 
-
-
-
-
-
 \subsection{Voxel Grids}
 \label{sec:rep_3d_voxel}
 
@@ -92,7 +81,7 @@ where $D, H, W$ are the grid dimensions and $\mathcal{A}$ can represent occupanc
 A key advantage of this representation is its ability to model complex geometries and internal structures, which are often challenging for surface-based methods like polygon meshes to capture.
 The conceptual simplicity of voxels, which can be seen as the three-dimensional extension of 2D pixels, facilitates straightforward implementation and manipulation.
 Consequently, voxel grids are natively suited for applications involving inherently volumetric data, such as medical imaging (\eg, MRI and CT scans)~\cite{cciccek20163d}, where biological tissues are naturally captured as a 3D array of values.
-They are also widely adopted in computer graphics and gaming for tasks like procedural generation and creating destructible environments, as popularized by games like \textit{Minecraft}.
+They are also widely used in graphics and gaming for procedural generation and creating destructible environments, as popularized by games like \textit{Minecraft}.
 
 \subsection{Point Clouds}
 \label{sec:rep_3d_point}
@@ -118,13 +107,7 @@ V = \{v_i\}_{i=1}^{|V|} \subset \mathbb{R}^3, \; F\subset V \times V \times V.
 \end{equation}
 Here, $V$ is a set of vertices representing points in 3D space, and $F$ is a set of faces (typically triangles) that define connectivity between vertices.
 
-The key characteristic of a mesh is its explicit topological structure, which encodes the connectivity between these elements. This structure strikes an effective balance between descriptive power and computational efficiency. Its prevalence is due to several key advantages: meshes can represent complex, smooth surfaces with arbitrary fidelity through adaptive tessellation (\ie, varying the polygon density); moreover, this representation is natively supported by modern Graphics Processing Units (GPUs), enabling highly efficient real-time rendering. The explicit connectivity also facilitates the straightforward computation of essential surface properties like normals and curvature, which are critical for realistic lighting and physical analysis. However, as a purely surface-based representation, standard meshes are ill-suited for modeling volumetric or internal structures, and representing objects with complex or changing topologies can be algorithmically challenging.
-
-
-
-
-
-
+The key characteristic of a mesh is its explicit topological structure, which encodes the connectivity between these elements. This structure strikes an effective balance between descriptive power and computational efficiency. Its prevalence is due to several key advantages: meshes can represent complex, smooth surfaces with arbitrary fidelity through adaptive tessellation (\ie, varying the polygon density); moreover, this representation is natively supported by modern Graphics Processing Units (GPUs), enabling highly efficient real-time rendering. The explicit connectivity also facilitates the straightforward computation of essential surface properties like normals and curvature, which are critical for realistic lighting and physical analysis. However, as a purely surface-based representation, standard meshes are ill-suited to volumetric or internal structures, and representing objects with complex or changing topologies is algorithmically hard.
 
 
 \subsection{Implicit Representations}
@@ -134,7 +117,7 @@ Implicit representations define 3D geometry not as a discrete set of primitives 
 \begin{equation}
 f: \mathbb{R}^3 \to \mathbb{R}.
 \end{equation}
-The surface $\mathcal{S}$ is implicitly defined as the set of points where the function evaluates to a specific value, typically zero:
+The surface $\mathcal{S}$ is the set of points where the function takes a fixed value, typically zero:
 \begin{equation}
 \mathcal{S} = \{\mathbf{x} \in \mathbb{R}^3 | f(\mathbf{x}) = 0\}.
 \end{equation}
@@ -151,15 +134,10 @@ Extensions such as Neural Radiance Fields (NeRF) further generalize implicit fie
 To visualize or use implicit surfaces in traditional rendering pipelines, an explicit mesh representation is often extracted via algorithms like Marching Cubes~\cite{lorensen1998marching}.
 
 
-
-
-
-
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=\linewidth]{figures/part2/3D_representations_2.pdf}
-  % \vspace{-7pt}
-  \caption{Neural and hybrid 3D representations: (a) NeRF, (b) 3DGS, and (c) hybrid methods (DMTet and Tri-plane).}
+  \caption{Neural and hybrid 3D representations: (a) NeRF, (b) 3DGS, and (c) hybrids (DMTet, Tri-plane).}
   \label{fig:p2_s4_2_3d_representation_2}
 \end{figure}
 
@@ -167,11 +145,11 @@ To visualize or use implicit surfaces in traditional rendering pipelines, an exp
 \subsection{Neural Radiance Fields}
 \label{sec:rep_3d_nerf}
 
-Neural Radiance Fields (NeRF) represent a paradigm shift in novel view synthesis and implicit 3D scene representation \cite{mildenhall2021nerf}.
+Neural Radiance Fields (NeRF) represent a paradigm shift in novel view synthesis and implicit 3D scene representation \cite{mildenhall2021nerf} (Figure~\ref{fig:p2_s4_2_3d_representation_2}(a)).
 The core innovation is to represent a static scene as a continuous function with a 5D input domain (3D location $+$ 2D viewing direction), parameterized by a simple Multi-Layer Perceptron (MLP).
 This neural network, denoted as $F_\Theta$, maps a 3D spatial coordinate $\mathbf{x}=(x,y,z)$ and a 2D viewing direction $\mathbf{d}=(\theta, \phi)$ to a volume density $\sigma$ and an emitted color $\mathbf{c}=(r,g,b)$.
 A crucial design choice is that density $\sigma$ depends only on the location $\mathbf{x}$, while the color $\mathbf{c}$ depends on both location and viewing direction $(\mathbf{x}, \mathbf{d})$.
-This allows NeRF to capture complex, non-Lambertian surface effects such as specular reflections and translucency.
+This lets NeRF capture non-Lambertian effects such as specular reflections and translucency.
 
 To render an image from a novel viewpoint, rays are cast through the scene, and their colors are computed by integrating the predicted color and density values along each ray using principles of classical volume rendering and numerical quadrature.
 By optimizing the network's weights to minimize the photometric reconstruction error between rendered and ground-truth images, NeRF can learn a highly detailed and coherent representation of the scene from only a sparse set of posed input images.
@@ -209,9 +187,6 @@ The optimization process also includes an adaptive density control mechanism to 
 This combination of an explicit, flexible primitive with a fast, differentiable rasterizer has set a new standard for performance and quality in 3D scene reconstruction.
 
 
-
-
-
 \subsection{Hybrid Methods}
 \label{sec:rep_3d_hybrid}
 To harness the complementary strengths of different 3D representations, hybrid methods have emerged as a powerful paradigm.
@@ -219,11 +194,11 @@ These approaches combine two or more representations, integrating the high-fidel
 This section reviews two influential hybrid techniques: Deep Marching Tetrahedra (DMTet) and Tri-plane.
 
 \paragraph{Deep Marching Tetrahedra (DMTet).}
-Deep Marching Tetrahedra (DMTet)~\cite{shen2021deep} is an innovative hybrid technique that bridges learned implicit fields with explicit polygonal meshes. 
-Its core concept involves using a neural network to predict an implicit representation of a shape, such as a Signed Distance Function (SDF)~\cite{vicini2022differentiable} or an occupancy field. 
+Deep Marching Tetrahedra (DMTet)~\cite{shen2021deep} is an innovative hybrid technique that bridges learned implicit fields with explicit polygonal meshes.
+Its core concept involves using a neural network to predict an implicit representation of a shape, such as a Signed Distance Function (SDF)~\cite{vicini2022differentiable} or an occupancy field.
 A differentiable version of the marching tetrahedra algorithm subsequently extracts a high-quality, explicit triangle mesh surface from this implicit representation.
 
-The primary advantage of DMTet lies in its end-to-end differentiability. 
+The primary advantage of DMTet lies in its end-to-end differentiability.
 The entire pipeline, from the implicit field prediction to the final mesh generation, allows gradients to flow from a 2D-image-based loss function back to the 3D shape parameters.
 This enables direct optimization of the mesh geometry using 2D supervision, leading to highly detailed and accurate models.
 Furthermore, DMTet can learn to produce an adaptive mesh, allocating higher tetrahedral density to regions of fine detail, thus optimizing computational resources while maintaining high fidelity.
@@ -232,20 +207,21 @@ Furthermore, DMTet can learn to produce an adaptive mesh, allocating higher tetr
 \paragraph{Tri-plane.}
 The Tri-plane representation~\cite{chan2022efficient} offers an efficient, factorized approach to modeling 3D scenes and objects. Instead of encoding information in a dense 3D volume, it decomposes the 3D space into three orthogonal 2D feature planes (typically aligned with the XY, YZ, and XZ axes). This design significantly reduces the memory and computational complexity associated with 3D representations.
 
-The working principle is to derive the feature for any 3D point by projecting it onto the three 2D planes, querying the features at the corresponding projected coordinates, and aggregating them (\eg, through summation or concatenation). 
+The working principle is to derive the feature for any 3D point by projecting it onto the three 2D planes, querying the features at the corresponding projected coordinates, and aggregating them (\eg, through summation or concatenation).
 This aggregated feature vector is then fed into a small MLP to decode the final property of the point, such as its color, density, or SDF value.
 This ``explicit-grid-plus-implicit-decoder'' structure is the essence of its hybrid nature.
 It benefits from the efficiency of 2D grid-based feature storage, which can be processed by powerful 2D CNNs, while avoiding the prohibitive memory cost of a full 3D grid.
+
+Table~\ref{tab:p2_s4_3d_representative_methods} lists representative methods for each family and the design choices that set them apart.
 
 
 \begin{table}[!t]
 \centering
 \caption{Representative methods for each 3D representation family, chosen to show its historical progression and dominant design choices.}
 \label{tab:p2_s4_3d_representative_methods}
-% \small
 \fontsize{9}{11}\selectfont
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{L{0.19\textwidth}L{0.4\textwidth} L{0.4\textwidth}}
+\begin{tabular}{L{0.15\textwidth} L{0.40\textwidth} L{0.39\textwidth}}
 \toprule
 \textbf{Representation} & \textbf{Representative Methods} & \textbf{Key Idea / Contribution} \\
 \midrule
@@ -261,23 +237,4 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 \end{tabular}
 \end{table}
 
-% \subsection{Comparison, Applications, and Challenges}
-% \label{sec:rep_3d_summary}
 
-% Table~\ref{tab:p2_s4_1_3d_comparison} highlights the complementary trade-offs among the eight representations surveyed above, while Table~\ref{tab:p2_s4_3d_representative_methods} collects representative methods.
-% RGB-D images, voxels, point clouds, and meshes remain the workhorses of applications that prize acquisition simplicity, volumetric modeling, raw geometric fidelity, or GPU rendering, respectively.
-% Neural representations, NeRF and 3DGS in particular, have shifted the frontier toward photorealistic novel-view synthesis from sparse images, but they do so at the cost of editability and, in the case of NeRF, rendering speed.
-% Hybrid methods attempt to occupy the middle ground by pairing explicit primitives with compact neural decoders.
-
-% These trade-offs manifest differently across application domains.
-% In \textbf{robotics}, RGB-D sensors and point clouds dominate perception and grasping pipelines; meshes and implicit fields are common for collision checking and simulation.
-% In \textbf{autonomous driving}, LiDAR point clouds are the canonical input, while voxel grids and bird's-eye-view feature maps serve as intermediate representations for detection and prediction.
-% In \textbf{graphics and virtual production}, meshes remain the standard for real-time rendering, while NeRF and 3DGS are increasingly used for view synthesis, digital humans, and scene relighting.
-% In \textbf{medical imaging}, voxel grids are natural for CT and MRI data, and implicit surfaces are used for organ and tumor segmentation.
-
-% Several open challenges cut across all of these representations.
-% The most pervasive is \textbf{scalability}: as scenes grow from single objects to rooms, buildings, and outdoor environments, memory and computation become bottlenecks for voxels, point clouds, and dense Gaussian primitives alike.
-% Even where memory is not the limiting factor, \textbf{editability and composability} lag behind: neural fields and 3DGS are difficult to edit in the intuitive way meshes or voxels allow, and combining several reconstructed assets into a coherent scene remains nontrivial.
-% Time compounds both problems, since most representations surveyed here assume static geometry, and extending them to \textbf{dynamic and deformable scenes} (articulated objects, fluids, general deformable media) is still an active research direction.
-% Underlying all of these is \textbf{cross-representation conversion} (extracting meshes from neural fields, compressing point clouds into Gaussians, or turning implicit surfaces into editable primitives), which remains a practical barrier to deploying these representations in downstream pipelines.
-% Progress will therefore depend not only on better individual representations, but on principled ways to compose and convert between them.

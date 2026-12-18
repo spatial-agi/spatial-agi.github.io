@@ -2,8 +2,6 @@
 \label{sec:p3_s8_5}
 
 
-
-
 \FramedInitial{G}{enerative} modeling has moved outward from static images~\cite{rombach2022ldm,saharia2022photorealistic} to video~\cite{chen2024videocrafter2,chen2023videocrafter1,ho2022video,harvey2022flexible}, multi-view imagery~\cite{shi2023mvdream,liu2023zero,shi2023zero123++,zhao2024sg,zhao2024chase}, and static 3D assets~\cite{wang2023score,raj2023dreambooth3d}, yet each stops short of a scene that is at once three-dimensional and alive.
 A 3D asset holds geometry but not motion; a video holds motion, but no view-consistent geometry one can navigate or simulate.
 4D generation is where the two meet: the synthesis of dynamic 3D content whose geometry stays view-consistent as it moves and deforms over time~\cite{singer2023text,zheng2024unified,jiang2023consistent4d,ling2024align,wang2025moving}.
@@ -24,14 +22,10 @@ The subsections are organized by the conditioning input (text, image, video, a s
 
 \begin{figure}[!ht]
     \centering
-    \includegraphics[width=\linewidth]{figures/part3/section8/taxonomy_4d_spatial_generation.pdf}
+    \includegraphics[width=0.92\linewidth]{figures/part3/section8/taxonomy_4d_spatial_generation.pdf}
     \caption{4D spatial generation by conditioning input, (a)--(e), with two representative strategies: (i) score distillation from a frozen diffusion prior (dashed: SDS feedback), and (ii) generating video or multiview targets, then reconstructing a dynamic 3D asset. The strategies are alternatives that may be combined; the chair sequence is illustrative.}
     \label{fig:p3_s8_5_taxonomy}
 \end{figure}
-
-
-
-
 
 
 \subsection{Text-to-4D Generation}
@@ -49,11 +43,10 @@ Text-to-4D generation specializes the 4D sampler of Eq.~\eqref{eq:p3_s8_5_object
 Because language fixes only semantics and leaves geometry and motion grossly under-determined, the sampler must hallucinate both a plausible 3D shape and its temporal evolution from the prompt alone, the source of the semantic-to-motion ambiguity examined in §\ref{subsubsec:p3_s8_5_1_challenges}.
 
 
-
 \subsubsection{Methodology}
 \label{subsubsec:p3_s8_5_1_method}
 Two strategies recur throughout this section, implicit distillation and explicit supervision, implemented across various 4D representations (Figure~\ref{fig:p3_s8_5_taxonomy}).
-The more common implicit strategy leverages Score Distillation Sampling (SDS) to indirectly optimize the geometry and motion of a 4D representation, using pre-trained diffusion models as frozen priors~\cite{singer2023text,zheng2024unified}. Formally, it applies a score-distillation update to per-scene parameters $\theta$~\cite{poole2022dreamfusion},
+The more common implicit strategy uses Score Distillation Sampling (SDS) to optimize the geometry and motion of a 4D representation, using pre-trained diffusion models as frozen priors~\cite{singer2023text,zheng2024unified}. Formally, it applies an SDS update to per-scene parameters $\theta$~\cite{poole2022dreamfusion},
 \begin{equation}
 \label{eq:p3_s8_5_sds}
 \nabla_\theta\mathcal{L}_{\mathrm{SDS}}
@@ -72,7 +65,7 @@ In contrast, explicitly supervised methods initialize the 4D generation from tex
 replacing score-distillation guidance with explicit pixel targets; reconstruction may itself require per-scene optimization, so a speed advantage depends on the implementation. The two strategies are realized across mesh, NeRF, and 3DGS representations.
 
 \textbf{Mesh-based Methods.} Meshes offer explicit geometric control, which suits precise text-driven shape manipulation and animation.
-CT4D~\cite{chen2024ct4d} implements a three-stage ``Generate-Refine-Animate'' pipeline in which a mesh is generated from text, its texture refined, and its vertices animated; TextMesh4D~\cite{dai2025textmesh4d} deforms a generated mesh through a per-face Jacobian deformation field under video-diffusion priors; and AvatarCLIP~\cite{HongZPCYL22} generates a static avatar zero-shot and animates it by registering motion to an SMPL skeleton.
+CT4D~\cite{chen2024ct4d} implements a three-stage ``Generate-Refine-Animate'' pipeline in which a mesh is generated from text, its texture refined, and its vertices animated; TextMesh4D~\cite{dai2025textmesh4d} deforms a generated mesh through a per-face Jacobian field under video-diffusion priors; and AvatarCLIP~\cite{HongZPCYL22} generates a static avatar zero-shot and animates it by registering motion to an SMPL skeleton.
 
 \textbf{NeRF-based Methods.} NeRFs represent continuous geometry and complex temporal variation well.
 MAV3D~\cite{singer2023text} introduced multi-stage SDS optimization that refines texture, geometry, and motion with priors from both T2I and T2V diffusion models; 4D-fy~\cite{bahmani20244d} blends 3D-aware, image, and video score signals in a hybrid SDS; and Dream-in-4D~\cite{zheng2024unified} first generates a static asset with a multiview diffusion model and then adds dynamics with a video diffusion model.
@@ -112,9 +105,6 @@ Consistent4D~\cite{jiang2023consistent4d} & Synthetic and real monocular videos 
 The challenge specific to text-to-4D is semantic-to-motion ambiguity: a prompt such as ``a dancing dog'' admits endlessly many movements, styles, and trajectories, and methods that lean on generic T2V priors struggle to produce diverse, fine-grained motion that matches a nuanced description.
 One response uses LLMs for motion planning, as Comp4D~\cite{xu2024comp4d} does when it decomposes a prompt into a structured spatio-temporal plan for several interacting objects; another targets human--object interaction~\cite{cao2024avatargo}, moving toward story-driven dynamic scenes.
 
-% ======================================================================
-% ======================================================================
-
 
 \subsection{Image-to-4D Generation}
 \label{subsec:p3_s8_5_2}
@@ -131,10 +121,9 @@ where the source view at $t=0$ is fixed by $I$ while every unseen viewpoint and 
 Both the unseen 3D geometry and the entirely absent temporal dynamics have to be inferred from one 2D view, which requires combining the spatial cues of the input with temporal priors from large video models~\cite{ren2023dreamgaussian4d,zhao2023animate124,sun2024eg4d}.
 
 
-
 \subsubsection{Methodology}
 \label{subsubsec:p3_s8_5_2_method}
-Both strategies of §\ref{subsubsec:p3_s8_5_1_method} apply, and most methods use 4D Gaussian Splatting as the representation~\cite{ren2023dreamgaussian4d,yang2024diffusion}.
+Both strategies of §\ref{subsubsec:p3_s8_5_1_method} apply, and most methods use 4D Gaussian Splatting~\cite{ren2023dreamgaussian4d,yang2024diffusion}.
 
 \textbf{Implicit Optimization with Diffusion Priors.} These methods instantiate Eq.~\eqref{eq:p3_s8_5_sds}, typically combining a multiview diffusion model for geometric consistency with a video diffusion model for temporal coherence. Animate124~\cite{zhao2023animate124} first generates a static NeRF from the image and then refines its dynamics with a video-diffusion SDS loss, and Diffusion\textsuperscript{2}~\cite{yang2024diffusion} reconciles the scores of heterogeneous priors (multiview and video) through Variance-Reducing Sampling, improving both multiview and temporal consistency of the resulting 4D Gaussians.
 
@@ -143,7 +132,6 @@ Both strategies of §\ref{subsubsec:p3_s8_5_1_method} apply, and most methods us
 \textbf{Unified and Tuning-free Generation.} GenXD~\cite{zhao2024genxd} trains one model on both 3D and 4D data, using multiview-temporal modules that separate camera motion from object motion, and Free4D~\cite{liu2025free4d} builds a 4D scene from a single image without fine-tuning any model, distilling pretrained image-to-video and multiview priors into a consistent 4D representation.
 
 \textbf{Specialized Methods for Human Generation.} Dynamic human avatars form a sub-domain in which strong body priors raise fidelity. Human4DiT~\cite{shao2024360} uses a hierarchical 4D transformer that integrates human-specific features, camera parameters, and temporal signals to generate 360-degree human animations from a single image, and Disco4D~\cite{pang2025disco4d} models the body with SMPL-X while representing clothing separately with Gaussian splats, allowing detailed animation of clothed humans.
-
 
 
 \subsubsection{Benchmarks}
@@ -156,14 +144,9 @@ Inferring a complete shape and a plausible motion from one viewpoint is extremel
 Domain-specific priors are the main remedy: Human4DiT~\cite{shao2024360} and Disco4D~\cite{pang2025disco4d} regularize geometry and motion with parametric body models and reach much higher fidelity, at the cost of generality.
 
 
-% ======================================================================
-% ======================================================================
-
-
 \subsection{Video-to-4D Generation}
 \label{subsec:p3_s8_5_3}
 Video-to-4D generation lifts a single-view video into a dynamic 4D representation that can be viewed from new angles with consistent geometry and motion, turning ordinary video into interactive 4D content. Annotated video-to-4D datasets are hard to curate, so current methods build on pretrained video diffusion priors, either as multi-view supervision or through score distillation.
-
 
 
 \subsubsection{Task Definition}
@@ -189,15 +172,13 @@ Most methods densify the monocular input into multi-view supervision and reconst
 
 \subsubsection{Benchmarks}
 \label{subsubsec:p3_s8_5_3_benchmarks}
-Video-to-4D has the one dedicated evaluation set in this section, released with Consistent4D~\cite{jiang2023consistent4d}: synthetic and real monocular videos with training and test splits. The metrics are those of §\ref{subsubsec:p3_s8_5_1_benchmarks}, with reconstruction fidelity measured at the input view and novel-view quality measured where synthetic ground-truth multiview video exists.
+Video-to-4D has the one dedicated evaluation set in this section, released with Consistent4D~\cite{jiang2023consistent4d}: synthetic and real monocular videos with training and test splits. The metrics are those of §\ref{subsubsec:p3_s8_5_1_benchmarks}, with reconstruction fidelity measured at the input view and novel-view quality where ground-truth multiview video exists.
 
 \subsubsection{Challenges and Trends}
 \label{subsubsec:p3_s8_5_3_challenges}
 The video constrains motion but not the unseen 3D structure, which leads to geometric distortion, depth ambiguity, and a ``painted-on'' look in novel views.
 Explicit geometric structure is the main remedy: DreamMesh4D~\cite{li2024dreammesh4d} and SC4D~\cite{wu2024sc4d} constrain the reconstruction with meshes or sparse control points under LBS, which improves both coherence and efficiency, and combining such structure with the appearance modeling of neural representations is the obvious next step.
 
-% ======================================================================
-% ======================================================================
 
 \subsection{3D-to-4D Generation}
 \label{subsec:p3_s8_5_4}
@@ -229,9 +210,6 @@ No benchmark with ground-truth dynamic sequences exists; methods are evaluated o
 \label{subsubsec:p3_s8_5_4_challenges}
 Even with the geometry given, the space of plausible animations of a static model is unbounded, so without guidance the task is unconstrained, and current methods specialize to narrow categories such as faces.
 Physical priors constrain it (ElastoGen~\cite{feng2024elastogen} grounds motion in elastodynamics), learned rigging makes arbitrary assets animatable, and pairing the asset with text, audio, or motion sketches turns open-ended generation into controllable animation.
-
-% ======================================================================
-% ======================================================================
 
 
 \subsection{Multi-conditional 4D Generation}
@@ -269,9 +247,6 @@ No benchmark exists; building one would require 4D assets annotated with several
 \label{subsubsec:p3_s8_5_5_challenges}
 Semantic guidance from text, geometric constraints from skeletons, and rule-based priors from physics can contradict one another, and keeping each respected without one overpowering the rest while preserving fidelity is the open problem.
 Domain-specific stacks such as MagicDrive3D~\cite{gao2024magicdrive3d} sidestep it by fixing the set of inputs for one application, and interactive interfaces such as sketches~\cite{yang2024sketch} point toward iterative creation in which several control channels are adjusted in turn.
-
-% ======================================================================
-% ======================================================================
 
 
 \subsection{Summary, Overarching Challenges and Future Directions}

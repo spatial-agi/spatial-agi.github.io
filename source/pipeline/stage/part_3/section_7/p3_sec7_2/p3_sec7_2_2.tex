@@ -4,8 +4,6 @@
 \label{subsec:p3_s7_2_2}
 
 
-% IEP/EE 本质上是 program-structured / neuro-symbolic 方法，更适合放在下一节 explicit structured reasoning
-
 Explicit structured neural reasoning decomposes a spatial problem into an inspectable intermediate structure, a program, a scene graph, a sequence of reasoning states, or executable code that calls vision tools, and obtains the answer by executing or traversing that structure over visual representations.
 Unlike the rule-based reasoning of §\ref{sec:p3_s7_1}, the structure is learned or inferred from data rather than written by hand; unlike the implicit reasoners of §\ref{subsec:p3_s7_2_1}, it exposes spatial predicates directly, so that an inspectable edge or a named operation can represent containment, adjacency, support, or relative position, making them auditable and composable instead of entangled in a feature space.
 Figure~\ref{fig:p3_s7_2_2_explicit_formulation} previews the representative tasks.
@@ -18,8 +16,6 @@ Figure~\ref{fig:p3_s7_2_2_explicit_formulation} previews the representative task
 \end{figure}
 
 
-
-
 \subsubsection{Task Definition}
 Given a visual observation $\mathbf{I}$ (a single image or a set of views) and a query or goal $q$, the system constructs an intermediate structure and executes it,
 \begin{equation}
@@ -28,8 +24,6 @@ Given a visual observation $\mathbf{I}$ (a single image or a set of views) and a
 where $\mathcal{S}$ may be a program layout $P=(m_1,\dots,m_k)$, a recurrent sequence of reasoning states, a scene graph $G=(V,E)$ with a finite-state traversal over its nodes, or a code trace that calls external tools, and the executor $\mathcal{E}$ realizes $\mathcal{S}$ through neural modules, symbolic operators, graph transitions, or tool calls.
 The output $y$ may be an answer, a localized region, a predicted relation, or an action.
 The defining property is therefore not a specific program syntax but the presence of an inspectable $\mathcal{S}$ that mediates between perception and prediction, which is what makes the reasoning path explicit and controllable.
-
-
 
 
 \subsubsection{Methodology}
@@ -124,8 +118,5 @@ Because the value of explicit structure lies in the intermediate trace, \textbf{
 Most explicit systems also reason over static 2D layouts or object graphs rather than 3D geometry, temporal dynamics, or physical causality: they can answer whether $A$ is left of $B$, but rarely simulate how a scene changes under motion, contact, containment, support, or occlusion, which is exactly the mental-simulation capacity human-level spatial reasoning requires.
 LLM-generated programs widen the scope by replacing fixed parsers with flexible code generation, trading a small accuracy gap on saturated benchmarks for zero-shot generality across VQA, grounding, and knowledge-grounded VQA, but they add hallucinated tool calls, invalid APIs, ungrounded intermediate variables, and the absence of a verifiable execution loop.
 The emerging direction is therefore not a return to purely symbolic reasoning but \emph{verifiable hybrid} systems, in which learned perception produces object-centric representations, structured programs or graphs provide an inspectable scaffold, and neural or tool-based executors absorb the variability of real visual inputs, the direction of §\ref{sec:p3_s7_3} and §\ref{sec:p3_s7_4}.
-
-
-
 
 

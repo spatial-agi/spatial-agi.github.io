@@ -52,7 +52,7 @@ These approaches made MARL scalable on SMAC~\cite{samvelyan2019smac}, where the 
 
 \paragraph{Graph Neural Networks for Coordination.}
 Graph-based MARL encodes agents as nodes and interactions as edges, and message passing or attention over the neighborhood learns role-specialized coordination~\cite{jiang2018gcrl}; this family improves sample efficiency and robustness under topology changes and communication limits, and MAGEC~\cite{goeckner2024magec} shows resilience to agent attrition and communication disturbance in multi-robot patrol by combining GNN encoders with PPO-style multi-agent optimization.
-Graph MARL targets a different axis from the leaderboard methods, robustness to topology disturbances rather than headline return, which exposes a gap between coordination-quality benchmarks (SMAC, MPE) and deployment-quality ones (multi-robot patrol, driving forecasting on WOMD and nuScenes) that standardized suites still under-represent.
+Graph MARL targets a different axis, robustness to topology disturbances rather than headline return, which exposes a gap between coordination-quality benchmarks (SMAC, MPE) and deployment-quality ones (multi-robot patrol, driving forecasting on WOMD and nuScenes) that standardized suites still under-represent.
 
 \paragraph{Sequence Models and Transformers.}
 Casting MARL as sequence modeling applies attention over multi-entity, multi-horizon contexts: the Multi-Agent Transformer~\cite{wen2022mat} maps the sequence of agents' observations to a sequence of actions with an encoder--decoder, using the multi-agent advantage decomposition to turn joint policy search into sequential decisions with linear complexity in the number of agents.
@@ -60,12 +60,12 @@ Transformer controllers, often hybridized with graph layers, address long-range 
 
 
 \subsubsection{Benchmarks}
-Benchmarks span two regimes: simulation suites that stress cooperation, partial observability, and communication learning under controlled physics and reward shaping, and real-world multi-agent trajectory datasets that test interactive prediction and motion forecasting at deployment scale.
-Table~\ref{tab:MASR_datasets} summarizes the most widely used resources.
+Benchmarks span two regimes: simulation suites that stress cooperation, partial observability, and communication learning under controlled physics and reward shaping, and multi-agent trajectory datasets that test interactive prediction and motion forecasting at deployment scale.
+Table~\ref{tab:MASR_datasets} lists the most used.
 
 \begin{table}[t]
 \centering
-\caption{Common MASR benchmarks spanning simulated coordination to real-world multi-agent trajectory datasets.}
+\caption{Common MASR benchmarks, from simulated coordination to real-world trajectory datasets.}
 \label{tab:MASR_datasets}
 \fontsize{9}{11}\selectfont
 \setlength{\tabcolsep}{3mm}
@@ -92,7 +92,7 @@ Neural MMO \cite{mmo20aamas, MMO23nips} & 2020 &
 \end{table}
 
 Evaluation depends on whether the setting is control or prediction.
-Control is scored by mean episodic return $\mathbb{E}_{\pi}\!\left[\sum_t r_t\right]$, success or win rate, time-to-goal, collision and rule-violation rates, fairness or load-balancing indices for cooperative logistics, and communication overhead; prediction and planning are scored by spatial accuracy, from displacement errors over the forecast horizon (minADE, minFDE, miss rate on WOMD and nuScenes) to intersection-over-union between predicted and ground-truth occupied regions or trajectory tubes.
+Control is scored by mean episodic return $\mathbb{E}_{\pi}\!\left[\sum_t r_t\right]$, success or win rate, time-to-goal, collision and rule-violation rates, fairness or load-balancing indices for cooperative logistics, and communication overhead; prediction and planning are scored by spatial accuracy, from displacement errors over the forecast horizon (minADE, minFDE, miss rate on WOMD and nuScenes) to IoU between predicted and ground-truth occupied regions or trajectory tubes.
 
 
 \subsubsection{Challenges and Trends}
@@ -118,9 +118,9 @@ Persistent open-world simulators such as Neural MMO \cite{mmo20aamas,MMO23nips} 
 \paragraph{Ambiguous Spatial Semantics and Sim-to-Real Transfer.}
 The egocentric observations $o^i_t$ that drive decentralized policies are partial and noisy: occluded teammates, uncertain affordances, and depth-discontinuity-induced map errors distort both prediction and control.
 Driving benchmarks such as WOMD \cite{ettinger2021womd} and nuScenes \cite{caesar2020nuscenes} expose the prediction side of this gap, but the closed-loop control side (whether the same forecasts survive when an agent acts on its own predictions) is comparatively under-evaluated.
-The sim-to-real gap on multi-robot systems is wider still: perception noise and actuation latency interact non-linearly with the coordination signal in ways that simulators rarely model, and resilience under realistic communication disturbance and agent attrition has only recently received first-class benchmark coverage \cite{goeckner2024magec}.
+The sim-to-real gap on multi-robot systems is wider still: perception noise and actuation latency interact non-linearly with the coordination signal in ways that simulators rarely model, and resilience under realistic communication disturbance and agent attrition has only recently received benchmark coverage \cite{goeckner2024magec}.
 
 Three routes follow from these axes.
 Topology-aware sparse interaction (learned edges, hierarchical groupings, or attention masks parameterized by $\mathcal{G}_t$) preserves long-range coordination while scaling sub-quadratically, with the GNN+PPO patrol architecture of MAGEC \cite{goeckner2024magec} as an early instantiation and graph encoders combined with sequence-model attention over short temporal windows as the natural next step.
 The monotonicity ceiling of VDN / QMIX \cite{sunehag2018vdn,rashid2018qmix} can be relaxed by attention-weighted mixers, weighted projection schemes, or dueling-style decompositions that keep individual-global \emph{argmax} consistency while admitting non-monotonic cooperation, so that COMA-style counterfactual credit assignment \cite{foerster2018coma} no longer depends on a joint-action critic that becomes the bottleneck.
-And explicit objectives for agent attrition and communication disturbance \cite{goeckner2024magec}, paired with failure-centric curricula and hooks for formal verification, move resilience from an emergent property of training to a first-class objective, decisive in safety-critical multi-robot and driving deployments \cite{ettinger2021womd,caesar2020nuscenes} where worst-case performance dominates the deployment decision; closed-loop evaluation suites that jointly report team return, safety, calibration, and latency are the missing measurement substrate, and the benchmarks for partner generalization, bandwidth-aware coordination, and sim-to-real transfer that would play the role SMAC and GRF played for CTDE are still under construction.
+And explicit objectives for agent attrition and communication disturbance \cite{goeckner2024magec}, paired with failure-centric curricula and hooks for formal verification, move resilience from an emergent property of training to a first-class objective, decisive in safety-critical multi-robot and driving deployments \cite{ettinger2021womd,caesar2020nuscenes} where worst-case performance dominates the deployment decision; closed-loop evaluation suites that jointly report team return, safety, calibration, and latency are still missing, and the benchmarks for partner generalization, bandwidth-aware coordination, and sim-to-real transfer that would play the role SMAC and GRF played for CTDE remain to be built.

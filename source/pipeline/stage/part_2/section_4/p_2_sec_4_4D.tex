@@ -5,18 +5,15 @@
 They are the substrate for tasks that involve dynamic content (moving objects, deformable bodies, fluid simulation, novel-view synthesis of casually captured videos), where a sequence of independent 3D reconstructions would either fail to maintain temporal coherence or be prohibitively expensive to recompute frame by frame.
 
 We organize this section around five 4D representations (Figure~\ref{fig:p2_s4_3_4d_representations}), each obtained by adding time to one of the 3D representations of Section~\ref{sec:rep_3d}: RGBD video, point clouds, meshes, neural radiance fields, and deformable 3D Gaussian Splatting.
-The voxel and implicit-field families of Section~\ref{sec:rep_3d} admit analogous time extensions but are less commonly used in the 4D literature, and we therefore omit them as standalone subsections here.
-
+The voxel and implicit-field families of Section~\ref{sec:rep_3d} admit analogous time extensions but are less commonly used in the 4D literature, and we omit them here.
 
 
 \begin{figure}[!th]
     \centering
     \includegraphics[width=\linewidth]{figures/part2/4D_representations.pdf}
-     % \vspace{-7pt}
     \caption{Five 4D representations, each a 3D primitive evolving over time: (a) RGBD video, (b) 4D point cloud, (c) deformable mesh, (d) dynamic NeRF, and (e) deformable 3DGS. The RGBD example uses changing camera poses across time to observe the scene from different viewpoints; the top-view camera icons use the same azimuths as the paired RGB and depth renderings. The point-cloud panel distinguishes independent frame-wise samples from persistent point trajectories. Mesh colors indicate vertex displacement; re-extraction is an alternative to preserving vertex and face identities. In (d), rows are views and columns are times. In (e), $R$ and $S$ abbreviate the time-dependent $R_i(t)$ and $S_i(t)$; constant opacity and color describe the illustrated parameterization. All scenes are controlled synthetic illustrations, not experimental reconstructions.}
     \label{fig:p2_s4_3_4d_representations}
 \end{figure}
-
 
 
 \subsection{RGBD Video}
@@ -33,10 +30,6 @@ $
 \mathcal{P}=\{P_t\}_{t=1}^T
 $
 for each frame, as well as point trajectories over time to establish temporal correspondences, \eg via joint pose-trajectory optimization in recent video-based SfM systems~\cite{li2025megasam}.
-
-
-
-
 
 
 \subsection{Point Cloud}
@@ -60,12 +53,6 @@ Then, the deformed points at each time step can be used to reconstruct watertigh
 Marching Cubes~\cite{lorensen1998marching} or Poisson Surface Reconstruction~\cite{kazhdan2006poisson}.
 
 
-
-
-
-
-
-
 \subsection{NeRF}
 \label{sec:rep_4d_nerf}
 As discussed in Section~\ref{sec:rep_3d_nerf}, NeRF~\cite{mildenhall2021nerf} is a continuous, volume-based 3D representation that maps a 3D position $\mathbf{x} \in \mathbb{R}^3$ and a 2D viewing direction $\mathbf{d} \in \mathbb{S}^2$ to a color $\mathbf{c} \in \mathbb{R}^3$ and a volume density $\sigma \in \mathbb{R}_{\geq 0}$ via a learned function $F_\Theta:(\mathbf{x}, \mathbf{d}) \rightarrow (\mathbf{c}, \sigma)$.
@@ -77,12 +64,7 @@ In practice, the temporal dimension can be represented in various ways.
 For example, a deformation network can take an observed position $\mathbf{x}$ and time $t$ as input and predict a displacement $\Delta\mathbf{x}(\mathbf{x},t)$ that maps it to a canonical position $\mathbf{x}_c=\mathbf{x}+\Delta\mathbf{x}(\mathbf{x},t)$~\cite{pumarola2021d}.
 Alternatively, the deformation can be parameterized using a dense
 $\text{SE}(3)$ field~\cite{park2021nerfies}, which models the rigid transformations (rotation and translation) of points in the scene over time.
-Other approaches~\cite{gao2021dynamic} may also incorporate additional latent codes to represent different time steps, enabling the model to capture more complex temporal variations.
-
-
-
-
-
+Other approaches~\cite{gao2021dynamic} also add latent codes to represent different time steps, capturing more complex temporal variation.
 
 
 \subsection{Deformable 3D Gaussian Splatting}

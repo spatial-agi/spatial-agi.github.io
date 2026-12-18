@@ -27,91 +27,11 @@ The three pivotal tasks map onto this loop directly. Task-1 builds the twin (sen
     \label{fig:p4_s11_1_overview}
 \end{figure}
 
-\subsection{Pivotal Task-1: High-Fidelity Twin Construction}
-\label{subsec:p4-sec11-1-pivotal-task-1-high-fidelity-twin-construction}
-
-The first task builds the twin from sensor captures, and it must deliver four properties that a generic one-shot reconstruction does not guarantee. The twin must be \emph{metric} (correct at real-world scale), \emph{relightable} (its appearance separable from capture-time illumination), \emph{physically grounded} (carrying mass, material, and friction), and \emph{actionable} (its movable parts and joints encoded so a simulator can drive it).
-Figure~\ref{fig:p4_s11_1_construction} sketches the progression from raw captures through geometry and material recovery to a simulatable model.
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.98\linewidth]{figures/part4/section11/digital_twins_reconstruction.pdf}
-    \caption{Three components of high-fidelity twin construction: (a) metric geometry from multi-view, LiDAR, or RGB-D capture; (b) relightable material channels separated from illumination; and (c) physical articulation, here a prismatic drawer joint with mass and friction. Material swatches and mesh overlays are schematic.}
-    \label{fig:p4_s11_1_construction}
-\end{figure}
-
-\textbf{Geometry and appearance acquisition.} The earliest replicas were built by photogrammetry: multiple overlapping photographs of an object, terrain, or structure are captured, and a Structure-from-Motion algorithm recovers camera poses and a sparse metric point cloud, as systematized in COLMAP~\cite{schonberger2016structure}, after which dense multi-view stereo and meshing produce a surface.
-Real-time RGB-D fusion in the KinectFusion tradition~\cite{newcombe2011kinectfusion} yields metric, watertight geometry over the observed region, and neural implicit-surface methods such as NeuS~\cite{wang2021neus} and the detail-preserving Neuralangelo~\cite{li2023neuralangelo} recover watertight meshes as the zero-level-set of a learned signed-distance field.
-A second family optimizes for view synthesis rather than surface quality: NeRF~\cite{mildenhall2021nerf}, its hash-grid acceleration Instant-NGP~\cite{muller2022instant}, and the explicit, real-time 3D Gaussian Splatting~\cite{kerbl20233d} render novel views with high fidelity but historically produced no clean surface and bake appearance into the representation; surface-aligned variants such as SuGaR~\cite{guedon2024sugar} and 2D Gaussian Splatting~\cite{huang20242d} narrow this gap by extracting watertight meshes directly from a Gaussian field.
-Because a twin requires metric scale and an extractable surface, the photogrammetric and implicit-surface lines are load-bearing, with meshing operators such as Poisson surface reconstruction~\cite{kazhdan2006poisson} and Marching Cubes~\cite{lorensen1998marching} converting a field or point set into geometry; the radiance-field family enters as an appearance and speed substrate, treated in full in Chapter~\ref{sec:generation}.
-
-\textbf{Inverse rendering and relightable materials.} A captured asset whose appearance is baked at scan time only reproduces the object under the one illumination it was scanned in, because each pixel entangles albedo, geometry, and lighting.
-A twin, by contrast, lives in a simulator where viewpoint and illumination change every frame, so its construction must recover separated physically based rendering (PBR) channels (albedo, roughness, normals) together with an estimate of the environment lighting.
-Inverse-rendering methods supply exactly this factorization: NeRFactor decomposes a captured radiance field into shape, reflectance, and a single environment light~\cite{zhang2021nerfactor}, while the differentiable, engine-ready NVDiffRec jointly extracts a triangle mesh, an SVBRDF, and a lighting estimate directly optimizable for downstream rendering~\cite{munkberg2022extracting}.
-The same factorization has been ported onto explicit Gaussians, as in Relightable 3D Gaussians, which attaches normals and a BRDF to each primitive and ray-traces shadows for real-time relighting~\cite{gao2024relightable}. Relightability is what lets a twin be composited under novel lighting and rendered consistently inside a physics or sensor simulation.
-
-\textbf{Physical-property and articulation estimation.} A static mesh is viewable but not operable: it has no notion of which surfaces move, with what effort, or under what dynamics. Closing this gap requires a movable-part inventory and the kinematic joints (revolute or prismatic, with axes and limits) that a physics engine can integrate, together with physical parameters such as mass and friction. Ditto recovers part geometry and an articulation model jointly from before-and-after observations of an interaction~\cite{jiang2022ditto}, and URDFormer predicts a full URDF, the standard interactive description, from a single real image, turning a photograph into a simulatable articulated twin~\cite{chen2024urdformer}. Dynamical parameters can be identified directly in a differentiable field representation, as in PAC-NeRF, which estimates geometry and physical parameters together through a differentiable material-point simulator~\cite{li2023pacnerf}, and PhysGaussian, which integrates Newtonian dynamics into a Gaussian representation so that what is reconstructed can also be simulated~\cite{xie2024physgaussian}. Such methods lean heavily on articulated-object datasets, principally the PartNet-Mobility models exposed through the SAPIEN simulator~\cite{xiang2020sapien}, the fine-grained part hierarchy of PartNet~\cite{mo2019partnet}, and the cross-category, actionable parts of GAPartNet~\cite{geng2023gapartnet}. The resulting articulated, parameterized model is the input to the behavioral simulation of Task-2.
-
-\textbf{Datasets and metrics.} Construction quality is measured against scanned-object and scene corpora (Table~\ref{tab:p4_s11_1_benchmarks}).
-At the object level, the recent Digital Twin Catalog provides a large set of digital-twin-quality scans with millimeter geometry, photorealistic materials, and an explicit relighting evaluation~\cite{dong2025dtc}, complementing the real-scanned OmniObject3D~\cite{wu2023omniobject3d}, the simulation-ready Google Scanned Objects~\cite{downs2022googleGSO}, the artist-authored, PBR-annotated ABO~\cite{collins2022abo}, the large Objaverse collection~\cite{deitke2023objaverse}, and the in-the-wild Common Objects in 3D~\cite{reizenstein2021common}.
-At the scene level, twins are evaluated on ScanNet~\cite{dai2017scannet}, Matterport3D~\cite{chang2017matterport3d}, the photorealistic Replica reconstructions~\cite{straub2019replica}, and the commodity-LiDAR ARKitScenes~\cite{baruch2021arkitscenes}, with metric-geometry benchmarks such as Tanks and Temples supplying laser-scan ground truth~\cite{knapitsch2017tanks}.
-Geometry is reported with Chamfer distance, F-score at a stated threshold, and normal consistency; appearance with PSNR, SSIM, and LPIPS; and, for twins specifically, an added relighting error that penalizes appearance that fails to transfer across illumination.
-
-\subsection{Pivotal Task-2: Physics-Based Modeling and Behavioral Simulation}
-\label{subsec:p4-sec11-1-pivotal-task-2-physics-based-modeling-and-behavioral-simulation}
-
-The second task makes the constructed replica behave.
-Geometry is not behavior: a twin must reproduce its asset's dynamics, not merely its shape, so the static model of Task-1 is coupled to a physics, behavioral, or surrogate engine and run forward as an \emph{executable} model whose parameters are fit to the real asset (Figure~\ref{fig:p4_s11_1_simulation}).
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.98\linewidth]{figures/part4/section11/digital_twins_simulation.pdf}
-    \caption{From a constructed replica to a behaving twin: (a) constructed model, (b) physics engine, and (c) simulated behavior, with system identification fitting the physical parameters $\theta$ to real-asset observations and an optional fast surrogate $f_\phi$. Response traces are illustrative, not measured results.}
-    \label{fig:p4_s11_1_simulation}
-\end{figure}
-
-\textbf{Physics engines.} The behavioral substrate of a twin is a simulator that integrates its dynamics.
-MuJoCo provides accurate rigid-body contact dynamics and is the de facto standard for model-based control~\cite{todorov2012mujoco}; the open-source PyBullet offers a widely used free alternative spanning rigid and soft bodies~\cite{coumans2021}; and SAPIEN specializes in part-level interaction with large articulated objects~\cite{xiang2020sapien}, the natural runtime for the actionable twins of Task-1.
-GPU-accelerated platforms couple photorealistic rendering with physics at scale, exemplified by NVIDIA Isaac Sim\footnote{\url{https://developer.nvidia.com/isaac/sim}} on the Omniverse stack and its successor Isaac Lab\footnote{\url{https://developer.nvidia.com/isaac/lab}}, with newer GPU-first simulators such as Genesis\footnote{\url{https://genesis-embodied-ai.github.io/}} and the accelerator-native MuJoCo~MJX pushing throughput further; deformable phenomena such as cloth and fluids are handled by unified particle and material-point (MPM) solvers.
-
-\textbf{Differentiable simulation and system identification.} A twin is only behaviorally faithful if its physical parameters match the real asset, which makes parameter estimation central.
-Differentiable simulators expose gradients of simulated outcomes with respect to physical parameters, turning system identification into gradient-based optimization: DiffTaichi compiles differentiable physical simulators from high-level code~\cite{hu2020difftaichi}, Brax provides massively parallel differentiable rigid-body dynamics on accelerators~\cite{freeman2021brax}, and gradSim couples differentiable simulation with differentiable rendering to backpropagate from video pixels all the way to mass, friction, and elasticity~\cite{jatavallabhula2021gradsim}. A twin can thus be calibrated to its counterpart from observation rather than hand-tuned.
-
-\textbf{Surrogate and physics-informed models.} High-fidelity simulation is often too slow to run in the synchronization loop of Task-3, so twins frequently substitute a reduced or learned surrogate.
-Physics-informed neural networks embed governing partial differential equations directly in the training loss, solving forward and inverse problems with scarce data~\cite{raissi2019physics}, a strategy situated within the broader programme of physics-informed machine learning~\cite{karniadakis2021physics}.
-Reduced-order modeling, identified early as a key enabling technology for digital twins, compresses a high-fidelity simulation to real-time evaluation~\cite{hartmann2018model}, and the hybrid-twin paradigm couples such a physics-based reduced model with a data-driven correction term to absorb unmodeled effects~\cite{chinesta2020virtual}.
-
-\textbf{Real-to-sim for policy learning.} A faithful behavioral twin is also the substrate on which robot policies are trained and validated before deployment, which connects this task to the manipulation methods of §\ref{sec:p4_s9_1} and the reasoning of Chapter~\ref{sec:reasoning}.
-The reality gap between simulation and the physical world is bridged by randomizing visual appearance~\cite{tobin2017domain} and dynamics~\cite{peng2018sim} during training, and recent real-to-sim-to-real pipelines build a twin of the workspace from a quick scan and use it to robustify learned policies, as in RialTo~\cite{torne2024reconciling}.
-A complementary line argues that an exact twin is not always necessary: ACDC instead generates geometrically and semantically similar ``digital cousins,'' trading exact correspondence for robustness and zero-shot transfer~\cite{dai2024automated}, sharpening by contrast what a true digital twin provides.
-
-\subsection{Pivotal Task-3: Real-Time Synchronization and Predictive Operation}
-\label{subsec:p4-sec11-1-pivotal-task-3-real-time-synchronization-and-predictive-operation}
-
-The third task is the one that earns the name \emph{twin}: it maintains the automated bidirectional coupling between model and asset that defines a twin~\cite{kritzinger2018digital}, and turns that coupling to use.
-Figure~\ref{fig:p4_s11_1_synchronization} previews the pipeline, from a live sensor stream through data assimilation to prediction and a control signal fed back to the physical asset.
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.98\linewidth]{figures/part4/section11/digital_twins_synchronization.pdf}
-    \caption{Real-time synchronization and predictive operation: (a) live measurements from the physical asset are (b) assimilated with the model prior into a posterior state of (c) the synchronized twin, which feeds forecasts, what-if, anomaly, and useful-life outputs. The upper feedback path propagates the updated state into the next model prior; the lower path returns decisions or controls to the physical asset. Dashed forecast branches are possible futures, not observed trajectories; all analytical outputs are schematic.}
-    \label{fig:p4_s11_1_synchronization}
-\end{figure}
-
-\textbf{Data assimilation and state estimation.} Keeping the twin synchronized is a state-estimation problem: the model's latent state must be continually corrected toward the incoming measurements.
-The classical recursive estimator is the Kalman filter~\cite{kalman1960new}, and for the nonlinear, high-dimensional systems typical of physical twins the ensemble Kalman filter provides a Monte-Carlo data-assimilation scheme that propagates an ensemble of states to forecast error statistics~\cite{evensen1994sequential}.
-At the level of an entire engineered system, a probabilistic graphical model casts data-driven model adaptation as Bayesian state estimation with end-to-end uncertainty quantification~\cite{kapteyn2021probabilistic}, so that predictive twins can be assembled and updated at scale and their predictions carry calibrated confidence rather than point estimates.
-
-\textbf{Predictive operation across domains.} The synchronized twin is queried to anticipate rather than merely to monitor, and the applications follow the asset.
-In manufacturing, the twin couples machine geometry to live telemetry for prognostics and health management, estimating remaining useful life and scheduling maintenance before failure~\cite{tao2018digital}. At urban scale, a city digital twin fuses a semantically rich 3D model with sensor and simulation layers to support planning and what-if analysis, as in the Herrenberg study~\cite{dembski2020urban} and national programmes built on CityGML foundations~\cite{soon2017citygml}, a layer that connects directly to the GeoAI methods of §\ref{sec:p4_s11_2}.
-In healthcare, patient-specific anatomical twins driven by physiological models support precision diagnosis and treatment planning, with cardiology an early exemplar~\cite{corralacero2020digital} and a growing body of work surveyed across the field~\cite{katsoulakis2024digital}; the medical twin is developed in §\ref{sec:p4_s12_1}.
-In aerospace, where the paradigm was first codified, a structural twin mirrors an as-flown airframe to predict fatigue~\cite{glaessgen2012digital}; and in agriculture, field and crop twins fuse geospatial layers with growth models for precision management~\cite{verdouw2021digital}.
-
 \begin{table}[!th]
 \centering
 \fontsize{8}{10}\selectfont
 \setlength{\tabcolsep}{1.0mm}
-\caption{Representative benchmarks for twin construction and simulation. Synchronization (Task-3) has no shared benchmark.}
+\caption{Benchmarks for twin construction and simulation. Synchronization (Task-3) has none.}
 \label{tab:p4_s11_1_benchmarks}
 \begin{tabular}{L{0.20\textwidth} L{0.22\textwidth} L{0.30\textwidth} L{0.20\textwidth}}
 \toprule
@@ -128,6 +48,86 @@ Simulation (real-to-sim) & real-world manipulation tasks & RialTo~\cite{torne202
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Pivotal Task-1: High-Fidelity Twin Construction}
+\label{subsec:p4-sec11-1-pivotal-task-1-high-fidelity-twin-construction}
+
+The first task builds the twin from sensor captures, and it must deliver four properties that a generic one-shot reconstruction does not guarantee. The twin must be \emph{metric} (correct at real-world scale), \emph{relightable} (its appearance separable from capture-time illumination), \emph{physically grounded} (carrying mass, material, and friction), and \emph{actionable} (its movable parts and joints encoded so a simulator can drive it).
+Figure~\ref{fig:p4_s11_1_construction} sketches the progression from raw captures through geometry and material recovery to a simulatable model.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.98\linewidth]{figures/part4/section11/digital_twins_reconstruction.pdf}
+    \caption{Three components of high-fidelity twin construction: (a) metric geometry from multi-view, LiDAR, or RGB-D capture; (b) relightable material channels separated from illumination; and (c) physical articulation, here a prismatic drawer joint with mass and friction. Swatches and overlays are schematic.}
+    \label{fig:p4_s11_1_construction}
+\end{figure}
+
+\textbf{Geometry and appearance acquisition.} The earliest replicas were built by photogrammetry: multiple overlapping photographs of an object, terrain, or structure are captured, and a Structure-from-Motion algorithm recovers camera poses and a sparse metric point cloud, as systematized in COLMAP~\cite{schonberger2016structure}, after which dense multi-view stereo and meshing produce a surface.
+Real-time RGB-D fusion in the KinectFusion tradition~\cite{newcombe2011kinectfusion} yields metric, watertight geometry over the observed region, and neural implicit-surface methods such as NeuS~\cite{wang2021neus} and the detail-preserving Neuralangelo~\cite{li2023neuralangelo} recover watertight meshes as the zero-level-set of a learned signed-distance field.
+A second family optimizes for view synthesis rather than surface quality: NeRF~\cite{mildenhall2021nerf}, its hash-grid acceleration Instant-NGP~\cite{muller2022instant}, and the explicit, real-time 3D Gaussian Splatting~\cite{kerbl20233d} render novel views with high fidelity but historically produced no clean surface and bake appearance into the representation; surface-aligned variants such as SuGaR~\cite{guedon2024sugar} and 2D Gaussian Splatting~\cite{huang20242d} narrow this gap by extracting watertight meshes directly from a Gaussian field.
+Because a twin requires metric scale and an extractable surface, the photogrammetric and implicit-surface lines are load-bearing, with meshing operators such as Poisson surface reconstruction~\cite{kazhdan2006poisson} and Marching Cubes~\cite{lorensen1998marching} converting a field or point set into geometry; the radiance-field family enters as an appearance and speed substrate, treated in full in Chapter~\ref{sec:generation}.
+
+\textbf{Inverse rendering and relightable materials.} A captured asset whose appearance is baked at scan time only reproduces the object under the one illumination it was scanned in, because each pixel entangles albedo, geometry, and lighting.
+A twin, by contrast, lives in a simulator where viewpoint and illumination change every frame, so its construction must recover separated physically based rendering (PBR) channels (albedo, roughness, normals) together with an estimate of the environment lighting.
+Inverse-rendering methods supply exactly this factorization: NeRFactor decomposes a captured radiance field into shape, reflectance, and a single environment light~\cite{zhang2021nerfactor}, while the differentiable, engine-ready NVDiffRec jointly extracts a triangle mesh, an SVBRDF, and a lighting estimate directly optimizable for downstream rendering~\cite{munkberg2022extracting}.
+The same factorization has been ported onto explicit Gaussians, as in Relightable 3D Gaussians, which attaches normals and a BRDF to each primitive and ray-traces shadows for real-time relighting~\cite{gao2024relightable}. Relightability lets a twin be composited under novel lighting and rendered inside a physics or sensor simulation.
+
+\textbf{Physical-property and articulation estimation.} A static mesh is viewable but not operable: it has no notion of which surfaces move, with what effort, or under what dynamics. Closing this gap requires a movable-part inventory and the kinematic joints (revolute or prismatic, with axes and limits) that a physics engine can integrate, together with physical parameters such as mass and friction. Ditto recovers part geometry and an articulation model jointly from before-and-after observations of an interaction~\cite{jiang2022ditto}, and URDFormer predicts a full URDF, the standard interactive description, from a single real image, turning a photograph into a simulatable articulated twin~\cite{chen2024urdformer}. Dynamical parameters can be identified directly in a differentiable field representation, as in PAC-NeRF, which estimates geometry and physical parameters together through a differentiable material-point simulator~\cite{li2023pacnerf}, and PhysGaussian, which integrates Newtonian dynamics into a Gaussian representation so that what is reconstructed can also be simulated~\cite{xie2024physgaussian}. Such methods lean heavily on articulated-object datasets, principally the PartNet-Mobility models exposed through the SAPIEN simulator~\cite{xiang2020sapien}, the fine-grained part hierarchy of PartNet~\cite{mo2019partnet}, and the cross-category, actionable parts of GAPartNet~\cite{geng2023gapartnet}. The articulated, parameterized model is input to the behavioral simulation of Task-2.
+
+\textbf{Datasets and metrics.} Construction quality is measured against scanned-object and scene corpora (Table~\ref{tab:p4_s11_1_benchmarks}).
+At the object level, the recent Digital Twin Catalog provides a large set of digital-twin-quality scans with millimeter geometry, photorealistic materials, and an explicit relighting evaluation~\cite{dong2025dtc}, complementing the real-scanned OmniObject3D~\cite{wu2023omniobject3d}, the simulation-ready Google Scanned Objects~\cite{downs2022googleGSO}, the artist-authored, PBR-annotated ABO~\cite{collins2022abo}, the large Objaverse collection~\cite{deitke2023objaverse}, and the in-the-wild Common Objects in 3D~\cite{reizenstein2021common}.
+At the scene level, twins are evaluated on ScanNet~\cite{dai2017scannet}, Matterport3D~\cite{chang2017matterport3d}, the photorealistic Replica reconstructions~\cite{straub2019replica}, and the commodity-LiDAR ARKitScenes~\cite{baruch2021arkitscenes}, with metric-geometry benchmarks such as Tanks and Temples supplying laser-scan ground truth~\cite{knapitsch2017tanks}.
+Geometry is reported with Chamfer distance, F-score at a stated threshold, and normal consistency; appearance with PSNR, SSIM, and LPIPS; and, for twins specifically, an added relighting error that penalizes appearance that fails to transfer across illumination.
+
+\subsection{Pivotal Task-2: Physics-Based Modeling and Behavioral Simulation}
+\label{subsec:p4-sec11-1-pivotal-task-2-physics-based-modeling-and-behavioral-simulation}
+
+The second task makes the constructed replica behave.
+A twin must reproduce its asset's dynamics, not merely its shape, so the static model of Task-1 is coupled to a physics, behavioral, or surrogate engine and run forward as an \emph{executable} model whose parameters are fit to the real asset (Figure~\ref{fig:p4_s11_1_simulation}).
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.98\linewidth]{figures/part4/section11/digital_twins_simulation.pdf}
+    \caption{From a constructed replica to a behaving twin: (a) constructed model, (b) physics engine, and (c) simulated behavior, with system identification fitting the physical parameters $\theta$ to real-asset observations and an optional fast surrogate $f_\phi$. Response traces are illustrative, not measured results.}
+    \label{fig:p4_s11_1_simulation}
+\end{figure}
+
+\textbf{Physics engines.} The behavioral substrate of a twin is a simulator that integrates its dynamics.
+MuJoCo provides accurate rigid-body contact dynamics and is the de facto standard for model-based control~\cite{todorov2012mujoco}; the open-source PyBullet offers a widely used free alternative spanning rigid and soft bodies~\cite{coumans2021}; and SAPIEN specializes in part-level interaction with large articulated objects~\cite{xiang2020sapien}, the natural runtime for the actionable twins of Task-1.
+GPU-accelerated platforms couple photorealistic rendering with physics at scale, exemplified by NVIDIA Isaac Sim\footnote{\url{https://developer.nvidia.com/isaac/sim}} on the Omniverse stack and its successor Isaac Lab\footnote{\url{https://developer.nvidia.com/isaac/lab}}, with newer GPU-first simulators such as Genesis\footnote{\url{https://genesis-embodied-ai.github.io/}} and the accelerator-native MuJoCo~MJX pushing throughput further; cloth and fluids are handled by unified particle and material-point (MPM) solvers.
+
+\textbf{Differentiable simulation and system identification.} A twin is only behaviorally faithful if its physical parameters match the real asset, which makes parameter estimation central.
+Differentiable simulators expose gradients of simulated outcomes with respect to physical parameters, turning system identification into gradient-based optimization: DiffTaichi compiles differentiable physical simulators from high-level code~\cite{hu2020difftaichi}, Brax provides massively parallel differentiable rigid-body dynamics on accelerators~\cite{freeman2021brax}, and gradSim couples differentiable simulation with differentiable rendering to backpropagate from video pixels all the way to mass, friction, and elasticity~\cite{jatavallabhula2021gradsim}. A twin can thus be calibrated to its counterpart from observation rather than hand-tuned.
+
+\textbf{Surrogate and physics-informed models.} High-fidelity simulation is often too slow to run in the synchronization loop of Task-3, so twins frequently substitute a reduced or learned surrogate.
+Physics-informed neural networks embed governing partial differential equations directly in the training loss, solving forward and inverse problems with scarce data~\cite{raissi2019physics}, a strategy situated within the broader programme of physics-informed machine learning~\cite{karniadakis2021physics}.
+Reduced-order modeling, identified early as a key enabling technology for digital twins, compresses a high-fidelity simulation to real-time evaluation~\cite{hartmann2018model}, and the hybrid-twin paradigm couples such a physics-based reduced model with a data-driven correction term to absorb unmodeled effects~\cite{chinesta2020virtual}.
+
+\textbf{Real-to-sim for policy learning.} A faithful behavioral twin is also the substrate on which robot policies are trained and validated before deployment, which connects this task to the manipulation methods of §\ref{sec:p4_s9_1} and the reasoning of Chapter~\ref{sec:reasoning}.
+The reality gap between simulation and the physical world is bridged by randomizing visual appearance~\cite{tobin2017domain} and dynamics~\cite{peng2018sim} during training, and recent real-to-sim-to-real pipelines build a twin of the workspace from a quick scan and use it to robustify learned policies, as in RialTo~\cite{torne2024reconciling}.
+A complementary line argues that an exact twin is not always necessary: ACDC instead generates geometrically and semantically similar ``digital cousins,'' trading exact correspondence for robustness and zero-shot transfer~\cite{dai2024automated}, sharpening by contrast what a true digital twin provides.
+
+\subsection{Pivotal Task-3: Real-Time Synchronization and Predictive Operation}
+\label{subsec:p4-sec11-1-pivotal-task-3-real-time-synchronization-and-predictive-operation}
+
+The third task is the one that earns the name \emph{twin}: it maintains the automated bidirectional coupling between model and asset that defines a twin~\cite{kritzinger2018digital}, and turns that coupling to use.
+Figure~\ref{fig:p4_s11_1_synchronization} previews the pipeline, from a live sensor stream through data assimilation to prediction and a control signal fed back to the asset.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.98\linewidth]{figures/part4/section11/digital_twins_synchronization.pdf}
+    \caption{Real-time synchronization and predictive operation: (a) live measurements from the physical asset are (b) assimilated with the model prior into a posterior state of (c) the synchronized twin, which feeds forecasts, what-if, anomaly, and useful-life outputs. The upper feedback path propagates the updated state into the next model prior; the lower path returns decisions or controls to the physical asset. Dashed forecast branches are possible futures, not observed trajectories; all analytical outputs are schematic.}
+    \label{fig:p4_s11_1_synchronization}
+\end{figure}
+
+\textbf{Data assimilation and state estimation.} Keeping the twin synchronized is a state-estimation problem: the model's latent state must be continually corrected toward the incoming measurements.
+The classical recursive estimator is the Kalman filter~\cite{kalman1960new}, and for the nonlinear, high-dimensional systems typical of physical twins the ensemble Kalman filter provides a Monte-Carlo data-assimilation scheme that propagates an ensemble of states to forecast error statistics~\cite{evensen1994sequential}.
+At the level of an entire engineered system, a probabilistic graphical model casts data-driven model adaptation as Bayesian state estimation with end-to-end uncertainty quantification~\cite{kapteyn2021probabilistic}, so that predictive twins can be assembled and updated at scale and their predictions carry calibrated confidence rather than point estimates.
+
+\textbf{Predictive operation across domains.} The synchronized twin is queried to anticipate rather than merely to monitor, and the applications follow the asset.
+In manufacturing, the twin couples machine geometry to live telemetry for prognostics and health management, estimating remaining useful life and scheduling maintenance before failure~\cite{tao2018digital}. At urban scale, a city digital twin fuses a semantically rich 3D model with sensor and simulation layers to support planning and what-if analysis, as in the Herrenberg study~\cite{dembski2020urban} and national programmes built on CityGML foundations~\cite{soon2017citygml}, a layer that connects directly to the GeoAI methods of §\ref{sec:p4_s11_2}.
+In healthcare, patient-specific anatomical twins driven by physiological models support precision diagnosis and treatment planning, with cardiology an early exemplar~\cite{corralacero2020digital} and a growing body of work surveyed across the field~\cite{katsoulakis2024digital}; the medical twin is developed in §\ref{sec:p4_s12_1}.
+In aerospace, where the paradigm was first codified, a structural twin mirrors an as-flown airframe to predict fatigue~\cite{glaessgen2012digital}; and in agriculture, field and crop twins fuse geospatial layers with growth models for precision management~\cite{verdouw2021digital}.
 
 \subsection{Established Tools and Systems}
 \label{subsec:p4-sec11-1-established-tools-and-systems}

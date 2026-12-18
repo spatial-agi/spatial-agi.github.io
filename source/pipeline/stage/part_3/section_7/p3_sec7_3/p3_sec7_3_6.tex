@@ -4,7 +4,7 @@
 
 Retrieval- and memory-augmented spatial reasoning is best understood through a \emph{Planner-Memory-Retriever} decomposition. The Planner $\mathcal{P}$ decides what spatial information is needed for the current instruction; the Memory Bank $\mathcal{M}$ stores an external, updateable state of the world; and the Retriever $\mathcal{R}$ selects the subset of that memory that should condition the next reasoning or action step. Unlike one-shot retrieval-augmented generation, spatial memory must also support \emph{write} and \emph{update}: an agent may discover that a door is blocked, that an object has moved, or that a previous topological belief was wrong, and the memory state must change accordingly (Figure~\ref{fig:p3_s7_3_6_memory_formulation}).
 
-The memory bank is therefore not merely a text corpus. In spatial domains, $\mathcal{M}$ may contain vector embeddings of views and instructions, metric maps and voxel belief states, dynamic 3D scene graphs, frontier snapshots, past trajectories, user preferences, and brain-inspired episodic archives. The central problem is to make these heterogeneous memories queryable: semantic retrieval must locate relevant objects and events, while geometric retrieval must preserve relations such as containment, support, reachability, and path connectivity.
+The memory bank is therefore not merely a text corpus. In spatial domains, $\mathcal{M}$ may contain vector embeddings of views and instructions, metric maps and voxel belief states, dynamic 3D scene graphs, frontier snapshots, past trajectories, user preferences, and brain-inspired episodic archives. The central problem is to make them queryable: semantic retrieval must locate relevant objects and events, while geometric retrieval must preserve relations such as containment, support, reachability, and connectivity.
 
 \begin{figure}[t]
     \centering
@@ -14,7 +14,7 @@ The memory bank is therefore not merely a text corpus. In spatial domains, $\mat
 \end{figure}
 
 \subsubsection{Task Definition}
-Where §\ref{subsec:p3_s7_3_5} treats memory as one black-box tool among others, here the \emph{external memory itself} is the central learning target. Formally, a retrieval- \& memory-augmented system is the triple $(\mathcal{P}, \mathcal{M}, \mathcal{R})$, where $\mathcal{P}$ is a reasoning core (an LLM, VLM, or embodied planner), $\mathcal{M}$ is an external memory store, and $\mathcal{R}: \mathcal{Q} \times \mathcal{M} \to \mathcal{C}$ maps a query $q_t$ and the current memory state to a relevant context fragment $c_t$. Given an instruction $x$, an observation stream $o_t$, and a reasoning history $h_t$ (initially $h_0 = \varnothing$), the system proceeds by the iterative update
+Where §\ref{subsec:p3_s7_3_5} treats memory as one black-box tool among others, here the \emph{external memory itself} is the central learning target. Formally, a retrieval- \& memory-augmented system is the triple $(\mathcal{P}, \mathcal{M}, \mathcal{R})$, where $\mathcal{P}$ is a reasoning core (an LLM, VLM, or embodied planner), $\mathcal{M}$ is an external memory store, and $\mathcal{R}: \mathcal{Q} \times \mathcal{M} \to \mathcal{C}$ maps a query $q_t$ and the current memory state to a context fragment $c_t$. Given an instruction $x$, an observation stream $o_t$, and a reasoning history $h_t$ (initially $h_0 = \varnothing$), the system proceeds by the iterative update
 \begin{equation}
 \begin{aligned}
 q_t &= \mathrm{Query}_{\mathcal{P}}(x, o_t, h_{t-1}), &
@@ -27,14 +27,14 @@ h_t &= h_{t-1} \cup \{(o_t, q_t, c_t, s_t)\},
 where $\mathrm{Query}_{\mathcal{P}}$ extracts the planner's information need, $\mathcal{R}$ returns the retrieved context, and $\mathrm{Write}$ inserts, revises, or invalidates memory entries using the newest observation and decision state. The decomposition brings three concrete advantages: \emph{scalability}, by letting agents operate over large environments while fetching only task-relevant subgraphs or vectors; \emph{personalization}, through targeted retrieval of user profiles, historical preferences, and episodic interactions; and \emph{explainability}, since decisions can be traced to the specific memories, rules, or map fragments that were retrieved.
 
 \subsubsection{Methodology}
-Three families of memory architecture instantiate the $(\mathcal{P}, \mathcal{M}, \mathcal{R})$ triple at different levels of abstraction and scale.
+Three families of memory architecture instantiate the $(\mathcal{P}, \mathcal{M}, \mathcal{R})$ triple at different levels of abstraction.
 
 \paragraph{Retrieval-Augmented Generation for Navigation and Instruction.}
 Vision-and-Language Navigation (VLN) demands a tight coupling of visual perception, language understanding, and action generation, and retrieval-augmented generation (RAG) bridges high-level planning and local observation by externalizing spatial context; the design question is what the memory bank should store and how the retriever should index it.
 
-\emph{Textual abstraction vs.\ visual fidelity.} NavRAG~\cite{wang2025navrag} argues for hierarchical abstraction: a ``Hierarchical Scene Description Tree'' converts the 3D environment into structured text (Region $\rightarrow$ Object $\rightarrow$ Attribute), so the retriever can access information at the granularity the query requires, at the cost of visual nuance. VisRAG~\cite{yu2024visrag} takes the opposite stance with a multimodal pipeline that bypasses text parsing entirely: a VLM retrieves images directly from the query, preserving texture, lighting, and style that text-only retrieval discards.
+\emph{Textual abstraction vs.\ visual fidelity.} NavRAG~\cite{wang2025navrag} argues for hierarchical abstraction: a ``Hierarchical Scene Description Tree'' converts the 3D environment into structured text (Region $\rightarrow$ Object $\rightarrow$ Attribute), so the retriever can access information at the granularity the query requires, at the cost of visual nuance. VisRAG~\cite{yu2024visrag} takes the opposite stance with a multimodal pipeline that bypasses text parsing: a VLM retrieves images directly from the query, keeping texture, lighting, and style that text-only retrieval discards.
 
-\emph{Privileged maps vs.\ egocentric mental simulation.} A second line replaces privileged global maps with human-like episodic memory. GoViG~\cite{wu2025govig} generates instructions solely from egocentric observations of start and goal states, alternating between predicting the next visual view and generating the corresponding instruction, so that the navigational narrative is built on a hallucinated path; retrieval shifts from static facts to potential futures.
+\emph{Privileged maps vs.\ egocentric mental simulation.} A second line replaces privileged global maps with human-like episodic memory. GoViG~\cite{wu2025govig} generates instructions solely from egocentric observations of start and goal states, alternating between predicting the next visual view and generating the corresponding instruction, so the narrative is built on a hallucinated path; retrieval shifts from static facts to potential futures.
 
 \emph{Hybridizing spatial and semantic logic.} Retrieval in physical spaces requires logic that pure semantic search cannot provide (\eg,\ ``near'', ``inside'', ``along''). Spatial-RAG~\cite{yu2025spatial} combines sparse spatial filtering (SQL-based constraints) with dense semantic matching, formulating retrieval as multi-objective optimization, which is what grounds CoT reasoning~\cite{liu2023retrieval} so that multi-step plans respect geometric feasibility.
 
@@ -49,9 +49,8 @@ f^Q_{\text{fuse}} = \mathrm{Softmax}\!\left( \frac{f^Q_t (f^K)^\top}{\sqrt{C}} \
 where $f^Q_t$ are the query features of the current instruction and $f^K$, $f^V$ the keys and values derived from the memory bank. Addressing specific failure modes, VLM$^2$~\cite{liu2025vision} introduces a dual-memory module for the semantic--geometric misalignment of video-based spatial reasoning, and Vision-to-Geometry~\cite{cai2025vision} incorporates geometric cues such as field-of-view coverage to prevent redundant re-exploration.
 
 
-
 \subsubsection{Benchmarks}
-Progress in memory-augmented spatial reasoning requires separating \emph{memory-specific} tests from broad spatial probes.
+Progress in memory-augmented reasoning requires separating \emph{memory-specific} tests from broad probes.
 
 \paragraph{Memory-specific evaluation.}
 3DMem-Bench~\cite{hu20253dllmmem} serves as a standard for assessing long-term persistence: comprising over 26{,}000 trajectories, it challenges agents with Spatial--Temporal QA (\eg,\ ``What color was the bed in the room you visited five minutes ago?''), requiring the retrieval of past observations that are no longer in the active context. Moving beyond static environments, EmbodiedBench~\cite{yang2025embodiedbench} tests long-horizon planning where objects are moved or manipulated during the task, benchmarking the \emph{write/update} capability of memory systems, their ability to overwrite obsolete data without catastrophic forgetting. OpenEQA~\cite{majumdar2024openeqa} offers a complementary episodic-memory setting by asking questions about an environment the agent has previously explored, making it useful for measuring whether retrieved experience rather than immediate perception supports the answer.
@@ -69,4 +68,4 @@ The recurring limitations originate in the Planner-Memory-Retriever interface ra
 
 Memory is shifting \emph{from static maps to dynamic semantic belief states}: systems store probabilities, semantic labels, and interaction histories rather than coordinates, enabling agents to reason under uncertainty about where an object \emph{likely} resides given commonsense and past observation, as RoboMemory~\cite{lei2025robomemory} typifies.
 Graph- and vector-based retrieval are converging into hybrid architectures that use vector search to identify graph entry nodes and topological traversal for neighborhood reasoning.
-Most abstractly, \emph{meta-cognitive memory} such as Meta-Memory~\cite{mao2025meta} generates task-specific ``cognitive maps'' and retrieves \emph{strategies} rather than raw data, pointing toward learnable retrieval policies and bridging into the agentic orchestration of §\ref{subsec:p3_s7_3_7}.
+Most abstractly, \emph{meta-cognitive memory} such as Meta-Memory~\cite{mao2025meta} generates task-specific ``cognitive maps'' and retrieves \emph{strategies} rather than raw data, pointing toward learnable retrieval policies and the agentic orchestration of §\ref{subsec:p3_s7_3_7}.

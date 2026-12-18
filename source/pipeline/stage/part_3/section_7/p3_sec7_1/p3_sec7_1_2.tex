@@ -1,9 +1,6 @@
 
 \subsection{Physical Reasoning}
 \label{subsec:p3_s7_1_2}
-% - Concerned with physical laws governing spatial environments (mechanics, dynamics, collisions, friction, stability, etc.).
-% - Newtonian mechanics, quasi-static models, collision simulation
-% - Applications: grasp stability, push/pull prediction, object stacking
 
 Physically-aware spatial reasoning predicts how a spatial configuration evolves under physical law: rigid-body dynamics, contact and friction, and the conditions for static stability. Will a grasp hold? How will an object move when pushed? Will a stack of blocks stand or fall? Answering these from a model of mechanics, rather than from observed correlations, is what lets a robot anticipate the outcome of an interaction before committing to it; Figure~\ref{fig:physical-reasoning} shows the three canonical cases.
 
@@ -30,7 +27,7 @@ where $\mathbf{h}$ collects Coriolis, centrifugal, and gravitational terms, and 
 \end{aligned}
 \label{eq:p3_s7_1_2_contact}
 \end{equation}
-Physical reasoning is the computation, or approximation, of this transition $\mathbf{s}_{t+1}=\mathcal{T}(\mathbf{s}_t,\mathbf{u}_t)$ and of the queries derived from it (stability, collision, reachability). When motion is slow enough that inertial terms vanish, the \emph{quasi-static} form
+Physical reasoning is the computation, or approximation, of this transition $\mathbf{s}_{t+1}=\mathcal{T}(\mathbf{s}_t,\mathbf{u}_t)$ and of the queries derived from it (stability, collision, reachability). When inertia is negligible, the \emph{quasi-static} form
 \begin{equation}
 \sum_{k=1}^{K}\Big(J_{n,k}^\top \lambda_{n,k} + J_{t,k}^\top \boldsymbol{\lambda}_{t,k}\Big) + \boldsymbol{\tau}_{\mathrm{ext}} - \mathbf{h}(\mathbf{q},\mathbf{0}) \approx \mathbf{0},
 \qquad \|\boldsymbol{\lambda}_{t,k}\| \le \mu_k\,\lambda_{n,k},
@@ -40,7 +37,7 @@ reduces reasoning to an equilibrium feasibility test, which is the setting of th
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.95\linewidth]{figures/part3/section6/physical_reasoning.pdf}
-  \caption{Physics-aware spatial reasoning in robotics: (a) grasp stability from contact forces and friction cones, (b) planar pushing under quasi-static assumptions, and (c) stacking stability under equilibrium and support constraints.}
+  \caption{Physics-aware spatial reasoning in robotics: (a) grasp stability from contact forces and friction cones, (b) quasi-static planar pushing, and (c) stacking under equilibrium and support constraints.}
   \label{fig:physical-reasoning}
 \end{figure}
 

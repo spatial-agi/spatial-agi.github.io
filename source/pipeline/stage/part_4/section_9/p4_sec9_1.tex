@@ -3,8 +3,6 @@
 \label{sec:p4_s9_1}
 
 
-
- % \RespondAuthor{ }
 \subsection{Introduction}
 \label{subsec:p4-sec9-1-introduction}
 
@@ -26,7 +24,7 @@ The four pivots are complementary and mutually reinforcing rather than strictly 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\linewidth]{figures/part4/section9/manipulation_overview.pdf}
-    \caption{Spatial intelligence for robotic manipulation, illustrated by placing a mug in an open drawer: four complementary spatial capabilities link multimodal inputs to 6-DoF actions, and execution returns new observations for replanning. Evaluation bars and depth/point-cloud graphics are schematic, not measured results.}
+    \caption{Spatial intelligence for robotic manipulation, illustrated by placing a mug in an open drawer: four complementary spatial capabilities link multimodal inputs to 6-DoF actions, and execution returns new observations for replanning. Evaluation bars and depth/point-cloud graphics are schematic.}
     \label{fig:p4_s9_1_overview}
 \end{figure}
 
@@ -34,7 +32,7 @@ The four pivots are complementary and mutually reinforcing rather than strictly 
 \subsection{Pivotal Task-1: Grounding Action in Spatial Anchors}
 \label{subsec:p4-sec9-1-pivotal-task-1-grounding-action-in-spatial-anchors}
 
-This pivot reframes visuomotor learning from operating over raw pixels to reasoning through explicit \textbf{spatial anchors} (sparse semantic keypoints, dense correspondences, point tracks, or affordance-based contact points) that compress high-dimensional observations into spatial tokens tied to object- or task-centric reference frames and designed to remain comparatively stable across viewpoint, instance, and clutter. As Figure~\ref{fig:p4_s9_1_anchors} indicates, the approach follows a three-step logic: large-scale vision priors first \emph{produce} the anchors, policies are then \emph{conditioned} on them, and the payoff is read off as a \emph{generalization gap} between seen and unseen instances.
+This pivot reframes visuomotor learning from operating over raw pixels to reasoning through explicit \textbf{spatial anchors} (sparse semantic keypoints, dense correspondences, point tracks, or affordance-based contact points) that compress high-dimensional observations into spatial tokens tied to object- or task-centric reference frames and designed to remain stable across viewpoint, instance, and clutter. As Figure~\ref{fig:p4_s9_1_anchors} indicates, the approach follows a three-step logic: large-scale vision priors first \emph{produce} the anchors, policies are then \emph{conditioned} on them, and the payoff is read off as a \emph{generalization gap} between seen and unseen instances.
 
 \begin{figure}
     \centering
@@ -56,14 +54,13 @@ This pivot shifts from general object recognition to extracting \textbf{object a
 \begin{figure}
     \centering
     \includegraphics[width=0.98\linewidth]{figures/part4/section9/robotic_affordances.pdf}
-    \caption{Affordances as functional action possibilities: a task- and context-conditioned affordance representation (left) supports three parallel task examples (6-DoF grasp, stable placement, hook-and-pull tool use), each judged by its functional outcome. Green checks mark intended outcomes in these illustrations, not measured results.}
+    \caption{Affordances as functional action possibilities: a task- and context-conditioned affordance representation (left) supports three parallel task examples (6-DoF grasp, stable placement, hook-and-pull tool use), each judged by its functional outcome. Green checks mark intended outcomes in these illustrations.}
     \label{fig:p4_s9_1_affordances}
 \end{figure}
 
 To capture functional properties beyond whole-object categorization, prior work builds object-centric representations (part-level segmentation~\cite{do2018affordancenet}, dense visual descriptors~\cite{florencemanuelli2018dense}, and keypoint-based encodings~\cite{manuelli2019kpam,qin2020keto,mo2021where2act}) that directly support action synthesis, and more recent vision--language models predict spatial affordance points directly from open-vocabulary prompts (RoboPoint~\cite{yuan2024robopoint}, MOKA~\cite{liu2024moka}). These representations drive learning-based 6-DoF grasping~\cite{sundermeyer2021contact,zhao2025high,jiang2021synergies,zhao2024efficient,yuan2023m2t2,deshpande2025graspmolmo} and stable object placement~\cite{zeng2020transporter,liu2022structformer,zhao2025towards,yuan2023m2t2,zhao2025anyplace} by grounding generation in functional structure rather than raw geometry, and a specialized strand further models tool--behavior relationships, either learning tool--action--effect pairs~\cite{stoytchev2008learning} or predicting specific affordances such as pulling~\cite{tikhanoff2013exploring}, so as to infer end-effector poses that achieve the intended functional outcome.
 
 Benchmarks for affordance methods emphasize understanding object functionality over geometric matching: the property under test is \emph{functional} generalization, not trajectory imitation. For grasping, YCB-based real-world evaluations~\cite{Calli2015YCB}, GraspNet-1Billion~\cite{Fang2020GraspNet}, and simulation suites such as Dex-Net~\cite{Mahler2017DexNet} score 6-DoF stability and contact validity across novel instances and viewpoints; placement benchmarks such as RLBench~\cite{james2020rlbench} and ManiSkill~\cite{mu2021maniskill} test stable stacking and insertion in cluttered, articulated scenes, and M2T2~\cite{yuan2023m2t2} explicitly evaluates valid placement poses conditioned on object geometry and scene context. For articulated objects and tools, Where2Act~\cite{mo2021where2act} and PartNet-Mobility~\cite{xiang2020sapien} score the prediction of actionable parts and interaction parameters for pulling, pushing, and rotating, while tool-use tasks judge whether the inferred end-effector pose produces the intended causal effect (drawing, hooking, pulling) rather than reproducing a specific trajectory. Evaluation therefore centers on outcome-oriented success: stable grasps that lift and hold unseen objects under pose, scale, and appearance variation; placement success, pose accuracy, and post-release stability under clutter and occlusion; and, for articulated and tool interactions, whether the predicted parameters yield the desired functional result.
-
 
 
 \subsection{Pivotal Task-3: Encoding Spatial Reasoning in Generalist Models}
@@ -73,7 +70,7 @@ This pivot moves from specialized, single-task policies toward \textbf{generalis
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.98\linewidth]{figures/part4/section9/robotic_vla.pdf}
+    \includegraphics[width=0.90\linewidth]{figures/part4/section9/robotic_vla.pdf}
     \caption{Spatial grounding mechanisms for generalist robot policies: (1) explicit 3D features fused with task tokens (3D-LLM, 3D-VLA), (2) view canonicalization (OG-VLA) and spatial action discretization (SpatialVLA), two separate methods rather than stages of one, and (3) grounded reasoning traces that condition action prediction. The bottom row shows evaluation of viewpoint robustness and cross-robot transfer; all maps and overlays are schematic.}
     \label{fig:p4_s9_1_vla}
 \end{figure}
@@ -98,7 +95,7 @@ Methodological progress has moved from purely symbolic planners toward neuro-sym
 
 Such systems are benchmarked on multi-stage re-grasping under uncertainty, forceful tool use, and tight-tolerance sequential interaction, since what they promise is reliability over long, contact-rich horizons; suites such as the Functional Manipulation Benchmark (FMB)~\cite{fmb2023} score not only task completion but constraint satisfaction under partial observability, external disturbance, and compounding execution error. In these systems constrained optimization plays three roles: it acts as a \textit{teacher}, generating physically valid trajectories that supervise imitation and offline reinforcement learning; as a \textit{safety shield}, where model-based projections map unconstrained neural or diffusion policy outputs onto constraint-satisfying sets at execution time~\cite{römer2025diffusionpredictivecontrolconstraints}; and as a \textit{structural prior} that prunes physically infeasible regions of the action space and curbs compounding error in long-horizon tasks. Together these roles keep learned and generative planners grounded in geometric and physical reality, reducing physically implausible outputs and supporting interpretable, feasible plans under the modeled assumptions; real-world execution still depends on state estimation, model accuracy, solver convergence, and disturbance handling.
 
-Table~\ref{tab:p4_s9_1_benchmarks} consolidates the principal benchmarks, representative methods, and headline evaluation focus across the four pivots, situating the spatially grounded methods surveyed above within a common evaluation landscape.
+Table~\ref{tab:p4_s9_1_benchmarks} consolidates the principal benchmarks, representative methods, and headline evaluation focus across the four pivots, situating the methods above within a common evaluation landscape.
 
 \begin{table}[t]
 \centering
@@ -127,7 +124,7 @@ Progress in spatially grounded manipulation has been inseparable from a maturing
 
 \textbf{Open software stacks and datasets.} On the software side, the Robot Operating System (ROS\,2) with the MoveIt motion-planning framework\footnote{\url{https://moveit.ai}} remains the de facto middleware for real-robot integration, and Hugging Face's LeRobot\footnote{\url{https://github.com/huggingface/lerobot}} packages datasets, pretrained policies, and training pipelines for low-cost reproduction. Large cross-embodiment efforts such as Open X-Embodiment\footnote{\url{https://robotics-transformer-x.github.io}}, which aggregates demonstrations and the RT-X policies across dozens of robot platforms, together with open generalist checkpoints such as Octo~\cite{team2024octo} and OpenVLA~\cite{kim2024openvla} and NVIDIA's GR00T humanoid foundation models\footnote{\url{https://developer.nvidia.com/isaac/gr00t}}, expose pretrained weights and fine-tuning interfaces that lower the barrier to transferring foundation-model policies onto new morphologies.
 
-\textbf{Commercial and humanoid platforms.} On the deployment side, a rapidly growing set of companies is moving spatially grounded manipulation out of the laboratory. Boston Dynamics\footnote{\url{https://bostondynamics.com}} (the electric Atlas and the Stretch warehouse robot), Tesla Optimus\footnote{\url{https://www.tesla.com/we-robot}}, Figure AI\footnote{\url{https://www.figure.ai}}, 1X Technologies\footnote{\url{https://www.1x.tech}}, Agility Robotics\footnote{\url{https://agilityrobotics.com}} (the Digit humanoid, piloted in logistics), Physical Intelligence\footnote{\url{https://www.physicalintelligence.company}} (the $\pi_0$ generalist policy), and Sanctuary AI\footnote{\url{https://sanctuary.ai}} each pair learned manipulation with humanoid or mobile-manipulator hardware, while firms such as Covariant\footnote{\url{https://covariant.ai}} target warehouse pick-and-place at commercial scale. These platforms are the clearest evidence that the spatial-intelligence capabilities surveyed above are crossing from benchmark tasks into economically deployed systems.
+\textbf{Commercial and humanoid platforms.} On the deployment side, a rapidly growing set of companies is moving spatially grounded manipulation out of the laboratory. Boston Dynamics\footnote{\url{https://bostondynamics.com}} (the electric Atlas and the Stretch warehouse robot), Tesla Optimus\footnote{\url{https://www.tesla.com/we-robot}}, Figure AI\footnote{\url{https://www.figure.ai}}, 1X Technologies\footnote{\url{https://www.1x.tech}}, Agility Robotics\footnote{\url{https://agilityrobotics.com}} (the Digit humanoid, piloted in logistics), Physical Intelligence\footnote{\url{https://www.physicalintelligence.company}} (the $\pi_0$ generalist policy), and Sanctuary AI\footnote{\url{https://sanctuary.ai}} each pair learned manipulation with humanoid or mobile-manipulator hardware, while firms such as Covariant\footnote{\url{https://covariant.ai}} target warehouse pick-and-place at commercial scale. These platforms are the clearest evidence that the capabilities above are crossing from benchmarks into deployed systems.
 
 Together these tools convert the representation and reasoning machinery of Chapter~\ref{sec:reasoning} into reproducible, physically grounded manipulation pipelines; their principal limitation remains the fidelity gap between simulated and real contact dynamics, which the following discussion revisits.
 

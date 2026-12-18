@@ -9,21 +9,14 @@ f_\theta(I,\mathcal{V}) = D \in \mathbb{R}_{+}^{H\times W},
 \end{equation}
 where $D(u)$ is the distance along the optical axis from the camera center to the surface seen at pixel $u$. The task splits along three axes.
 
-\textbf{Sensing.} Active methods emit light (structured light, time-of-flight, LiDAR) and measure its return, providing reliable metric depth even on textureless surfaces but tying accuracy to the sensor and degrading under strong ambient light or at long range. Passive methods infer depth from ordinary images alone; they need no special hardware and have become the dominant research line, at the cost of sensitivity to texture and illumination.
+\textbf{Sensing.} Active methods emit light (structured light, time-of-flight, LiDAR) and measure its return, providing reliable metric depth even on textureless surfaces but tying accuracy to the sensor and degrading under strong ambient light or at long range. Passive methods infer depth from images alone; they need no special hardware and now dominate research, at the cost of sensitivity to texture and illumination.
 
 \textbf{Scale.} Metric depth gives distances in physical units, which 3D reconstruction and navigation require. Relative depth recovers only pixel ordering, or depth up to an affine transform; it cannot support metric measurement but is easier to supervise and generalizes better because heterogeneous datasets can be mixed without a consistent scale.
 
-\textbf{Density and Input Configuration.} Classical pipelines produced sparse depth at feature points or semi-dense depth along high-gradient edges; dense per-pixel prediction is now the norm. The input configuration fixes how much geometry is available: active sensing measures depth directly; stereo recovers it from the disparity between two calibrated views; multi-view estimation enforces consistency across many views, which improves robustness to occlusion and matching ambiguity at the price of computation and known camera poses; monocular estimation lacks direct multi-view triangulation constraints and relies on learned statistical, structural, and semantic cues, which is why it is ill-posed in scale yet the most widely applicable setting.
+\textbf{Density and Input Configuration.} Classical pipelines produced sparse depth at feature points or semi-dense depth along high-gradient edges; dense per-pixel prediction is now the norm. The input configuration fixes how much geometry is available: active sensing measures depth directly; stereo recovers it from the disparity between two calibrated views; multi-view estimation enforces consistency across many views, which improves robustness to occlusion and matching ambiguity at the price of computation and known camera poses; monocular estimation lacks direct multi-view triangulation constraints and relies on learned statistical, structural, and semantic cues, which makes it ill-posed in scale yet the most widely applicable.
 
-% \paragraph{Extend Tasks}
-
-%  \item Depth Completion (RGB + sparse depth)
-%  \item Depth Upsampling
-%  \item Depth Refinement
-%  \item Depth Fusion
 
 \subsubsection{Methodology}
-% 深度估计方法整体脉络可整理为早期依据几何方法直接求解三维的深度数值，而后进入深度学习领域，从早期的有监督方法发展至无监督和自监督方法，其中又由传统的CNN网络转变为更强大的Transformer架构。目前最新的深度估计也在探索具有更好Zero-Shot表现、泛化性能更强的方法。
 
 \begin{figure}[!t]
     \centering
@@ -50,7 +43,6 @@ Two single-image cues complete the classical picture. Depth from defocus exploit
 Active sensors measure depth rather than infer it. Time-of-flight systems time the round trip of emitted light: LiDAR scans the scene with laser beams and returns a sparse but long-range point cloud, whereas ToF cameras flood the scene and recover a dense depth map at every pixel, best suited to short-range indoor use. Structured light projects a coded pattern (the Kinect v1 used a pseudo-random infrared speckle) and triangulates from its deformation; active stereo projects texture onto the scene only to make ordinary stereo matching stable on featureless surfaces.
 
 \paragraph{Early Learning-Based Methods.}
-% 早期的机器学习方法
 Data-driven depth began in the mid-2000s with monocular estimation. Saxena \etal~\cite{saxena2005learning} regressed depth from hand-crafted multi-scale features with a Markov random field enforcing spatial coherence, and Make3D~\cite{saxena2008make3d} extended the model to the 3D position and orientation of scene patches while releasing a laser-scanned outdoor dataset that served as an early benchmark.
 
 \paragraph{Supervised CNN Regression.}
@@ -69,7 +61,6 @@ Self-attention~\cite{attention} gives every pixel access to global context, whic
 Video adds temporal constraints. ManyDepth~\cite{watson2021temporal} aggregates neighboring frames into a cost volume at test time, whereas MonoViT~\cite{zhao2022monovit} keeps the self-supervised video objective but strengthens single-frame reasoning with a Transformer. A separate line treats depth as conditional generation: VPD~\cite{zhao2023unleashing} showed that text-to-image diffusion backbones carry usable geometric features, Marigold~\cite{ke2024repurposing} reframed monocular depth as conditional denoising and obtained globally coherent maps under hard conditions, and GeoWizard~\cite{fu2024geowizard} extended the recipe to joint depth and normal prediction. The same diffusion-as-perception idea recurs for surface normals and object pose later in this section.
 
 \paragraph{Event-Based Depth.}
-% 早期几何驱动 → 学习驱动方法和自监督硬件优化方法 → 综述 (Event-based Stereo Depth Estimation: A Survey 2024)
 Event cameras record asynchronous per-pixel brightness changes~\cite{mahowald1992vlsi, lichtsteiner2008128}, offering microsecond latency and high dynamic range where frame cameras fail. Early event-based depth relied on geometric constraints and temporal accumulation~\cite{rebecq2018emvs, ieng2018neuromorphic,zhou2018semi, xie2017event}; learned event stereo~\cite{tulyakov2019learning, zhang2022discrete}, event--image fusion~\cite{mostafavi2021event, ghosh2022multi}, and self-supervised or hardware-aware frameworks~\cite{cho2023learning, de2025derd, cho2024temporal} followed. The line remains a niche complement for extreme dynamics; see the survey~\cite{ghosh2025event}.
 
 \subsubsection{Datasets and Metrics}
@@ -123,7 +114,6 @@ Argoverse 2~\cite{wilson2023argoverse} & 2022 & Outdoor & Real & Metric & Multi-
 
 \end{table}
 
-% 经典指标：RMSE、RMSE Log；强调相对偏差时：Abs Rel、Sq Rel；针对尺度模糊、引入不变性：Scale-Invariant Log Error；特定于深度估计，评估相对准确率：δ Threshold Accuracy；相对误差/排序指标主要用于相对深度估计的深度顺序关系
 Depth is evaluated with pixel-wise regression metrics. The root mean squared error and its logarithmic variant,
 \begin{equation}
 \mathrm{RMSE} = \sqrt{ \frac{1}{N} \sum_{i=1}^{N} \left( \hat{d}_i - d_i \right)^2 }, \qquad
@@ -158,12 +148,11 @@ i \;\middle|\;
 \end{equation}
 Ordinal metrics, which score only the pairwise depth ordering, are used where supervision is relative; they track perceived layout but say nothing about metric precision.
 
-On KITTI, supervised regressors such as BTS~\cite{lee2019big} and DPT~\cite{dpt} reach Abs Rel around $0.06$ with $\delta_{1.25}$ near $0.96$, while the self-supervised Monodepth2~\cite{godard2019digging} reaches Abs Rel near $0.10$ without any ground-truth depth. On NYU Depth v2, ZoeDepth~\cite{zoedepth} and Depth Anything~\cite{DepthAnything} reach $\delta_{1.25}$ of $0.96$ and $0.98$ after fine-tuning, and UniDepth~\cite{UniDepth} matches them zero-shot, which makes transfer a credible alternative to per-benchmark training. Generative models such as Marigold~\cite{ke2024repurposing} match or exceed regression on scale-invariant metrics while producing sharper boundaries, so recent gains come more from representation and data scale than from architectural depth. Boundary sharpness, temporal stability, and latency are still not evaluated in a standard way.
+On KITTI, supervised regressors such as BTS~\cite{lee2019big} and DPT~\cite{dpt} reach Abs Rel around $0.06$ with $\delta_{1.25}$ near $0.96$, while the self-supervised Monodepth2~\cite{godard2019digging} reaches Abs Rel near $0.10$ without any ground-truth depth. On NYU Depth v2, ZoeDepth~\cite{zoedepth} and Depth Anything~\cite{DepthAnything} reach $\delta_{1.25}$ of $0.96$ and $0.98$ after fine-tuning, and UniDepth~\cite{UniDepth} matches them zero-shot, which makes transfer a credible alternative to per-benchmark training. Generative models such as Marigold~\cite{ke2024repurposing} match or exceed regression on scale-invariant metrics with sharper boundaries, so recent gains come more from representation and data scale than from architectural depth. Boundary sharpness, temporal stability, and latency still lack standard evaluation.
 
 \subsubsection{Challenges}
 Monocular depth is ill-posed: distinct 3D scenes project to the same image, so a single view alone does not uniquely determine 3D structure or metric scale and predictions drift across scenes. Scene content adds its own failures. Moving objects break the static-world assumption behind self-supervised and multi-view methods, and in video the result is flicker between frames and scale drift over time. Transparent and reflective materials and textureless regions give weak or misleading appearance cues; thin structures and sharp boundaries lose detail; low light, adverse weather, and underwater imagery degrade models trained on clean data. These scene effects compound into a domain gap: models are tied to the geometry and depth distribution of their training data, the indoor--outdoor divide is especially wide, real depth labels are scarce and noisy, and synthetic data still transfers imperfectly.
 
 Current work attacks these problems from several sides. Depth foundation models~\cite{DepthAnything,UniDepth,zoedepth} supply strong zero-shot priors, and Video Depth Anything~\cite{chen2025video} adds temporal modules to one of them for consistent video depth, while video depth diffusion (DepthCrafter~\cite{hu2025depthcrafter}, ChronoDepth~\cite{shao2025learning}, RollingDepth~\cite{ke2025video}) pursues the same goal generatively. Coupling depth with 3D scene representations (DepthSplat~\cite{xu2024depthsplat}) improves spatial consistency, language cues help anchor metric scale~\cite{zeng2024rsa}, and lightweight architectures such as MonoLENS~\cite{higashiuchi2025monolens} and LMDepth~\cite{long2025lmdepth} target the real-time budgets of driving, robotics, and AR/VR.
-
 
 

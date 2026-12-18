@@ -9,7 +9,7 @@ Each externalizes an attribute that text specifies only loosely, extending contr
 
 \subsubsection{Task Definition}
 \label{subsubsec:p3_s8_3_4_task}
-Taken one at a time, each ``other'' modality instantiates the generic conditional sampler of Eq.~\eqref{eq:p3_s8_3_objective} with an encoder $\kappa_{\text{o}}$ of a heterogeneous control signal $\mathbf{c}$ (a style reference, a set of draggable points, a BEV layout, a target text string, or an audio track). The distinctive task of this subsection, however, is to honor \emph{several} such conditions simultaneously: universal and multi-task frameworks fuse $K$ encoded signals into a single sequence,
+Taken one at a time, each ``other'' modality instantiates the generic conditional sampler of Eq.~\eqref{eq:p3_s8_3_objective} with an encoder $\kappa_{\text{o}}$ of a heterogeneous control signal $\mathbf{c}$ (a style reference, a set of draggable points, a BEV layout, a target text string, or an audio track). The distinctive task here, however, is to honor \emph{several} such conditions simultaneously: universal and multi-task frameworks fuse $K$ encoded signals into a single sequence,
 \begin{equation}
 \hat{\mathbf{z}}^{1:T}\sim p_\theta\!\big(\mathbf{z}^{1:T}\,\big|\,\phi(\mathbf{x}),\,\kappa_1(\mathbf{c}_1),\dots,\kappa_K(\mathbf{c}_K)\big),
 \label{eq:p3_s8_3_4_objective}
@@ -28,7 +28,7 @@ where $\mathcal F_\psi$ is a model-specific conditioning interface that may act 
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figures/part3/section8/other_control_modalities_for_video_generation.pdf}
-\caption{Further control modalities for video generation, (a)--(e), each with its own encoder $E_k$ implementing $\kappa_k$, and (f) alternative ways of fusing $K\geq 1$ encoded conditions. The watercolor driving sequence is illustrative.}
+\caption{Further control modalities for video generation, (a)--(e), each with an encoder $E_k$ implementing $\kappa_k$, and (f) ways of fusing $K\geq 1$ encoded conditions. The driving sequence is illustrative.}
 \label{fig:p3_s8_3_4_mechanisms}
 \end{figure}
 
@@ -36,7 +36,7 @@ where $\mathcal F_\psi$ is a model-specific conditioning interface that may act 
 
 \noindent\textbf{Point Control.} Point control fixes \emph{motion} through a sparse, interactive interface: the user drags a few points on an object from an initial frame to a new position in a later frame, and the model infers a plausible motion for the whole object. Drag-A-Video~\cite{teng2023drag} introduced the approach by optimizing latent codes to satisfy the point constraints, Track4Gen~\cite{jeong2025track4genteachingvideodiffusion} focuses on tracking the user-specified points robustly, and the 3D-aware camera controllers of §\ref{subsec:p3_s8_3_3}~\cite{gu2025diffusionshader3dawarevideo,bian2025gsditadvancingvideogeneration} also accept sparse point input for non-rigid manipulation.
 
-\noindent\textbf{Bird's-Eye View (BEV) Control.} BEV-guided generation serves autonomous-driving simulation: a sequence of top-down semantic maps dictates the road layout, the positions of other vehicles, and the movements of pedestrians. DriveDreamer-2~\cite{zhao2024drivedreamer2llmenhancedworldmodels}, MagicDrive-V2~\cite{gao2025magicdrivev2highresolutionlongvideo}, DiVE~\cite{jiang2024dive}, DreamForge~\cite{mei2024dreamforge}, and Panacea~\cite{wen2023panaceapanoramiccontrollablevideo} take these maps as input and generate first-person driving video consistent with the specified layout and dynamics.
+\noindent\textbf{Bird's-Eye View (BEV) Control.} BEV-guided generation serves autonomous-driving simulation: a sequence of top-down semantic maps dictates the road layout, the positions of other vehicles, and the movements of pedestrians. DriveDreamer-2~\cite{zhao2024drivedreamer2llmenhancedworldmodels}, MagicDrive-V2~\cite{gao2025magicdrivev2highresolutionlongvideo}, DiVE~\cite{jiang2024dive}, DreamForge~\cite{mei2024dreamforge}, and Panacea~\cite{wen2023panaceapanoramiccontrollablevideo} take these maps as input and generate first-person driving video consistent with them.
 
 \noindent\textbf{Text Rendering.} Many generators cannot render coherent, legible text inside a scene, so a dedicated channel treats the target string itself as the control signal. Text-Animator~\cite{liu2024textanimatorcontrollablevisualtext} adds text-embedding injection and refinement modules that improve the structure and temporal stability of rendered text, and Wan~\cite{wan2025wan} reports being the first video foundation model able to render legible Chinese and English text.
 
@@ -48,7 +48,7 @@ where $\mathcal F_\psi$ is a model-specific conditioning interface that may act 
 
 \subsubsection{Benchmarks}
 \label{subsubsec:p3_s8_3_4_benchmarks}
-Being heterogeneous, the ``other'' modalities share no single suite: each is evaluated against data and metrics specialized to its signal, with the general corpora of §\ref{subsec:p3_s8_3_1} supplying the appearance and motion priors. BEV control is evaluated on driving collections such as nuScenes~\cite{caesar2020nuscenes}, whose paired BEV layouts and front-camera footage furnish both the conditioning signal and the ground truth. Voice-guided talking-head generation is evaluated on portrait-video collections (HDTF~\cite{zhang2021hdtf} and VFHQ~\cite{xie2022vfhq} are standard) and sound-guided generation on audio--video corpora with aligned music or ambient tracks. Style and point control, having no canonical benchmark, are assessed on the general corpora plus qualitative and user studies.
+Being heterogeneous, the ``other'' modalities share no single suite: each is evaluated against data and metrics specialized to its signal, with the general corpora of §\ref{subsec:p3_s8_3_1} supplying the appearance and motion priors. BEV control is evaluated on driving collections such as nuScenes~\cite{caesar2020nuscenes}, whose paired BEV layouts and front-camera footage furnish both the conditioning signal and the ground truth. Voice-guided talking-head generation is evaluated on portrait-video collections (HDTF~\cite{zhang2021hdtf} and VFHQ~\cite{xie2022vfhq} ) and sound-guided generation on audio--video corpora with aligned music or ambient tracks. Style and point control, having no canonical benchmark, are assessed on the general corpora plus qualitative and user studies.
 
 \paragraph{Control-fidelity Metrics.}
 Beyond the generic video-quality metrics of §\ref{subsec:p3_s8_3_1} (FVD~\cite{unterthiner2018fvd}, CLIPSIM, and VBench~\cite{huang2023vbench} dimensions), each modality adds an \emph{adherence} metric tailored to its signal, reported together with generic quality as in §\ref{subsec:p3_s8_3_2}.

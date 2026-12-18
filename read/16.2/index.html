@@ -166,7 +166,6 @@
     </details>
   </div>
   <div class="toc-group">
-    <a class="toc-link toc-front " href="/read/acknowledgements/">Acknowledgements</a>
     <a class="toc-link toc-front " href="/read/references/">References</a>
     <a class="toc-link toc-front " href="/read/contributions/">Author Contributions</a>
   </div>
@@ -179,7 +178,7 @@
         <div class="kicker"><a href="/read/chapter-16/">Chapter 16 · Research Gaps and Future Directions</a></div>
         <h1><span class="secnum">16.2</span>Benchmarking Gaps</h1>
       <div class="meta">
-<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=465" title="Open this page in the PDF">PDF p. 465</a><span class="dot">·</span>        <span>4 min read</span>
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=452" title="Open this page in the PDF">PDF p. 452</a><span class="dot">·</span>        <span>4 min read</span>
       </div>
     </header>
     <article class="prose" data-pagefind-body data-pagefind-meta="title:16.2 Benchmarking Gaps">
@@ -210,13 +209,13 @@ Controls that remove the image or shuffle the input are inexpensive and should b
 <p class="ltx_p"><strong class="runin">Gathering evidence is a separate ability.</strong> Static benchmarks supply the evidence; deployed systems must collect it.
 Deciding where to look, when to move, and when to ask is a skill in its own right, and the active–passive gap of Section <a href="/read/15.5/" class="xref" data-x="Ch15.S5"><span>15.5</span></a> shows that current models lack it.
 We propose reporting accuracy as a function of an interaction budget, the number of views, moves, or queries a model may use, which places passive and active evaluation on one scale and rewards models that reach correct answers with little effort.
-In deployment the budget has a direct cost in time and energy.</p>
+In deployment the budget costs time and energy, so embedded systems should report power use and on-device data movement (in bits times millimeters) with accuracy and be compared by Pareto fronts <cite class="cites">[<a class="cite" href="/read/references/#ref-3012" data-k="davison2026computational">3012</a>]</cite>.</p>
 </div>
 </section>
 <section id="Ch16.S2.SS0.SSS0.Px3">
 <div id="Ch16.S2.SS0.SSS0.Px3.p1" class="ltx_para">
 <p class="ltx_p"><strong class="runin">Spatial failures unfold over time.</strong> Most benchmark questions refer to a single moment, while many failures in Section <a href="/read/16.1/" class="xref" data-x="Ch16.S1"><span>16.1</span></a> emerge only over time.
-Streaming protocols show the model only the video seen so far, so it cannot use future frames to answer about the past <cite class="cites">[<a class="cite" href="/read/references/#ref-3009" data-k="li2026ovosbench">3009</a>]</cite>; revisit protocols move the camera away and back to check whether a place is rendered consistently or changed correctly <cite class="cites">[<a class="cite" href="/read/references/#ref-3004" data-k="wang2026worldprobe">3004</a>]</cite>; change protocols alter the scene behind the agent and test whether its belief follows.
+Streaming protocols show the model only the video seen so far, so it cannot use future frames to answer about the past <cite class="cites">[<a class="cite" href="/read/references/#ref-3015" data-k="li2026ovosbench">3015</a>]</cite>; revisit protocols move the camera away and back to check whether a place is rendered consistently or changed correctly <cite class="cites">[<a class="cite" href="/read/references/#ref-3009" data-k="wang2026worldprobe">3009</a>]</cite>; change protocols alter the scene behind the agent and test whether its belief follows.
 None is yet standard, and long-horizon tasks remain rare even among embodied benchmarks (Section <a href="/read/7.5/" class="xref" data-x="Ch7.S5"><span>7.5</span></a>).</p>
 </div>
 </section>
@@ -230,14 +229,14 @@ Posing the same spatial question at the scale of a table, a building, and a city
 <div id="Ch16.S2.SS0.SSS0.Px5.p1" class="ltx_para">
 <p class="ltx_p"><strong class="runin">Generated worlds should be judged by what an agent can do in them.</strong> Generated and reconstructed worlds are still evaluated mainly by appearance, which Chapter <a href="/read/chapter-8/" class="xref" data-x="Ch8"><span>8</span></a> showed to be misleading.
 Video metrics do not register physically impossible motion (Section <a href="/read/8.3/#Ch8.S3.SS6" class="xref" data-x="Ch8.S3.SS6"><span>8.3.6</span></a>), rendered-view similarity cannot distinguish a solid object from a cut-out that matches the training views (Section <a href="/read/8.2/#Ch8.S2.SS1" class="xref" data-x="Ch8.S2.SS1"><span>8.2.1</span></a>), no standard protocol exists for the physical correctness or long-term stability of world models (Section <a href="/read/8.6/#Ch8.S6.SS4" class="xref" data-x="Ch8.S6.SS4"><span>8.6.4</span></a>), and vision-language judges share the blind spots of the models they evaluate (Section <a href="/read/8.8/" class="xref" data-x="Ch8.S8"><span>8.8</span></a>).
-A more informative test asks whether an agent that plans or trains in the generated world succeeds in the real one, complemented by the interventional tests of Section <a href="/read/15.4/" class="xref" data-x="Ch15.S4"><span>15.4</span></a>.</p>
+A better test asks whether an agent that plans or trains in the generated world succeeds in the real one, alongside the interventional tests of Section <a href="/read/15.4/" class="xref" data-x="Ch15.S4"><span>15.4</span></a>.</p>
 </div>
 </section>
 <section id="Ch16.S2.SS0.SSS0.Px6">
 <div id="Ch16.S2.SS0.SSS0.Px6.p1" class="ltx_para">
 <p class="ltx_p"><strong class="runin">Benchmarks should borrow construct validity from psychometrics.</strong> Spatial benchmarks adopted tasks from psychometrics, from mental rotation to perspective taking (Chapter <a href="/read/chapter-2/" class="xref" data-x="Ch2"><span>2</span></a>), but not its standards.
 A psychometric test reports the distribution of human performance, establishes reliability across repeated testing, and checks construct validity through agreement with other tests of the same ability and divergence from tests of different ones; most AI benchmarks report at most a single human score.
-A benchmark whose questions can be answered from text alone does not measure spatial ability, and automatically generated benchmarks, now common, need such checks all the more.</p>
+A benchmark answerable from text alone does not measure spatial ability, and automatically generated ones need such checks most.</p>
 </div>
 </section>
 
@@ -249,12 +248,12 @@ A benchmark whose questions can be answered from text alone does not measure spa
     <div class="reader-aside-in">
       <div class="res">
         <div class="otp-h">Resources in this section</div>
-<a href="/explore/literature/?sec=16.2"><b>3</b> cited works</a>      </div>
+<a href="/explore/literature/?sec=16.2"><b>4</b> cited works</a>      </div>
       <div class="tools">
         <button type="button" data-cite-section data-title="16.2 Benchmarking Gaps" data-url="/read/16.2/">Cite this section</button>
         <button type="button" data-copy-link>Copy link</button>
         <div class="fontsize" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Larger text">A+</button></div>
-        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%2016.2%20Benchmarking%20Gaps&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/16.2/%20%28PDF%20p.%20465%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%2016.2%20Benchmarking%20Gaps&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/16.2/%20%28PDF%20p.%20452%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
       </div>
     </div>
   </aside>

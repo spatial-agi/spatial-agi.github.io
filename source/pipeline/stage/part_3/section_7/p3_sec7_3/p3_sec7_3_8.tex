@@ -2,24 +2,6 @@
 \label{subsec:p3_s7_3_8}
 
 
-% Test-Time Scaling with World Models for Spatial Reasoning
-% When and How Much to Imagine: Adaptive Test-Time Scaling with World Models for Visual Spatial Reasoning
-% From 2D to 3D Cognition: A Brief Survey of General World Models
-% Vagen: Reinforcing world model reasoning for multi-turn vlm agents
-% Scaling and Beyond: Advancing Spatial Reasoning in MLLMs Requires New Recipes
-% SpatialDreamer: Incentivizing Spatial Reasoning via Active Mental Imagery
-% Think with 3D: Geometric Imagination Grounded Spatial Reasoning from Limited Views
-
-
-
-% 在这里想要重新梳理一下应该描述的内容：
-% 在这个章节中更想强调的是如何使用world model as a tool来实现spatial reasoning task，而不是去讨论world model本身的训练和发展。也就是说，world model是一个工具，spatial reasoning task是一个目标。我们要定义的是如何用这个工具去实现这个目标。
-% 并且需要在文中也要提到的是，world model的具体构建和训练是在后续的章节8.6 World Modeling中
-
-% world 作为一个工具其核心的能力就是模拟了世界，因此能够在spatial reasoning过程中提供一些反馈，这个反馈可以是多种形式的，比如生成未来的图片，或者是生成未来的状态，或者是生成未来的动作序列。然后这些反馈可以被用来提升spatial reasoning。
-% 另外，world model 也可以得到 latent representation，比如利用JEPA得到的 latent representation，这些latent representation也可以被用来提升spatial reasoning。
-
-
 A world model is a neural simulator of how world states transition, conditioned on an agent's actions and/or external multi-modal context.
 Trained on large-scale episode trajectories, it learns a latent model of environment dynamics that is meant to generalize beyond its training data.
 This subsection treats that model as a \emph{tool}: the object of study is the spatial-reasoning task, and the world model is the instrument used to solve it.
@@ -36,7 +18,6 @@ Figure~\ref{fig:p3_s7_3_8_world_model_formulation} schematizes this tool-use for
 \end{figure}
 
 \subsubsection{Task Definition}
-% 这里应该是定义world model如何帮助spatial reasoning task，而不是什么是world model。也就是说，world model是一个工具，spatial reasoning task是一个目标。我们要定义的是如何用这个工具去实现这个目标。
 
 The task addressed in this subsection is spatial reasoning itself:
 given a query $q$ about a scene together with the available context $c$ (a textual description, one or more observations, or a scene specification), a reasoner must produce a spatial answer $y$, either an inferred spatial property $o$ (\eg, a relation, a structure, or a physical attribute) or a plan / policy $\pi$ that acts on the scene.
@@ -46,9 +27,6 @@ $\mathbb{P}(s_0, s_1, \dots, s_T \mid a_0, a_1, \dots, a_{T-1}, c)$
 over world states $s_t$, or over their partial observations $\operatorname{proj}(s_t)$ when full states are unavailable, optionally conditioned on an action sequence $\left\{a_t\right\}_{t=0}^{T-1}$ (null when the model is action-free).
 A world-model-based reasoner treats $\mathbb{P}$ as a queryable tool: given the query, it (i) conditions $\mathbb{P}$ on the context $c$ and, when planning, on a candidate action sequence; (ii) draws predictive feedback $f$ from $\mathbb{P}$, a rollout of future observations, future states, or action-conditioned trajectories, or a dynamics-aware latent; and (iii) applies a readout $g$ that maps the feedback back to the spatial answer, $y = g(c, f)$.
 The world model supplies the imagined evidence $f$, but producing the spatial answer $y$ remains the objective, and the fidelity of $f$ bounds how much the world model can help.
-
-
-
 
 
 \subsubsection{Methodology}

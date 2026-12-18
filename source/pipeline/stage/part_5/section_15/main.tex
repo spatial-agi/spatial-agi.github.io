@@ -2,11 +2,6 @@
 \label{chapter:p5_discussions}
 
 
-
-% \lettrine[lines=3]{\initfamily\textcolor{darkgreen}{O}}{pen}
-% Vision-based ranger involves leveraging geometric principles to calculate distance.
-% A vision-based ranger could use one or multiple cameras.
-
 \FramedInitial{A}{dvances} in spatial perception, reasoning, and generation have enabled AI systems to recover geometry from images, answer questions about layout, and simulate complex environments, as Parts~II to~IV documented.
 Success on these tasks does not establish that a system maintains a reliable model of the physical world.
 A model can reconstruct a room to millimeter accuracy, answer most questions about a photograph, or continue a video convincingly, and still fail when observations are incomplete, when the environment changes while it is not looking, or when its actions depart from the conditions under which it was trained.
@@ -54,7 +49,7 @@ How an agent should choose such observations is a question of decision making, t
 Distinguishing uncertainty from fundamental underdetermination, and stating what evidence would resolve it, are abilities that current systems are not asked to demonstrate.
 Static question accuracy cannot distinguish correct reasoning under insufficient evidence from incorrect reasoning despite sufficient evidence, and controls as simple as removing the image or shuffling the input remain rare (Section~\ref{sec:vl_grounding}).
 A benchmark designed around identifiability would include questions that are unanswerable from the given input and reward a model for saying so, pair each ambiguous case with the modality or action that resolves it, and score whether the model asks for it.
-Given these limits, which obtainable properties should a spatial representation preserve?
+Given these limits, which properties should a spatial representation preserve?
 
 
 \section{Representation and State Sufficiency}
@@ -120,6 +115,8 @@ A write policy that decides what enters the state, with what confidence, and whe
 Where such a state should be kept is a question of architecture rather than of representation format.
 Explicit structures such as maps, scene graphs, and splats (Section~\ref{sec:rep_3d}) persist by construction and make selected state variables accessible and correctable, but they must anticipate every type of object, property, and change they will be asked to encode.
 Learned memories and recurrent latent states can encode properties no designer specified, and whether they track the world is difficult to verify \cite{gonzalezlaiz2026limits}.
+Feed-forward reconstruction networks show the cost of leaving state to a learned model alone: given one more image, they must run again over all of them, whereas a state fused incrementally absorbs the new view with an update.
+This is the case for keeping a persistent representation close to metric geometry, at least locally, and maintaining it by probabilistic estimation~\cite{davison2026computational}: once learned and designed components are tightly interleaved, the storage and computational structure of the whole system matters more than which parts were learned.
 Generated frames are the most flexible option and lose whatever leaves the context window.
 Hybrid designs that store static geometry and dynamic objects separately and retrieve them on revisit \cite{yu2026grome}, or that keep slowly changing layout and identities in an explicit layer and leave appearance and short-term dynamics to a learned one, combine these advantages at a cost of their own: geometry, object identity, uncertainty, and temporal updates must stay synchronized across layers, and coordinate frames and scales can silently diverge at the interface (Section~\ref{sec:p3_s7_4}).
 The separation can be taken further.

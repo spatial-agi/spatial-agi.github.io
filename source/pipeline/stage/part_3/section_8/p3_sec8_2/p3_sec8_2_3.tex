@@ -25,7 +25,7 @@ Each observation $\mathbf{O}\in\mathcal{O}$ is represented as a finite collectio
 Depending on the sensing setup, $\mathbf{O}$ may consist of multi-view RGB images $\{I_v\}_{v=1}^{V}$, posed images $\{(I_v,\pi_v)\}_{v=1}^{V}$, RGB-D or RGB-normal observations $\{(I_v,d_v)\}_{v=1}^{V}$, point clouds, LiDAR scans, or their combinations.
 Here, $I_v$ denotes the RGB image from view $v$, $\pi_v$ denotes the corresponding calibrated camera pose, and $d_v$ denotes an associated depth or normal map.
 Let $\mathcal{R}^{\text{rec}}$ denote the output 3D-representation space, taken from the same $\mathcal{R}$ as in §\ref{subsec:p3_s8_2_1}, including mesh, SDF, voxel, triplane, NeRF, 3DGS, point map, structured latent.
-The core learning problem is to obtain a reconstruction operator
+The core problem is to learn a reconstruction operator
 \begin{equation}
 G_\theta^{\text{rec}}:\mathcal{O}\rightarrow \mathcal{R}^{\text{rec}},
 \qquad
@@ -44,9 +44,6 @@ that minimizes a reconstruction loss against the input views,
 \end{equation}
 where $\Omega$ is an optional geometric or smoothness regularizer and $\mathrm{Render}$ is a differentiable renderer of $\mathcal{R}^{\text{rec}}$.
 The structural contrast with §\ref{subsec:p3_s8_2_1} is sharp: there, the conditioning $\kappa(\mathbf{c})$ is a high-level prior (text, single image, multi-view) and the objective is a \emph{generative} likelihood; here, the conditioning $\mathbf{O}$ is sensor data and the objective is an \emph{observation-fidelity} loss.
-% Two limiting cases anchor Eq.~\eqref{eq:p3_s8_2_3_objective} to the broader literature.
-% First, when $\mathbf{O}$ is a dense calibrated multi-view set, the deterministic form of Eq.~\eqref{eq:p3_s8_2_3_objective} reduces to the classical SfM\,+\,MVS pipeline or to per-scene NeRF / 3DGS optimization: the regime of \S\ref{para:p3_s8_2_3_iterative} below.
-% Second, when $\mathbf{O}$ is sparse or even a single image and large portions of the scene must be inferred, the generative form of Eq.~\eqref{eq:p3_s8_2_3_objective} merges into the synthesis regime of Eq.~\eqref{eq:p3_s8_2_1_objective}: this is precisely the regime of \S\ref{para:p3_s8_2_3_complete}, where reconstruction and synthesis become two formulations of the same underlying problem.
 
 
 \subsubsection{Methodology}
@@ -101,7 +98,7 @@ DUSt3R~\cite{wang2024dust3r} and MASt3R~\cite{mast3r} then reconstructed large s
 Beyond geometry alone, a parallel line recovers geometry and appearance together through differentiable rendering.
 Scene Representation Networks~\cite{sitzmann2019scene} and Light Field Networks~\cite{sitzmann2021light} introduced ray-based querying for novel-view synthesis and were followed by epipolar attention~\cite{suhail2022light, suhail2022generalizable}, large transformers~\cite{jin2025lvsm, jiang2025rayzer}, and integration with pretrained generative models~\cite{zheng2024free3d, gao2024cat3d}; PixelNeRF~\cite{yu2021pixelnerf} pioneered pixel-aligned features for NeRF-based reconstruction and inspired 3D volume representations~\cite{chen2021mvsnerf, xu2024murf}, feature-matching fusion~\cite{chen2025explicit}, and large transformers~\cite{du2023learning, hong2023lrm}.
 3D Gaussian Splatting~\cite{kerbl20233d} has since become the representation of choice for feed-forward reconstruction, in PixelSplat~\cite{charatan2024pixelsplat}, Splatter Image~\cite{szymanowicz2024splatter}, MVSplat~\cite{chen2024mvsplat}, Flash3D~\cite{szymanowicz2024flash3d}, LatentSplat~\cite{wewer2024latentsplat}, Splatt3R~\cite{smart2024splatt3r}, GS-LRM~\cite{zhang2024gs}, NoPoSplat~\cite{ye2024no}, and DepthSplat~\cite{xu2024depthsplat}.
-These methods synthesize novel views with high appearance fidelity, but the views remain confined to small camera changes within the observed envelope, which motivates the generative paradigm below.
+These methods synthesize novel views with high fidelity, but the views remain confined to small camera changes within the observed envelope, which motivates the generative paradigm below.
 
 \paragraph{Complete 3D Reconstruction.}
 \label{para:p3_s8_2_3_complete}
@@ -129,7 +126,7 @@ The output representation $\mathcal{R}^{\text{rec}}$, by contrast, is largely in
 \subsubsection{Benchmarks}
 \label{subsubsec:p3_s8_2_3_benchmarks}
 
-Datasets span object-centric collections, indoor scenes, and outdoor environments, and partition further by acquisition (synthetic or real-world) and dynamics (static or dynamic); Table~\ref{tab:p3_s8_2_3_corpora} summarizes those most commonly used.
+Datasets span object-centric collections, indoor scenes, and outdoor environments, and differ by acquisition (synthetic or real-world) and dynamics (static or dynamic); Table~\ref{tab:p3_s8_2_3_corpora} summarizes the most common.
 
 \paragraph{Training Corpora.}
 Synthetic corpora such as Objaverse~\cite{deitke2023objaverse} supply large and diverse 3D assets, and MegaSynth~\cite{jiang2025megasynth} and Zeroverse~\cite{xie2024lrmzero} explore procedurally generated data for scalable supervision.

@@ -79,7 +79,7 @@ It is the standard route for subject personalization and style transfer when the
 The most interactive family takes user-supplied (source point, target point) pairs and iteratively optimizes the latent so that the features at each source point migrate to the corresponding target while a locality regularizer pins the latent outside the user-marked region.
 DragGAN~\cite{pan2023draggan} introduced the recipe on a StyleGAN backbone: a motion-supervision loss tracks the source feature and pulls it toward the target by gradient descent in the $\mathcal{W}^+$ latent space, and a point-tracking step re-localizes the moved feature at each iteration to prevent drift.
 DragDiffusion~\cite{shi2023dragdiffusion} ported the recipe to the LDM latent space, running a per-timestep latent-update loop together with an identity-preserving LoRA fine-tune of the U-Net so that both the dragged subject and the unmarked context survive.
-Both are inference-time optimizers with latency proportional to the number of drag iterations, and no other family yet offers the same directness of spatial control.
+Both are inference-time optimizers with latency proportional to the number of drag iterations, and no other family yet offers such direct spatial control.
 
 Read across the five families, the mechanisms track the generative substrate: feed-forward inpainters such as LaMa gave way to inversion-based diffusion editors (Prompt-to-Prompt, Imagic), which in turn yielded to supervised instruction-tuned editors (InstructPix2Pix, Emu Edit) as paired data became available at scale.
 Orthogonal to that migration, the structural conditioning interfaces of §\ref{subsec:p3_s8_1_2} compose with every mechanism here, so a production pipeline pairs a mechanism with a structural channel rather than choosing one: Blended Diffusion with ControlNet-depth for geometry-aware text-guided edits, or IP-Adapter with DragDiffusion for exemplar-driven drag edits.
@@ -123,7 +123,7 @@ Inversion-based editors (Null-Text Inversion~\cite{mokady2023nulltext}, Imagic~\
 
 \textbf{Harmonization under complex illumination.}
 Inserted content betrays itself when the host scene has structured light: its shadow disagrees with the dominant light direction recoverable from the scene, there is no interreflection between the object and adjacent surfaces, and its albedo is tone-mapped inconsistently with the host, producing the cut-and-paste look that off-the-shelf forgery detectors flag.
-Differentiable rendering proxies that turn depth and normals into shading constraints and back-propagate harmonization losses into the editor, illumination maps as an additional conditioning channel, and explicit shadow-synthesis modules are being explored; integration with the 3D-aware methods of §\ref{sec:p3_s8_2} is the natural next step and remains nascent.
+Differentiable rendering proxies that turn depth and normals into shading constraints and back-propagate harmonization losses into the editor, illumination maps as an additional conditioning channel, and explicit shadow-synthesis modules are being explored; integration with the 3D-aware methods of §\ref{sec:p3_s8_2} remains nascent.
 
 \textbf{Language grounding and safety.}
 Region-level instructions must be grounded reliably: an edit aimed at one object spills onto neighbors with similar attributes, spatial referring expressions are misparsed (``the left cup'' lands on the right one), and mildly perturbed instructions produce large deviations in the edit trajectory.

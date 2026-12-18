@@ -10,7 +10,7 @@ A physical system is a field over space; a molecule or a material is a three-dim
 In every case the scientific quantity of interest, whether an energy, a reaction rate, a biological function, or a material property, is a function of spatial structure under strict symmetry constraints, so that understanding nature is to a large degree a problem of recovering and reasoning about that structure.
 
 The geometric representations of Chapter~\ref{chapter:single_modality} and the reconstruction and generation of Chapter~\ref{sec:generation} reappear here specialized to data that obey physical law: to fields constrained by differential equations, to atomic systems constrained by Euclidean and permutation symmetry, and to biomolecules whose geometry determines their function.
-A single capability triad recurs inside every domain and gives the section its spine: spatial \textbf{representation and reconstruction} recovers a continuous field or a 3D structure from sparse, indirect, and noisy measurements; \textbf{dynamics, simulation, and law discovery} learns how that structure evolves and what governs it; and \textbf{design, discovery, and control} either generates new structure or inverts observations for hidden causes. The third leg reads as discovery and control in physics and as generative design in chemistry and life science.
+A single capability triad recurs inside every domain and gives the section its spine: spatial \textbf{representation and reconstruction} recovers a continuous field or a 3D structure from sparse, indirect, and noisy measurements; \textbf{dynamics, simulation, and law discovery} learns how it evolves and what governs it; and \textbf{design, discovery, and control} generates new structure or inverts observations for hidden causes. The third leg is discovery and control in physics and generative design in chemistry and life science.
 
 The section is organized by scientific domain (physics, chemistry, and life science); the earth and environmental sciences are treated at geographic scale in the GeoAI of §\ref{sec:p4_s11_2}, the clinical, patient-scale counterpart of the life-science material in §\ref{sec:p4_s12_1}, and the generic digital twin in §\ref{sec:p4_s11_1}.
 Figure~\ref{fig:p4_s12_2_overview} previews the section as a cross-scale map in which the three domains share the same vertical triad, and Table~\ref{tab:p4_s12_2_benchmarks} collects a representative benchmark for each capability.
@@ -22,6 +22,30 @@ Figure~\ref{fig:p4_s12_2_overview} previews the section as a cross-scale map in 
     \label{fig:p4_s12_2_overview}
 \end{figure}
 
+
+\begin{table}[!th]
+\centering
+\fontsize{8}{10}\selectfont
+\setlength{\tabcolsep}{1.0mm}
+\caption{Representative benchmarks for spatial intelligence across the three natural-science domains.}
+\label{tab:p4_s12_2_benchmarks}
+\begin{tabular}{L{0.11\textwidth} L{0.17\textwidth} L{0.24\textwidth} L{0.19\textwidth} L{0.21\textwidth}}
+\toprule
+\textbf{Domain} & \textbf{Capability} & \textbf{Benchmark / dataset} & \textbf{Representative method} & \textbf{Headline metric} \\
+\midrule
+Physics & PDE surrogate & Navier--Stokes / Darcy flow & FNO~\cite{li2021fourier} & relative $L_2$ error \\
+Physics & Particle dynamics & Learning-to-Simulate suite (Water / Sand / Goop) & GNS~\cite{sanchez2020learning} & rollout MSE \\
+Chemistry & Property prediction & QM9~\cite{ramakrishnan2014quantum} & DimeNet~\cite{klicpera2020directional} & property MAE \\
+Chemistry & Force field & MD17~\cite{chmiela2017machine} & NequIP~\cite{batzner2022e3} & energy / force MAE \\
+Chemistry & Catalysis & Open Catalyst~\cite{chanussot2021open} & GemNet-OC~\cite{gasteiger2022gemnet} & energy / force MAE \\
+Chemistry & Conformer generation & GEOM-Drugs~\cite{axelrod2022geom} & torsional diffusion~\cite{jing2022torsional} & coverage / matching RMSD \\
+Life science & Protein folding & CASP~\cite{kryshtafovych2021critical} & AlphaFold2~\cite{jumper2021highly} & GDT-TS \\
+Life science & Docking & PDBBind~\cite{wang2004pdbbind} & DiffDock~\cite{corso2023diffdock} & top-1 RMSD $<2$\,\AA{} (\%) \\
+Life science & Cryo-EM heterogeneity & EMPIAR single-particle datasets & cryoDRGN~\cite{zhong2021cryodrgn} & resolution (FSC) \\
+Life science & Protein design & Motif-scaffolding / binder design & RFdiffusion~\cite{watson2023novo} & in-silico design success rate \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Physics}
 \label{subsec:p4-sec12-2-physics}
@@ -66,7 +90,7 @@ DeepONet~\cite{lu2021learning}, grounded in the universal approximation theorem 
 Interaction Networks~\cite{battaglia2016interaction} introduced the relational reasoning architecture that learns physical interactions between objects, laying the foundation for graph-based physical simulation.
 The Graph Network Simulator~\cite{sanchez2020learning} employs graph neural networks to model spatial interactions among particles or objects, achieving high-fidelity simulations of fluids, rigid bodies, and deformable materials, and MeshGraphNets~\cite{pfaff2020learning} extend graph-based models to unstructured meshes, allowing efficient simulation of continuum mechanics on irregular geometries.
 For the classical challenge of turbulence modeling, Mohan \etal~\cite{mohan2020spatio} proposed spatio-temporal deep-learning models with physics-informed diagnostics that improve the prediction accuracy of three-dimensional turbulent flows, and Lusch \etal~\cite{lusch2018deep} developed a deep-learning framework for universal linear embeddings of nonlinear dynamics, enabling low-dimensional representations and long-term prediction of nonlinear fluid systems.
-Neural representations of the many-body wavefunction are treated with electronic structure in the chemistry subsection.
+Neural representations of the many-body wavefunction are treated with electronic structure under chemistry.
 
 \subsubsection{Control and Optimization}
 
@@ -76,8 +100,6 @@ Neural Ordinary Differential Equations~\cite{chen2018neural} provide a different
 ChainQueen~\cite{hu2019chainqueen} demonstrates differentiable simulation of soft and deformable bodies based on the moving least squares material point method, enabling gradient-based optimization in high-degree-of-freedom systems with contact and supporting applications in soft-robot control and co-design.
 DiffTaichi~\cite{hu2020difftaichi} generalizes this paradigm through a differentiable programming framework for high-performance physical simulation, allowing efficient construction of differentiable solvers and gradient-driven optimization for fluid control, shape optimization, and material-parameter estimation; the same tools calibrate digital twins (§\ref{sec:p4_s11_1}).
 In practice, a mature software substrate of differentiable and physics-informed libraries, such as \textbf{DeepXDE}\footnote{\url{https://github.com/lululxvi/deepxde}} and \textbf{NVIDIA Modulus}\footnote{\url{https://developer.nvidia.com/modulus}} for operator and PINN training, and \textbf{JAX-MD}\footnote{\url{https://github.com/jax-md/jax-md}} and \textbf{DeePMD-kit}\footnote{\url{https://github.com/deepmodeling/deepmd-kit}} for differentiable and learned-potential molecular dynamics, turns this triad into runnable physics.
-
-
 
 
 \subsection{Chemistry}
@@ -111,7 +133,7 @@ Neural quantum states parameterize that wavefunction with a neural network over 
 
 The potentials of the previous thread are also the simulators: once a model maps a 3D configuration to energies and forces, it drives molecular dynamics at a fraction of the cost of first-principles calculation, and the same representations predict quantum properties such as energies, dipoles, and frontier-orbital gaps directly from coordinates.
 The gradient-domain machine-learning force field made this explicit by exploiting energy conservation and the geometry of conformations, and it established the widely used MD17 trajectory benchmark of energies and forces for small molecules~\cite{chmiela2017machine}.
-Heterogeneous catalysis pushes the same energy-and-force prediction task to a far larger and more diverse chemical space, spanning many combinations of metal surfaces and adsorbates. 
+Heterogeneous catalysis pushes the same energy-and-force prediction task to a far larger and more diverse chemical space, spanning many combinations of metal surfaces and adsorbates.
 GemNet-OC~\cite{gasteiger2022gemnet} extends directional message passing to this setting, delivering accurate energies and forces across the surfaces and adsorbates of the Open Catalyst datasets.
 In parallel, structure-to-property prediction is standardized on QM9~\cite{ramakrishnan2014quantum}, a dataset of roughly 134{,}000 small organic molecules with density-functional geometries and quantum properties, on which the equivariant networks above are routinely evaluated by the mean absolute error of predicted properties.
 This ecosystem rests on open toolkits, including the equivariant-network library \textbf{e3nn}\footnote{\url{https://e3nn.org/}}, the atomistic-simulation environment \textbf{ASE}\footnote{\url{https://wiki.fysik.dtu.dk/ase/}}, and the quantum-chemistry package \textbf{PySCF}\footnote{\url{https://pyscf.org/}}, together with universal-potential foundation models such as MACE-MP, and on reference corpora such as the Materials Project~\cite{jain2013commentary}, the Open Catalyst dataset~\cite{chanussot2021open}, and the MoleculeNet benchmark suite~\cite{wu2018moleculenet}.
@@ -136,7 +158,7 @@ Figure~\ref{fig:p4_s12_2_lifescience} previews the triad from structure recovery
 \begin{figure}
     \centering
     \includegraphics[width=0.98\linewidth]{figures/part4/section12/natural_science_lifescience_v2.pdf}
-    \caption{The life-science triad: (1) complementary sequence-to-structure prediction and cryo-EM projection-to-density reconstruction, (2) ligand binding-pose geometry with translation, rotation, and bond torsion, and (3) de novo backbone generation followed by sequence design. These are complementary capabilities, not an obligatory serial pipeline. Protein, pocket, and density renderings, noisy projection examples, and sequence fragments are schematic; they do not constitute experimentally validated structures or designs.}
+    \caption{The life-science triad: (1) complementary sequence-to-structure prediction and cryo-EM projection-to-density reconstruction, (2) ligand binding-pose geometry with translation, rotation, and bond torsion, and (3) de novo backbone generation followed by sequence design. These are complementary capabilities, not an obligatory serial pipeline. Protein, pocket, and density renderings, noisy projection examples, and sequence fragments are schematic, not experimentally validated.}
     \label{fig:p4_s12_2_lifescience}
 \end{figure}
 
@@ -166,32 +188,7 @@ The generative leg designs new 3D biological structure.
 RFdiffusion~\cite{watson2023novo} adapts structure-denoising diffusion to generate novel protein backbones conditioned on functional and geometric constraints such as motif scaffolding, binders, and symmetric assemblies, and ProteinMPNN~\cite{dauparas2022robust} solves the inverse-folding problem of designing an amino-acid sequence that folds into a given 3D backbone, the standard partner to backbone generation.
 Chroma~\cite{ingraham2023illuminating} couples equivariant graph networks with a diffusion process to sample novel all-atom structures and sequences steerable toward desired properties, illuminating regions of protein space never explored by evolution.
 As in chemistry, the underlying diffusion machinery is that of Chapter~\ref{sec:generation}; what is biology-specific is that the generated geometry must be foldable and functional, which is why design is paired with structure prediction and, ultimately, wet-lab validation.
-The field is supported by open infrastructure, including the AlphaFold Protein Structure Database and AlphaFold3 server\footnote{\url{https://alphafoldserver.com/}}, the ESM Metagenomic Atlas\footnote{\url{https://esmatlas.com/}}, and the open-source folding stack OpenFold\footnote{\url{https://github.com/aqlaboratory/openfold}}, together with reference corpora such as the Protein Data Bank, the CASP blind-assessment benchmark~\cite{kryshtafovych2021critical}, and the PDBBind docking benchmark~\cite{wang2004pdbbind}.
-
-\begin{table}[!th]
-\centering
-\fontsize{8}{10}\selectfont
-\setlength{\tabcolsep}{1.0mm}
-\caption{Representative benchmarks for spatial intelligence across the three natural-science domains.}
-\label{tab:p4_s12_2_benchmarks}
-\begin{tabular}{L{0.11\textwidth} L{0.17\textwidth} L{0.24\textwidth} L{0.19\textwidth} L{0.21\textwidth}}
-\toprule
-\textbf{Domain} & \textbf{Capability} & \textbf{Benchmark / dataset} & \textbf{Representative method} & \textbf{Headline metric} \\
-\midrule
-Physics & PDE surrogate & Navier--Stokes / Darcy flow & FNO~\cite{li2021fourier} & relative $L_2$ error \\
-Physics & Particle dynamics & Learning-to-Simulate suite (Water / Sand / Goop) & GNS~\cite{sanchez2020learning} & rollout MSE \\
-Chemistry & Property prediction & QM9~\cite{ramakrishnan2014quantum} & DimeNet~\cite{klicpera2020directional} & property MAE \\
-Chemistry & Force field & MD17~\cite{chmiela2017machine} & NequIP~\cite{batzner2022e3} & energy / force MAE \\
-Chemistry & Catalysis & Open Catalyst~\cite{chanussot2021open} & GemNet-OC~\cite{gasteiger2022gemnet} & energy / force MAE \\
-Chemistry & Conformer generation & GEOM-Drugs~\cite{axelrod2022geom} & torsional diffusion~\cite{jing2022torsional} & coverage / matching RMSD \\
-Life science & Protein folding & CASP~\cite{kryshtafovych2021critical} & AlphaFold2~\cite{jumper2021highly} & GDT-TS \\
-Life science & Docking & PDBBind~\cite{wang2004pdbbind} & DiffDock~\cite{corso2023diffdock} & top-1 RMSD $<2$\,\AA{} (\%) \\
-Life science & Cryo-EM heterogeneity & EMPIAR single-particle datasets & cryoDRGN~\cite{zhong2021cryodrgn} & resolution (FSC) \\
-Life science & Protein design & Motif-scaffolding / binder design & RFdiffusion~\cite{watson2023novo} & in-silico design success rate \\
-\bottomrule
-\end{tabular}
-\end{table}
-
+The field is supported by open infrastructure, including the AlphaFold Protein Structure Database and AlphaFold3 server\footnote{\url{https://alphafoldserver.com/}}, the ESM Metagenomic Atlas\footnote{\url{https://esmatlas.com/}}, and the open-source folding stack OpenFold\footnote{\url{https://github.com/aqlaboratory/openfold}}, together with reference corpora such as the Protein Data Bank, the CASP blind assessment~\cite{kryshtafovych2021critical}, and PDBBind for docking~\cite{wang2004pdbbind}.
 
 \subsection{Challenges}
 \label{subsec:p4-sec12-2-challenges}
