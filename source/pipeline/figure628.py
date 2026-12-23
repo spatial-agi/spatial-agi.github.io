@@ -14,9 +14,9 @@ INFO = {
     'pretraining': {'t': 'Grounded pre-training', 'b': 'Web-scale region–caption pairs train a language-conditioned Transformer detector. Its grounded representations support box or mask prediction.'},
     'pretraining-models': {'t': 'Grounded pre-training methods', 'b': 'MDETR, G-DINO, GLIP and RegionCLIP connect region-level visual representations with language through large-scale pre-training.'},
     'foundation': {'t': 'Foundation model grounding', 'b': 'An instruction-conditioned language or multimodal language model interprets the request and produces spatially grounded boxes or masks.'},
-    'foundation-models': {'t': 'Grounding with foundation models', 'b': 'PixelLLM, OMG-LLAVA, LISA, Kosmos-2, Ferret-2 and Qwen-VL illustrate grounding capabilities built on language and multimodal foundation models.'},
+    'foundation-models': {'t': 'Grounding with foundation models', 'b': 'GLaMM, Sa2VA, LISA, Kosmos-2, Ferret-2 and Qwen2.5-VL illustrate grounding capabilities built on language and multimodal foundation models.'},
     'agents': {'t': 'Tool-augmented agents', 'b': 'A language-model orchestrator selects tools such as cropping, zooming and SAM segmentation to inspect the image and ground the request.'},
-    'agent-models': {'t': 'Agent-based grounding methods', 'b': 'SegAgent, SAM 3 Agent, DeepEyes and OpenThinkIMG illustrate grounding systems that coordinate visual tools through an agent.'},
+    'agent-models': {'t': 'Agent-based grounding methods', 'b': 'SegAgent, SAM 3 Agent, DeepEyes and OpenVLHarness illustrate grounding systems that coordinate visual tools through an agent.'},
 }
 
 
@@ -85,7 +85,7 @@ def fig628():
     lines(545,25,['Attention','module'],20,25)
     add('<image href="/assets/img/figs/f628/ii-compositional/attention-heatmap.png" x="506" y="52" width="69" height="107" preserveAspectRatio="none"/>')
     end(346,7,255,164)
-    models('composition-models',[(366,180,227,48,'MAttNet'),(366,230,227,47,'Dynamic Graph'),(366,280,227,48,'NMN')],(355,175,245,156))
+    models('composition-models',[(366,180,227,48,'MAttNet'),(366,230,227,47,'Dynamic Graph'),(366,280,227,48,'CMN')],(355,175,245,156))
 
     start('end-to-end')
     # Three staggered feature maps, with independent top and side faces.
@@ -119,7 +119,7 @@ def fig628():
     route('M1561 87H1585')
     lines(1615,67,['Box','/','mask'],20,25)
     end(1428,15,238,136)
-    models('foundation-models',[(1422,158,118,48,'PixelLLM'),(1553,158,118,48,'OMG-LLAVA'),(1424,217,116,48,'LISA'),(1553,217,118,48,'Kosmos-2'),(1424,276,116,49,'Ferret-2'),(1553,276,118,49,'Qwen-VL')],(1419,153,255,176))
+    models('foundation-models',[(1422,158,118,48,'GLaMM'),(1553,158,118,48,'Sa2VA'),(1424,217,116,48,'LISA'),(1553,217,118,48,'Kosmos-2'),(1424,276,103,49,'Ferret-2'),(1537,276,134,49,'Qwen2.5-VL')],(1419,153,255,176))
 
     start('agents')
     rect(1713,31,120,154,'module',7)
@@ -129,7 +129,7 @@ def fig628():
         text(x+w/2,y+30,label,20)
     for d in ['M1834 67L1857 45','M1834 111H1857','M1834 151L1857 174']: route(d)
     end(1710,15,253,185)
-    models('agent-models',[(1717,206,96,48,'SegAgent'),(1831,206,131,48,'SAM 3 Agent'),(1709,272,104,40,'DeepEyes'),(1816,272,148,40,'OpenThinkIMG')],(1708,203,257,117))
+    models('agent-models',[(1717,206,96,48,'SegAgent'),(1831,206,131,48,'SAM 3 Agent'),(1709,272,91,40,'DeepEyes'),(1808,272,156,40,'OpenVLHarness')],(1708,203,257,117))
 
     add('</svg><div class="nf-card" hidden role="status"></div><script class="nf-info" type="application/json">'+json.dumps(INFO)+'</script></div>')
     return ''.join(out)
