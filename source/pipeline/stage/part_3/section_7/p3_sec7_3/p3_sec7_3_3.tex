@@ -41,6 +41,7 @@ The persistent failure mode is coordinate drift: even with explicit steps, LLMs 
 \paragraph{Multimodal Scene Reasoning.}
 In image- or video-grounded QA, a CoT trace must bind language to perceptual evidence: which object instance is referred to, what relation is visible, which is occluded, and which viewpoint assumption is made.
 Free-form rationales can verbalize a relation that the image does not support, so recent work moves toward grounded intermediate artifacts (structured layouts, object bindings, diagrams, or executable module calls): SCoT-style planners use layout-coordinate traces to guide diffusion models on the generation side~\cite{chen2026spatialcotgeneration}, and program-mediated systems call perception modules rather than describe them~\cite{hsu2025makes}, the paradigm of §\ref{subsec:p3_s7_3_4}.
+A recent survey~\cite{su2025thinkingimages} traces this move toward visual intermediate steps through three stages: calling external visual tools, manipulating the image through programs, and generating visual imagery inside the model.
 Here ToT and GoT serve less as generic search algorithms than as hypothesis-management devices that let a model compare object correspondences, camera frames, or depth-order explanations before committing to an answer.
 
 \paragraph{Embodied Planning and VLA Reasoning.}

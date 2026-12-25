@@ -50,6 +50,7 @@ Across these suites performance falls sharply along every generalization axis (L
 
 \subsubsection{Challenges and Trends}
 The generalization drop above reflects a \textbf{semantic--physical misalignment}: VLA systems inherit their competence from LLMs and VLMs that excel at semantic abstraction and cross-modal alignment but have had little exposure to physical interaction, so instructions are often interpreted correctly and executed incorrectly.
+Fine-tuning for action can widen the gap by eroding the generalization the VLM brought with it; anchoring the fine-tuned representation to a frozen copy of the pretrained model and adding language--action motion labels preserves more of it~\cite{dalal2026anchoralign}.
 The same gap appears as \textbf{pseudo-interaction}: actions are generated from statistical co-occurrence in the training data rather than from an understanding of environment dynamics or causality, so when the environment is unfamiliar or changes quickly the model cannot revise its strategy from sensory feedback.
 
 Two further limits are practical.

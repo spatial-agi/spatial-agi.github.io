@@ -79,6 +79,7 @@ Controls that remove the image or shuffle the input are inexpensive and should b
 \paragraph{Gathering evidence is a separate ability.}
 Static benchmarks supply the evidence; deployed systems must collect it.
 Deciding where to look, when to move, and when to ask is a skill in its own right, and the active--passive gap of Section~\ref{sec:p5_agency} shows that current models lack it.
+BeyondSight~\cite{lin2026beyondsight} makes the gap concrete: an agent must gather views across the rooms of a procedurally generated house and reconstruct enough geometry to answer a spatial question, and open VLMs score near chance.
 We propose reporting accuracy as a function of an interaction budget, the number of views, moves, or queries a model may use, which places passive and active evaluation on one scale and rewards models that reach correct answers with little effort.
 In deployment the budget costs time and energy, so embedded systems should report power use and on-device data movement (in bits times millimeters) with accuracy and be compared by Pareto fronts~\cite{davison2026computational}.
 
@@ -167,6 +168,13 @@ The Algebraic World Model turns exploration into hypotheses checked by machine-v
 The alternative is to verify latent states indirectly, through probes and faithfulness tests \cite{gonzalezlaiz2026limits}, which is cheaper and yields statistical rather than logical guarantees.
 In either case the obstacle is perception, since any guarantee about the state inherits the errors of its estimate.
 A machine-checked property, such as a bound on collision probability, holding for a learned agent over a deployment-scale domain would change the situation of Section~\ref{sec:p5_deployment}; no current system provides one.
+
+\paragraph{Physical laws can constrain the spatial state.}
+Most learned spatial models are expected to absorb physics from data, and the video and world models of Section~\ref{sec:p3_s8_6} reproduce the appearance of physical events better than their trajectories (Section~\ref{sec:p5_validity}).
+Physics can instead enter as structure: Hamiltonian networks build energy conservation into the learned dynamics~\cite{greydanus2019hamiltonian}, physics-informed networks penalize violations of known equations~\cite{raissi2019physics}, and the simulation-based reasoners of Section~\ref{subsec:p3_s7_1_2} query an engine directly.
+The hypothesis is that a spatial model whose state is checked against conservation, contact, and stability constraints predicts and plans better outside its training distribution than one left to learn these regularities implicitly; the alternative is scale alone, and the hypothesis fails if a larger unconstrained model matches the constrained one on out-of-distribution physical prediction.
+Benchmarks have begun to test the creative side of this competence, whether a model can find unconventional uses for objects from their physical properties, in text-based escape rooms~\cite{qian2025escapebench} and from images~\cite{qian2026mmcreativity}, and whether the structures an agent designs can actually be built and function~\cite{liu2026lmbuild}.
+A deciding experiment trains one world model with and without force and contact constraints, with physical control signals as in force prompting~\cite{gillman2025force} as a further baseline, and compares them on scenes whose mass, friction, or support differs from training.
 
 \paragraph{A shared world state needs the machinery of version control.}
 When several agents and people maintain one world state, they need a common reference frame, stable object identities, a record of changes, a procedure for resolving conflicts, and permissions on who may read and write what.

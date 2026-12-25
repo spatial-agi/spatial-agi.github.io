@@ -2,7 +2,7 @@
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>Preface</title>
-<!--Generated on Wed Dec 23 09:37:13 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Generated on Fri Dec 25 13:10:30 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 </head>
 <body>
@@ -693,6 +693,13 @@ Spatial intelligence is still being defined by the community that builds it, and
 </td>
 </tr>
 <tr class="ltx_tr">
+<td class="ltx_td ltx_align_left">World model</td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text ltx_font_bold">World Model.</span> Broadly, an agent’s internal model of its environment; in the narrower sense, a learned model predicting how states (frames, 3D/4D scenes, latents, text, programs, or mental states) evolve, possibly given actions.</td>
+<td class="ltx_td ltx_align_left">Sec. <a href="#Ch2.S2.SS1.SSS2" title="2.2.1.2 Spatial Representation ‣ 2.2.1 Core Elements ‣ 2.2 Defining A Spatial Intelligence Framework ‣ Chapter 2 A Definition in Motion: Revisiting Spatial Intelligence ‣ Part I Introduction and Background" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2.2.1.2</span></a>
+</td>
+</tr>
+<tr class="ltx_tr">
 <td class="ltx_td ltx_align_left">RL</td>
 <td class="ltx_td ltx_align_left">
 <span class="ltx_text ltx_font_bold">Reinforcement Learning.</span> Learning to select actions through interaction and reward feedback.</td>
@@ -837,6 +844,13 @@ Spatial intelligence is still being defined by the community that builds it, and
 <td class="ltx_td ltx_align_left">
 <span class="ltx_text ltx_font_bold">Joint Embedding Predictive Architecture.</span> An architecture that predicts target representations in an embedding space.</td>
 <td class="ltx_td ltx_align_left">Sec. <a href="#Ch1.S2.SS5" title="1.2.5 Era 5: World-Centered Spatial Intelligence (2023–Present) ‣ 1.2 Historical Evolution and Milestones ‣ Chapter 1 Spatial Intelligence: A Rising AI Paradigm ‣ Part I Introduction and Background" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1.2.5</span></a>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left">Affordance</td>
+<td class="ltx_td ltx_align_left">
+<span class="ltx_text ltx_font_bold">Affordance.</span> What an object or part lets an agent do, such as grasp, open, or sit on.</td>
+<td class="ltx_td ltx_align_left">Sec. <a href="#Ch2.S2.SS1.SSS2" title="2.2.1.2 Spatial Representation ‣ 2.2.1 Core Elements ‣ 2.2 Defining A Spatial Intelligence Framework ‣ Chapter 2 A Definition in Motion: Revisiting Spatial Intelligence ‣ Part I Introduction and Background" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2.2.1.2</span></a>
 </td>
 </tr>
 <tr class="ltx_tr">
@@ -2513,7 +2527,7 @@ Spatial intelligence arises precisely from the interaction between the AI system
 
 <div id="Ch2.S2.SS1.SSS2.p1" class="ltx_para">
 <p class="ltx_p">A core component of spatial intelligence lies in the ability to form, maintain, and manipulate world-centered spatial representations.
-These representations serve as structured world models that are compositional, generalizable, and reusable across tasks.</p>
+These representations are structured, compositional, generalizable, and reusable across tasks.</p>
 </div>
 <div id="Ch2.S2.SS1.SSS2.p2" class="ltx_para">
 <p class="ltx_p">Spatial representations may vary along several dimensions:</p>
@@ -2551,6 +2565,21 @@ Representations may directly encode observable properties of the physical world 
 <div id="Ch2.S2.SS1.SSS2.p3" class="ltx_para">
 <p class="ltx_p">Importantly, spatial intelligence does not require committing to a single representational form.
 Instead, it demands the ability to align and translate across multiple representational levels in a world-centered manner.</p>
+</div>
+<div id="Ch2.S2.SS1.SSS2.p4" class="ltx_para">
+<p class="ltx_p">Whatever its form, a spatial representation has to carry a recurring set of contents.
+Objects are the basic units, and many tasks need them decomposed into parts, each with its own geometry and function.
+Objects and parts carry attributes such as shape, size, material, and state, and fine-grained attribute recognition is still a weak point of multimodal models <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">kim2024finer</span>]</cite>.
+Affordances describe what an object or part lets an agent do; they are where a representation meets action, and composing them is one route to designing new objects <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">ha2025synthia</span>]</cite>.
+Above single objects sit spatial relations and the composition of objects into layouts and scenes.
+Above static scenes sit object–object interactions (support, contact, collision) and the relations between actions and the objects they act on, which change the very state the representation must track.
+Chapter <a href="#Ch4" title="Chapter 4 Single-Modal Spatial Representation ‣ Part II Spatially Aware Representation: Building Blocks of Space" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4</span></a> treats the forms these contents take, Chapter <a href="#Ch6" title="Chapter 6 Spatial Perception ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6</span></a> how they are recovered, and Chapter <a href="#Ch7" title="Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7</span></a> how they are reasoned over.</p>
+</div>
+<div id="Ch2.S2.SS1.SSS2.p5" class="ltx_para">
+<p class="ltx_p">The term <em class="ltx_emph ltx_font_italic">world model</em> needs a similar clarification, because the literature uses it in more than one sense.
+Broadly, it is any internal model an agent keeps of its environment.
+In the narrower sense that now dominates, it is a learned predictive model of how states evolve, possibly conditioned on actions, and what counts as a state varies: future frames in vision-centric generative models, 3D or 4D scene states, compact latent embeddings in joint-embedding predictive architectures, text or symbolic states in language-based models, executable programs and simulators, and the beliefs and intentions of other agents in mental world models.
+Section <a href="#Ch8.S6" title="8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6</span></a> covers how such models are built and Section <a href="#Ch7.S3.SS8" title="7.3.8 World-Model-based Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.8</span></a> how a reasoner queries them; neither restricts the state to imagined images.</p>
 </div>
 </section>
 <section id="Ch2.S2.SS1.SSS3" class="ltx_subsubsection">
@@ -4016,6 +4045,7 @@ The scope here is language in isolation; how language is <em class="ltx_emph ltx
 
 <div id="Ch4.S4.SS1.p1" class="ltx_para">
 <p class="ltx_p">Language representation learning has evolved rapidly over the past decade, through masked-language pretraining (BERT <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">devlin2019bert</span>]</cite> and RoBERTa <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">liu2019roberta</span>]</cite>), permutation-based autoregressive pretraining (XLNet <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yang2019xlnet</span>]</cite>), denoising sequence-to-sequence pretraining (T5 <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">raffel2020exploring</span>]</cite>), and autoregressive large language models trained purely on next-token prediction, exemplified by GPT-2 and GPT-3 <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">radford2019language</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">brown2020language</span>]</cite>.
+Later generations scaled this recipe and added instruction and preference tuning (GPT-4 <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">achiam2023gpt</span>]</cite>, Llama 2 <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">touvron2023llama</span>]</cite>), reinforcement-learned long-form reasoning (DeepSeek-R1 <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">guo2025deepseekr1</span>]</cite>), and agentic use, in which the model interleaves reasoning with actions on an external environment <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yao2022react</span>]</cite> or acts by writing and running code <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wang2024codeact</span>]</cite>.
 Across this progression, a recurring observation is that representation quality scales with model size, data size, and the sophistication of the pretraining objective <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">srivastava2022beyond</span>]</cite>, and that pretrained representations encode richer structure than the surface text statistics they were trained on <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">tenney2019bert</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">hewitt2019structural</span>]</cite>.
 This last property, that language-only training produces representations carrying structure beyond text, is what makes language representations load-bearing for spatial intelligence, as the next subsection makes explicit.</p>
 </div>
@@ -4026,10 +4056,10 @@ This last property, that language-only training produces representations carryin
 
 <div id="Ch4.S4.SS2.p1" class="ltx_para">
 <p class="ltx_p">Although LLMs are optimized for sequence prediction, recent work suggests that they can develop structured internal representations that resemble world models <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2021implicit</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">patel2022mapping</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">abdou2021can</span>]</cite>.
-One particularly pertinent demonstration of this on spatial intelligence is Othello-GPT, a transformer trained solely on sequences of legal moves from the board game Othello <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2023emergent</span>]</cite>.</p>
+One particularly pertinent demonstration of this on spatial intelligence is Othello-GPT, a transformer trained solely on sequences of valid moves from the board game Othello <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2023emergent</span>]</cite>.</p>
 </div>
 <div id="Ch4.S4.SS2.p2" class="ltx_para">
-<p class="ltx_p">Despite receiving no prior knowledge of the board layout or game rules, Othello-GPT achieves near-perfect accuracy in predicting legal moves (moves on a spatial grid).
+<p class="ltx_p">Despite receiving no prior knowledge of the board layout or game rules, Othello-GPT achieves near-perfect accuracy in predicting valid moves (moves on a spatial grid).
 Probing experiments reveal that nonlinear <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">alain2016understanding</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">tenney2019bert</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">belinkov2016probing</span>]</cite> classifiers can reliably reconstruct the board state from hidden activations <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2023emergent</span>]</cite>.
 Interventional studies show that manipulating internal representations of specific tiles alters the model’s predictions consistently with counterfactual board states, causal evidence of spatial encoding <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2023emergent</span>]</cite>.</p>
 </div>
@@ -9958,7 +9988,7 @@ Two further variants change the level of detail rather than the modality. <span 
 <h6 class="ltx_title ltx_title_paragraph">Beyond images.</h6>
 
 <div id="Ch6.S3.SS2.SSS2.Px4.p1" class="ltx_para">
-<p class="ltx_p">The non-image settings reuse these designs and add modality-specific machinery. Video SGG tracks object tubes and aggregates relations over time: TRACE <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">teng2021target</span>]</cite> decomposes relation prediction by temporal segment and STTran <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">cong2021spatial</span>]</cite> applies a spatio-temporal Transformer over frame-level graphs. Textual SGG is a parsing problem, for which the FACTUAL parser <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2023factual</span>]</cite> fine-tunes a sequence-to-sequence model to emit faithful triples. 3D SGG predicts relations from point-cloud or mesh segments with graph networks <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wald2020learning</span>]</cite>, and SceneGraphFusion <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wu2021scenegraphfusion</span>]</cite> does so incrementally from an RGB-D stream so the graph grows with the reconstruction. Panoptic SGG is served by the triplet-query PSGTR <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yang2022panoptic</span>]</cite> and its video extension <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yang2023panoptic</span>]</cite>, and USG <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wu2025universal</span>]</cite> shares one graph decoder across image, video, 3D, and text inputs.</p>
+<p class="ltx_p">The non-image settings reuse these designs and add modality-specific machinery. Video SGG tracks object tubes and aggregates relations over time: TRACE <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">teng2021target</span>]</cite> decomposes relation prediction by temporal segment and STTran <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">cong2021spatial</span>]</cite> applies a spatio-temporal Transformer over frame-level graphs. Textual SGG is a parsing problem, for which the FACTUAL parser <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2023factual</span>]</cite> fine-tunes a sequence-to-sequence model to emit faithful triples. A related idea applies to vector graphics: VDLM <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wang2025vdlm</span>]</cite> converts an image into SVG and then into a structured text description of its primitives and their positions, over which an LLM reasons about lengths, angles, and layouts that pixel-based models misread. 3D SGG predicts relations from point-cloud or mesh segments with graph networks <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wald2020learning</span>]</cite>, and SceneGraphFusion <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wu2021scenegraphfusion</span>]</cite> does so incrementally from an RGB-D stream so the graph grows with the reconstruction. Panoptic SGG is served by the triplet-query PSGTR <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yang2022panoptic</span>]</cite> and its video extension <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yang2023panoptic</span>]</cite>, and USG <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wu2025universal</span>]</cite> shares one graph decoder across image, video, 3D, and text inputs.</p>
 </div>
 </section>
 </section>
@@ -18103,6 +18133,7 @@ Comprehensive suites such as RealWorldQA <cite class="ltx_cite ltx_citemacro_ci
 <div id="Ch7.S3.SS1.SSS4.p1" class="ltx_para">
 <p class="ltx_p">Three obstacles limit what foundation models can be made to do spatially.
 Mainstream vision encoders such as CLIP optimize for global semantic alignment and capture coarse semantics at the expense of fine-grained geometric detail <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wang2023makes</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">tong2024eyes</span>]</cite>, and the contrastive objective compounds this by inducing the “bag-of-concepts” behavior that under-supervises structural relations among objects <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">zhou2025logic</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">wang2025spatialclip</span>]</cite>.
+The same loss of detail shows up as failure on fine-grained attribute recognition <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">kim2024finer</span>]</cite>, and routing among the encoder’s intermediate layers according to the query, instead of reading only its last layer, recovers part of it <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">kim2026mol</span>]</cite>.
 Training data with precise metric annotation (quantitative distance, 3D coordinates) is scarce, and existing datasets rarely support the extrapolation tasks that require reasoning beyond direct observation <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">liu2023visual</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">agrawal2023stupd</span>]</cite>.
 Spatial reference is ambiguous: “to the left” may mean the viewer’s left (egocentric), the object’s left (allocentric), or another agent’s left, and VLMs seldom switch frame of reference from context, which misaligns interpretation in embodied use <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">liu2023visual</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">lee2025perspective</span>]</cite>.</p>
 </div>
@@ -18199,6 +18230,7 @@ Across these suites performance falls sharply along every generalization axis (L
 
 <div id="Ch7.S3.SS2.SSS4.p1" class="ltx_para">
 <p class="ltx_p">The generalization drop above reflects a <span class="ltx_text ltx_font_bold">semantic–physical misalignment</span>: VLA systems inherit their competence from LLMs and VLMs that excel at semantic abstraction and cross-modal alignment but have had little exposure to physical interaction, so instructions are often interpreted correctly and executed incorrectly.
+Fine-tuning for action can widen the gap by eroding the generalization the VLM brought with it; anchoring the fine-tuned representation to a frozen copy of the pretrained model and adding language–action motion labels preserves more of it <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">dalal2026anchoralign</span>]</cite>.
 The same gap appears as <span class="ltx_text ltx_font_bold">pseudo-interaction</span>: actions are generated from statistical co-occurrence in the training data rather than from an understanding of environment dynamics or causality, so when the environment is unfamiliar or changes quickly the model cannot revise its strategy from sensory feedback.</p>
 </div>
 <div id="Ch7.S3.SS2.SSS4.p2" class="ltx_para">
@@ -18280,6 +18312,7 @@ The persistent failure mode is coordinate drift: even with explicit steps, LLMs 
 <div id="Ch7.S3.SS3.SSS2.Px2.p1" class="ltx_para">
 <p class="ltx_p">In image- or video-grounded QA, a CoT trace must bind language to perceptual evidence: which object instance is referred to, what relation is visible, which is occluded, and which viewpoint assumption is made.
 Free-form rationales can verbalize a relation that the image does not support, so recent work moves toward grounded intermediate artifacts (structured layouts, object bindings, diagrams, or executable module calls): SCoT-style planners use layout-coordinate traces to guide diffusion models on the generation side <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">chen2026spatialcotgeneration</span>]</cite>, and program-mediated systems call perception modules rather than describe them <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">hsu2025makes</span>]</cite>, the paradigm of §<a href="#Ch7.S3.SS4" title="7.3.4 Code/DSL Generation for Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.4</span></a>.
+A recent survey <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">su2025thinkingimages</span>]</cite> traces this move toward visual intermediate steps through three stages: calling external visual tools, manipulating the image through programs, and generating visual imagery inside the model.
 Here ToT and GoT serve less as generic search algorithms than as hypothesis-management devices that let a model compare object correspondences, camera frames, or depth-order explanations before committing to an answer.</p>
 </div>
 </section>
@@ -18393,6 +18426,14 @@ A <span class="ltx_text ltx_font_bold">fixed, human-authored DSL</span> (ViperGP
 <span class="ltx_text ltx_font_bold">Sample-inefficient debug loops</span> limit self-refinement agents such as Voyager <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wang2023voyager</span>]</cite> and Code as Policies <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">liang2023code</span>]</cite>, whose LLM calls per task scale poorly in high-dimensional or stochastic environments.</p>
 </div>
 <div id="Ch7.S3.SS4.SSS4.p2" class="ltx_para">
+<p class="ltx_p">All three limits sharpen when the program leaves a digital environment.
+Voyager writes and refines skills in Minecraft, where actions execute exactly, a failure is undone by a reset, and trials cost nothing.
+Code as Policies and SayCan <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">liang2023code</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">ahn2022icanisay</span>]</cite> run comparable programs on real robots, where perception is noisy and actuation imprecise, a failed grasp can leave the scene in a state the program never anticipated, and an error can damage hardware or endanger people.
+Feedback there is slow and expensive, so the execute-and-revise loop that is cheap in simulation cannot be repeated hundreds of times.
+Physical validity is also a criterion that digital checks miss; LMBuild <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">liu2026lmbuild</span>]</cite> makes it explicit by scoring structures generated by LLM agents not only on design quality but on whether they can be built and function once physically realized.
+Domain randomization <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">tobin2017domain</span>]</cite> and the hybrid physics-plus-learning methods of §<a href="#Ch7.S1.SS2" title="7.1.2 Physical Reasoning ‣ 7.1 Rule-based Symbolic Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.1.2</span></a> narrow the gap for perception and control; for generated programs the corresponding tools are less developed.</p>
+</div>
+<div id="Ch7.S3.SS4.SSS4.p3" class="ltx_para">
 <p class="ltx_p">Two directions follow.
 PoT-style execution-grounded rationales are being folded back into chain-of-thought training, with the generated program serving as both rationale and verification signal, and <em class="ltx_emph ltx_font_italic">learnable DSLs</em> such as LEFT <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">hsu2023s</span>]</cite> replace fixed perception with differentiable logic programs whose components are trainable, pointing toward a DSL that adapts under task supervision rather than being hand-engineered.</p>
 </div>
@@ -18497,7 +18538,8 @@ and plan-critic mechanisms <cite class="ltx_cite ltx_citemacro_cite">[<span cla
 
 <div id="Ch7.S3.SS5.SSS2.Px4.p1" class="ltx_para">
 <p class="ltx_p">Memory tools expose external storage and retrieval through a black-box query interface: the orchestrator asks for relevant prior observations, spatial subgraphs, object histories, or task episodes and decides how to incorporate what is returned, which addresses the <span class="ltx_text ltx_font_italic">“crisis of context”</span> in long-horizon robotic tasks whose sensory streams exceed the finite context window of an LLM.
-At this level the memory may be a hierarchical cognitive architecture such as RoboMemory or an open-vocabulary 3D scene graph such as ConceptGraphs (both treated in §<a href="#Ch7.S3.SS6" title="7.3.6 Retrieval- &amp; Memory-augmented Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.6</span></a>), a classical 3D or dynamic scene graph <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">armeni20193dsg</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">rosinol20203ddsg</span>]</cite>, or a system-level memory manager: MemOS <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2025memos</span>]</cite> introduces paging and scheduling that swap spatial contexts in and out of the reasoning core, treating the LLM as a CPU and the tool as RAM, and spatio-temporal retrieval engines such as ReMEmbR <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">anwar2025remembr</span>]</cite> and MemoTime <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">tan2025memotime</span>]</cite> index video history in vector databases so that an agent can answer “where did I leave the keys five minutes ago?”.</p>
+At this level the memory may be a hierarchical cognitive architecture such as RoboMemory or an open-vocabulary 3D scene graph such as ConceptGraphs (both treated in §<a href="#Ch7.S3.SS6" title="7.3.6 Retrieval- &amp; Memory-augmented Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.6</span></a>), a classical 3D or dynamic scene graph <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">armeni20193dsg</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">rosinol20203ddsg</span>]</cite>, or a system-level memory manager: MemOS <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2025memos</span>]</cite> introduces paging and scheduling that swap spatial contexts in and out of the reasoning core, treating the LLM as a CPU and the tool as RAM, and spatio-temporal retrieval engines such as ReMEmbR <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">anwar2025remembr</span>]</cite> and MemoTime <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">tan2025memotime</span>]</cite> index video history in vector databases so that an agent can answer “where did I leave the keys five minutes ago?”.
+A memory that persists also accumulates errors: user facts, events, and rules stored together contaminate one another at retrieval, and MemGuard <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">ha2026memguard</span>]</cite> counters this by tagging each memory with a functional type when it is written and retrieving only the types a query needs.</p>
 </div>
 </section>
 <section id="Ch7.S3.SS5.SSS2.Px5" class="ltx_paragraph">
@@ -18592,7 +18634,8 @@ A parallel shift is the <em class="ltx_emph ltx_font_italic">System-1 / System-2
 <h6 class="ltx_title ltx_title_paragraph">Retrieval-Augmented Generation for Navigation and Instruction.</h6>
 
 <div id="Ch7.S3.SS6.SSS2.Px1.p1" class="ltx_para">
-<p class="ltx_p">Vision-and-Language Navigation (VLN) demands a tight coupling of visual perception, language understanding, and action generation, and retrieval-augmented generation (RAG) bridges high-level planning and local observation by externalizing spatial context; the design question is what the memory bank should store and how the retriever should index it.</p>
+<p class="ltx_p">Vision-and-Language Navigation (VLN) demands a tight coupling of visual perception, language understanding, and action generation, and retrieval-augmented generation (RAG) bridges high-level planning and local observation by externalizing spatial context; the design question is what the memory bank should store and how the retriever should index it.
+Autonomous driving poses the same question at larger scale and higher speed, with prebuilt HD maps as the memory; that setting is treated in Section <a href="#Ch9.S2" title="9.2 Autonomous Driving ‣ Chapter 9 Spatial Intelligence for Embodied Systems ‣ Part IV Applications" class="ltx_ref"><span class="ltx_text ltx_ref_tag">9.2</span></a>.</p>
 </div>
 <div id="Ch7.S3.SS6.SSS2.Px1.p2" class="ltx_para">
 <p class="ltx_p"><em class="ltx_emph ltx_font_italic">Textual abstraction vs. visual fidelity.</em> NavRAG <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wang2025navrag</span>]</cite> argues for hierarchical abstraction: a “Hierarchical Scene Description Tree” converts the 3D environment into structured text (Region <math id="Ch7.S3.SS6.SSS2.Px1.p2.m1" class="ltx_Math" alttext="\rightarrow" display="inline"><semantics><mo stretchy="false">→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Object <math id="Ch7.S3.SS6.SSS2.Px1.p2.m2" class="ltx_Math" alttext="\rightarrow" display="inline"><semantics><mo stretchy="false">→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> Attribute), so the retriever can access information at the granularity the query requires, at the cost of visual nuance. VisRAG <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yu2024visrag</span>]</cite> takes the opposite stance with a multimodal pipeline that bypasses text parsing: a VLM retrieves images directly from the query, keeping texture, lighting, and style that text-only retrieval discards.</p>
@@ -19016,6 +19059,7 @@ The <span class="ltx_text ltx_font_bold">sim-to-real fidelity gap</span>: high-f
 <div id="Ch7.S3.SS8.p1" class="ltx_para">
 <p class="ltx_p">A world model is a neural simulator of how world states transition, conditioned on an agent’s actions and/or external multi-modal context.
 Trained on large-scale episode trajectories, it learns a latent model of environment dynamics that is meant to generalize beyond its training data.
+The state it predicts need not be an image: it may be a 3D or 4D scene, a latent embedding, a text description, or another agent’s beliefs (the senses of the term are separated in Section <a href="#Ch2.S2.SS1.SSS2" title="2.2.1.2 Spatial Representation ‣ 2.2.1 Core Elements ‣ 2.2 Defining A Spatial Intelligence Framework ‣ Chapter 2 A Definition in Motion: Revisiting Spatial Intelligence ‣ Part I Introduction and Background" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2.2.1.2</span></a>), and the methods below include several that never render a frame.
 This subsection treats that model as a <em class="ltx_emph ltx_font_italic">tool</em>: the object of study is the spatial-reasoning task, and the world model is the instrument used to solve it.
 Its defining capability is that it <em class="ltx_emph ltx_font_italic">simulates</em> the world and can therefore return a predictive feedback signal, a rollout of imagined futures or a dynamics-aware latent, that a reasoner consumes to answer a spatial query or to plan.
 We accordingly organize the discussion by <em class="ltx_emph ltx_font_italic">how the world model is queried and what feedback it returns</em>, rather than by how it is built.
@@ -19056,6 +19100,7 @@ Two families emerge: <em class="ltx_emph ltx_font_italic">generative feedback</e
 Predating deep generative models, Galileo <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wu2015galileo</span>]</cite> instantiates this idea with a physics engine in place of a neural simulator: it tracks object velocities across raw videos and recovers 3D shape, mass, and friction as the parameters that best reproduce the observed motion, so that the projected state <math id="Ch7.S3.SS8.SSS2.Px1.p1.m3" class="ltx_Math" alttext="\operatorname{proj}(s_{t})" display="inline"><semantics><mrow><mi>proj</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{proj}(s_{t})</annotation></semantics></math> is the object velocity <math id="Ch7.S3.SS8.SSS2.Px1.p1.m4" class="ltx_Math" alttext="v_{t}" display="inline"><semantics><msub><mi>v</mi><mi>t</mi></msub><annotation encoding="application/x-tex">v_{t}</annotation></semantics></math> and the videos themselves define the transition distribution <math id="Ch7.S3.SS8.SSS2.Px1.p1.m5" class="ltx_Math" alttext="\mathbb{P}(v_{0},\dots,v_{T}\mid c)" display="inline"><semantics><mrow><mi>ℙ</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mn>0</mn></msub><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><mrow><msub><mi>v</mi><mi>T</mi></msub><mo>∣</mo><mi>c</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb{P}(v_{0},\dots,v_{T}\mid c)</annotation></semantics></math>.
 Modern instances replace the engine with an Internet-scale image or video diffusion prior: DragAPart <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2024dragapart</span>]</cite>, Puppet-Master <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2024puppetmaster</span>]</cite>, ATOP <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">vora2025articulate</span>]</cite>, and DreamArt <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">lu2025dreamart</span>]</cite> fine-tune such priors into articulation simulators <math id="Ch7.S3.SS8.SSS2.Px1.p1.m6" class="ltx_Math" alttext="\mathbb{P}(I_{0},\dots,I_{T}\mid c)" display="inline"><semantics><mrow><mi>ℙ</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>I</mi><mn>0</mn></msub><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><mrow><msub><mi>I</mi><mi>T</mi></msub><mo>∣</mo><mi>c</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb{P}(I_{0},\dots,I_{T}\mid c)</annotation></semantics></math> whose frames <math id="Ch7.S3.SS8.SSS2.Px1.p1.m7" class="ltx_Math" alttext="I_{t}=\operatorname{proj}(s_{t})" display="inline"><semantics><mrow><msub><mi>I</mi><mi>t</mi></msub><mo>=</mo><mrow><mi>proj</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">I_{t}=\operatorname{proj}(s_{t})</annotation></semantics></math> render an articulated object under a hypothesized configuration, and recover the 3D articulation (<span class="ltx_text ltx_font_italic">e.g.,</span> , its motion axes) by aligning the rendered hypothesis with the synthesized video.
 A second, inference-time use synthesizes <em class="ltx_emph ltx_font_italic">unobserved viewpoints</em> to resolve spatial questions that a single view underdetermines: MindJourney <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yang2026mindjourney</span>]</cite> lets a vision-language model “imagine” the scene from a new camera pose with a view-conditioned world model before answering, turning the world model into a test-time reasoning aid rather than a training-time simulator.
+When the new viewpoint is given only in words (“what would someone at the doorway see?”), CamCue <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">zhang2026camcue</span>]</cite> first predicts the camera pose the description implies and then renders that view, so that perspective-shift questions are answered from an explicit image of the described vantage point.
 Because such imagination is expensive and not always helpful, AVIC <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yu2026avic</span>]</cite> learns <em class="ltx_emph ltx_font_italic">when</em> and <em class="ltx_emph ltx_font_italic">how much</em> to imagine, gating world-model invocation on the sufficiency of the current visual evidence and matching or exceeding fixed-imagination strategies at a fraction of the world-model calls.
 Pushing imagination from a fixed sweep to an <em class="ltx_emph ltx_font_italic">active</em> policy, SpatialDreamer <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">cao2025spatialdreamer</span>]</cite> closes the loop: a reinforcement-learned agent chooses which viewpoints to imagine through the world model and then grounds its answer in the imagined evidence, under a geometric policy-optimization objective that rewards geometrically consistent rollouts.</p>
 </div>
@@ -19075,6 +19120,8 @@ State-space feedback is attractive when the downstream query is itself geometric
 <div id="Ch7.S3.SS8.SSS2.Px3.p1" class="ltx_para">
 <p class="ltx_p">When the goal is to <em class="ltx_emph ltx_font_italic">act</em>, the world model is queried as a simulator: candidate action sequences are rolled out and scored by the favorability of the resulting states, yielding a policy <math id="Ch7.S3.SS8.SSS2.Px3.p1.m1" class="ltx_Math" alttext="\pi:(s_{\leq t},a_{&lt;t})\mapsto a_{t}" display="inline"><semantics><mrow><mi>π</mi><mo lspace="0.278em" rspace="0.278em">:</mo><mrow><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mrow><mi></mi><mo>≤</mo><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mi></mi><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false">↦</mo><msub><mi>a</mi><mi>t</mi></msub></mrow></mrow><annotation encoding="application/x-tex">\pi:(s_{\leq t},a_{&lt;t})\mapsto a_{t}</annotation></semantics></math> that steers the episode toward a preferred terminal state <math id="Ch7.S3.SS8.SSS2.Px3.p1.m2" class="ltx_Math" alttext="s_{T}\in S_{\text{good}}" display="inline"><semantics><mrow><msub><mi>s</mi><mi>T</mi></msub><mo>∈</mo><msub><mi>S</mi><mtext>good</mtext></msub></mrow><annotation encoding="application/x-tex">s_{T}\in S_{\text{good}}</annotation></semantics></math> (the model-based-RL view; the broader treatment of RL with spatial inductive biases is §<a href="#Ch7.S2.SS5" title="7.2.5 Reinforcement Learning with Spatial Inductive Biases ‣ 7.2 Learning-based Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.2.5</span></a>).
 The paradigm originates with Ha and Schmidhuber <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">ha2018world</span>]</cite>, who introduced the term “world model” in its current sense, training a generative recurrent model of future observations and using it as an internal simulator for policy search, and with Dreamer <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">hafner2019dreamer</span>]</cite>, which learned the simulator in a compact latent space and optimized the policy purely on imagined rollouts.
+The policy that consumes these rollouts has changed with the foundation models available to build it: LLM planners scored candidate skills by language-level feasibility <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">ahn2022icanisay</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">huang2022innermonologue</span>]</cite>, VLMs such as PaLM-E <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">driess2023palm</span>]</cite> grounded that planning in images, and VLAs such as RT-2 and OpenVLA <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">zitkovich2023rt2</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">kim2024openvla</span>]</cite> emit low-level actions directly (§<a href="#Ch7.S3.SS2" title="7.3.2 VLA-based Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.2</span></a>), so that a world model now supplies imagined consequences to a policy that already perceives and acts.
+Scoring candidates can itself be learned: Energy-Based Transformers <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">gladstone2026ebt</span>]</cite> predict by minimizing a learned energy over candidate outputs, which turns the choice among imagined continuations into an optimization that improves with extra inference-time computation.
 Scaling this recipe, UniSim <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">yang2023learning</span>]</cite> builds a video-diffusion simulator from which real-world manipulation policies can be extracted, and DreamGen <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">jang2025dreamgen</span>]</cite> uses video world models as trajectory generators, pseudo-labeling the synthesized rollouts with an inverse-dynamics model to train policies that generalize to new behaviors and environments.
 Most recently, VAGEN <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wang2025vagen</span>]</cite> turns this feedback back onto the reasoner itself, using reinforcement learning to <em class="ltx_emph ltx_font_italic">supervise</em> a vision-language agent’s internal world-model reasoning: it decomposes that reasoning into state estimation (“what is the current state?”) and transition modeling (“what comes next?”) and rewards accurate latent prediction.
 The simulator need not be visual: in text-based environments an LLM trained for next-state prediction can play the world model, and Li <span class="ltx_text ltx_font_italic">et al.</span> <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2026wordworld</span>]</cite> find that such models keep a coherent latent state and help the agent through action verification, synthetic trajectories, and warm-started reinforcement learning, with gains that hold only as far as the training data cover the agent’s behavior.</p>
@@ -19118,7 +19165,7 @@ Faithfulness is the companion problem: a world model can render fluent futures t
 <p class="ltx_p">The reasoner can be no more reliable than the simulator it queries. Even state-of-the-art models such as Genie 3 <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">genie3</span>]</cite>, despite markedly longer-horizon consistency, still drift in spatial memory, and consistency mechanisms <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">zhou2025learning</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">li2025vmem</span>]</cite> narrow but do not close this gap, with hallucination and long-horizon error compounding over rollout length; raising this ceiling is the province of world-model construction (§<a href="#Ch8.S6" title="8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6</span></a>), and the reasoning methods surveyed here can only mitigate its symptoms.</p>
 </div>
 <div id="Ch7.S3.SS8.SSS4.p4" class="ltx_para">
-<p class="ltx_p">The feedback forms also trade off along different axes, with no principled account of which a given query should use: pixel rollouts are inspectable but expensive and prone to appearance drift; state or 4D rollouts are geometrically consistent but require structured simulators; latent feedback is cheap but opaque; action rollouts commit early to a policy; and most systems commit to one form a priori. Extending world-model-based reasoning beyond pixels (<span class="ltx_text ltx_font_italic">e.g.,</span> , to forces <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">gillman2025force</span>]</cite>, tactile, or audio modalities) is gated by the absence of internet-scale pre-training data in those modalities.</p>
+<p class="ltx_p">The feedback forms also trade off along different axes, with no principled account of which a given query should use: pixel rollouts are inspectable but expensive and prone to appearance drift; state or 4D rollouts are geometrically consistent but require structured simulators; latent feedback is cheap but opaque; action rollouts commit early to a policy; and most systems commit to one form a priori. Extending world-model-based reasoning beyond pixels (<span class="ltx_text ltx_font_italic">e.g.,</span> , to forces <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">gillman2025force</span>]</cite>, tactile, or audio modalities) is gated by the absence of internet-scale pre-training data in those modalities. The pixel default is also a conceptual limit, since many quantities a spatial query turns on, such as forces, affordances, or what another person believes, are not visible in an imagined frame at all.</p>
 </div>
 <div id="Ch7.S3.SS8.SSS4.p5" class="ltx_para">
 <p class="ltx_p">Two shifts define the current frontier. <em class="ltx_emph ltx_font_italic">From external tool to trained-in reasoning</em>: rather than invoking a frozen simulator at inference time, recent work <em class="ltx_emph ltx_font_italic">trains</em> the reasoner’s use of the world model, whether by reinforcement learning that supervises an internal state-estimation and transition-modeling loop <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">wang2025vagen</span>]</cite> or that rewards geometrically consistent active imagination <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">cao2025spatialdreamer</span>]</cite>, or by distilling the world model’s imagined dynamics directly into a vision-language model so that no simulator need be queried at test time <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">zhang2026world2vlm</span>]</cite>. <em class="ltx_emph ltx_font_italic">From pixels to predictive latents</em>: the imagined branch is increasingly consumed as a latent process whose hidden states guide reasoning, rather than as a faithfully rendered video <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">assran2023jepa</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">assran2025vjepa</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">chen20253dthinker</span>]</cite>. Both shifts move the field away from ever-larger, faithfully-rendered pixel simulators and toward cheaper, more trustworthy, query-efficient feedback that a reasoner can afford to consult, and can be trained to consult well.</p>
@@ -28253,7 +28300,8 @@ In this sense, mental models serve as a compact, abstract, and counterfactual �
 <p class="ltx_p">In artificial systems, the distinction between physical and mental world models mirrors that in human
 cognition.
 Physical world models predict state transitions in the environment (<span class="ltx_text ltx_font_italic">e.g.,</span> , dynamics, geometry, object motion), whereas <em class="ltx_emph ltx_font_italic">mental world models</em> encode the latent mental states of human users or other agents.
-These models allow an AI system to reason about what humans know, believe, want, or intend to do, capabilities that embodied agents, collaborative robots, intelligent tutors, and multi-agent planners all need.</p>
+These models allow an AI system to reason about what humans know, believe, want, or intend to do, capabilities that embodied agents, collaborative robots, intelligent tutors, and multi-agent planners all need.
+One consequence is that the user becomes part of the environment the agent models and learns from: UserRL <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">qian2026userrl</span>]</cite> trains agents by multi-turn reinforcement learning against simulated users and studies how reward design and the choice of simulated user affect what the agent learns.</p>
 </div>
 <div id="Ch8.S6.SS3.SSS1.p3" class="ltx_para">
 <p class="ltx_p">Inspired by the Belief-Desire-Intention (BDI) <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">rao1995bdi</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">georgeff1998belief</span>]</cite> framework, a mental world model for AI typically includes a small set of structured variables.
@@ -36199,6 +36247,7 @@ Figure <a href="#Ch12.F7" title="Figure 12.7 ‣ 12.2.3 Chemistry ‣ 12.2 Natu
 
 <div id="Ch12.S2.SS3.SSS1.p1" class="ltx_para">
 <p class="ltx_p">The central representational problem of chemistry is to map a 3D atomic geometry to energies, forces, and properties while respecting symmetry, and successive representations have captured progressively more of that geometry.
+A molecule has two spatial descriptions that a model may need at once: a 2D graph of atoms and bonds, which fixes connectivity and governs synthesis, and a 3D conformation, which governs energy and binding; the potentials below work on the second.
 <span class="ltx_text ltx_font_bold">Geometry-grounded potentials.</span> The Behler–Parrinello neural network potential founded the area by decomposing the total energy into atomic contributions computed from rotation-, translation-, and permutation-invariant symmetry functions of each atom’s local environment <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">behler2007generalized</span>]</cite>.
 SchNet <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">schutt2017schnet</span>]</cite> replaced hand-designed descriptors with continuous-filter convolutions over interatomic distances, giving a smooth invariant representation for energy and force prediction, while DimeNet <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">klicpera2020directional</span>]</cite> added directional message passing that encodes bond angles through spherical harmonics, moving beyond pairwise distances to angular structure, and PaiNN <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">schutt2021equivariant</span>]</cite> extended message passing to rotationally equivariant vector features for tensorial properties and spectra.
 The Deep Potential model <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">zhang2018deep</span>]</cite> preserves all natural symmetries at linear cost, and the ANI potentials <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">smith2017ani</span>]</cite> demonstrated transferable organic-chemistry accuracy at force-field cost.
@@ -36257,6 +36306,8 @@ This ecosystem rests on open toolkits, including the equivariant-network library
 <p class="ltx_p">The inverse of property prediction is design: generating new 3D structures that satisfy desired properties under chemical feasibility, by sampling on the appropriate geometric manifold rather than enumerating candidates.
 G-SchNet <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">gebauer2019symmetry</span>]</cite> autoregressively places atoms in 3D Euclidean space with each placement respecting the rotational invariance and local symmetry of those already placed, the first strong 3D-native generator.
 Diffusion models then became the dominant paradigm: the equivariant diffusion model <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">hoogeboom2022equivariant</span>]</cite> jointly denoises atom coordinates and types under E(3) equivariance, GeoDiff <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">xu2022geodiff</span>]</cite> generates conformers from the molecular graph through roto-translation-equivariant Markov kernels that induce an invariant distribution, and torsional diffusion <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">jing2022torsional</span>]</cite> restricts the process to the hypertorus of torsion angles, the true intrinsic conformational degrees of freedom, achieving state-of-the-art conformer quality on GEOM-Drugs <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">axelrod2022geom</span>]</cite> at a fraction of the cost.
+Language models offer a different route to the same goal: Geo2Seq <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">li2025geo2seq</span>]</cite> converts a 3D molecular geometry into an SE(3)-invariant token sequence, so that an ordinary language model can generate 3D molecules.
+A generated molecule is useful only if it can also be made, and mCLM <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">edwards2026mclm</span>]</cite> builds this in by tokenizing molecules into synthesizable building blocks, so that generation favors structures that are both functional and makeable.
 For crystalline materials, CDVAE <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">xie2022crystal</span>]</cite> generates stable structures under periodicity and SE(3) invariance and supports inverse design by optimizing target properties in latent space.
 The line has since moved to diffusion directly on the periodic structure: DiffCSP <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">jiao2023crystal</span>]</cite> jointly denoises lattice and fractional coordinates under periodic equivariance for crystal structure prediction, and MatterGen <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">zeni2025generative</span>]</cite> scales this into a property-conditioned foundation model for inorganic materials design, with generated candidates validated by experimental synthesis.
 The general diffusion machinery underlying these models is developed in Chapter <a href="#Ch8" title="Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8</span></a>; what is chemistry-specific is the constraint manifold (valence and bonding feasibility, energy-minimum geometries, lattice periodicity) on which generation must take place.</p>
@@ -36794,6 +36845,7 @@ Embodied-AR applications make this alignment problem explicit when directions, w
 <p class="ltx_p"><span class="ltx_text ltx_font_bold">Assistance for the blind and visually impaired.</span> For blind and low-vision users, spatial intelligence turns an unknown and hazardous environment into a queryable one. The oldest strand is sensory substitution, exemplified by the vOICe <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">meijer1992voice</span>]</cite>, which sonifies the spatial structure of an image into sound.
 The modern strand is conversational visual question answering: VizWiz <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">bigham2010vizwiz</span>]</cite> introduced a deployed system in which a blind user photographs their surroundings and asks a spoken question, and the VizWiz Grand Challenge <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">gurari2018vizwiz</span>]</cite> turned the resulting real-world distribution, including blurry and unanswerable images, into the reference benchmark for assistive VQA.
 Indoor wayfinding is addressed by smartphone navigation aids such as NavCog <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">ahmetovic2016navcog</span>]</cite>, which deliver turn-by-turn audio guidance from accurate beacon-based localization, and by three-dimensional spatial audio that places points of interest around the user.
+Robotic guides go further by physically leading the user: CaBot <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">guerreiro2019cabot</span>]</cite> is a suitcase-shaped robot that guides a blind user to a destination while avoiding obstacles and signals direction through a vibro-tactile handle, and a leash-guided quadruped <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">xiao2021guidedog</span>]</cite> lets the leash go slack to fit the robot–human pair through narrow, cluttered spaces that wheeled guides with rigid canes cannot enter.
 Commercial assistive applications include Microsoft’s Seeing AI for scene and text narration<span id="Ch13.footnote5" class="ltx_note ltx_role_footnote"><sup class="ltx_note_mark">5</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">5</sup>
                 <span class="ltx_tag ltx_tag_note">5</span>
                 
@@ -37909,6 +37961,7 @@ Controls that remove the image or shuffle the input are inexpensive and should b
 <div id="Ch16.S2.SS0.SSS0.Px2.p1" class="ltx_para">
 <p class="ltx_p">Static benchmarks supply the evidence; deployed systems must collect it.
 Deciding where to look, when to move, and when to ask is a skill in its own right, and the active–passive gap of Section <a href="#Ch15.S5" title="15.5 Situated and Interactive Spatial Intelligence ‣ Chapter 15 Foundations: What Spatial Intelligence Requires ‣ Part V Discussions and Futures" class="ltx_ref"><span class="ltx_text ltx_ref_tag">15.5</span></a> shows that current models lack it.
+BeyondSight <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">lin2026beyondsight</span>]</cite> makes the gap concrete: an agent must gather views across the rooms of a procedurally generated house and reconstruct enough geometry to answer a spatial question, and open VLMs score near chance.
 We propose reporting accuracy as a function of an interaction budget, the number of views, moves, or queries a model may use, which places passive and active evaluation on one scale and rewards models that reach correct answers with little effort.
 In deployment the budget costs time and energy, so embedded systems should report power use and on-device data movement (in bits times millimeters) with accuracy and be compared by Pareto fronts <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">davison2026computational</span>]</cite>.</p>
 </div>
@@ -38056,19 +38109,30 @@ A machine-checked property, such as a bound on collision probability, holding fo
 </div>
 </section>
 <section id="Ch16.S4.SS0.SSS0.Px5" class="ltx_paragraph">
-<h6 class="ltx_title ltx_title_paragraph">A shared world state needs the machinery of version control.</h6>
+<h6 class="ltx_title ltx_title_paragraph">Physical laws can constrain the spatial state.</h6>
 
 <div id="Ch16.S4.SS0.SSS0.Px5.p1" class="ltx_para">
+<p class="ltx_p">Most learned spatial models are expected to absorb physics from data, and the video and world models of Section <a href="#Ch8.S6" title="8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6</span></a> reproduce the appearance of physical events better than their trajectories (Section <a href="#Ch15.S4" title="15.4 Predictive Validity and Physical Grounding ‣ Chapter 15 Foundations: What Spatial Intelligence Requires ‣ Part V Discussions and Futures" class="ltx_ref"><span class="ltx_text ltx_ref_tag">15.4</span></a>).
+Physics can instead enter as structure: Hamiltonian networks build energy conservation into the learned dynamics <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">greydanus2019hamiltonian</span>]</cite>, physics-informed networks penalize violations of known equations <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">raissi2019physics</span>]</cite>, and the simulation-based reasoners of Section <a href="#Ch7.S1.SS2" title="7.1.2 Physical Reasoning ‣ 7.1 Rule-based Symbolic Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.1.2</span></a> query an engine directly.
+The hypothesis is that a spatial model whose state is checked against conservation, contact, and stability constraints predicts and plans better outside its training distribution than one left to learn these regularities implicitly; the alternative is scale alone, and the hypothesis fails if a larger unconstrained model matches the constrained one on out-of-distribution physical prediction.
+Benchmarks have begun to test the creative side of this competence, whether a model can find unconventional uses for objects from their physical properties, in text-based escape rooms <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">qian2025escapebench</span>]</cite> and from images <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">qian2026mmcreativity</span>]</cite>, and whether the structures an agent designs can actually be built and function <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">liu2026lmbuild</span>]</cite>.
+A deciding experiment trains one world model with and without force and contact constraints, with physical control signals as in force prompting <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">gillman2025force</span>]</cite> as a further baseline, and compares them on scenes whose mass, friction, or support differs from training.</p>
+</div>
+</section>
+<section id="Ch16.S4.SS0.SSS0.Px6" class="ltx_paragraph">
+<h6 class="ltx_title ltx_title_paragraph">A shared world state needs the machinery of version control.</h6>
+
+<div id="Ch16.S4.SS0.SSS0.Px6.p1" class="ltx_para">
 <p class="ltx_p">When several agents and people maintain one world state, they need a common reference frame, stable object identities, a record of changes, a procedure for resolving conflicts, and permissions on who may read and write what.
 Version control solved the analogous problems for shared code, and multi-agent systems that build cognitive maps already record changes as atomic commits and cross-check one another <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">zhang2026cocosi</span>]</cite>.
 Embodied teams add difficulty, since ground and aerial robots must first align very different viewpoints (Section <a href="#Ch9.S4" title="9.4 Aerial Agents ‣ Chapter 9 Spatial Intelligence for Embodied Systems ‣ Part IV Applications" class="ltx_ref"><span class="ltx_text ltx_ref_tag">9.4</span></a>) and city-scale and planetary digital twins supply the georeferenced frames into which local maps must fit (Sections <a href="#Ch11.S1" title="11.1 Digital Twins ‣ Chapter 11 Spatial Intelligence for Geo-spatial Systems ‣ Part IV Applications" class="ltx_ref"><span class="ltx_text ltx_ref_tag">11.1</span></a> and <a href="#Ch11.S2" title="11.2 GeoAI ‣ Chapter 11 Spatial Intelligence for Geo-spatial Systems ‣ Part IV Applications" class="ltx_ref"><span class="ltx_text ltx_ref_tag">11.2</span></a>); permissions are also where the privacy requirements of Section <a href="#Ch15.S5" title="15.5 Situated and Interactive Spatial Intelligence ‣ Chapter 15 Foundations: What Spatial Intelligence Requires ‣ Part V Discussions and Futures" class="ltx_ref"><span class="ltx_text ltx_ref_tag">15.5</span></a> can be enforced.
 A suitable test has several different robots and a person maintain one world state of a building over several days, each able to query the others’ view.</p>
 </div>
 </section>
-<section id="Ch16.S4.SS0.SSS0.Px6" class="ltx_paragraph">
+<section id="Ch16.S4.SS0.SSS0.Px7" class="ltx_paragraph">
 <h6 class="ltx_title ltx_title_paragraph">Computation can be organized around the graph structure of the world state.</h6>
 
-<div id="Ch16.S4.SS0.SSS0.Px6.p1" class="ltx_para">
+<div id="Ch16.S4.SS0.SSS0.Px7.p1" class="ltx_para">
 <p class="ltx_p">The directions above concern what a world state should hold; the FutureMapping program asks how its computation should be organized <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">davison2018futuremapping</span>, <span class="ltx_ref ltx_missing_citation ltx_ref_self">davison2026computational</span>]</cite>.
 Serial processor speed has stopped rising, and a device worn all day or a consumer robot has a power budget of a few watts or less, so the dominant cost is moving data between memory and processors rather than arithmetic.
 The world state offers structure to exploit: observations tie nearby poses and entities strongly and distant ones weakly, so the state is a sparse graph, and much of the work of maintaining it (smoothing, segmentation, loop-closure optimization, abstraction toward objects) can run locally on that graph.
@@ -38079,10 +38143,10 @@ The hypothesis is that for an always-on device under a fixed power budget, a gra
 The deciding experiment is a wearable or small robot that maps a building all day within about one watt, reporting energy, data movement, and accuracy.</p>
 </div>
 </section>
-<section id="Ch16.S4.SS0.SSS0.Px7" class="ltx_paragraph">
+<section id="Ch16.S4.SS0.SSS0.Px8" class="ltx_paragraph">
 <h6 class="ltx_title ltx_title_paragraph">A theory of spatial representation has a concrete agenda.</h6>
 
-<div id="Ch16.S4.SS0.SSS0.Px7.p1" class="ltx_para">
+<div id="Ch16.S4.SS0.SSS0.Px8.p1" class="ltx_para">
 <p class="ltx_p">Section <a href="#Ch15.S2" title="15.2 Representation and State Sufficiency ‣ Chapter 15 Foundations: What Spatial Intelligence Requires ‣ Part V Discussions and Futures" class="ltx_ref"><span class="ltx_text ltx_ref_tag">15.2</span></a> proposed sufficiency relative to tasks and actions as the criterion for a representation.
 Turning it into a theory requires identifiability results stating which world-state variables are recoverable from given modalities and actions, extending the sensor-specific analyses of Chapter <a href="#Ch6" title="Chapter 6 Spatial Perception ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6</span></a>; sufficiency results stating which variables must be preserved for a task family under every action the agent may take, of which equivariance to rigid motion (Section <a href="#Ch7.S2.SS3" title="7.2.3 Geometry-aware Neural Spatial Reasoning ‣ 7.2 Learning-based Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.2.3</span></a>) is the one case worked out; faithfulness tests deciding, for any architecture, whether a latent state’s dynamics follow the environment’s <cite class="ltx_cite ltx_citemacro_cite">[<span class="ltx_ref ltx_missing_citation ltx_ref_self">gonzalezlaiz2026limits</span>]</cite>; and a specification of which parts of a representation must be explicit for verification.
 Such results would let the world-centered property required by Chapter <a href="#Ch2" title="Chapter 2 A Definition in Motion: Revisiting Spatial Intelligence ‣ Part I Introduction and Background" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a> be tested for any architecture.</p>
@@ -38689,7 +38753,7 @@ We hope that a clear account of the open problems makes that revision easier, an
 <li id="Ch17.Sx1.I1.i15.I1.i1" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
 <div id="Ch17.Sx1.I1.i15.I1.i1.p1" class="ltx_para">
-<p class="ltx_p">4D Representations, Section <a href="#Ch4.S3" title="4.3 4D ‣ Chapter 4 Single-Modal Spatial Representation ‣ Part II Spatially Aware Representation: Building Blocks of Space" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.3</span></a> (with Chuanxia Zheng)</p>
+<p class="ltx_p">4D Representations, Section <a href="#Ch4.S3" title="4.3 4D ‣ Chapter 4 Single-Modal Spatial Representation ‣ Part II Spatially Aware Representation: Building Blocks of Space" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.3</span></a></p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i15.I1.i2" class="ltx_item" style="list-style-type:none;">
@@ -38824,175 +38888,161 @@ We hope that a clear account of the open problems makes that revision easier, an
 <li id="Ch17.Sx1.I1.i22" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i22.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Chuanxia Zheng</span>, Nanyang Technological University, Singapore:</p>
-<ul id="Ch17.Sx1.I1.i22.I1" class="ltx_itemize">
-<li id="Ch17.Sx1.I1.i22.I1.i1" class="ltx_item" style="list-style-type:none;">
-<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i22.I1.i1.p1" class="ltx_para">
-<p class="ltx_p">4D Representations, Section <a href="#Ch4.S3" title="4.3 4D ‣ Chapter 4 Single-Modal Spatial Representation ‣ Part II Spatially Aware Representation: Building Blocks of Space" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.3</span></a> (with Xin Kong)</p>
-</div>
-</li>
-</ul>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Lei Cui</span>, Microsoft Research: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i23" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i23.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Lei Cui</span>, Microsoft Research: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Furu Wei</span>, Microsoft Research: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i24" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i24.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Furu Wei</span>, Microsoft Research: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Elisa Ricci</span>, University of Trento: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i25" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i25.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Elisa Ricci</span>, University of Trento: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Nanyun Peng</span>, University of California, Los Angeles: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i26" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i26.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Nanyun Peng</span>, University of California, Los Angeles: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Paul Pu Liang</span>, Massachusetts Institute of Technology: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i27" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i27.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Paul Pu Liang</span>, Massachusetts Institute of Technology: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Ziwei Liu</span>, Nanyang Technological University, Singapore: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i28" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i28.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Ziwei Liu</span>, Nanyang Technological University, Singapore: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Heng Ji</span>, University of Illinois Urbana-Champaign: Reviewing &amp; Advisory, providing comments and feedback on language representation (Section <a href="#Ch4.S4" title="4.4 Language ‣ Chapter 4 Single-Modal Spatial Representation ‣ Part II Spatially Aware Representation: Building Blocks of Space" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.4</span></a>), spatial relation extraction and scene graph generation (Sections <a href="#Ch6.S3.SS1" title="6.3.1 Spatial Relation Extraction ‣ 6.3 Spatial Structure Construction ‣ Chapter 6 Spatial Perception ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6.3.1</span></a> and <a href="#Ch6.S3.SS2" title="6.3.2 Scene Graph Generation ‣ 6.3 Spatial Structure Construction ‣ Chapter 6 Spatial Perception ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6.3.2</span></a>), code-, tool-, and agent-based spatial reasoning (Sections <a href="#Ch7.S3.SS4" title="7.3.4 Code/DSL Generation for Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.4</span></a>–<a href="#Ch7.S3.SS7" title="7.3.7 Agentic Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.7</span></a>), world-model-based reasoning and language-oriented and mental world modeling (Sections <a href="#Ch7.S3.SS8" title="7.3.8 World-Model-based Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.8</span></a>, <a href="#Ch8.S6.SS1" title="8.6.1 Representation World Model ‣ 8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6.1</span></a>, <a href="#Ch8.S6.SS3" title="8.6.3 Mental World Modeling ‣ 8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6.3</span></a>, and <a href="#Ch8.S6.SS4" title="8.6.4 Discussions and Challenges ‣ 8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6.4</span></a>), and spatial intelligence for the natural sciences (Section <a href="#Ch12.S2" title="12.2 Natural Science ‣ Chapter 12 Spatial Intelligence for Biomedicine and Natural Sciences ‣ Part IV Applications" class="ltx_ref"><span class="ltx_text ltx_ref_tag">12.2</span></a>)</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i29" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i29.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Heng Ji</span>, University of Illinois Urbana-Champaign: Reviewing &amp; Advisory, providing comments and feedback on language representation (Section <a href="#Ch4.S4" title="4.4 Language ‣ Chapter 4 Single-Modal Spatial Representation ‣ Part II Spatially Aware Representation: Building Blocks of Space" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4.4</span></a>), spatial relation extraction and scene graph generation (Sections <a href="#Ch6.S3.SS1" title="6.3.1 Spatial Relation Extraction ‣ 6.3 Spatial Structure Construction ‣ Chapter 6 Spatial Perception ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6.3.1</span></a> and <a href="#Ch6.S3.SS2" title="6.3.2 Scene Graph Generation ‣ 6.3 Spatial Structure Construction ‣ Chapter 6 Spatial Perception ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6.3.2</span></a>), code-, tool-, and agent-based spatial reasoning (Sections <a href="#Ch7.S3.SS4" title="7.3.4 Code/DSL Generation for Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.4</span></a>–<a href="#Ch7.S3.SS7" title="7.3.7 Agentic Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.7</span></a>), world-model-based reasoning and language-oriented and mental world modeling (Sections <a href="#Ch7.S3.SS8" title="7.3.8 World-Model-based Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.8</span></a>, <a href="#Ch8.S6.SS1" title="8.6.1 Representation World Model ‣ 8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6.1</span></a>, <a href="#Ch8.S6.SS3" title="8.6.3 Mental World Modeling ‣ 8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6.3</span></a>, and <a href="#Ch8.S6.SS4" title="8.6.4 Discussions and Challenges ‣ 8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6.4</span></a>), and spatial intelligence for the natural sciences (Section <a href="#Ch12.S2" title="12.2 Natural Science ‣ Chapter 12 Spatial Intelligence for Biomedicine and Natural Sciences ‣ Part IV Applications" class="ltx_ref"><span class="ltx_text ltx_ref_tag">12.2</span></a>)</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Steven K. Feiner</span>, Columbia University: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i30" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i30.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Steven K. Feiner</span>, Columbia University: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Kai-Wei Chang</span>, University of California, Los Angeles: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i31" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i31.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Kai-Wei Chang</span>, University of California, Los Angeles: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Jianfei Cai</span>, Monash University: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i32" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i32.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Jianfei Cai</span>, Monash University: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Jiebo Luo</span>, University of Rochester: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i33" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i33.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Jiebo Luo</span>, University of Rochester: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Yong Jae Lee</span>, University of Wisconsin–Madison: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i34" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i34.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Yong Jae Lee</span>, University of Wisconsin–Madison: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Nicu Sebe</span>, University of Trento: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i35" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i35.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Nicu Sebe</span>, University of Trento: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Andrew J. Davison</span>, Imperial College London: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i36" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i36.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Andrew J. Davison</span>, Imperial College London: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Ming-Hsuan Yang</span>, University of California, Merced: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
 </div>
 </li>
 <li id="Ch17.Sx1.I1.i37" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item">•</span> 
 <div id="Ch17.Sx1.I1.i37.p1" class="ltx_para">
-<p class="ltx_p"><span class="ltx_text ltx_font_bold">Ming-Hsuan Yang</span>, University of California, Merced: Reviewing &amp; Advisory, providing comments and feedback that shaped the direction of the handbook</p>
-</div>
-</li>
-<li id="Ch17.Sx1.I1.i38" class="ltx_item" style="list-style-type:none;">
-<span class="ltx_tag ltx_tag_item">•</span> 
-<div id="Ch17.Sx1.I1.i38.p1" class="ltx_para">
 <p class="ltx_p"><span class="ltx_text ltx_font_bold">Hao Fei</span>, University of Oxford:</p>
-<ul id="Ch17.Sx1.I1.i38.I1" class="ltx_itemize">
-<li id="Ch17.Sx1.I1.i38.I1.i1" class="ltx_item" style="list-style-type:none;">
+<ul id="Ch17.Sx1.I1.i37.I1" class="ltx_itemize">
+<li id="Ch17.Sx1.I1.i37.I1.i1" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i1.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i1.p1" class="ltx_para">
 <p class="ltx_p">Part I, Introduction and Background, Chapters <a href="#Ch1" title="Chapter 1 Spatial Intelligence: A Rising AI Paradigm ‣ Part I Introduction and Background" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>–<a href="#Ch3" title="Chapter 3 Scope and Structure of This Handbook ‣ Part I Introduction and Background" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a> (with Shengqiong Wu)</p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i2" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i2" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i2.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i2.p1" class="ltx_para">
 <p class="ltx_p">Scene Classification, Section <a href="#Ch6.S1.SS4" title="6.1.4 Scene Classification ‣ 6.1 Spatial Entity Recognition ‣ Chapter 6 Spatial Perception ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6.1.4</span></a> (with Chengzu Li)</p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i3" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i3" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i3.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i3.p1" class="ltx_para">
 <p class="ltx_p">Pose Estimation, Section <a href="#Ch6.S2.SS5" title="6.2.5 Pose Estimation ‣ 6.2 Spatial Localization and Position Estimation ‣ Chapter 6 Spatial Perception ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">6.2.5</span></a></p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i4" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i4" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i4.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i4.p1" class="ltx_para">
 <p class="ltx_p">Implicit Neural Spatial Reasoning, Section <a href="#Ch7.S2.SS1" title="7.2.1 Implicit Neural Spatial Reasoning ‣ 7.2 Learning-based Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.2.1</span></a> (with Chengzu Li)</p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i5" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i5" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i5.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i5.p1" class="ltx_para">
 <p class="ltx_p">Explicit Structured Neural Reasoning, Section <a href="#Ch7.S2.SS2" title="7.2.2 Explicit Structured Neural Reasoning ‣ 7.2 Learning-based Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.2.2</span></a> (with Chengzu Li)</p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i6" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i6" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i6.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i6.p1" class="ltx_para">
 <p class="ltx_p">Geometry-aware Neural Spatial Reasoning, Section <a href="#Ch7.S2.SS3" title="7.2.3 Geometry-aware Neural Spatial Reasoning ‣ 7.2 Learning-based Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.2.3</span></a> (with Chengzu Li)</p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i7" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i7" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i7.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i7.p1" class="ltx_para">
 <p class="ltx_p">Code/DSL Generation for Spatial Reasoning, Section <a href="#Ch7.S3.SS4" title="7.3.4 Code/DSL Generation for Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.4</span></a> (with Chengzu Li)</p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i8" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i8" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i8.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i8.p1" class="ltx_para">
 <p class="ltx_p">World-Model-based Spatial Reasoning, Section <a href="#Ch7.S3.SS8" title="7.3.8 World-Model-based Spatial Reasoning ‣ 7.3 Foundation Model-driven Spatial Reasoning ‣ Chapter 7 Spatial Reasoning ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">7.3.8</span></a> (with Ruining Li)</p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i9" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i9" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i9.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i9.p1" class="ltx_para">
 <p class="ltx_p">World Modeling, Section <a href="#Ch8.S6" title="8.6 World Modeling ‣ Chapter 8 Spatial Reconstruction and Generation ‣ Part III Spatial Intelligence: From Perception to Generation" class="ltx_ref"><span class="ltx_text ltx_ref_tag">8.6</span></a></p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i10" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i10" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i10.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i10.p1" class="ltx_para">
 <p class="ltx_p">Wearable AI System, Section <a href="#Ch9.S3" title="9.3 Wearable AI System ‣ Chapter 9 Spatial Intelligence for Embodied Systems ‣ Part IV Applications" class="ltx_ref"><span class="ltx_text ltx_ref_tag">9.3</span></a></p>
 </div>
 </li>
-<li id="Ch17.Sx1.I1.i38.I1.i11" class="ltx_item" style="list-style-type:none;">
+<li id="Ch17.Sx1.I1.i37.I1.i11" class="ltx_item" style="list-style-type:none;">
 <span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold">–</span></span> 
-<div id="Ch17.Sx1.I1.i38.I1.i11.p1" class="ltx_para">
+<div id="Ch17.Sx1.I1.i37.I1.i11.p1" class="ltx_para">
 <p class="ltx_p">Figures: drew part of the handbook’s illustrations, most notably the teaser figure</p>
 </div>
 </li>
@@ -39007,7 +39057,7 @@ We hope that a clear account of the open problems makes that revision easier, an
 </article>
 </div>
 <footer class="ltx_page_footer">
-<div class="ltx_page_logo">Generated  on Wed Dec 23 09:37:13 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
+<div class="ltx_page_logo">Generated  on Fri Dec 25 13:10:30 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
 </div></footer>
 </div>
 </body>

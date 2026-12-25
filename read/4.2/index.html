@@ -179,7 +179,7 @@
         <div class="kicker"><a href="/read/chapter-4/">Chapter 4 · Single-Modal Spatial Representation</a></div>
         <h1><span class="secnum">4.2</span>3D</h1>
       <div class="meta">
-<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=59" title="Open this page in the PDF">PDF p. 59</a><span class="dot">·</span>        <span>12 min read</span>
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=61" title="Open this page in the PDF">PDF p. 61</a><span class="dot">·</span>        <span>12 min read</span>
       </div>
     </header>
     <article class="prose" data-pagefind-body data-pagefind-meta="title:4.2 3D">
@@ -344,10 +344,10 @@ Formally, it can be defined as a function mapping a 2D image grid <math id="Ch4.
 </div>
 <div id="Ch4.S2.SS1.p2" class="ltx_para">
 <p class="ltx_p">The primary advantage of RGB-D data lies in its efficiency and accessibility.
-It is captured by low-cost sensors such as Microsoft Kinect or Intel RealSense, and its image-like grid structure enables the direct application of powerful 2D convolutional neural networks (CNNs) to tasks such as semantic segmentation and object detection <cite class="cites">[<a class="cite" href="/read/references/#ref-256" data-k="dai2016r">256</a>, <a class="cite" href="/read/references/#ref-257" data-k="couprie2013indoor">257</a>, <a class="cite" href="/read/references/#ref-258" data-k="vu2019dada">258</a>]</cite>.
+It is captured by low-cost sensors such as Microsoft Kinect or Intel RealSense, and its image-like grid structure enables the direct application of powerful 2D convolutional neural networks (CNNs) to tasks such as semantic segmentation and object detection <cite class="cites">[<a class="cite" href="/read/references/#ref-258" data-k="dai2016r">258</a>, <a class="cite" href="/read/references/#ref-259" data-k="couprie2013indoor">259</a>, <a class="cite" href="/read/references/#ref-260" data-k="vu2019dada">260</a>]</cite>.
 This fusion of color and depth provides a rich, multi-modal input for scene understanding.
 However, a significant limitation is its view-dependent nature; an RGB-D image represents only a partial view of the 3D world, suffering from occlusions and providing no information about surfaces hidden from the camera.
-Despite this, its real-time acquisition and processing capabilities make it indispensable in robotics for navigation <cite class="cites">[<a class="cite" href="/read/references/#ref-259" data-k="desouza2002vision">259</a>]</cite> and grasping <cite class="cites">[<a class="cite" href="/read/references/#ref-260" data-k="bicchi2000robotic">260</a>, <a class="cite" href="/read/references/#ref-261" data-k="saxena2006robotic">261</a>, <a class="cite" href="/read/references/#ref-262" data-k="zhao2025towards">262</a>]</cite>, in augmented reality (AR) for scene interaction, and as a foundational input for 3D reconstruction pipelines that fuse multiple frames into a complete model <cite class="cites">[<a class="cite" href="/read/references/#ref-105" data-k="newcombe2011kinectfusion">105</a>]</cite>.</p>
+Despite this, its real-time acquisition and processing capabilities make it indispensable in robotics for navigation <cite class="cites">[<a class="cite" href="/read/references/#ref-261" data-k="desouza2002vision">261</a>]</cite> and grasping <cite class="cites">[<a class="cite" href="/read/references/#ref-262" data-k="bicchi2000robotic">262</a>, <a class="cite" href="/read/references/#ref-263" data-k="saxena2006robotic">263</a>, <a class="cite" href="/read/references/#ref-264" data-k="zhao2025towards">264</a>]</cite>, in augmented reality (AR) for scene interaction, and as a foundational input for 3D reconstruction pipelines that fuse multiple frames into a complete model <cite class="cites">[<a class="cite" href="/read/references/#ref-105" data-k="newcombe2011kinectfusion">105</a>]</cite>.</p>
 </div>
 </section>
 <section>
@@ -368,7 +368,7 @@ Analogous to a pixel in 2D, a voxel grid can be modeled as a function mapping di
 <div id="Ch4.S2.SS2.p2" class="ltx_para">
 <p class="ltx_p">A key advantage of this representation is its ability to model complex geometries and internal structures, which are often challenging for surface-based methods like polygon meshes to capture.
 The conceptual simplicity of voxels, which can be seen as the three-dimensional extension of 2D pixels, facilitates straightforward implementation and manipulation.
-Consequently, voxel grids are natively suited for applications involving inherently volumetric data, such as medical imaging (<span class="ltx_font_italic">e.g.,</span> , MRI and CT scans) <cite class="cites">[<a class="cite" href="/read/references/#ref-263" data-k="cciccek20163d">263</a>]</cite>, where biological tissues are naturally captured as a 3D array of values.
+Consequently, voxel grids are natively suited for applications involving inherently volumetric data, such as medical imaging (<span class="ltx_font_italic">e.g.,</span> , MRI and CT scans) <cite class="cites">[<a class="cite" href="/read/references/#ref-265" data-k="cciccek20163d">265</a>]</cite>, where biological tissues are naturally captured as a 3D array of values.
 They are also widely used in graphics and gaming for procedural generation and creating destructible environments, as popularized by games like <span class="ltx_font_italic">Minecraft</span>.</p>
 </div>
 </section>
@@ -386,13 +386,13 @@ They are also widely used in graphics and gaming for procedural generation and c
 <td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.12)</span></td>
 </tr></tbody>
 </table>
-<p class="ltx_p">Each point <math id="Ch4.S2.SS3.p1.m1" alttext="p_{i}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_{i}</annotation></semantics></math> consists of its geometric coordinates <math id="Ch4.S2.SS3.p1.m2" alttext="(x_{i},y_{i},z_{i})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_{i},y_{i},z_{i})</annotation></semantics></math> and an optional <math id="Ch4.S2.SS3.p1.m3" alttext="C" display="inline" data-pagefind-ignore="all"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>-dimensional attribute vector <math id="Ch4.S2.SS3.p1.m4" alttext="\mathbf{a}_{i}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>𝐚</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{a}_{i}</annotation></semantics></math> encoding properties such as color, intensity, or surface normals. They are the native output of active 3D scanning technologies like LiDAR (Light Detection and Ranging) and structured-light scanners <cite class="cites">[<a class="cite" href="/read/references/#ref-264" data-k="behroozpour2017lidar">264</a>]</cite>, as well as passive methods like photogrammetry <cite class="cites">[<a class="cite" href="/read/references/#ref-106" data-k="schonberger2016structure">106</a>]</cite>.</p>
+<p class="ltx_p">Each point <math id="Ch4.S2.SS3.p1.m1" alttext="p_{i}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_{i}</annotation></semantics></math> consists of its geometric coordinates <math id="Ch4.S2.SS3.p1.m2" alttext="(x_{i},y_{i},z_{i})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_{i},y_{i},z_{i})</annotation></semantics></math> and an optional <math id="Ch4.S2.SS3.p1.m3" alttext="C" display="inline" data-pagefind-ignore="all"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>-dimensional attribute vector <math id="Ch4.S2.SS3.p1.m4" alttext="\mathbf{a}_{i}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>𝐚</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf{a}_{i}</annotation></semantics></math> encoding properties such as color, intensity, or surface normals. They are the native output of active 3D scanning technologies like LiDAR (Light Detection and Ranging) and structured-light scanners <cite class="cites">[<a class="cite" href="/read/references/#ref-266" data-k="behroozpour2017lidar">266</a>]</cite>, as well as passive methods like photogrammetry <cite class="cites">[<a class="cite" href="/read/references/#ref-106" data-k="schonberger2016structure">106</a>]</cite>.</p>
 </div>
 <div id="Ch4.S2.SS3.p2" class="ltx_para">
 <p class="ltx_p">The primary strength of point clouds lies in their raw and unstructured nature; they represent geometry without imposing any explicit topological connectivity (unlike meshes) or spatial discretization (unlike voxels).
 This makes them a faithful and often highly precise representation of the captured data.
 However, this very lack of inherent structure poses significant challenges for downstream processing.
-The unordered and potentially sparse distribution of points makes tasks like feature extraction, segmentation, and reconstruction non-trivial, necessitating specialized algorithms and deep learning architectures (<span class="ltx_font_italic">e.g.,</span> , PointNet <cite class="cites">[<a class="cite" href="/read/references/#ref-123" data-k="qi2017pointnet">123</a>]</cite> and its successors <cite class="cites">[<a class="cite" href="/read/references/#ref-265" data-k="qi2017pointnetplus">265</a>]</cite>) that are designed to operate directly on irregular point sets.</p>
+The unordered and potentially sparse distribution of points makes tasks like feature extraction, segmentation, and reconstruction non-trivial, necessitating specialized algorithms and deep learning architectures (<span class="ltx_font_italic">e.g.,</span> , PointNet <cite class="cites">[<a class="cite" href="/read/references/#ref-123" data-k="qi2017pointnet">123</a>]</cite> and its successors <cite class="cites">[<a class="cite" href="/read/references/#ref-267" data-k="qi2017pointnetplus">267</a>]</cite>) that are designed to operate directly on irregular point sets.</p>
 </div>
 </section>
 <section>
@@ -2818,7 +2818,7 @@ This lets NeRF capture non-Lambertian effects such as specular reflections and t
 <div id="Ch4.S2.SS6.p2" class="ltx_para">
 <p class="ltx_p">To render an image from a novel viewpoint, rays are cast through the scene, and their colors are computed by integrating the predicted color and density values along each ray using principles of classical volume rendering and numerical quadrature.
 By optimizing the network’s weights to minimize the photometric reconstruction error between rendered and ground-truth images, NeRF can learn a highly detailed and coherent representation of the scene from only a sparse set of posed input images.
-The resulting state-of-the-art photorealism has established NeRF as a foundational technique, inspiring a vast body of follow-up research aimed at improving its speed, scalability, and applicability to dynamic scenes <cite class="cites">[<a class="cite" href="/read/references/#ref-111" data-k="muller2022instant">111</a>, <a class="cite" href="/read/references/#ref-266" data-k="barron2021mip">266</a>, <a class="cite" href="/read/references/#ref-267" data-k="barron2023zip">267</a>, <a class="cite" href="/read/references/#ref-268" data-k="multinerf2022">268</a>]</cite>.</p>
+The resulting state-of-the-art photorealism has established NeRF as a foundational technique, inspiring a vast body of follow-up research aimed at improving its speed, scalability, and applicability to dynamic scenes <cite class="cites">[<a class="cite" href="/read/references/#ref-111" data-k="muller2022instant">111</a>, <a class="cite" href="/read/references/#ref-268" data-k="barron2021mip">268</a>, <a class="cite" href="/read/references/#ref-269" data-k="barron2023zip">269</a>, <a class="cite" href="/read/references/#ref-270" data-k="multinerf2022">270</a>]</cite>.</p>
 </div>
 </section>
 <section>
@@ -2873,7 +2873,7 @@ Unlike the implicit representation of NeRF, 3DGS represents a scene as a set of 
 <td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4.17)</span></td>
 </tr></tbody>
 </table>
-<p class="ltx_p">with per-primitive scaling and rotation stored as <math id="Ch4.S2.SS7.p1.m6" alttext="s\in\mathbb{R}^{N\times 3}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>s</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>N</mi><mo lspace="0.222em" rspace="0.222em">×</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">s\in\mathbb{R}^{N\times 3}</annotation></semantics></math> and quaternions <math id="Ch4.S2.SS7.p1.m7" alttext="r\in\mathbb{R}^{N\times 4}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>r</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>N</mi><mo lspace="0.222em" rspace="0.222em">×</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">r\in\mathbb{R}^{N\times 4}</annotation></semantics></math>. The key to 3DGS’s real-time performance lies in the differentiable splatting rasteriser introduced together with the representation <cite class="cites">[<a class="cite" href="/read/references/#ref-112" data-k="kerbl20233d">112</a>]</cite>, which extends earlier differentiable rasterization work on meshes <cite class="cites">[<a class="cite" href="/read/references/#ref-269" data-k="liu2019soft">269</a>]</cite>.
+<p class="ltx_p">with per-primitive scaling and rotation stored as <math id="Ch4.S2.SS7.p1.m6" alttext="s\in\mathbb{R}^{N\times 3}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>s</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>N</mi><mo lspace="0.222em" rspace="0.222em">×</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">s\in\mathbb{R}^{N\times 3}</annotation></semantics></math> and quaternions <math id="Ch4.S2.SS7.p1.m7" alttext="r\in\mathbb{R}^{N\times 4}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>r</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>N</mi><mo lspace="0.222em" rspace="0.222em">×</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">r\in\mathbb{R}^{N\times 4}</annotation></semantics></math>. The key to 3DGS’s real-time performance lies in the differentiable splatting rasteriser introduced together with the representation <cite class="cites">[<a class="cite" href="/read/references/#ref-112" data-k="kerbl20233d">112</a>]</cite>, which extends earlier differentiable rasterization work on meshes <cite class="cites">[<a class="cite" href="/read/references/#ref-271" data-k="liu2019soft">271</a>]</cite>.
 Instead of costly per-pixel ray marching, 3DGS projects (or “splats”) these 3D Gaussians onto the 2D image plane, creating 2D Gaussian splats.
 These splats are then sorted and alpha-blended in a highly-parallelized, feed-forward process that is exceptionally well-suited for modern GPU architectures.
 Differentiable splatting applies a viewing transform <math id="Ch4.S2.SS7.p1.m8" alttext="W" display="inline" data-pagefind-ignore="all"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> and Jacobian <math id="Ch4.S2.SS7.p1.m9" alttext="J" display="inline" data-pagefind-ignore="all"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> to compute the transformed covariance <math id="Ch4.S2.SS7.p1.m10" alttext="\bm{\Sigma}^{\prime}=JW\bm{\Sigma}W^{T}J^{T}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msup><mi>𝚺</mi><mo>′</mo></msup><mo>=</mo><mrow><mi>J</mi><mo>⁢</mo><mi>W</mi><mo>⁢</mo><mi>𝚺</mi><mo>⁢</mo><msup><mi>W</mi><mi>T</mi></msup><mo>⁢</mo><msup><mi>J</mi><mi>T</mi></msup></mrow></mrow><annotation encoding="application/x-tex">\bm{\Sigma}^{\prime}=JW\bm{\Sigma}W^{T}J^{T}</annotation></semantics></math>, enabling novel view rendering. Each pixel color <math id="Ch4.S2.SS7.p1.m11" alttext="\mathcal{C}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝒞</mi><annotation encoding="application/x-tex">\mathcal{C}</annotation></semantics></math> is obtained by blending the <math id="Ch4.S2.SS7.p1.m12" alttext="N" display="inline" data-pagefind-ignore="all"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> overlapping primitives along the ray:</p>
@@ -2900,8 +2900,8 @@ This section reviews two influential hybrid techniques: Deep Marching Tetrahedra
 </div>
 <section id="Ch4.S2.SS8.SSS0.Px1">
 <div id="Ch4.S2.SS8.SSS0.Px1.p1" class="ltx_para">
-<p class="ltx_p"><strong class="runin">Deep Marching Tetrahedra (DMTet).</strong> Deep Marching Tetrahedra (DMTet) <cite class="cites">[<a class="cite" href="/read/references/#ref-270" data-k="shen2021deep">270</a>]</cite> is an innovative hybrid technique that bridges learned implicit fields with explicit polygonal meshes.
-Its core concept involves using a neural network to predict an implicit representation of a shape, such as a Signed Distance Function (SDF) <cite class="cites">[<a class="cite" href="/read/references/#ref-271" data-k="vicini2022differentiable">271</a>]</cite> or an occupancy field.
+<p class="ltx_p"><strong class="runin">Deep Marching Tetrahedra (DMTet).</strong> Deep Marching Tetrahedra (DMTet) <cite class="cites">[<a class="cite" href="/read/references/#ref-272" data-k="shen2021deep">272</a>]</cite> is an innovative hybrid technique that bridges learned implicit fields with explicit polygonal meshes.
+Its core concept involves using a neural network to predict an implicit representation of a shape, such as a Signed Distance Function (SDF) <cite class="cites">[<a class="cite" href="/read/references/#ref-273" data-k="vicini2022differentiable">273</a>]</cite> or an occupancy field.
 A differentiable version of the marching tetrahedra algorithm subsequently extracts a high-quality, explicit triangle mesh surface from this implicit representation.</p>
 </div>
 <div id="Ch4.S2.SS8.SSS0.Px1.p2" class="ltx_para">
@@ -2913,7 +2913,7 @@ Furthermore, DMTet can learn to produce an adaptive mesh, allocating higher tetr
 </section>
 <section id="Ch4.S2.SS8.SSS0.Px2">
 <div id="Ch4.S2.SS8.SSS0.Px2.p1" class="ltx_para">
-<p class="ltx_p"><strong class="runin">Tri-plane.</strong> The Tri-plane representation <cite class="cites">[<a class="cite" href="/read/references/#ref-272" data-k="chan2022efficient">272</a>]</cite> offers an efficient, factorized approach to modeling 3D scenes and objects. Instead of encoding information in a dense 3D volume, it decomposes the 3D space into three orthogonal 2D feature planes (typically aligned with the XY, YZ, and XZ axes). This design significantly reduces the memory and computational complexity associated with 3D representations.</p>
+<p class="ltx_p"><strong class="runin">Tri-plane.</strong> The Tri-plane representation <cite class="cites">[<a class="cite" href="/read/references/#ref-274" data-k="chan2022efficient">274</a>]</cite> offers an efficient, factorized approach to modeling 3D scenes and objects. Instead of encoding information in a dense 3D volume, it decomposes the 3D space into three orthogonal 2D feature planes (typically aligned with the XY, YZ, and XZ axes). This design significantly reduces the memory and computational complexity associated with 3D representations.</p>
 </div>
 <div id="Ch4.S2.SS8.SSS0.Px2.p2" class="ltx_para">
 <p class="ltx_p">The working principle is to derive the feature for any 3D point by projecting it onto the three 2D planes, querying the features at the corresponding projected coordinates, and aggregating them (<span class="ltx_font_italic">e.g.,</span> , through summation or concatenation).
@@ -2952,7 +2952,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:173.4pt;padding-left:4.0pt;padding-right:4.0pt;">
 <span class="ltx_inline-block ltx_align_top">
-<span class="ltx_p">KinectFusion <cite class="cites">[<a class="cite" href="/read/references/#ref-105" data-k="newcombe2011kinectfusion">105</a>]</cite>, DADA <cite class="cites">[<a class="cite" href="/read/references/#ref-258" data-k="vu2019dada">258</a>]</cite>, SemanticFusion <cite class="cites">[<a class="cite" href="/read/references/#ref-273" data-k="mccormac2017semanticfusion">273</a>]</cite></span>
+<span class="ltx_p">KinectFusion <cite class="cites">[<a class="cite" href="/read/references/#ref-105" data-k="newcombe2011kinectfusion">105</a>]</cite>, DADA <cite class="cites">[<a class="cite" href="/read/references/#ref-260" data-k="vu2019dada">260</a>]</cite>, SemanticFusion <cite class="cites">[<a class="cite" href="/read/references/#ref-275" data-k="mccormac2017semanticfusion">275</a>]</cite></span>
 </span>
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:169.1pt;padding-left:4.0pt;padding-right:4.0pt;">
@@ -2969,7 +2969,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:173.4pt;padding-left:4.0pt;padding-right:4.0pt;">
 <span class="ltx_inline-block ltx_align_top">
-<span class="ltx_p">VoxNet <cite class="cites">[<a class="cite" href="/read/references/#ref-274" data-k="maturana2015voxnet">274</a>]</cite>, 3D U-Net <cite class="cites">[<a class="cite" href="/read/references/#ref-263" data-k="cciccek20163d">263</a>]</cite>, OGN <cite class="cites">[<a class="cite" href="/read/references/#ref-275" data-k="tatarchenko2017octree">275</a>]</cite></span>
+<span class="ltx_p">VoxNet <cite class="cites">[<a class="cite" href="/read/references/#ref-276" data-k="maturana2015voxnet">276</a>]</cite>, 3D U-Net <cite class="cites">[<a class="cite" href="/read/references/#ref-265" data-k="cciccek20163d">265</a>]</cite>, OGN <cite class="cites">[<a class="cite" href="/read/references/#ref-277" data-k="tatarchenko2017octree">277</a>]</cite></span>
 </span>
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:169.1pt;padding-left:4.0pt;padding-right:4.0pt;">
@@ -2986,7 +2986,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:173.4pt;padding-left:4.0pt;padding-right:4.0pt;">
 <span class="ltx_inline-block ltx_align_top">
-<span class="ltx_p">PointNet <cite class="cites">[<a class="cite" href="/read/references/#ref-123" data-k="qi2017pointnet">123</a>]</cite>, PointNet++ <cite class="cites">[<a class="cite" href="/read/references/#ref-265" data-k="qi2017pointnetplus">265</a>]</cite>, Point Transformer <cite class="cites">[<a class="cite" href="/read/references/#ref-276" data-k="zhao2021point">276</a>]</cite>, PointNeXt <cite class="cites">[<a class="cite" href="/read/references/#ref-277" data-k="qian2022pointnext">277</a>]</cite></span>
+<span class="ltx_p">PointNet <cite class="cites">[<a class="cite" href="/read/references/#ref-123" data-k="qi2017pointnet">123</a>]</cite>, PointNet++ <cite class="cites">[<a class="cite" href="/read/references/#ref-267" data-k="qi2017pointnetplus">267</a>]</cite>, Point Transformer <cite class="cites">[<a class="cite" href="/read/references/#ref-278" data-k="zhao2021point">278</a>]</cite>, PointNeXt <cite class="cites">[<a class="cite" href="/read/references/#ref-279" data-k="qian2022pointnext">279</a>]</cite></span>
 </span>
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:169.1pt;padding-left:4.0pt;padding-right:4.0pt;">
@@ -3003,7 +3003,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:173.4pt;padding-left:4.0pt;padding-right:4.0pt;">
 <span class="ltx_inline-block ltx_align_top">
-<span class="ltx_p">MeshCNN <cite class="cites">[<a class="cite" href="/read/references/#ref-278" data-k="hanocka2019meshcnn">278</a>]</cite>, Pixel2Mesh <cite class="cites">[<a class="cite" href="/read/references/#ref-279" data-k="wang2018pixel2mesh">279</a>]</cite>, AtlasNet <cite class="cites">[<a class="cite" href="/read/references/#ref-280" data-k="groueix2018papier">280</a>]</cite></span>
+<span class="ltx_p">MeshCNN <cite class="cites">[<a class="cite" href="/read/references/#ref-280" data-k="hanocka2019meshcnn">280</a>]</cite>, Pixel2Mesh <cite class="cites">[<a class="cite" href="/read/references/#ref-281" data-k="wang2018pixel2mesh">281</a>]</cite>, AtlasNet <cite class="cites">[<a class="cite" href="/read/references/#ref-282" data-k="groueix2018papier">282</a>]</cite></span>
 </span>
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:169.1pt;padding-left:4.0pt;padding-right:4.0pt;">
@@ -3020,7 +3020,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:173.4pt;padding-left:4.0pt;padding-right:4.0pt;">
 <span class="ltx_inline-block ltx_align_top">
-<span class="ltx_p">Occupancy Networks <cite class="cites">[<a class="cite" href="/read/references/#ref-109" data-k="mescheder2019occupancy">109</a>]</cite>, DeepSDF <cite class="cites">[<a class="cite" href="/read/references/#ref-108" data-k="park2019deepsdf">108</a>]</cite>, IM-Net <cite class="cites">[<a class="cite" href="/read/references/#ref-281" data-k="chen2019imnet">281</a>]</cite>, NeuS <cite class="cites">[<a class="cite" href="/read/references/#ref-282" data-k="wang2021neus">282</a>]</cite></span>
+<span class="ltx_p">Occupancy Networks <cite class="cites">[<a class="cite" href="/read/references/#ref-109" data-k="mescheder2019occupancy">109</a>]</cite>, DeepSDF <cite class="cites">[<a class="cite" href="/read/references/#ref-108" data-k="park2019deepsdf">108</a>]</cite>, IM-Net <cite class="cites">[<a class="cite" href="/read/references/#ref-283" data-k="chen2019imnet">283</a>]</cite>, NeuS <cite class="cites">[<a class="cite" href="/read/references/#ref-284" data-k="wang2021neus">284</a>]</cite></span>
 </span>
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:169.1pt;padding-left:4.0pt;padding-right:4.0pt;">
@@ -3037,7 +3037,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:173.4pt;padding-left:4.0pt;padding-right:4.0pt;">
 <span class="ltx_inline-block ltx_align_top">
-<span class="ltx_p">NeRF <cite class="cites">[<a class="cite" href="/read/references/#ref-110" data-k="mildenhall2021nerf">110</a>]</cite>, Plenoxels <cite class="cites">[<a class="cite" href="/read/references/#ref-283" data-k="fridovich2022plenoxels">283</a>]</cite>, Instant-NGP <cite class="cites">[<a class="cite" href="/read/references/#ref-111" data-k="muller2022instant">111</a>]</cite>, Mip-NeRF 360 <cite class="cites">[<a class="cite" href="/read/references/#ref-284" data-k="barron2022mip">284</a>]</cite></span>
+<span class="ltx_p">NeRF <cite class="cites">[<a class="cite" href="/read/references/#ref-110" data-k="mildenhall2021nerf">110</a>]</cite>, Plenoxels <cite class="cites">[<a class="cite" href="/read/references/#ref-285" data-k="fridovich2022plenoxels">285</a>]</cite>, Instant-NGP <cite class="cites">[<a class="cite" href="/read/references/#ref-111" data-k="muller2022instant">111</a>]</cite>, Mip-NeRF 360 <cite class="cites">[<a class="cite" href="/read/references/#ref-286" data-k="barron2022mip">286</a>]</cite></span>
 </span>
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:169.1pt;padding-left:4.0pt;padding-right:4.0pt;">
@@ -3054,7 +3054,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:173.4pt;padding-left:4.0pt;padding-right:4.0pt;">
 <span class="ltx_inline-block ltx_align_top">
-<span class="ltx_p">3D Gaussian Splatting <cite class="cites">[<a class="cite" href="/read/references/#ref-112" data-k="kerbl20233d">112</a>]</cite>, Mip-Splatting <cite class="cites">[<a class="cite" href="/read/references/#ref-285" data-k="yu2024mip">285</a>]</cite>, Scaffold-GS <cite class="cites">[<a class="cite" href="/read/references/#ref-286" data-k="lu2024scaffold">286</a>]</cite>, 4DGS <cite class="cites">[<a class="cite" href="/read/references/#ref-186" data-k="wu20244d">186</a>]</cite></span>
+<span class="ltx_p">3D Gaussian Splatting <cite class="cites">[<a class="cite" href="/read/references/#ref-112" data-k="kerbl20233d">112</a>]</cite>, Mip-Splatting <cite class="cites">[<a class="cite" href="/read/references/#ref-287" data-k="yu2024mip">287</a>]</cite>, Scaffold-GS <cite class="cites">[<a class="cite" href="/read/references/#ref-288" data-k="lu2024scaffold">288</a>]</cite>, 4DGS <cite class="cites">[<a class="cite" href="/read/references/#ref-186" data-k="wu20244d">186</a>]</cite></span>
 </span>
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle" style="width:169.1pt;padding-left:4.0pt;padding-right:4.0pt;">
@@ -3071,7 +3071,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:173.4pt;padding-left:4.0pt;padding-right:4.0pt;">
 <span class="ltx_inline-block ltx_align_top">
-<span class="ltx_p">DMTet <cite class="cites">[<a class="cite" href="/read/references/#ref-270" data-k="shen2021deep">270</a>]</cite>, Tri-plane <cite class="cites">[<a class="cite" href="/read/references/#ref-272" data-k="chan2022efficient">272</a>]</cite>, NeRFactor <cite class="cites">[<a class="cite" href="/read/references/#ref-287" data-k="zhang2021nerfactor">287</a>]</cite></span>
+<span class="ltx_p">DMTet <cite class="cites">[<a class="cite" href="/read/references/#ref-272" data-k="shen2021deep">272</a>]</cite>, Tri-plane <cite class="cites">[<a class="cite" href="/read/references/#ref-274" data-k="chan2022efficient">274</a>]</cite>, NeRFactor <cite class="cites">[<a class="cite" href="/read/references/#ref-289" data-k="zhang2021nerfactor">289</a>]</cite></span>
 </span>
 </td>
 <td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:169.1pt;padding-left:4.0pt;padding-right:4.0pt;">
@@ -3101,7 +3101,7 @@ It benefits from the efficiency of 2D grid-based feature storage, which can be p
         <button type="button" data-cite-section data-title="4.2 3D" data-url="/read/4.2/">Cite this section</button>
         <button type="button" data-copy-link>Copy link</button>
         <div class="fontsize" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Larger text">A+</button></div>
-        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%204.2%203D&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/4.2/%20%28PDF%20p.%2059%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%204.2%203D&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/4.2/%20%28PDF%20p.%2061%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
       </div>
     </div>
   </aside>

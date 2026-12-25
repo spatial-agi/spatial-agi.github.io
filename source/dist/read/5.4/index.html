@@ -178,7 +178,7 @@
         <div class="kicker"><a href="/read/chapter-5/">Chapter 5 · Cross-Modal Spatial Representation</a></div>
         <h1><span class="secnum">5.4</span>Audio-text</h1>
       <div class="meta">
-<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=74" title="Open this page in the PDF">PDF p. 74</a><span class="dot">·</span>        <span>2 min read</span>
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=77" title="Open this page in the PDF">PDF p. 77</a><span class="dot">·</span>        <span>2 min read</span>
       </div>
     </header>
     <article class="prose" data-pagefind-body data-pagefind-meta="title:5.4 Audio-text">
@@ -187,14 +187,14 @@
 Audio-text representation learning therefore aims for embeddings that are open-vocabulary and temporally grounded, with spatial awareness added where the labels permit.
 The section again moves from the representation granularity to the objectives that align it with text.
 One such direction is to embed audio-text representations at a coarse level, for example, with global encoders mapping an entire audio clip and a full sentence into a joint space, enabling zero-shot retrieval.
-Here, CLAP <cite class="cites">[<a class="cite" href="/read/references/#ref-378" data-k="elizalde2023clap">378</a>]</cite> and LAION-CLAP <cite class="cites">[<a class="cite" href="/read/references/#ref-379" data-k="wu2023large">379</a>]</cite> scale contrastive language-audio pretraining with curated datasets, and show strong transfer across retrieval benchmarks.
-In addition, AudioCLIP <cite class="cites">[<a class="cite" href="/read/references/#ref-380" data-k="guzhov2022audioclip">380</a>]</cite> extends CLIP to a tri-modal image-text-audio setting, to leverage visual-text semantics, and Wav2CLIP <cite class="cites">[<a class="cite" href="/read/references/#ref-381" data-k="wu2022wav2clip">381</a>]</cite> distills CLIP’s alignment into an audio encoder when audio-text pairs are scarce.</p>
+Here, CLAP <cite class="cites">[<a class="cite" href="/read/references/#ref-382" data-k="elizalde2023clap">382</a>]</cite> and LAION-CLAP <cite class="cites">[<a class="cite" href="/read/references/#ref-383" data-k="wu2023large">383</a>]</cite> scale contrastive language-audio pretraining with curated datasets, and show strong transfer across retrieval benchmarks.
+In addition, AudioCLIP <cite class="cites">[<a class="cite" href="/read/references/#ref-384" data-k="guzhov2022audioclip">384</a>]</cite> extends CLIP to a tri-modal image-text-audio setting, to leverage visual-text semantics, and Wav2CLIP <cite class="cites">[<a class="cite" href="/read/references/#ref-385" data-k="wu2022wav2clip">385</a>]</cite> distills CLIP’s alignment into an audio encoder when audio-text pairs are scarce.</p>
 </div>
 <div id="Ch5.S4.p2" class="ltx_para">
 <p class="ltx_p">Beyond global representations, a line of work that aims to extract representations at a more fine-grained scale learns temporally local structure, for example, by operating on spectrogram patch tokens with transformer architectures.
-The Audio Spectrogram Transformer (AST) <cite class="cites">[<a class="cite" href="/read/references/#ref-382" data-k="gong2021ast">382</a>]</cite> and PaSST <cite class="cites">[<a class="cite" href="/read/references/#ref-383" data-k="koutini2021efficient">383</a>]</cite> show that attention over time-frequency patches captures long-range temporal dependencies, and HTS-AT <cite class="cites">[<a class="cite" href="/read/references/#ref-384" data-k="chen2022hts">384</a>]</cite> further returns frame-level maps that are useful for event localization.
+The Audio Spectrogram Transformer (AST) <cite class="cites">[<a class="cite" href="/read/references/#ref-386" data-k="gong2021ast">386</a>]</cite> and PaSST <cite class="cites">[<a class="cite" href="/read/references/#ref-387" data-k="koutini2021efficient">387</a>]</cite> show that attention over time-frequency patches captures long-range temporal dependencies, and HTS-AT <cite class="cites">[<a class="cite" href="/read/references/#ref-388" data-k="chen2022hts">388</a>]</cite> further returns frame-level maps that are useful for event localization.
 These tokenizations make it straightforward to bind subclip semantics to text (<span class="ltx_font_italic">e.g.,</span> , “a door slams, then footsteps echo”).
-Self-supervised masked objectives, <span class="ltx_font_italic">e.g.,</span> , SSAST <cite class="cites">[<a class="cite" href="/read/references/#ref-385" data-k="gong2022ssast">385</a>]</cite>, MAE-AST <cite class="cites">[<a class="cite" href="/read/references/#ref-386" data-k="baade2022mae">386</a>]</cite>, and Audio-MAE <cite class="cites">[<a class="cite" href="/read/references/#ref-387" data-k="huang2022masked">387</a>]</cite>, additionally pretrain such backbones by reconstructing masked patches, while BEATs <cite class="cites">[<a class="cite" href="/read/references/#ref-388" data-k="chen2022beats">388</a>]</cite> adds an iterative tokenizer-encoder scheme for semantic abstraction.</p>
+Self-supervised masked objectives, <span class="ltx_font_italic">e.g.,</span> , SSAST <cite class="cites">[<a class="cite" href="/read/references/#ref-389" data-k="gong2022ssast">389</a>]</cite>, MAE-AST <cite class="cites">[<a class="cite" href="/read/references/#ref-390" data-k="baade2022mae">390</a>]</cite>, and Audio-MAE <cite class="cites">[<a class="cite" href="/read/references/#ref-391" data-k="huang2022masked">391</a>]</cite>, additionally pretrain such backbones by reconstructing masked patches, while BEATs <cite class="cites">[<a class="cite" href="/read/references/#ref-392" data-k="chen2022beats">392</a>]</cite> adds an iterative tokenizer-encoder scheme for semantic abstraction.</p>
 </div>
 <div id="Ch5.S4.p3" class="ltx_para">
 <p class="ltx_p">Across advances in representations and objectives, an emergent and increasingly common paradigm is to first pretrain an audio backbone with masked modeling, then align embeddings to text via contrastive losses, and finally, optionally add a captioning head to increase supervision.
@@ -216,7 +216,7 @@ These methods enable models to learn embeddings that are not only open-vocabular
         <button type="button" data-cite-section data-title="5.4 Audio-text" data-url="/read/5.4/">Cite this section</button>
         <button type="button" data-copy-link>Copy link</button>
         <div class="fontsize" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Larger text">A+</button></div>
-        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%205.4%20Audio-text&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/5.4/%20%28PDF%20p.%2074%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%205.4%20Audio-text&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/5.4/%20%28PDF%20p.%2077%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
       </div>
     </div>
   </aside>

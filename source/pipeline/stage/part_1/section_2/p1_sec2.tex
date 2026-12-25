@@ -348,9 +348,10 @@ Spatial intelligence arises precisely from the interaction between the AI system
 
 
 \subsubsection{Spatial Representation}
+\label{subsubsec:p1_s2_spatial_representation}
 
 A core component of spatial intelligence lies in the ability to form, maintain, and manipulate world-centered spatial representations.
-These representations serve as structured world models that are compositional, generalizable, and reusable across tasks.
+These representations are structured, compositional, generalizable, and reusable across tasks.
 
 Spatial representations may vary along several dimensions:
 \begin{itemize}[leftmargin=2em,itemsep=0.35em]
@@ -369,6 +370,19 @@ Spatial representations may vary along several dimensions:
 
 Importantly, spatial intelligence does not require committing to a single representational form.
 Instead, it demands the ability to align and translate across multiple representational levels in a world-centered manner.
+
+Whatever its form, a spatial representation has to carry a recurring set of contents.
+Objects are the basic units, and many tasks need them decomposed into parts, each with its own geometry and function.
+Objects and parts carry attributes such as shape, size, material, and state, and fine-grained attribute recognition is still a weak point of multimodal models~\cite{kim2024finer}.
+Affordances describe what an object or part lets an agent do; they are where a representation meets action, and composing them is one route to designing new objects~\cite{ha2025synthia}.
+Above single objects sit spatial relations and the composition of objects into layouts and scenes.
+Above static scenes sit object--object interactions (support, contact, collision) and the relations between actions and the objects they act on, which change the very state the representation must track.
+Chapter~\ref{chapter:single_modality} treats the forms these contents take, Chapter~\ref{chapter:3:sec:6} how they are recovered, and Chapter~\ref{sec:reasoning} how they are reasoned over.
+
+The term \emph{world model} needs a similar clarification, because the literature uses it in more than one sense.
+Broadly, it is any internal model an agent keeps of its environment.
+In the narrower sense that now dominates, it is a learned predictive model of how states evolve, possibly conditioned on actions, and what counts as a state varies: future frames in vision-centric generative models, 3D or 4D scene states, compact latent embeddings in joint-embedding predictive architectures, text or symbolic states in language-based models, executable programs and simulators, and the beliefs and intentions of other agents in mental world models.
+Section~\ref{sec:worldmodeling} covers how such models are built and Section~\ref{subsec:p3_s7_3_8} how a reasoner queries them; neither restricts the state to imagined images.
 
 
 \subsubsection{Dynamic Interaction}

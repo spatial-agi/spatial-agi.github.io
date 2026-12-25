@@ -178,7 +178,7 @@
         <div class="kicker"><a href="/read/chapter-2/">Chapter 2 · A Definition in Motion: Revisiting Spatial Intelligence</a></div>
         <h1><span class="secnum">2.2</span>Defining A Spatial Intelligence Framework</h1>
       <div class="meta">
-<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=45" title="Open this page in the PDF">PDF p. 45</a><span class="dot">·</span>        <span>9 min read</span>
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=46" title="Open this page in the PDF">PDF p. 46</a><span class="dot">·</span>        <span>10 min read</span>
       </div>
     </header>
     <article class="prose" data-pagefind-body data-pagefind-meta="title:2.2 Defining A Spatial Intelligence Framework">
@@ -227,7 +227,7 @@ Spatial intelligence arises precisely from the interaction between the AI system
 <section>
 <h3 class="h-subsubsection" id="Ch2.S2.SS1.SSS2"><span class="secnum">2.2.1.2</span>Spatial Representation<a class="anchor" href="#Ch2.S2.SS1.SSS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch2.S2.SS1.SSS2.p1" class="ltx_para">
 <p class="ltx_p">A core component of spatial intelligence lies in the ability to form, maintain, and manipulate world-centered spatial representations.
-These representations serve as structured world models that are compositional, generalizable, and reusable across tasks.</p>
+These representations are structured, compositional, generalizable, and reusable across tasks.</p>
 </div>
 <div id="Ch2.S2.SS1.SSS2.p2" class="ltx_para">
 <p class="ltx_p">Spatial representations may vary along several dimensions:</p>
@@ -265,6 +265,21 @@ Representations may directly encode observable properties of the physical world 
 <div id="Ch2.S2.SS1.SSS2.p3" class="ltx_para">
 <p class="ltx_p">Importantly, spatial intelligence does not require committing to a single representational form.
 Instead, it demands the ability to align and translate across multiple representational levels in a world-centered manner.</p>
+</div>
+<div id="Ch2.S2.SS1.SSS2.p4" class="ltx_para">
+<p class="ltx_p">Whatever its form, a spatial representation has to carry a recurring set of contents.
+Objects are the basic units, and many tasks need them decomposed into parts, each with its own geometry and function.
+Objects and parts carry attributes such as shape, size, material, and state, and fine-grained attribute recognition is still a weak point of multimodal models <cite class="cites">[<a class="cite" href="/read/references/#ref-228" data-k="kim2024finer">228</a>]</cite>.
+Affordances describe what an object or part lets an agent do; they are where a representation meets action, and composing them is one route to designing new objects <cite class="cites">[<a class="cite" href="/read/references/#ref-229" data-k="ha2025synthia">229</a>]</cite>.
+Above single objects sit spatial relations and the composition of objects into layouts and scenes.
+Above static scenes sit object–object interactions (support, contact, collision) and the relations between actions and the objects they act on, which change the very state the representation must track.
+Chapter <a href="/read/chapter-4/" class="xref" data-x="Ch4"><span>4</span></a> treats the forms these contents take, Chapter <a href="/read/chapter-6/" class="xref" data-x="Ch6"><span>6</span></a> how they are recovered, and Chapter <a href="/read/chapter-7/" class="xref" data-x="Ch7"><span>7</span></a> how they are reasoned over.</p>
+</div>
+<div id="Ch2.S2.SS1.SSS2.p5" class="ltx_para">
+<p class="ltx_p">The term <em class="ltx_font_italic">world model</em> needs a similar clarification, because the literature uses it in more than one sense.
+Broadly, it is any internal model an agent keeps of its environment.
+In the narrower sense that now dominates, it is a learned predictive model of how states evolve, possibly conditioned on actions, and what counts as a state varies: future frames in vision-centric generative models, 3D or 4D scene states, compact latent embeddings in joint-embedding predictive architectures, text or symbolic states in language-based models, executable programs and simulators, and the beliefs and intentions of other agents in mental world models.
+Section <a href="/read/8.6/" class="xref" data-x="Ch8.S6"><span>8.6</span></a> covers how such models are built and Section <a href="/read/7.3/#Ch7.S3.SS8" class="xref" data-x="Ch7.S3.SS8"><span>7.3.8</span></a> how a reasoner queries them; neither restricts the state to imagined images.</p>
 </div>
 </section>
 <section>
@@ -482,7 +497,7 @@ This is why many embodied systems show strong short-horizon competence but strug
 SLAM explicitly targets the construction and maintenance of a world-centered spatial representation under uncertainty, typically in the form of metric maps, pose graphs, or hybrid geometric-topological structures.
 Within our framework, SLAM can be understood as a specialized instantiation of the representation update process, with strong guarantees on geometric consistency and state estimation.
 At the same time, SLAM systems often remain agnostic to high-level reasoning, semantic abstraction, or task-conditioned decision making, highlighting again that they occupy a specific slice of the broader spatial intelligence spectrum rather than the full stack.
-FutureMapping <cite class="cites">[<a class="cite" href="/read/references/#ref-228" data-k="davison2018futuremapping">228</a>]</cite>, which coined the term Spatial AI, reads the same history forward, arguing that SLAM is evolving from sparse localization toward the persistent geometric and semantic scene representation that general embodied intelligence requires.</p>
+FutureMapping <cite class="cites">[<a class="cite" href="/read/references/#ref-230" data-k="davison2018futuremapping">230</a>]</cite>, which coined the term Spatial AI, reads the same history forward, arguing that SLAM is evolving from sparse localization toward the persistent geometric and semantic scene representation that general embodied intelligence requires.</p>
 </div>
 <div id="Ch2.S2.SS3.p5" class="ltx_para">
 <p class="ltx_p">Viewed through this unified lens, existing spatial intelligence research does not fragment into incompatible paradigms, but instead forms a landscape of partial realizations.
@@ -512,12 +527,12 @@ Evidence of spatial intelligence requires further tests, for example that a revi
       </div>
       <div class="res">
         <div class="otp-h">Resources in this section</div>
-<a href="/explore/literature/?sec=2.2"><b>4</b> cited works</a>      </div>
+<a href="/explore/literature/?sec=2.2"><b>6</b> cited works</a>      </div>
       <div class="tools">
         <button type="button" data-cite-section data-title="2.2 Defining A Spatial Intelligence Framework" data-url="/read/2.2/">Cite this section</button>
         <button type="button" data-copy-link>Copy link</button>
         <div class="fontsize" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Larger text">A+</button></div>
-        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%202.2%20Defining%20A%20Spatial%20Intelligence%20Framework&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/2.2/%20%28PDF%20p.%2045%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%202.2%20Defining%20A%20Spatial%20Intelligence%20Framework&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/2.2/%20%28PDF%20p.%2046%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">Report an error</a>
       </div>
     </div>
   </aside>

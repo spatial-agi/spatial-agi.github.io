@@ -42,6 +42,7 @@ The scope here is language in isolation; how language is \emph{aligned} with vis
 \label{subsec:p-2-sec-4-the-evolution-of-language-representation-learning}
 
 Language representation learning has evolved rapidly over the past decade, through masked-language pretraining (BERT~\cite{devlin2019bert} and RoBERTa~\cite{liu2019roberta}), permutation-based autoregressive pretraining (XLNet~\cite{yang2019xlnet}), denoising sequence-to-sequence pretraining (T5~\cite{raffel2020exploring}), and autoregressive large language models trained purely on next-token prediction, exemplified by GPT-2 and GPT-3~\cite{radford2019language,brown2020language}.
+Later generations scaled this recipe and added instruction and preference tuning (GPT-4~\cite{achiam2023gpt}, Llama~2~\cite{touvron2023llama}), reinforcement-learned long-form reasoning (DeepSeek-R1~\cite{guo2025deepseekr1}), and agentic use, in which the model interleaves reasoning with actions on an external environment~\cite{yao2022react} or acts by writing and running code~\cite{wang2024codeact}.
 Across this progression, a recurring observation is that representation quality scales with model size, data size, and the sophistication of the pretraining objective~\cite{srivastava2022beyond}, and that pretrained representations encode richer structure than the surface text statistics they were trained on~\cite{tenney2019bert,hewitt2019structural}.
 This last property, that language-only training produces representations carrying structure beyond text, is what makes language representations load-bearing for spatial intelligence, as the next subsection makes explicit.
 
@@ -49,9 +50,9 @@ This last property, that language-only training produces representations carryin
 \label{subsec:p-2-sec-4-language-representation-learning-induces-spatial-intelligence}
 
 Although LLMs are optimized for sequence prediction, recent work suggests that they can develop structured internal representations that resemble world models~\cite{li2021implicit,patel2022mapping,abdou2021can}.
-One particularly pertinent demonstration of this on spatial intelligence is Othello-GPT, a transformer trained solely on sequences of legal moves from the board game Othello~\cite{li2023emergent}.
+One particularly pertinent demonstration of this on spatial intelligence is Othello-GPT, a transformer trained solely on sequences of valid moves from the board game Othello~\cite{li2023emergent}.
 
-Despite receiving no prior knowledge of the board layout or game rules, Othello-GPT achieves near-perfect accuracy in predicting legal moves (moves on a spatial grid).
+Despite receiving no prior knowledge of the board layout or game rules, Othello-GPT achieves near-perfect accuracy in predicting valid moves (moves on a spatial grid).
 Probing experiments reveal that nonlinear~\cite{alain2016understanding,tenney2019bert,belinkov2016probing} classifiers can reliably reconstruct the board state from hidden activations~\cite{li2023emergent}.
 Interventional studies show that manipulating internal representations of specific tiles alters the model’s predictions consistently with counterfactual board states, causal evidence of spatial encoding \cite{li2023emergent}.
 

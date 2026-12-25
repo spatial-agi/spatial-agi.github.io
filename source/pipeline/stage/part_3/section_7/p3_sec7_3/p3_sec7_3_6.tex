@@ -31,6 +31,7 @@ Three families of memory architecture instantiate the $(\mathcal{P}, \mathcal{M}
 
 \paragraph{Retrieval-Augmented Generation for Navigation and Instruction.}
 Vision-and-Language Navigation (VLN) demands a tight coupling of visual perception, language understanding, and action generation, and retrieval-augmented generation (RAG) bridges high-level planning and local observation by externalizing spatial context; the design question is what the memory bank should store and how the retriever should index it.
+Autonomous driving poses the same question at larger scale and higher speed, with prebuilt HD maps as the memory; that setting is treated in Section~\ref{sec:p4_s9_2}.
 
 \emph{Textual abstraction vs.\ visual fidelity.} NavRAG~\cite{wang2025navrag} argues for hierarchical abstraction: a ``Hierarchical Scene Description Tree'' converts the 3D environment into structured text (Region $\rightarrow$ Object $\rightarrow$ Attribute), so the retriever can access information at the granularity the query requires, at the cost of visual nuance. VisRAG~\cite{yu2024visrag} takes the opposite stance with a multimodal pipeline that bypasses text parsing: a VLM retrieves images directly from the query, keeping texture, lighting, and style that text-only retrieval discards.
 

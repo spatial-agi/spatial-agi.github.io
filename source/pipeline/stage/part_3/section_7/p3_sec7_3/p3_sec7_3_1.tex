@@ -58,6 +58,7 @@ Comprehensive suites such as RealWorldQA~\cite{xai2024grok15v} and OmniSpatial~\
 \subsubsection{Challenges and Trends}
 Three obstacles limit what foundation models can be made to do spatially.
 Mainstream vision encoders such as CLIP optimize for global semantic alignment and capture coarse semantics at the expense of fine-grained geometric detail~\cite{wang2023makes,tong2024eyes}, and the contrastive objective compounds this by inducing the ``bag-of-concepts'' behavior that under-supervises structural relations among objects~\cite{zhou2025logic,wang2025spatialclip}.
+The same loss of detail shows up as failure on fine-grained attribute recognition~\cite{kim2024finer}, and routing among the encoder's intermediate layers according to the query, instead of reading only its last layer, recovers part of it~\cite{kim2026mol}.
 Training data with precise metric annotation (quantitative distance, 3D coordinates) is scarce, and existing datasets rarely support the extrapolation tasks that require reasoning beyond direct observation~\cite{liu2023visual,agrawal2023stupd}.
 Spatial reference is ambiguous: ``to the left'' may mean the viewer's left (egocentric), the object's left (allocentric), or another agent's left, and VLMs seldom switch frame of reference from context, which misaligns interpretation in embodied use~\cite{liu2023visual,lee2025perspective}.
 
