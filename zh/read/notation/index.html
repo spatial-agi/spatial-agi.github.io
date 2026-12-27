@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>符号表 · 空间智能手册</title>
+<meta name="description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:title" content="符号表 · 空间智能手册">
+<meta property="og:description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://spatial-agi.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/si-icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/img/si-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=zh1">
+<link rel="stylesheet" href="/assets/css/figures81-825.css?v=approved9">
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('theme',q);var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/figures91-924.css?v=approved9">
+<link rel="stylesheet" href="/assets/css/figures101-1116.css?v=approved1011">
+<link rel="stylesheet" href="/assets/css/figures121-145.css?v=approved1214">
+<link rel="stylesheet" href="/assets/css/figures41-42.css?v=approved4142">
+</head>
+<body class="is-reader">
+<a class="skip" href="#main">跳至内容</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/zh/" aria-label="空间智能手册首页">
+<img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt="">      <span class="brand-text"><span class="brand-name">空间智能</span></span>
+    </a>
+    <nav class="mainnav" aria-label="主导航">
+      <a class="nav-read" href="/zh/read/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 5-1 7 .8 2-1.8 4.5-1.8 7-.8v11c-2.5-1-5-1-7 .8-2-1.8-4.5-1.8-7-.8z"/><path d="M10 5.3v11"/></svg>阅读</a>
+      <a href="/zh/explore/" >探索</a>
+      <a href="/zh/team/" >团队</a>
+      <a href="/zh/contribute/" >贡献</a>
+      <a class="nav-gh" href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener" title="Awesome Spatial Intelligence：GitHub 上的论文列表"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Awesome 清单<span class="gh-star" data-stars>★</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="histnav hide-xs" role="group" aria-label="历史">
+        <button class="iconbtn" type="button" data-hist="back" aria-label="后退" title="后退"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button class="iconbtn" type="button" data-hist="forward" aria-label="前进" title="前进"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+      <a class="langbtn" href="/read/notation/" data-lang="en" hreflang="en" title="Switch to English">English</a>
+      <button class="searchbtn" type="button" data-open-search aria-label="搜索手册">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <span>搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z"/></svg>
+      </button>
+      <a class="btn btn-sm hide-sm" href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener" title="在 arXiv 上阅读 PDF">PDF</a>
+      <button class="iconbtn show-sm" type="button" data-menu aria-label="打开菜单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="main">
+<div class="reader" style="--pc: #3646F0" data-page="notation">
+  <aside class="reader-toc" aria-label="目录">
+    <div class="reader-toc-in"><nav class="toc" aria-label="手册目录">
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/preface/">前言</a>
+    <a class="toc-link toc-front is-current" href="/zh/read/notation/">符号表</a>
+    <a class="toc-link toc-front " href="/zh/read/glossary/">术语表</a>
+  </div>
+  <div class="toc-part" style="--pc: #A8722A">
+    <a class="toc-partlink " href="/zh/read/part-i/"><span class="roman">I</span><span>导论与背景</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-1/"><span class="n">1</span><span>空间智能：新兴的 AI 范式</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/1.1/"><span class="n">1.1</span><span>为什么是空间智能？为什么是现在？</span></a></li><li><a class="toc-link " href="/zh/read/1.2/"><span class="n">1.2</span><span>历史演进与里程碑</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-2/"><span class="n">2</span><span>变动中的定义：重探空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/2.1/"><span class="n">2.1</span><span>空间智能领域概览</span></a></li><li><a class="toc-link " href="/zh/read/2.2/"><span class="n">2.2</span><span>界定空间智能框架</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-3/"><span class="n">3</span><span>本手册的范围与结构</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/3.1/"><span class="n">3.1</span><span>空间智能的研究支柱</span></a></li><li><a class="toc-link " href="/zh/read/3.2/"><span class="n">3.2</span><span>手册的目标：绘制研究生态</span></a></li><li><a class="toc-link " href="/zh/read/3.3/"><span class="n">3.3</span><span>如何阅读本手册</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #3646F0">
+    <a class="toc-partlink " href="/zh/read/part-ii/"><span class="roman">II</span><span>空间感知表征：空间的构建模块</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-4/"><span class="n">4</span><span>单模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/4.1/"><span class="n">4.1</span><span>2D</span></a></li><li><a class="toc-link " href="/zh/read/4.2/"><span class="n">4.2</span><span>3D</span></a></li><li><a class="toc-link " href="/zh/read/4.3/"><span class="n">4.3</span><span>4D</span></a></li><li><a class="toc-link " href="/zh/read/4.4/"><span class="n">4.4</span><span>语言</span></a></li><li><a class="toc-link " href="/zh/read/4.5/"><span class="n">4.5</span><span>音频</span></a></li><li><a class="toc-link " href="/zh/read/4.6/"><span class="n">4.6</span><span>领域特定表征</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-5/"><span class="n">5</span><span>跨模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/5.1/"><span class="n">5.1</span><span>总览</span></a></li><li><a class="toc-link " href="/zh/read/5.2/"><span class="n">5.2</span><span>2D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.3/"><span class="n">5.3</span><span>3D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.4/"><span class="n">5.4</span><span>音频-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.5/"><span class="n">5.5</span><span>视觉-视觉</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #7446D6">
+    <a class="toc-partlink " href="/zh/read/part-iii/"><span class="roman">III</span><span>空间智能：从感知到生成</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-6/"><span class="n">6</span><span>空间感知</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/6.1/"><span class="n">6.1</span><span>空间实体识别</span></a></li><li><a class="toc-link " href="/zh/read/6.2/"><span class="n">6.2</span><span>空间定位与位置估计</span></a></li><li><a class="toc-link " href="/zh/read/6.3/"><span class="n">6.3</span><span>空间结构构建</span></a></li><li><a class="toc-link " href="/zh/read/6.4/"><span class="n">6.4</span><span>时空感知</span></a></li><li><a class="toc-link " href="/zh/read/6.5/"><span class="n">6.5</span><span>多模态空间感知</span></a></li><li><a class="toc-link " href="/zh/read/6.6/"><span class="n">6.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-7/"><span class="n">7</span><span>空间推理</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/7.1/"><span class="n">7.1</span><span>基于规则的符号空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.2/"><span class="n">7.2</span><span>基于学习的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.3/"><span class="n">7.3</span><span>基础模型驱动的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.4/"><span class="n">7.4</span><span>混合空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.5/"><span class="n">7.5</span><span>空间推理基准测试</span></a></li><li><a class="toc-link " href="/zh/read/7.6/"><span class="n">7.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-8/"><span class="n">8</span><span>空间重建与生成</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/8.1/"><span class="n">8.1</span><span>2D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.2/"><span class="n">8.2</span><span>3D 空间重建与生成</span></a></li><li><a class="toc-link " href="/zh/read/8.3/"><span class="n">8.3</span><span>视频空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.4/"><span class="n">8.4</span><span>运动生成</span></a></li><li><a class="toc-link " href="/zh/read/8.5/"><span class="n">8.5</span><span>4D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.6/"><span class="n">8.6</span><span>世界建模</span></a></li><li><a class="toc-link " href="/zh/read/8.7/"><span class="n">8.7</span><span>程序化与符号空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.8/"><span class="n">8.8</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #11899A">
+    <a class="toc-partlink " href="/zh/read/part-iv/"><span class="roman">IV</span><span>应用</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-9/"><span class="n">9</span><span>面向具身系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/9.1/"><span class="n">9.1</span><span>机器人操作</span></a></li><li><a class="toc-link " href="/zh/read/9.2/"><span class="n">9.2</span><span>自动驾驶</span></a></li><li><a class="toc-link " href="/zh/read/9.3/"><span class="n">9.3</span><span>可穿戴 AI 系统</span></a></li><li><a class="toc-link " href="/zh/read/9.4/"><span class="n">9.4</span><span>空中智能体</span></a></li><li><a class="toc-link " href="/zh/read/9.5/"><span class="n">9.5</span><span>仓储与工业物流</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-10/"><span class="n">10</span><span>面向虚拟现实的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/10.1/"><span class="n">10.1</span><span>AR/VR/XR</span></a></li><li><a class="toc-link " href="/zh/read/10.2/"><span class="n">10.2</span><span>娱乐</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-11/"><span class="n">11</span><span>面向地理空间系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/11.1/"><span class="n">11.1</span><span>数字孪生</span></a></li><li><a class="toc-link " href="/zh/read/11.2/"><span class="n">11.2</span><span>GeoAI</span></a></li><li><a class="toc-link " href="/zh/read/11.3/"><span class="n">11.3</span><span>航空航天工程</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-12/"><span class="n">12</span><span>面向生物医学与自然科学的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/12.1/"><span class="n">12.1</span><span>医学与临床医疗</span></a></li><li><a class="toc-link " href="/zh/read/12.2/"><span class="n">12.2</span><span>自然科学</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-13/"><span class="n">13</span><span>面向智能辅助的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/13.1/"><span class="n">13.1</span><span>引言</span></a></li><li><a class="toc-link " href="/zh/read/13.2/"><span class="n">13.2</span><span>系统概述</span></a></li><li><a class="toc-link " href="/zh/read/13.3/"><span class="n">13.3</span><span>关键任务 1：管理物理环境</span></a></li><li><a class="toc-link " href="/zh/read/13.4/"><span class="n">13.4</span><span>关键任务 2：共同生活与协作</span></a></li><li><a class="toc-link " href="/zh/read/13.5/"><span class="n">13.5</span><span>关键任务 3：赋能脆弱用户</span></a></li><li><a class="toc-link " href="/zh/read/13.6/"><span class="n">13.6</span><span>已有工具与系统</span></a></li><li><a class="toc-link " href="/zh/read/13.7/"><span class="n">13.7</span><span>挑战</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-14/"><span class="n">14</span><span>面向其他领域的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/14.1/"><span class="n">14.1</span><span>建筑、工程与施工</span></a></li><li><a class="toc-link " href="/zh/read/14.2/"><span class="n">14.2</span><span>体育分析与表现</span></a></li><li><a class="toc-link " href="/zh/read/14.3/"><span class="n">14.3</span><span>文化遗产与考古学</span></a></li><li><a class="toc-link " href="/zh/read/14.4/"><span class="n">14.4</span><span>海洋与水下系统</span></a></li><li><a class="toc-link " href="/zh/read/14.5/"><span class="n">14.5</span><span>零售与智能空间</span></a></li><li><a class="toc-link " href="/zh/read/14.6/"><span class="n">14.6</span><span>展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #C0436E">
+    <a class="toc-partlink " href="/zh/read/part-v/"><span class="roman">V</span><span>讨论与未来</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-15/"><span class="n">15</span><span>基础：空间智能需要什么</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/15.1/"><span class="n">15.1</span><span>空间可观测性与可识别性</span></a></li><li><a class="toc-link " href="/zh/read/15.2/"><span class="n">15.2</span><span>表征与状态充分性</span></a></li><li><a class="toc-link " href="/zh/read/15.3/"><span class="n">15.3</span><span>持久世界状态与信念更新</span></a></li><li><a class="toc-link " href="/zh/read/15.4/"><span class="n">15.4</span><span>预测有效性与物理依据</span></a></li><li><a class="toc-link " href="/zh/read/15.5/"><span class="n">15.5</span><span>情境化与交互式空间智能</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-16/"><span class="n">16</span><span>研究空白与未来方向</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/16.1/"><span class="n">16.1</span><span>循环各环节的研究空白</span></a></li><li><a class="toc-link " href="/zh/read/16.2/"><span class="n">16.2</span><span>基准测试空白</span></a></li><li><a class="toc-link " href="/zh/read/16.3/"><span class="n">16.3</span><span>部署瓶颈</span></a></li><li><a class="toc-link " href="/zh/read/16.4/"><span class="n">16.4</span><span>未来方向</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-17/"><span class="n">17</span><span>结论</span></a></summary>
+      <ul>
+      </ul>
+    </details>
+  </div>
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/references/">参考文献</a>
+    <a class="toc-link toc-front " href="/zh/read/contributions/">作者贡献</a>
+  </div>
+</nav></div>
+  </aside>
+  <main class="reader-main">
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <nav class="crumbs" aria-label="面包屑导航"><a href="/zh/read/">目录</a></nav>
+    <header class="page-head kind-front">
+        <h1>符号表</h1>
+      <div class="meta">
+        <span>阅读时间 5 分钟</span>
+      </div>
+    </header>
+    <article class="prose" data-pagefind-body data-pagefind-meta="title:Notation">
+<div id="Chx2.p1" class="ltx_para">
+<p class="ltx_p">符号按章节顺序列出，含义取自其所引用的章节。</p>
+</div>
+<figure id="Chx2.T1" class="ltx_table">
+<table class="ltx_tabular striped">
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><span class="ltx_font_bold">符号</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_font_bold">描述</span></td>
+<td class="ltx_td ltx_align_left"><span class="ltx_font_bold">参考</span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m1" alttext="\mathcal{E}" display="inline" data-pagefind-ignore="all"><semantics><mi>ℰ</mi><annotation encoding="application/x-tex">\mathcal{E}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">物理或仿真环境。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m2" alttext="\mathcal{S}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝒮</mi><annotation encoding="application/x-tex">\mathcal{S}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">AI 系统或智能体。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m3" alttext="\mathcal{T},\;t\in\mathcal{T}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mrow><mi>𝒯</mi><mo rspace="0.447em">,</mo><mi>t</mi></mrow><mo>∈</mo><mi>𝒯</mi></mrow><annotation encoding="application/x-tex">\mathcal{T},\;t\in\mathcal{T}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">任务空间及该空间中的一个任务。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m4" alttext="\mathcal{R}_{\mathcal{S}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>ℛ</mi><mi>𝒮</mi></msub><annotation encoding="application/x-tex">\mathcal{R}_{\mathcal{S}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">系统的内部空间表征空间。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m5" alttext="\Phi_{\mathcal{S}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi mathvariant="normal">Φ</mi><mi>𝒮</mi></msub><annotation encoding="application/x-tex">\Phi_{\mathcal{S}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">从环境到内部空间表征空间的映射。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m6" alttext="\mathcal{F}_{\mathcal{S}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>ℱ</mi><mi>𝒮</mi></msub><annotation encoding="application/x-tex">\mathcal{F}_{\mathcal{S}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">用于感知、推理、预测和动作的算子集合。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m7" alttext="\mathcal{O},\;\mathcal{A}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒪</mi><mo rspace="0.447em">,</mo><mi>𝒜</mi></mrow><annotation encoding="application/x-tex">\mathcal{O},\;\mathcal{A}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">分别为观测空间和动作空间。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m8" alttext="f^{\mathcal{S}}_{\mathrm{perc}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>f</mi><mi>perc</mi><mi>𝒮</mi></msubsup><annotation encoding="application/x-tex">f^{\mathcal{S}}_{\mathrm{perc}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">将观测映射为空间表征的算子。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m9" alttext="f^{\mathcal{S}}_{\mathrm{reason}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>f</mi><mi>reason</mi><mi>𝒮</mi></msubsup><annotation encoding="application/x-tex">f^{\mathcal{S}}_{\mathrm{reason}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">在当前表征中推断关系与约束的推理算子。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m10" alttext="f^{\mathcal{S}}_{\mathrm{pred}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>f</mi><mi>pred</mi><mi>𝒮</mi></msubsup><annotation encoding="application/x-tex">f^{\mathcal{S}}_{\mathrm{pred}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">将表征和动作映射为未来表征的预测算子。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m11" alttext="f^{\mathcal{S}}_{\mathrm{act}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>f</mi><mi>act</mi><mi>𝒮</mi></msubsup><annotation encoding="application/x-tex">f^{\mathcal{S}}_{\mathrm{act}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">将空间表征映射为动作的动作算子。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m12" alttext="\pi_{\mathcal{S}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>π</mi><mi>𝒮</mi></msub><annotation encoding="application/x-tex">\pi_{\mathcal{S}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">用于选择动作的任务条件策略。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m13" alttext="\mathcal{R}^{\mathcal{S}}_{t}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>ℛ</mi><mi>t</mi><mi>𝒮</mi></msubsup><annotation encoding="application/x-tex">\mathcal{R}^{\mathcal{S}}_{t}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">时刻 <math id="Chx2.T1.m14" alttext="t" display="inline" data-pagefind-ignore="all"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 的内部空间表征状态。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m15" alttext="a^{\mathcal{S}}_{t},\;o_{t+1}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msubsup><mi>a</mi><mi>t</mi><mi>𝒮</mi></msubsup><mo rspace="0.447em">,</mo><msub><mi>o</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">a^{\mathcal{S}}_{t},\;o_{t+1}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">所选动作及随后的观测。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m16" alttext="\Psi_{\mathcal{S}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi mathvariant="normal">Ψ</mi><mi>𝒮</mi></msub><annotation encoding="application/x-tex">\Psi_{\mathcal{S}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">内部空间表征的更新函数。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m17" alttext="\Omega" display="inline" data-pagefind-ignore="all"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">图像网格或像素坐标域。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.1/#Ch4.S1.SS1" class="xref" data-x="Ch4.S1.SS1"><span>4.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m18" alttext="I,\;V" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>I</mi><mo rspace="0.447em">,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">I,\;V</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">分别为图像和视频。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.1/#Ch4.S1.SS1" class="xref" data-x="Ch4.S1.SS1"><span>4.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m19" alttext="S,\;\mathcal{L}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>S</mi><mo rspace="0.447em">,</mo><mi>ℒ</mi></mrow><annotation encoding="application/x-tex">S,\;\mathcal{L}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">分割图及其标签集合。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.1/#Ch4.S1.SS2" class="xref" data-x="Ch4.S1.SS2"><span>4.1.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m20" alttext="D(u,v)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>D</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(u,v)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">像素 <math id="Chx2.T1.m21" alttext="(u,v)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math> 处的深度值。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.1/#Ch4.S1.SS3" class="xref" data-x="Ch4.S1.SS3"><span>4.1.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m22" alttext="\mathbf{N}(u,v)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝐍</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{N}(u,v)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">像素 <math id="Chx2.T1.m23" alttext="(u,v)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math> 处的单位表面法线。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.1/#Ch4.S1.SS4" class="xref" data-x="Ch4.S1.SS4"><span>4.1.4</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m24" alttext="\mathbf{F}(u,v)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝐅</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{F}(u,v)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">给出水平和垂直像素位移的光流。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.1/#Ch4.S1.SS6" class="xref" data-x="Ch4.S1.SS6"><span>4.1.6</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m25" alttext="\mathcal{K},\;H_{k}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒦</mi><mo rspace="0.447em">,</mo><msub><mi>H</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\mathcal{K},\;H_{k}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">关键点位置集合及关键点 <math id="Chx2.T1.m26" alttext="k" display="inline" data-pagefind-ignore="all"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 的热图。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.1/#Ch4.S1.SS7" class="xref" data-x="Ch4.S1.SS7"><span>4.1.7</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m27" alttext="P=\{p_{i}\}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="false">{</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">}</mo></mrow></mrow><annotation encoding="application/x-tex">P=\{p_{i}\}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">具有 3D 坐标和可选属性的点云。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.2/#Ch4.S2.SS3" class="xref" data-x="Ch4.S2.SS3"><span>4.2.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m28" alttext="M=(V,F)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>V</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">M=(V,F)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">具有顶点集 <math id="Chx2.T1.m29" alttext="V" display="inline" data-pagefind-ignore="all"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> 和面集 <math id="Chx2.T1.m30" alttext="F" display="inline" data-pagefind-ignore="all"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 的三角形网格。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.2/#Ch4.S2.SS4" class="xref" data-x="Ch4.S2.SS4"><span>4.2.4</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m31" alttext="f(\mathbf{x})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐱</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(\mathbf{x})</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">其水平集定义曲面的隐式标量场；在 SDF 情形下为符号距离函数。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.2/#Ch4.S2.SS5" class="xref" data-x="Ch4.S2.SS5"><span>4.2.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m32" alttext="F_{\Theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>F</mi><mi mathvariant="normal">Θ</mi></msub><annotation encoding="application/x-tex">F_{\Theta}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">将位置和观察方向映射为颜色与体密度的神经辐射场。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.2/#Ch4.S2.SS6" class="xref" data-x="Ch4.S2.SS6"><span>4.2.6</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m33" alttext="\mathbf{x},\;\mathbf{d}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝐱</mi><mo rspace="0.447em">,</mo><mi>𝐝</mi></mrow><annotation encoding="application/x-tex">\mathbf{x},\;\mathbf{d}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">辐射场中的 3D 查询位置与观察方向。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.2/#Ch4.S2.SS6" class="xref" data-x="Ch4.S2.SS6"><span>4.2.6</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m34" alttext="\sigma,\;\mathbf{c}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>σ</mi><mo rspace="0.447em">,</mo><mi>𝐜</mi></mrow><annotation encoding="application/x-tex">\sigma,\;\mathbf{c}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">辐射场中的体密度与发射的 RGB 颜色。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.2/#Ch4.S2.SS6" class="xref" data-x="Ch4.S2.SS6"><span>4.2.6</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m35" alttext="\bm{\mu},\;\bm{\Sigma}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝝁</mi><mo rspace="0.447em">,</mo><mi>𝚺</mi></mrow><annotation encoding="application/x-tex">\bm{\mu},\;\bm{\Sigma}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">3D 高斯基元的中心与协方差矩阵。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.2/#Ch4.S2.SS7" class="xref" data-x="Ch4.S2.SS7"><span>4.2.7</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m36" alttext="\alpha_{i},\;c_{i}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo rspace="0.447em">,</mo><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_{i},\;c_{i}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">第 <math id="Chx2.T1.m37" alttext="i" display="inline" data-pagefind-ignore="all"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 个高斯基元的不透明度与颜色。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.2/#Ch4.S2.SS7" class="xref" data-x="Ch4.S2.SS7"><span>4.2.7</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m38" alttext="\Delta\mathbf{x}(\mathbf{x},t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>𝐱</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐱</mi><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta\mathbf{x}(\mathbf{x},t)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">依赖于位置和时间的、到规范 3D 位置的位移。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.3/#Ch4.S3.SS4" class="xref" data-x="Ch4.S3.SS4"><span>4.3.4</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m39" alttext="\mathcal{G}(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒢</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{G}(t)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">动态场景中随时间变化的高斯基元集合。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/4.3/#Ch4.S3.SS5" class="xref" data-x="Ch4.S3.SS5"><span>4.3.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m40" alttext="b_{i},\;c_{i},\;s_{i}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo rspace="0.447em">,</mo><msub><mi>c</mi><mi>i</mi></msub><mo rspace="0.447em">,</mo><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">b_{i},\;c_{i},\;s_{i}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">检测 <math id="Chx2.T1.m41" alttext="i" display="inline" data-pagefind-ignore="all"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 的边界框、类别标签与置信度分数。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.1/#Ch6.S1.SS1" class="xref" data-x="Ch6.S1.SS1"><span>6.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m42" alttext="f_{\theta},\;\theta" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>f</mi><mi>θ</mi></msub><mo rspace="0.447em">,</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">f_{\theta},\;\theta</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">参数化预测模型及其学习到的参数。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.1/#Ch6.S1.SS3" class="xref" data-x="Ch6.S1.SS3"><span>6.1.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m43" alttext="\mathbb{I}(\cdot)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝕀</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mo lspace="0em" rspace="0em">⋅</mo><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb{I}(\cdot)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">指示函数，条件成立时为一，否则为零。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.1/#Ch6.S1.SS3" class="xref" data-x="Ch6.S1.SS3"><span>6.1.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m44" alttext="Z,\;f,\;B,\;d" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>Z</mi><mo rspace="0.447em">,</mo><mi>f</mi><mo rspace="0.447em">,</mo><mi>B</mi><mo rspace="0.447em">,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">Z,\;f,\;B,\;d</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">立体深度、焦距、相机基线与视差，以及 <math id="Chx2.T1.m45" alttext="Z=fB/d" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>Z</mi><mo>=</mo><mrow><mrow><mi>f</mi><mo>⁢</mo><mi>B</mi></mrow><mo>/</mo><mi>d</mi></mrow></mrow><annotation encoding="application/x-tex">Z=fB/d</annotation></semantics></math>。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.2/#Ch6.S2.SS1" class="xref" data-x="Ch6.S2.SS1"><span>6.2.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m46" alttext="K" display="inline" data-pagefind-ignore="all"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">相机内参矩阵。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.2/#Ch6.S2.SS3" class="xref" data-x="Ch6.S2.SS3"><span>6.2.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m47" alttext="R,\;\mathbf{t}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>R</mi><mo rspace="0.447em">,</mo><mi>𝐭</mi></mrow><annotation encoding="application/x-tex">R,\;\mathbf{t}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">将世界坐标映射到相机坐标系的旋转与平移。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.2/#Ch6.S2.SS3" class="xref" data-x="Ch6.S2.SS3"><span>6.2.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m48" alttext="\mathbf{T}_{t}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>𝐓</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\mathbf{T}_{t}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">帧 <math id="Chx2.T1.m49" alttext="t" display="inline" data-pagefind-ignore="all"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 的相机到世界刚体变换。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.2/#Ch6.S2.SS4" class="xref" data-x="Ch6.S2.SS4"><span>6.2.4</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m50" alttext="\Delta\mathbf{T}_{i\to j}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>𝐓</mi><mrow><mi>i</mi><mo stretchy="false">→</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta\mathbf{T}_{i\to j}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">在相机坐标系 <math id="Chx2.T1.m52" alttext="i" display="inline" data-pagefind-ignore="all"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 中表示的相机坐标系 <math id="Chx2.T1.m51" alttext="j" display="inline" data-pagefind-ignore="all"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 的位姿。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.2/#Ch6.S2.SS4" class="xref" data-x="Ch6.S2.SS4"><span>6.2.4</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m53" alttext="\mathcal{G}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝒢</mi><annotation encoding="application/x-tex">\mathcal{G}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">由主语—谓语—宾语三元组构成的场景图。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.3/#Ch6.S3.SS2" class="xref" data-x="Ch6.S3.SS2"><span>6.3.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m54" alttext="\mathbf{v}(\mathbf{x})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝐯</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐱</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v}(\mathbf{x})</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">场景流：在像素 <math id="Chx2.T1.m55" alttext="\mathbf{x}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝐱</mi><annotation encoding="application/x-tex">\mathbf{x}</annotation></semantics></math> 处观测到的表面点的 3D 位移。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.4/#Ch6.S4.SS1" class="xref" data-x="Ch6.S4.SS1"><span>6.4.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m56" alttext="\mathcal{T}_{k}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>𝒯</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\mathcal{T}_{k}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">被跟踪目标 <math id="Chx2.T1.m57" alttext="k" display="inline" data-pagefind-ignore="all"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 的按时间索引的轨迹。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/6.4/#Ch6.S4.SS2" class="xref" data-x="Ch6.S4.SS2"><span>6.4.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m58" alttext="\mathrm{SO}(3),\;\mathrm{SE}(3)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mrow><mi>SO</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.447em">,</mo><mrow><mi>SE</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">\mathrm{SO}(3),\;\mathrm{SE}(3)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">分别为 3D 旋转群与刚体变换群。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS1" class="xref" data-x="Ch7.S1.SS1"><span>7.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m59" alttext="\mathbf{F}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝐅</mi><annotation encoding="application/x-tex">\mathbf{F}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">关联两个视角中对应图像点的基础矩阵。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS1" class="xref" data-x="Ch7.S1.SS1"><span>7.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m60" alttext="\mathbf{q},\;\mathbf{J}(\mathbf{q})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝐪</mi><mo rspace="0.447em">,</mo><mrow><mi>𝐉</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐪</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">\mathbf{q},\;\mathbf{J}(\mathbf{q})</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">关节配置及将关节速度映射到任务空间速度的雅可比矩阵。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS1" class="xref" data-x="Ch7.S1.SS1"><span>7.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m61" alttext="\mathcal{C}_{\mathrm{free}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>𝒞</mi><mi>free</mi></msub><annotation encoding="application/x-tex">\mathcal{C}_{\mathrm{free}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">用于可达性与运动规划的可行配置空间。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS1" class="xref" data-x="Ch7.S1.SS1"><span>7.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m62" alttext="\mathcal{W}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝒲</mi><annotation encoding="application/x-tex">\mathcal{W}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">用于检验抓取力闭合的接触力旋量集合。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS1" class="xref" data-x="Ch7.S1.SS1"><span>7.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m63" alttext="\mathbf{s}_{t},\;\mathbf{u}_{t}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>𝐬</mi><mi>t</mi></msub><mo rspace="0.447em">,</mo><msub><mi>𝐮</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{s}_{t},\;\mathbf{u}_{t}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">动力学模型中的物理系统状态与施加的动作。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS2" class="xref" data-x="Ch7.S1.SS2"><span>7.1.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m64" alttext="M(\mathbf{q})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>M</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐪</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(\mathbf{q})</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">依赖配置的质量矩阵。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS2" class="xref" data-x="Ch7.S1.SS2"><span>7.1.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m65" alttext="G=(V,E,w)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo>,</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">G=(V,E,w)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">包含顶点、边与边权重的规划图。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS3" class="xref" data-x="Ch7.S1.SS3"><span>7.1.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m66" alttext="\operatorname{do}(X=x)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>do</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mi>X</mi><mo>=</mo><mi>x</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{do}(X=x)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">在因果模型中将变量 <math id="Chx2.T1.m67" alttext="X" display="inline" data-pagefind-ignore="all"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 设为 <math id="Chx2.T1.m68" alttext="x" display="inline" data-pagefind-ignore="all"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 的干预。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.1/#Ch7.S1.SS6" class="xref" data-x="Ch7.S1.SS6"><span>7.1.6</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m69" alttext="z^{\star}" display="inline" data-pagefind-ignore="all"><semantics><msup><mi>z</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">z^{\star}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">可微优化层返回的最优解。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.2/#Ch7.S2.SS4" class="xref" data-x="Ch7.S2.SS4"><span>7.2.4</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m70" alttext="\pi_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>π</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">\pi_{\theta}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">用于选择动作的学习策略。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.2/#Ch7.S2.SS5" class="xref" data-x="Ch7.S2.SS5"><span>7.2.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m71" alttext="r_{t},\;\gamma" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo rspace="0.447em">,</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">r_{t},\;\gamma</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">时刻 <math id="Chx2.T1.m72" alttext="t" display="inline" data-pagefind-ignore="all"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 的奖励与折扣因子。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.2/#Ch7.S2.SS5" class="xref" data-x="Ch7.S2.SS5"><span>7.2.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m73" alttext="Q^{*}(s,a)" display="inline" data-pagefind-ignore="all"><semantics><mrow><msup><mi>Q</mi><mo>∗</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q^{*}(s,a)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">在状态 <math id="Chx2.T1.m75" alttext="s" display="inline" data-pagefind-ignore="all"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> 中采取动作 <math id="Chx2.T1.m74" alttext="a" display="inline" data-pagefind-ignore="all"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 所获得的最大期望折扣回报。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.2/#Ch7.S2.SS5" class="xref" data-x="Ch7.S2.SS5"><span>7.2.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m76" alttext="R_{t}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>R</mi><mi>t</mi></msub><annotation encoding="application/x-tex">R_{t}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">从时刻 <math id="Chx2.T1.m77" alttext="t" display="inline" data-pagefind-ignore="all"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 起的折扣回报。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.2/#Ch7.S2.SS5" class="xref" data-x="Ch7.S2.SS5"><span>7.2.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m78" alttext="V_{\phi},\;A_{\phi}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>V</mi><mi>ϕ</mi></msub><mo rspace="0.447em">,</mo><msub><mi>A</mi><mi>ϕ</mi></msub></mrow><annotation encoding="application/x-tex">V_{\phi},\;A_{\phi}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">状态价值函数与优势函数。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.2/#Ch7.S2.SS5" class="xref" data-x="Ch7.S2.SS5"><span>7.2.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m79" alttext="a_{t:t+H}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>a</mi><mrow><mi>t</mi><mo lspace="0.278em" rspace="0.278em">:</mo><mrow><mi>t</mi><mo>+</mo><mi>H</mi></mrow></mrow></msub><annotation encoding="application/x-tex">a_{t:t+H}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">由视觉-语言-动作策略在时域 <math id="Chx2.T1.m80" alttext="H" display="inline" data-pagefind-ignore="all"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> 上预测的动作序列。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.3/#Ch7.S3.SS2" class="xref" data-x="Ch7.S3.SS2"><span>7.3.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m81" alttext="\tau=(t_{1},\ldots,t_{L})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>τ</mi><mo>=</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><msub><mi>t</mi><mi>L</mi></msub><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tau=(t_{1},\ldots,t_{L})</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">思维链中的中间推理步骤序列。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.3/#Ch7.S3.SS3" class="xref" data-x="Ch7.S3.SS3"><span>7.3.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m82" alttext="\mathcal{M}_{t}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>ℳ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\mathcal{M}_{t}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">时刻 <math id="Chx2.T1.m83" alttext="t" display="inline" data-pagefind-ignore="all"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 更新后的外部空间记忆。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/7.3/#Ch7.S3.SS6" class="xref" data-x="Ch7.S3.SS6"><span>7.3.6</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m84" alttext="\mathcal{X},\;\mathbf{x}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒳</mi><mo rspace="0.447em">,</mo><mi>𝐱</mi></mrow><annotation encoding="application/x-tex">\mathcal{X},\;\mathbf{x}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">词元化文本提示词空间及一个输入提示词。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m85" alttext="\mathcal{Y},\;\mathbf{y}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒴</mi><mo rspace="0.447em">,</mo><mi>𝐲</mi></mrow><annotation encoding="application/x-tex">\mathcal{Y},\;\mathbf{y}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">像素空间图像域及该域中的一幅图像。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m86" alttext="\mathcal{Z},\;\mathbf{z}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒵</mi><mo rspace="0.447em">,</mo><mi>𝐳</mi></mrow><annotation encoding="application/x-tex">\mathcal{Z},\;\mathbf{z}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">隐变量表征空间及一个隐变量编码。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m87" alttext="E,\;D" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>E</mi><mo rspace="0.447em">,</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">E,\;D</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">隐空间自编码器的图像编码器与解码器。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m88" alttext="\phi,\;\mathcal{E}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>ϕ</mi><mo rspace="0.447em">,</mo><mi>ℰ</mi></mrow><annotation encoding="application/x-tex">\phi,\;\mathcal{E}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">文本编码器及其条件嵌入空间。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m89" alttext="G_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>G</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">G_{\theta}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">条件生成器或采样器。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m90" alttext="p_{\theta}(\cdot\mid\cdot)" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>p</mi><mi>θ</mi></msub><mrow><mo stretchy="false">(</mo><mo lspace="0em" rspace="0em">⋅</mo><mo lspace="0em" rspace="0em">∣</mo><mo lspace="0em" rspace="0em">⋅</mo><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_{\theta}(\cdot\mid\cdot)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">生成输出或隐变量编码上的学习条件分布。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m91" alttext="\epsilon_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>ϵ</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">\epsilon_{\theta}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">扩散生成中使用的噪声预测器。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m92" alttext="\mathbf{z}_{t}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>𝐳</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\mathbf{z}_{t}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">扩散或流时间 <math id="Chx2.T1.m93" alttext="t" display="inline" data-pagefind-ignore="all"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 处的隐变量编码。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m94" alttext="v_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>v</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">v_{\theta}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">流匹配中使用的学习速度场。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS1" class="xref" data-x="Ch8.S1.SS1"><span>8.1.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m95" alttext="\mathbf{c},\;\mathcal{C}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝐜</mi><mo rspace="0.447em">,</mo><mi>𝒞</mi></mrow><annotation encoding="application/x-tex">\mathbf{c},\;\mathcal{C}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">结构条件信号及其输入空间。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS2" class="xref" data-x="Ch8.S1.SS2"><span>8.1.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m96" alttext="\kappa,\;\mathcal{C}^{\prime}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>κ</mi><mo rspace="0.447em">,</mo><msup><mi>𝒞</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\kappa,\;\mathcal{C}^{\prime}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">条件编码器及编码后条件的空间。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS2" class="xref" data-x="Ch8.S1.SS2"><span>8.1.2</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m97" alttext="\mathcal{M}" display="inline" data-pagefind-ignore="all"><semantics><mi>ℳ</mi><annotation encoding="application/x-tex">\mathcal{M}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">标识待编辑区域的掩码。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.1/#Ch8.S1.SS3" class="xref" data-x="Ch8.S1.SS3"><span>8.1.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m98" alttext="\mathcal{R},\;\mathbf{r}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>ℛ</mi><mo rspace="0.447em">,</mo><mi>𝐫</mi></mrow><annotation encoding="application/x-tex">\mathcal{R},\;\mathbf{r}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">3D 表征空间及该空间中的一个 3D 资产。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.2/#Ch8.S2.SS1" class="xref" data-x="Ch8.S2.SS1"><span>8.2.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m99" alttext="\pi,\;\pi_{v}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>π</mi><mo rspace="0.447em">,</mo><msub><mi>π</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">\pi,\;\pi_{v}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">用于渲染的相机位姿，其中 <math id="Chx2.T1.m100" alttext="v" display="inline" data-pagefind-ignore="all"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> 索引一个视角。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.2/#Ch8.S2.SS1" class="xref" data-x="Ch8.S2.SS1"><span>8.2.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m101" alttext="\mathrm{Render}" display="inline" data-pagefind-ignore="all"><semantics><mi>Render</mi><annotation encoding="application/x-tex">\mathrm{Render}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">将 3D 表征与相机位姿映射为图像的渲染器。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.2/#Ch8.S2.SS1" class="xref" data-x="Ch8.S2.SS1"><span>8.2.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m102" alttext="\mathcal{L}_{\mathrm{SDS}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>ℒ</mi><mi>SDS</mi></msub><annotation encoding="application/x-tex">\mathcal{L}_{\mathrm{SDS}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">使用冻结扩散先验优化表征的分数蒸馏目标。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.2/#Ch8.S2.SS1" class="xref" data-x="Ch8.S2.SS1"><span>8.2.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m103" alttext="\mathcal{L}_{\mathrm{rec}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>ℒ</mi><mi>rec</mi></msub><annotation encoding="application/x-tex">\mathcal{L}_{\mathrm{rec}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">衡量重建结果与其观测之间一致程度的损失。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.2/#Ch8.S2.SS3" class="xref" data-x="Ch8.S2.SS3"><span>8.2.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m104" alttext="\lambda,\;\Omega" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>λ</mi><mo rspace="0.447em">,</mo><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\lambda,\;\Omega</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">场景重建中使用的权重与正则化项。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.2/#Ch8.S2.SS3" class="xref" data-x="Ch8.S2.SS3"><span>8.2.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m105" alttext="\Lambda" display="inline" data-pagefind-ignore="all"><semantics><mi mathvariant="normal">Λ</mi><annotation encoding="application/x-tex">\Lambda</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">将全景图或一组全景视角提升为 3D 表征的算子。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.2/#Ch8.S2.SS4" class="xref" data-x="Ch8.S2.SS4"><span>8.2.4</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m106" alttext="E_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>E</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">E_{\theta}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">将 3D 表征与条件映射为编辑后表征的编辑算子。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.2/#Ch8.S2.SS5" class="xref" data-x="Ch8.S2.SS5"><span>8.2.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m107" alttext="\mathbf{m}^{1:T}" display="inline" data-pagefind-ignore="all"><semantics><msup><mi>𝐦</mi><mrow><mn>1</mn><mo lspace="0.278em" rspace="0.278em">:</mo><mi>T</mi></mrow></msup><annotation encoding="application/x-tex">\mathbf{m}^{1:T}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">描述运动的身体位姿序列。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.4/#Ch8.S4.SS1" class="xref" data-x="Ch8.S4.SS1"><span>8.4.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m108" alttext="\mathbf{r}^{1:T}" display="inline" data-pagefind-ignore="all"><semantics><msup><mi>𝐫</mi><mrow><mn>1</mn><mo lspace="0.278em" rspace="0.278em">:</mo><mi>T</mi></mrow></msup><annotation encoding="application/x-tex">\mathbf{r}^{1:T}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">动态场景的按时间索引的 3D 表征序列。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.5/" class="xref" data-x="Ch8.S5"><span>8.5</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m109" alttext="W_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>W</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">W_{\theta}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">从状态、动作和观测预测下一状态的学习世界模型。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.6/" class="xref" data-x="Ch8.S6"><span>8.6</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m110" alttext="S(t),\;A(t),\;O(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mrow><mi>S</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.447em">,</mo><mrow><mi>A</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.447em">,</mo><mrow><mi>O</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">S(t),\;A(t),\;O(t)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">分别为世界状态、动作和观测。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.6/" class="xref" data-x="Ch8.S6"><span>8.6</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m111" alttext="E_{\phi},\;P_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>E</mi><mi>ϕ</mi></msub><mo rspace="0.447em">,</mo><msub><mi>P</mi><mi>θ</mi></msub></mrow><annotation encoding="application/x-tex">E_{\phi},\;P_{\theta}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">表征世界模型中的观测编码器与隐状态预测器。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.6/#Ch8.S6.SS1" class="xref" data-x="Ch8.S6.SS1"><span>8.6.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m112" alttext="\operatorname{sg}(\cdot)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>sg</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mo lspace="0em" rspace="0em">⋅</mo><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{sg}(\cdot)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">表征学习中使用的停止梯度算子。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.6/#Ch8.S6.SS1" class="xref" data-x="Ch8.S6.SS1"><span>8.6.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m113" alttext="M(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>M</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">另一智能体的潜在心理状态，包括信念、欲望与意图。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.6/#Ch8.S6.SS3" class="xref" data-x="Ch8.S6.SS3"><span>8.6.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m114" alttext="s_{t}^{\mathrm{phy}},\;s_{t}^{\mathrm{ment}}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msubsup><mi>s</mi><mi>t</mi><mi>phy</mi></msubsup><mo rspace="0.447em">,</mo><msubsup><mi>s</mi><mi>t</mi><mi>ment</mi></msubsup></mrow><annotation encoding="application/x-tex">s_{t}^{\mathrm{phy}},\;s_{t}^{\mathrm{ment}}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">联合世界状态的物理与心理组成部分。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.6/#Ch8.S6.SS3" class="xref" data-x="Ch8.S6.SS3"><span>8.6.3</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m115" alttext="\rho,\;\mathcal{L}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>ρ</mi><mo rspace="0.447em">,</mo><mi>ℒ</mi></mrow><annotation encoding="application/x-tex">\rho,\;\mathcal{L}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">符号场景程序及其语言。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.7/#Ch8.S7.SS1" class="xref" data-x="Ch8.S7.SS1"><span>8.7.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m116" alttext="R(\rho)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>R</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">R(\rho)</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">符号场景程序 <math id="Chx2.T1.m117" alttext="\rho" display="inline" data-pagefind-ignore="all"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> 的执行或渲染。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/8.7/#Ch8.S7.SS1" class="xref" data-x="Ch8.S7.SS1"><span>8.7.1</span></a> 节</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left"><math id="Chx2.T1.m118" alttext="M_{t}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>M</mi><mi>t</mi></msub><annotation encoding="application/x-tex">M_{t}</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_left">仓储定位与建图过程中维护的语义环境地图。</td>
+<td class="ltx_td ltx_align_left">第 <a href="/zh/read/9.5/#Ch9.S5.SS4" class="xref" data-x="Ch9.S5.SS4"><span>9.5.4</span></a> 节</td>
+</tr>
+</table>
+</figure>
+
+    </article>
+    <nav class="pager" aria-label="上一页与下一页">
+<a class="pager-prev" href="/zh/read/preface/" rel="prev"><span class="pager-dir">上一页</span><span class="pager-title">前言</span></a><a class="pager-next" href="/zh/read/glossary/" rel="next"><span class="pager-dir">下一页</span><span class="pager-title">术语表</span></a>    </nav>
+  </main>
+  <aside class="reader-aside" aria-label="本页内容">
+    <div class="reader-aside-in">
+      <div class="tools">
+        <button type="button" data-cite-section data-title="符号表" data-url="/zh/read/notation/">引用本页</button>
+        <button type="button" data-copy-link>复制链接</button>
+        <div class="fontsize" role="group" aria-label="文字大小"><button type="button" data-fs="-1" aria-label="缩小文字">A−</button><button type="button" data-fs="1" aria-label="放大文字">A+</button></div>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%20Notation&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/notation/%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">报告错误</a>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+<div class="search-overlay" hidden data-search>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-head"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" placeholder="搜索章节、图表、论文、术语…" autocomplete="off" data-search-input><kbd>Esc</kbd></div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/reader.js?v=zh1"></script></body>
+</html>

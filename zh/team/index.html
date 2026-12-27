@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队 · 空间智能手册</title>
+<meta name="description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:title" content="团队 · 空间智能手册">
+<meta property="og:description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://spatial-agi.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/si-icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/img/si-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=zh1">
+<link rel="stylesheet" href="/assets/css/figures81-825.css?v=approved9">
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('theme',q);var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/figures91-924.css?v=approved9">
+<link rel="stylesheet" href="/assets/css/figures101-1116.css?v=approved1011">
+<link rel="stylesheet" href="/assets/css/figures121-145.css?v=approved1214">
+<link rel="stylesheet" href="/assets/css/figures41-42.css?v=approved4142">
+</head>
+<body class="">
+<a class="skip" href="#main">跳至内容</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/zh/" aria-label="空间智能手册首页">
+<img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt="">      <span class="brand-text"><span class="brand-name">空间智能</span></span>
+    </a>
+    <nav class="mainnav" aria-label="主导航">
+      <a class="nav-read" href="/zh/read/" ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 5-1 7 .8 2-1.8 4.5-1.8 7-.8v11c-2.5-1-5-1-7 .8-2-1.8-4.5-1.8-7-.8z"/><path d="M10 5.3v11"/></svg>阅读</a>
+      <a href="/zh/explore/" >探索</a>
+      <a href="/zh/team/" aria-current="page">团队</a>
+      <a href="/zh/contribute/" >贡献</a>
+      <a class="nav-gh" href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener" title="Awesome Spatial Intelligence：GitHub 上的论文列表"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Awesome 清单<span class="gh-star" data-stars>★</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="histnav hide-xs" role="group" aria-label="历史">
+        <button class="iconbtn" type="button" data-hist="back" aria-label="后退" title="后退"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button class="iconbtn" type="button" data-hist="forward" aria-label="前进" title="前进"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+      <a class="langbtn" href="/team/" data-lang="en" hreflang="en" title="Switch to English">English</a>
+      <button class="searchbtn" type="button" data-open-search aria-label="搜索手册">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <span>搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z"/></svg>
+      </button>
+      <a class="btn btn-sm hide-sm" href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener" title="在 arXiv 上阅读 PDF">PDF</a>
+      <button class="iconbtn show-sm" type="button" data-menu aria-label="打开菜单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="main">
+<div class="wrap xp-body team-body">
+  <h1 class="sr-only">团队</h1>
+  <div class="au-grid">
+    <article class="au" style="--pc: #2F855A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">SW</div>
+        <div class="au-id">
+          <h2>Shengqiong Wu</h2>
+          <div class="au-aff">牛津大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>自然语言处理</em><em>多模态基础模型</em><em>多模态智能体</em><em>跨模态建模与推理</em><em>基于物理的视觉生成</em><em>空间智能</em></div>      <div class="au-links">
+<a href="https://sqwu.top/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=RJJLKR0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>19</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-1/">第一部分，引言与背景，第 1—3 章（与 Hao Fei 合作）</a></li><li><a href="/zh/read/4.5/">音频，第 4.5 节</a></li><li><a href="/zh/read/6.4/#Ch6.S4.SS2">目标跟踪，第 6.4.2 节</a></li><li><a href="/zh/read/7.1/#Ch7.S1.SS2">物理推理，第 7.1.2 节</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS4">用于空间推理的可微优化层，第 7.2.4 节</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS5">具有空间归纳偏置的强化学习，第 7.2.5 节</a></li><li><a href="/zh/read/7.4/">混合空间推理，第 7.4 节</a></li><li><a href="/zh/read/7.5/">空间推理基准测试，第 7.5 节</a></li><li><a href="/zh/read/8.2/#Ch8.S2.SS1">3D 物体合成，第 8.2.1 节</a></li><li><a href="/zh/read/8.2/#Ch8.S2.SS3">3D 场景重建，第 8.2.3 节</a></li><li><a href="/zh/read/8.2/#Ch8.S2.SS5">3D 场景编辑，第 8.2.5 节</a></li><li><a href="/zh/read/8.3/#Ch8.S3.SS6">视频空间生成的总结、挑战与未来方向，第 8.3.6 节</a></li><li><a href="/zh/read/8.4/">运动生成导论，第 8.4 节</a></li><li><a href="/zh/read/8.7/">程序化与符号空间生成，第 8.7 节</a></li><li><a href="/zh/read/8.8/">空间生成的总结与展望，第 8.8 节</a></li><li><a href="/zh/read/11.3/">航空航天工程，第 11.3 节</a></li><li><a href="/zh/read/chapter-14/">面向其他领域的空间智能，第 14 章</a></li><li><a href="/zh/read/chapter-15/">第五部分，讨论与未来，第 15—17 章</a></li><li><a href="/zh/read/chapter-4/">第二至第四部分、第 4 章与第 6—14 章以及第 6—8 章各节的导论</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #0F8A6A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">YZ</div>
+        <div class="au-id">
+          <h2>Yu Zhao</h2>
+          <div class="au-aff">新加坡国立大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>自然语言处理</em><em>多媒体</em><em>空间表征</em><em>空间记忆</em><em>多模态智能体</em><em>人机交互</em></div>      <div class="au-links">
+<a href="https://scholar.google.com/citations?user=jeW8EcYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>9</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.2/#Ch6.S2.SS3">高度与距离估计，第 6.2.3 节</a></li><li><a href="/zh/read/6.3/#Ch6.S3.SS3">布局估计与房间解析，第 6.3.3 节</a></li><li><a href="/zh/read/6.3/#Ch6.S3.SS5">建图与 SLAM，第 6.3.5 节</a></li><li><a href="/zh/read/6.2/#Ch6.S2.SS2">表面法线估计，第 6.2.2 节</a></li><li><a href="/zh/read/6.2/#Ch6.S2.SS4">视觉里程计与相机位姿估计，第 6.2.4 节</a></li><li><a href="/zh/read/6.4/#Ch6.S4.SS1">场景流估计，第 6.4.1 节</a></li><li><a href="/zh/read/8.4/#Ch8.S4.SS1">运动生成，第 8.4.1—8.4.4 节</a></li><li><a href="/zh/read/9.2/">自动驾驶，第 9.2 节</a></li><li><a href="/zh/read/11.2/">GeoAI，第 11.2 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C0436E">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">TJ</div>
+        <div class="au-id">
+          <h2>Tianjie Ju</h2>
+          <div class="au-aff">新加坡国立大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>多模态 LLM 智能体</em><em>地理空间推理</em><em>世界建模</em><em>开放世界探索</em><em>多智能体仿真</em><em>可解释性</em><em>AI 科学家</em></div>      <div class="au-links">
+<a href="https://jometeorie.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=f8PPcnoAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>3</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-15/">基础：空间智能需要什么，第 15 章</a></li><li><a href="/zh/read/chapter-16/">研究空白与未来方向，第 16 章</a></li><li>内容筛选</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #3646F0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">JX</div>
+        <div class="au-id">
+          <h2>Jundong Xu</h2>
+          <div class="au-aff">新加坡国立大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>LLM 推理</em><em>符号逻辑与推理</em><em>神经符号框架</em><em>形式化方法</em></div>      <div class="au-links">
+<a href="https://aiden0526.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=kx4xFzMAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>6</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/7.1/#Ch7.S1.SS1">几何与代数推理，第 7.1.1 节</a></li><li><a href="/zh/read/7.1/#Ch7.S1.SS3">拓扑与基于图的推理，第 7.1.3 节</a></li><li><a href="/zh/read/7.1/#Ch7.S1.SS4">基于约束的空间求解，第 7.1.4 节</a></li><li><a href="/zh/read/7.1/#Ch7.S1.SS5">基于规则与程序化的推理，第 7.1.5 节</a></li><li><a href="/zh/read/7.1/#Ch7.S1.SS6">因果推理，第 7.1.6 节</a></li><li><a href="/zh/read/9.5/">仓储与工业物流，第 9.5 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #2B6CB0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">BL</div>
+        <div class="au-id">
+          <h2>Bobo Li</h2>
+          <div class="au-aff">新加坡国立大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>大语言模型</em><em>语言智能体</em><em>认知智能</em></div>      <div class="au-links">
+<a href="https://libobo.site/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=90mnP8MAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.4/#Ch6.S4.SS3">时间定位，第 6.4.3 节</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS6">多智能体空间推理，第 7.2.6 节</a></li><li><a href="/zh/read/8.1/#Ch8.S1.SS1">文本到图像生成，第 8.1.1 节</a></li><li><a href="/zh/read/10.2/">娱乐，第 10.2 节</a></li><li><a href="/zh/read/10.1/">AR/VR/XR，第 10.1 节（与 Xin Kong 合作）</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #5A3FC0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">JY</div>
+        <div class="au-id">
+          <h2>Jingkang Yang</h2>
+          <div class="au-aff">南洋理工大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>大型多模态模型</em><em>世界模型</em><em>第一人称视觉</em><em>场景理解</em><em>开放世界学习</em><em>分布外检测</em><em>AI 安全</em></div>      <div class="au-links">
+<a href="https://www.jingkangyang.com/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=S-YjbUYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/7.3/#Ch7.S3.SS3">面向空间推理的思维链，第 7.3.3 节（与 Shulin Tian 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS5">工具增强推理，第 7.3.5 节（与 Shulin Tian 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS6">检索与记忆增强的空间推理，第 7.3.6 节（与 Shulin Tian 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS7">智能体式空间推理，第 7.3.7 节（与 Shulin Tian 合作）</a></li><li><a href="/zh/read/13.1/">智能助手，第 13.1 节（与 Shulin Tian 合作）</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #11899A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">ST</div>
+        <div class="au-id">
+          <h2>Shulin Tian</h2>
+          <div class="au-aff">南洋理工大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>多模态智能体</em><em>视觉推理</em><em>长时程多模态理解</em><em>工具增强推理</em></div>      <div class="au-links">
+<a href="https://shulin16.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=8COQQ8QAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/7.3/#Ch7.S3.SS3">面向空间推理的思维链，第 7.3.3 节（与 Jingkang Yang 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS5">工具增强推理，第 7.3.5 节（与 Jingkang Yang 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS6">检索与记忆增强的空间推理，第 7.3.6 节（与 Jingkang Yang 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS7">智能体式空间推理，第 7.3.7 节（与 Jingkang Yang 合作）</a></li><li><a href="/zh/read/13.1/">智能助手，第 13.1 节（与 Jingkang Yang 合作）</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #8E3FCF">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">DZ</div>
+        <div class="au-id">
+          <h2>Daoan Zhang</h2>
+          <div class="au-aff">罗切斯特大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>生成模型</em><em>多模态智能体</em><em>智能体评估</em><em>基准测试审计</em><em>面向科学的 AI</em></div>      <div class="au-links">
+<a href="https://dwan.ch/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=yeLdvGoAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>4</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.5/#Ch6.S5.SS1">视听空间定位，第 6.5.1 节</a></li><li><a href="/zh/read/8.1/#Ch8.S1.SS2">2D 空间感知图像生成，第 8.1.2 节</a></li><li><a href="/zh/read/8.1/#Ch8.S1.SS3">2D 空间修复与编辑，第 8.1.3 节</a></li><li><a href="/zh/read/12.1/">医学与临床医疗，第 12.1 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C53030">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">YZ</div>
+        <div class="au-id">
+          <h2>Yanguang Zhao</h2>
+          <div class="au-aff">新加坡国立大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>空间智能</em><em>空间推理</em><em>世界模型</em><em>全模态学习</em><em>面向外科与医疗健康的 AI</em></div>      <div class="au-links">
+<a href="https://scholar.google.com/citations?user=22p-FwoAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>3</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.1/#Ch6.S1.SS3">关键点与地标检测，第 6.1.3 节</a></li><li><a href="/zh/read/6.2/#Ch6.S2.SS1">深度估计，第 6.2.1 节</a></li><li><a href="/zh/read/12.2/">自然科学，第 12.2 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #B83280">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">XJ</div>
+        <div class="au-id">
+          <h2>Xuan Ju</h2>
+          <div class="au-aff">香港中文大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>多模态学习</em><em>图像生成</em><em>视频生成</em></div>      <div class="au-links">
+<a href="https://juxuan27.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=pWzvK20AAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/8.3/#Ch8.S3.SS1">文本到视频生成，第 8.3.1 节</a></li><li><a href="/zh/read/8.3/#Ch8.S3.SS2">空间受控视频生成，第 8.3.2 节</a></li><li><a href="/zh/read/8.3/#Ch8.S3.SS3">时间受控视频生成，第 8.3.3 节</a></li><li><a href="/zh/read/8.3/#Ch8.S3.SS4">其他受控视频生成，第 8.3.4 节</a></li><li><a href="/zh/read/8.3/#Ch8.S3.SS5">视频编辑，第 8.3.5 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C05621">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">HZ</div>
+        <div class="au-id">
+          <h2>Haoyu Zhao</h2>
+          <div class="au-aff">香港中文大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>机器人学</em><em>具身智能</em><em>仿真数据生成</em><em>3D 仿真</em><em>3D 视觉</em><em>医学图像分析</em></div>      <div class="au-links">
+<a href="https://maxwell-zhao.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=VVTMCA0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>2</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/4.2/">3D 表征，第 4.2 节</a></li><li><a href="/zh/read/8.5/">4D 空间生成，第 8.5 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #6F7D1F">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">YZ</div>
+        <div class="au-id">
+          <h2>Yuchen Zhou</h2>
+          <div class="au-aff">新加坡国立大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>多模态学习</em><em>视觉语言模型</em><em>具身基础模型</em><em>物理 AI</em><em>人-机器人交互</em></div>      <div class="au-links">
+<a href="https://yuchen2199.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=A4jp2FMAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.3/#Ch6.S3.SS1">空间关系抽取，第 6.3.1 节</a></li><li><a href="/zh/read/6.3/#Ch6.S3.SS2">场景图生成，第 6.3.2 节</a></li><li><a href="/zh/read/6.3/#Ch6.S3.SS4">动作检测，第 6.3.4 节</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS1">以 LLM/VLM 为中心的空间推理，第 7.3.1 节</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS2">基于 VLA 的空间推理，第 7.3.2 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #A8722A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">XL</div>
+        <div class="au-id">
+          <h2>Xiangtai Li</h2>
+          <div class="au-aff">南洋理工大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>多模态学习</em><em>大语言模型</em><em>生成式 AI</em></div>      <div class="au-links">
+<a href="https://lxtgh.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=FL3ReD0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>3</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/4.1/">2D 表征，第 4.1 节</a></li><li><a href="/zh/read/6.1/#Ch6.S1.SS1">目标检测，第 6.1.1 节</a></li><li><a href="/zh/read/6.1/#Ch6.S1.SS2">分割，第 6.1.2 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C0436E">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">ZZ</div>
+        <div class="au-id">
+          <h2>Zhedong Zheng</h2>
+          <div class="au-aff">澳门大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>以数据为中心的 AI</em><em>AIGC 与合成数据</em><em>不确定性估计</em><em>空间智能</em><em>目标重识别</em><em>域适应</em></div>      <div class="au-links">
+<a href="https://www.zdzheng.xyz/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=XT17oUEAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>1</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/9.4/">空中智能体，第 9.4 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #5A3FC0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">JH</div>
+        <div class="au-id">
+          <h2>Joy Hsu</h2>
+          <div class="au-aff">斯坦福大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>多模态推理模型</em><em>智能体系统</em><em>跨领域泛化</em><em>长时程任务</em></div>      <div class="au-links">
+<a href="https://joycjhsu.github.io/" target="_blank" rel="noopener">主页</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>2</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/4.6/">领域特定表征，第 4.6 节</a></li><li><a href="/zh/read/chapter-5/">跨模态空间表征，第 5 章</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C05621">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">XK</div>
+        <div class="au-id">
+          <h2>Xin Kong</h2>
+          <div class="au-aff">帝国理工学院</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>生成式 AI</em><em>世界模型</em><em>物理 AI</em><em>机器人学</em><em>SLAM</em></div>      <div class="au-links">
+<a href="https://kxhit.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=eddJsWsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>3</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/4.3/">4D 表征，第 4.3 节</a></li><li><a href="/zh/read/8.2/#Ch8.S2.SS2">3D 场景合成，第 8.2.2 节</a></li><li><a href="/zh/read/10.1/">AR/VR/XR，第 10.1 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C53030">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">RL</div>
+        <div class="au-id">
+          <h2>Ruining Li</h2>
+          <div class="au-aff">牛津大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>计算机图形学</em><em>世界建模</em><em>生成式仿真</em><em>具物理依据的视频与 3D 生成</em><em>具身智能</em></div>      <div class="au-links">
+<a href="https://ruiningli.com/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=JmQkXLUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>2</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/7.3/#Ch7.S3.SS8">基于世界模型的空间推理，第 7.3.8 节（与 Hao Fei 合作）</a></li><li><a href="/zh/read/11.1/">数字孪生，第 11.1 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #B83280">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">CZ</div>
+        <div class="au-id">
+          <h2>Cheng Zhang</h2>
+          <div class="au-aff">莫纳什大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>3D 计算机视觉</em><em>生成模型</em><em>3D 生成</em><em>新视角合成</em><em>图像生成</em></div>      <div class="au-links">
+<a href="https://chengzhag.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=2uEyZJQAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>1</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/8.2/#Ch8.S2.SS4">3D 全景合成，第 8.2.4 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #3646F0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">CL</div>
+        <div class="au-id">
+          <h2>Chengzu Li</h2>
+          <div class="au-aff">剑桥大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>自然语言处理</em><em>视觉智能</em><em>空间推理</em><em>多模态 LLM</em><em>视频生成模型</em><em>多模态智能体</em></div>      <div class="au-links">
+<a href="https://chengzu-li.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=t_Bwt70AAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.1/#Ch6.S1.SS4">场景分类，第 6.1.4 节（与 Hao Fei 合作）</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS1">隐式神经空间推理，第 7.2.1 节（与 Hao Fei 合作）</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS2">显式结构化神经推理，第 7.2.2 节（与 Hao Fei 合作）</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS3">几何感知的神经空间推理，第 7.2.3 节（与 Hao Fei 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS4">面向空间推理的代码/DSL 生成，第 7.3.4 节（与 Hao Fei 合作）</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #2B6CB0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">JD</div>
+        <div class="au-id">
+          <h2>Jiafei Duan</h2>
+          <div class="au-aff">新加坡国立大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>机器人学习</em><em>机器人操作</em><em>具身智能</em><em>机器人基础模型</em><em>计算机视觉</em></div>      <div class="au-links">
+<a href="https://jiafei1224.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=d1WCSJIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>1</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/9.1/">机器人操作，第 9.1 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #0F8A6A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">YZ</div>
+        <div class="au-id">
+          <h2>Yu Zhou</h2>
+          <div class="au-aff">加州大学洛杉矶分校</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>自然语言处理</em><em>多模态学习</em><em>视觉与语言</em><em>具身智能</em></div>      <div class="au-links">
+<a href="https://yu-bryan-zhou.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=61rJc-YAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>1</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.5/#Ch6.S5.SS2">视觉语言定位，第 6.5.2 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #8E3FCF">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">KL</div>
+        <div class="au-id">
+          <h2>Kenneth Li</h2>
+          <div class="au-aff">哈佛大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>大语言模型</em><em>机制可解释性</em><em>机制控制</em><em>AI 对齐</em><em>人机协作</em></div>      <div class="au-links">
+<a href="https://likenneth.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=XkV5uOAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>1</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/4.4/">语言表征，第 4.4 节</a></li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #A8722A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">LC</div>
+        <div class="au-id">
+          <h2>Lei Cui</h2>
+          <div class="au-aff">微软研究院</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>自然语言处理</em><em>文档 AI</em><em>基础模型</em><em>多模态 AI</em></div>      <div class="au-links">
+<a href="https://www.microsoft.com/en-us/research/people/lecu/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=ajJQoUcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>4</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-5/">审阅了跨模态空间表征，第 5 章</a></li><li><a href="/zh/read/7.3/">审阅了基础模型驱动的空间推理，第 7.3 节</a></li><li>就手册如何涵盖多模态基础模型提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #6F7D1F">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">FW</div>
+        <div class="au-id">
+          <h2>Furu Wei</h2>
+          <div class="au-aff">微软研究院</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>自然语言处理</em><em>大型基础模型</em><em>通用 AI</em><em>生成式 AI</em><em>语音</em><em>多模态 AI</em></div>      <div class="au-links">
+<a href="https://thegenerality.com/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=G-V1VpwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>4</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-4/">审阅了单模态空间表征，第 4 章</a></li><li><a href="/zh/read/7.3/">审阅了基础模型驱动的空间推理，第 7.3 节</a></li><li>就大型基础模型与通用 AI 的视角提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #11899A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">ER</div>
+        <div class="au-id">
+          <h2>Elisa Ricci</h2>
+          <div class="au-aff">特伦托大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>深度学习</em><em>多模态学习</em><em>视觉语言模型</em><em>多模态 LLM</em><em>模型适配与个性化</em><em>机器人学</em></div>      <div class="au-links">
+<a href="https://eliricci.eu/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=xf1T870AAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.4/">审阅了时空感知，第 6.4 节</a></li><li><a href="/zh/read/7.3/">审阅了基础模型驱动的空间推理，第 7.3 节</a></li><li><a href="/zh/read/7.5/">审阅了空间推理基准测试，第 7.5 节</a></li><li>就用于视觉推理的多模态 LLM 的适配、个性化与评估提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #2F855A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">NP</div>
+        <div class="au-id">
+          <h2>Nanyun Peng</h2>
+          <div class="au-aff">加州大学洛杉矶分校</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>自然语言处理</em><em>机器学习</em><em>可控语言生成</em><em>AI 创造力</em><em>多模态基础模型</em><em>基础模型评估</em><em>低资源与多语言 NLP</em></div>      <div class="au-links">
+<a href="https://vnpeng.net/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=XxRXvX0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-5/">审阅了跨模态空间表征，第 5 章</a></li><li><a href="/zh/read/6.5/">审阅了多模态空间感知，第 6.5 节</a></li><li><a href="/zh/read/7.3/">审阅了基础模型驱动的空间推理，第 7.3 节</a></li><li>就语言定位、长期空间记忆与基础模型评估提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C0436E">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">PL</div>
+        <div class="au-id">
+          <h2>Paul Pu Liang</h2>
+          <div class="au-aff">麻省理工学院</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>机器学习</em><em>多感官智能</em><em>多模态交互</em><em>自我改进的 AI 系统</em><em>人机交互</em><em>面向人类福祉的 AI</em></div>      <div class="au-links">
+<a href="https://pliang279.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=pKf5LtQAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>4</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-4/">审阅了单模态空间表征，第 4 章</a></li><li><a href="/zh/read/chapter-5/">审阅了跨模态空间表征，第 5 章</a></li><li>就手册应涵盖哪些模态与跨模态交互提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #5A3FC0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">ZL</div>
+        <div class="au-id">
+          <h2>Ziwei Liu</h2>
+          <div class="au-aff">南洋理工大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>机器学习</em><em>计算机图形学</em><em>神经生成、渲染与编辑</em><em>3D 感知、合成与动画</em><em>多模态与开放世界学习</em></div>      <div class="au-links">
+<a href="https://liuziwei7.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=lc45xlcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>4</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-6/">审阅了空间感知，第 6 章</a></li><li><a href="/zh/read/chapter-8/">审阅了空间重建与生成，第 8 章</a></li><li>就 3D 与 4D 生成、神经渲染与开放世界多模态学习提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C05621">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">HJ</div>
+        <div class="au-id">
+          <h2>Heng Ji</h2>
+          <div class="au-aff">伊利诺伊大学厄巴纳-香槟分校</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>自然语言处理</em><em>大语言模型</em><em>多媒体多语言信息抽取</em><em>知识增强的大语言模型</em><em>视觉语言模型</em><em>数据挖掘</em></div>      <div class="au-links">
+<a href="https://blender.cs.illinois.edu/hengji.html" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=z7GCqT4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>7</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/4.4/">审阅了语言表征，第 4.4 节</a></li><li><a href="/zh/read/6.3/#Ch6.S3.SS1">审阅了空间关系抽取与场景图生成，第 6.3.1–6.3.2 节</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS4">审阅了基于代码、工具与智能体的空间推理，第 7.3.4–7.3.7 节</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS8">审阅了基于世界模型的空间推理，第 7.3.8 节</a></li><li><a href="/zh/read/8.6/">审阅了面向语言的世界建模与心理世界建模，第 8.6 节</a></li><li><a href="/zh/read/12.2/">审阅了自然科学，第 12.2 节</a></li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #A8722A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">SF</div>
+        <div class="au-id">
+          <h2>Steven K. Feiner</h2>
+          <div class="au-aff">哥伦比亚大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>人机交互</em><em>增强现实与虚拟现实</em><em>3D 与 2D 用户界面</em><em>图形与多媒体的自动化设计</em><em>移动与可穿戴计算</em><em>信息可视化</em></div>      <div class="au-links">
+<a href="https://www.cs.columbia.edu/~feiner/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=PogsVkYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/9.3/">审阅了可穿戴 AI 系统，第 9.3 节</a></li><li><a href="/zh/read/10.1/">审阅了 AR/VR/XR，第 10.1 节</a></li><li><a href="/zh/read/chapter-13/">审阅了面向智能辅助的空间智能，第 13 章</a></li><li>就人机交互、增强现实与 3D 用户界面视角提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #C53030">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">KC</div>
+        <div class="au-id">
+          <h2>Kai-Wei Chang</h2>
+          <div class="au-aff">加州大学洛杉矶分校</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>自然语言处理</em><em>机器学习</em><em>视觉语言模型</em><em>多模态基础模型与智能体</em><em>LLM 推理</em><em>前沿 AI 评估</em><em>可信 AI</em><em>科学智能体</em></div>      <div class="au-links">
+<a href="https://web.cs.ucla.edu/~kwchang/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=fqDBtzYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-5/">审阅了跨模态空间表征，第 5 章</a></li><li><a href="/zh/read/chapter-6/">审阅了空间感知，第 6 章</a></li><li><a href="/zh/read/chapter-7/">审阅了空间推理，第 7 章</a></li><li>就视觉语言模型如何处理空间关系以及如何对该能力进行基准测试提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #11899A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">JC</div>
+        <div class="au-id">
+          <h2>Jianfei Cai</h2>
+          <div class="au-aff">莫纳什大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>视觉计算</em><em>计算机视觉</em><em>深度学习</em><em>视觉与语言</em><em>3D 视觉</em><em>多媒体</em><em>视觉信号处理与网络</em></div>      <div class="au-links">
+<a href="https://jianfei-cai.github.io/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=N6czCoUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>4</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-6/">审阅了空间感知，第 6 章</a></li><li><a href="/zh/read/chapter-8/">审阅了空间重建与生成，第 8 章</a></li><li>就 3D 视觉、视觉计算与视觉语言方法的覆盖范围提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #3646F0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">JL</div>
+        <div class="au-id">
+          <h2>Jiebo Luo</h2>
+          <div class="au-aff">罗切斯特大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>机器学习</em><em>多模态 AI</em><em>智能体 AI</em><em>多媒体</em><em>数据挖掘</em><em>计算社会科学</em><em>面向健康的 AI</em></div>      <div class="au-links">
+<a href="https://www.cs.rochester.edu/u/jluo/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=CcbnBvgAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>4</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.5/">审阅了多模态空间感知，第 6.5 节</a></li><li><a href="/zh/read/chapter-12/">审阅了面向生物医学与自然科学的空间智能，第 12 章</a></li><li>就多模态与智能体 AI 以及第四部分的应用章节提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #B83280">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">YL</div>
+        <div class="au-id">
+          <h2>Yong Jae Lee</h2>
+          <div class="au-aff">威斯康星大学麦迪逊分校</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>机器学习</em><em>机器人学</em><em>多模态理解</em><em>极少人类监督下的学习</em></div>      <div class="au-links">
+<a href="https://pages.cs.wisc.edu/~yongjaelee/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=4GTpCxcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/7.3/">审阅了基础模型驱动的空间推理，第 7.3 节</a></li><li><a href="/zh/read/7.5/">审阅了空间推理基准测试，第 7.5 节</a></li><li><a href="/zh/read/8.1/">审阅了 2D 空间生成，第 8.1 节</a></li><li>就多模态模型在空间方面能理解什么、不能理解什么提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #2B6CB0">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">NS</div>
+        <div class="au-id">
+          <h2>Nicu Sebe</h2>
+          <div class="au-aff">特伦托大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>多媒体</em><em>多模态学习</em><em>人类行为分析</em><em>动作识别</em><em>2D/3D 目标检测</em><em>视频分析</em><em>情感计算</em></div>      <div class="au-links">
+<a href="https://disi.unitn.it/~sebe/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=stFCYOAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>5</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/6.2/">审阅了空间定位与位置估计，第 6.2 节</a></li><li><a href="/zh/read/6.4/">审阅了时空感知，第 6.4 节</a></li><li><a href="/zh/read/13.4/">审阅了共居与协作，第 13.4 节</a></li><li>就人类行为分析以及空间智能系统应如何感知其周围的人提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #8E3FCF">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">AD</div>
+        <div class="au-id">
+          <h2>Andrew J. Davison</h2>
+          <div class="au-aff">帝国理工学院</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>机器人学</em><em>SLAM</em><em>空间 AI</em><em>实时 3D 视觉</em><em>3D 场景理解</em><em>机器人视觉</em><em>增强现实</em></div>      <div class="au-links">
+<a href="https://www.doc.ic.ac.uk/~ajd/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=A0ae1agAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>6</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/4.2/">审阅了 3D，第 4.2 节</a></li><li><a href="/zh/read/6.2/">审阅了空间定位与位置估计，第 6.2 节</a></li><li><a href="/zh/read/6.3/">审阅了空间结构构建，第 6.3 节</a></li><li><a href="/zh/read/15.3/">审阅了持久世界状态与信念更新，第 15.3 节</a></li><li>就从视觉 SLAM 到空间 AI 的路径以及面向具身智能体的实时 3D 场景表征提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #2F855A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">MY</div>
+        <div class="au-id">
+          <h2>Ming-Hsuan Yang</h2>
+          <div class="au-aff">加州大学默塞德分校</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>计算机视觉</em><em>深度学习</em><em>机器学习</em><em>人工智能</em></div>      <div class="au-links">
+<a href="https://faculty.ucmerced.edu/mhyang/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>4</span></summary>
+        <ul class="au-items"><li><a href="/zh/read/chapter-6/">审阅了空间感知，第 6 章</a></li><li><a href="/zh/read/chapter-8/">审阅了空间重建与生成，第 8 章</a></li><li>就时空感知、跟踪以及稀疏视角下的 3D 重建提供建议</li><li>塑造了手册方向的评论与反馈</li></ul>
+      </details>
+    </article>
+    <article class="au" style="--pc: #0F8A6A">
+      <div class="au-top">
+        <div class="au-av" aria-hidden="true">HF</div>
+        <div class="au-id">
+          <h2>Hao Fei <span class="au-lead">项目负责人</span></h2>
+          <div class="au-aff">牛津大学</div>
+        </div>
+      </div>
+<div class="au-topics"><span>专长</span><em>自然语言处理</em><em>计算机视觉</em><em>多模态/视觉语言学习</em><em>大语言模型</em><em>多媒体</em><em>世界建模</em></div>      <div class="au-links">
+<a href="https://haofei.vip/" target="_blank" rel="noopener">主页</a><a href="https://scholar.google.com/citations?user=YGDX46AAAAAJ" target="_blank" rel="noopener">Google Scholar</a>      </div>
+      <details class="au-more">
+        <summary>贡献 <span>17</span></summary>
+        <ul class="au-items"><li>从项目伊始便构思并规划了整个项目，包括其范围、框架与五部分结构（与 Shengqiong Wu 和 Yu Zhao 合作）</li><li>为项目提供资助</li><li>领导项目并协调来自 19 个机构的作者团队</li><li>邀请审阅与顾问委员会，并协调其对稿件的反馈</li><li>通篇审阅并编辑稿件，以确保范围、术语与风格的一致性</li><li>指导配套网站与 Awesome Spatial Intelligence 仓库</li><li><a href="/zh/read/chapter-1/">第一部分 引言与背景，第 1–3 章（与 Shengqiong Wu 合作）</a></li><li><a href="/zh/read/6.1/#Ch6.S1.SS4">场景分类，第 6.1.4 节（与 Chengzu Li 合作）</a></li><li><a href="/zh/read/6.2/#Ch6.S2.SS5">位姿估计，第 6.2.5 节</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS1">隐式神经空间推理，第 7.2.1 节（与 Chengzu Li 合作）</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS2">显式结构化神经推理，第 7.2.2 节（与 Chengzu Li 合作）</a></li><li><a href="/zh/read/7.2/#Ch7.S2.SS3">几何感知的神经空间推理，第 7.2.3 节（与 Chengzu Li 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS4">面向空间推理的代码/DSL 生成，第 7.3.4 节（与 Chengzu Li 合作）</a></li><li><a href="/zh/read/7.3/#Ch7.S3.SS8">基于世界模型的空间推理，第 7.3.8 节（与 Ruining Li 合作）</a></li><li><a href="/zh/read/8.6/">世界建模，第 8.6 节</a></li><li><a href="/zh/read/9.3/">可穿戴 AI 系统，第 9.3 节</a></li><li>插图：绘制了手册的部分插图，其中最突出的是开篇 teaser 图</li></ul>
+      </details>
+    </article>
+  </div>
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-brand">
+      <a class="brand" href="/zh/"><img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt=""><span class="brand-text"><span class="brand-name">空间智能</span></span></a>
+      <p>基础、架构、方法、应用与挑战。由来自 19 个机构的 38 位研究者共同编写。</p>
+    </div>
+    <div class="footer-cols">
+      <div><h4>阅读</h4><a href="/zh/read/">目录</a><a href="/zh/read/preface/">前言</a><a href="/zh/read/part-i/">第 I 部分</a><a href="/zh/read/part-ii/">第 II 部分</a><a href="/zh/read/part-iii/">第 III 部分</a><a href="/zh/read/part-iv/">第 IV 部分</a><a href="/zh/read/part-v/">第 V 部分</a></div>
+      <div><h4>探索</h4><a href="/zh/explore/literature/">文献</a><a href="/zh/explore/datasets/">数据集 &amp; 基准测试</a><a href="/zh/explore/tools/">工具 &amp; 平台</a><a href="/zh/explore/timeline/">里程碑</a><a href="/zh/explore/figures/">图</a><a href="/zh/explore/glossary/">术语表</a></div>
+      <div><h4>关于</h4><a href="/zh/team/">团队</a><a href="/zh/#cite">引用</a><a href="/zh/contribute/">贡献</a><a href="/zh/#news">新闻</a></div>
+    </div>
+  </div>
+  <div class="footer-base"><span>© 2026 <em>Handbook of Spatial Intelligence</em> 团队。</span><span>使用 LaTeXML、MathML、SVG 与原生 JavaScript 渲染。</span></div>
+</footer>
+<div class="search-overlay" hidden data-search>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-head"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" placeholder="搜索章节、图表、论文、术语…" autocomplete="off" data-search-input><kbd>Esc</kbd></div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+<script type="module" src="/assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1 空间智能的图景 · 空间智能手册</title>
+<meta name="description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:title" content="2.1 空间智能的图景 · 空间智能手册">
+<meta property="og:description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://spatial-agi.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/si-icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/img/si-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=zh1">
+<link rel="stylesheet" href="/assets/css/figures81-825.css?v=approved9">
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('theme',q);var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/figures91-924.css?v=approved9">
+<link rel="stylesheet" href="/assets/css/figures101-1116.css?v=approved1011">
+<link rel="stylesheet" href="/assets/css/figures121-145.css?v=approved1214">
+<link rel="stylesheet" href="/assets/css/figures41-42.css?v=approved4142">
+</head>
+<body class="is-reader">
+<a class="skip" href="#main">跳至内容</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/zh/" aria-label="空间智能手册首页">
+<img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt="">      <span class="brand-text"><span class="brand-name">空间智能</span></span>
+    </a>
+    <nav class="mainnav" aria-label="主导航">
+      <a class="nav-read" href="/zh/read/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 5-1 7 .8 2-1.8 4.5-1.8 7-.8v11c-2.5-1-5-1-7 .8-2-1.8-4.5-1.8-7-.8z"/><path d="M10 5.3v11"/></svg>阅读</a>
+      <a href="/zh/explore/" >探索</a>
+      <a href="/zh/team/" >团队</a>
+      <a href="/zh/contribute/" >贡献</a>
+      <a class="nav-gh" href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener" title="Awesome Spatial Intelligence：GitHub 上的论文列表"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Awesome 清单<span class="gh-star" data-stars>★</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="histnav hide-xs" role="group" aria-label="历史">
+        <button class="iconbtn" type="button" data-hist="back" aria-label="后退" title="后退"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button class="iconbtn" type="button" data-hist="forward" aria-label="前进" title="前进"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+      <a class="langbtn" href="/read/2.1/" data-lang="en" hreflang="en" title="Switch to English">English</a>
+      <button class="searchbtn" type="button" data-open-search aria-label="搜索手册">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <span>搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z"/></svg>
+      </button>
+      <a class="btn btn-sm hide-sm" href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener" title="在 arXiv 上阅读 PDF">PDF</a>
+      <button class="iconbtn show-sm" type="button" data-menu aria-label="打开菜单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="main">
+<div class="reader" style="--pc: #A8722A" data-page="2.1">
+  <aside class="reader-toc" aria-label="目录">
+    <div class="reader-toc-in"><nav class="toc" aria-label="手册目录">
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/preface/">前言</a>
+    <a class="toc-link toc-front " href="/zh/read/notation/">符号表</a>
+    <a class="toc-link toc-front " href="/zh/read/glossary/">术语表</a>
+  </div>
+  <div class="toc-part" style="--pc: #A8722A">
+    <a class="toc-partlink " href="/zh/read/part-i/"><span class="roman">I</span><span>导论与背景</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-1/"><span class="n">1</span><span>空间智能：新兴的 AI 范式</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/1.1/"><span class="n">1.1</span><span>为什么是空间智能？为什么是现在？</span></a></li><li><a class="toc-link " href="/zh/read/1.2/"><span class="n">1.2</span><span>历史演进与里程碑</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" open>
+      <summary><a class="toc-chlink " href="/zh/read/chapter-2/"><span class="n">2</span><span>变动中的定义：重探空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link is-current" href="/zh/read/2.1/"><span class="n">2.1</span><span>空间智能领域概览</span></a></li><li><a class="toc-link " href="/zh/read/2.2/"><span class="n">2.2</span><span>界定空间智能框架</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-3/"><span class="n">3</span><span>本手册的范围与结构</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/3.1/"><span class="n">3.1</span><span>空间智能的研究支柱</span></a></li><li><a class="toc-link " href="/zh/read/3.2/"><span class="n">3.2</span><span>手册的目标：绘制研究生态</span></a></li><li><a class="toc-link " href="/zh/read/3.3/"><span class="n">3.3</span><span>如何阅读本手册</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #3646F0">
+    <a class="toc-partlink " href="/zh/read/part-ii/"><span class="roman">II</span><span>空间感知表征：空间的构建模块</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-4/"><span class="n">4</span><span>单模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/4.1/"><span class="n">4.1</span><span>2D</span></a></li><li><a class="toc-link " href="/zh/read/4.2/"><span class="n">4.2</span><span>3D</span></a></li><li><a class="toc-link " href="/zh/read/4.3/"><span class="n">4.3</span><span>4D</span></a></li><li><a class="toc-link " href="/zh/read/4.4/"><span class="n">4.4</span><span>语言</span></a></li><li><a class="toc-link " href="/zh/read/4.5/"><span class="n">4.5</span><span>音频</span></a></li><li><a class="toc-link " href="/zh/read/4.6/"><span class="n">4.6</span><span>领域特定表征</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-5/"><span class="n">5</span><span>跨模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/5.1/"><span class="n">5.1</span><span>总览</span></a></li><li><a class="toc-link " href="/zh/read/5.2/"><span class="n">5.2</span><span>2D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.3/"><span class="n">5.3</span><span>3D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.4/"><span class="n">5.4</span><span>音频-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.5/"><span class="n">5.5</span><span>视觉-视觉</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #7446D6">
+    <a class="toc-partlink " href="/zh/read/part-iii/"><span class="roman">III</span><span>空间智能：从感知到生成</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-6/"><span class="n">6</span><span>空间感知</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/6.1/"><span class="n">6.1</span><span>空间实体识别</span></a></li><li><a class="toc-link " href="/zh/read/6.2/"><span class="n">6.2</span><span>空间定位与位置估计</span></a></li><li><a class="toc-link " href="/zh/read/6.3/"><span class="n">6.3</span><span>空间结构构建</span></a></li><li><a class="toc-link " href="/zh/read/6.4/"><span class="n">6.4</span><span>时空感知</span></a></li><li><a class="toc-link " href="/zh/read/6.5/"><span class="n">6.5</span><span>多模态空间感知</span></a></li><li><a class="toc-link " href="/zh/read/6.6/"><span class="n">6.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-7/"><span class="n">7</span><span>空间推理</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/7.1/"><span class="n">7.1</span><span>基于规则的符号空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.2/"><span class="n">7.2</span><span>基于学习的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.3/"><span class="n">7.3</span><span>基础模型驱动的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.4/"><span class="n">7.4</span><span>混合空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.5/"><span class="n">7.5</span><span>空间推理基准测试</span></a></li><li><a class="toc-link " href="/zh/read/7.6/"><span class="n">7.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-8/"><span class="n">8</span><span>空间重建与生成</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/8.1/"><span class="n">8.1</span><span>2D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.2/"><span class="n">8.2</span><span>3D 空间重建与生成</span></a></li><li><a class="toc-link " href="/zh/read/8.3/"><span class="n">8.3</span><span>视频空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.4/"><span class="n">8.4</span><span>运动生成</span></a></li><li><a class="toc-link " href="/zh/read/8.5/"><span class="n">8.5</span><span>4D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.6/"><span class="n">8.6</span><span>世界建模</span></a></li><li><a class="toc-link " href="/zh/read/8.7/"><span class="n">8.7</span><span>程序化与符号空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.8/"><span class="n">8.8</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #11899A">
+    <a class="toc-partlink " href="/zh/read/part-iv/"><span class="roman">IV</span><span>应用</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-9/"><span class="n">9</span><span>面向具身系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/9.1/"><span class="n">9.1</span><span>机器人操作</span></a></li><li><a class="toc-link " href="/zh/read/9.2/"><span class="n">9.2</span><span>自动驾驶</span></a></li><li><a class="toc-link " href="/zh/read/9.3/"><span class="n">9.3</span><span>可穿戴 AI 系统</span></a></li><li><a class="toc-link " href="/zh/read/9.4/"><span class="n">9.4</span><span>空中智能体</span></a></li><li><a class="toc-link " href="/zh/read/9.5/"><span class="n">9.5</span><span>仓储与工业物流</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-10/"><span class="n">10</span><span>面向虚拟现实的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/10.1/"><span class="n">10.1</span><span>AR/VR/XR</span></a></li><li><a class="toc-link " href="/zh/read/10.2/"><span class="n">10.2</span><span>娱乐</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-11/"><span class="n">11</span><span>面向地理空间系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/11.1/"><span class="n">11.1</span><span>数字孪生</span></a></li><li><a class="toc-link " href="/zh/read/11.2/"><span class="n">11.2</span><span>GeoAI</span></a></li><li><a class="toc-link " href="/zh/read/11.3/"><span class="n">11.3</span><span>航空航天工程</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-12/"><span class="n">12</span><span>面向生物医学与自然科学的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/12.1/"><span class="n">12.1</span><span>医学与临床医疗</span></a></li><li><a class="toc-link " href="/zh/read/12.2/"><span class="n">12.2</span><span>自然科学</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-13/"><span class="n">13</span><span>面向智能辅助的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/13.1/"><span class="n">13.1</span><span>引言</span></a></li><li><a class="toc-link " href="/zh/read/13.2/"><span class="n">13.2</span><span>系统概述</span></a></li><li><a class="toc-link " href="/zh/read/13.3/"><span class="n">13.3</span><span>关键任务 1：管理物理环境</span></a></li><li><a class="toc-link " href="/zh/read/13.4/"><span class="n">13.4</span><span>关键任务 2：共同生活与协作</span></a></li><li><a class="toc-link " href="/zh/read/13.5/"><span class="n">13.5</span><span>关键任务 3：赋能脆弱用户</span></a></li><li><a class="toc-link " href="/zh/read/13.6/"><span class="n">13.6</span><span>已有工具与系统</span></a></li><li><a class="toc-link " href="/zh/read/13.7/"><span class="n">13.7</span><span>挑战</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-14/"><span class="n">14</span><span>面向其他领域的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/14.1/"><span class="n">14.1</span><span>建筑、工程与施工</span></a></li><li><a class="toc-link " href="/zh/read/14.2/"><span class="n">14.2</span><span>体育分析与表现</span></a></li><li><a class="toc-link " href="/zh/read/14.3/"><span class="n">14.3</span><span>文化遗产与考古学</span></a></li><li><a class="toc-link " href="/zh/read/14.4/"><span class="n">14.4</span><span>海洋与水下系统</span></a></li><li><a class="toc-link " href="/zh/read/14.5/"><span class="n">14.5</span><span>零售与智能空间</span></a></li><li><a class="toc-link " href="/zh/read/14.6/"><span class="n">14.6</span><span>展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #C0436E">
+    <a class="toc-partlink " href="/zh/read/part-v/"><span class="roman">V</span><span>讨论与未来</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-15/"><span class="n">15</span><span>基础：空间智能需要什么</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/15.1/"><span class="n">15.1</span><span>空间可观测性与可识别性</span></a></li><li><a class="toc-link " href="/zh/read/15.2/"><span class="n">15.2</span><span>表征与状态充分性</span></a></li><li><a class="toc-link " href="/zh/read/15.3/"><span class="n">15.3</span><span>持久世界状态与信念更新</span></a></li><li><a class="toc-link " href="/zh/read/15.4/"><span class="n">15.4</span><span>预测有效性与物理依据</span></a></li><li><a class="toc-link " href="/zh/read/15.5/"><span class="n">15.5</span><span>情境化与交互式空间智能</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-16/"><span class="n">16</span><span>研究空白与未来方向</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/16.1/"><span class="n">16.1</span><span>循环各环节的研究空白</span></a></li><li><a class="toc-link " href="/zh/read/16.2/"><span class="n">16.2</span><span>基准测试空白</span></a></li><li><a class="toc-link " href="/zh/read/16.3/"><span class="n">16.3</span><span>部署瓶颈</span></a></li><li><a class="toc-link " href="/zh/read/16.4/"><span class="n">16.4</span><span>未来方向</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-17/"><span class="n">17</span><span>结论</span></a></summary>
+      <ul>
+      </ul>
+    </details>
+  </div>
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/references/">参考文献</a>
+    <a class="toc-link toc-front " href="/zh/read/contributions/">作者贡献</a>
+  </div>
+</nav></div>
+  </aside>
+  <main class="reader-main">
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <nav class="crumbs" aria-label="面包屑导航"><a href="/zh/read/">目录</a><span class="sep">/</span><a href="/zh/read/part-i/">第 I 部分</a><span class="sep">/</span><a href="/zh/read/chapter-2/">第 2 章</a></nav>
+    <header class="page-head kind-section">
+        <div class="kicker"><a href="/zh/read/chapter-2/">第 2 章 · 运动中的定义：重访空间智能</a></div>
+        <h1><span class="secnum">2.1</span>空间智能的图景</h1>
+      <div class="meta">
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=40" title="在 PDF 中打开本页">PDF 第 40 页</a><span class="dot">·</span>        <span>13 分钟阅读</span>
+      </div>
+    </header>
+    <article class="prose" data-pagefind-body data-pagefind-meta="title:2.1 The Landscape of Spatial Intelligence">
+<div id="Ch2.S1.p1" class="ltx_para">
+<p class="ltx_p">从本质上讲，空间智能并非单一的技术、模型或任务类别。它构成了一个复杂的跨学科生态系统，涵盖多种技术范式、感官模态、科学学科与应用领域。不同社群以各自的动机和含义来理解空间智能：对某些人而言，它关乎几何一致性与定位；对另一些人而言，它关乎感知—动作耦合、具身推理或语言的空间锚定。因此，任何孤立地定义空间智能的尝试都有过度简化的风险。理解空间智能，就需要承认它作为一个不断演进的研究生态系统的广度、异质性与分层结构，而非一个范围狭窄的子领域。</p>
+</div>
+<section>
+<h2 class="h-subsection" id="Ch2.S1.SS1"><span class="secnum">2.1.1</span>超越单一维度<a class="anchor" href="#Ch2.S1.SS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><div id="Ch2.S1.SS1.p1" class="ltx_para">
+<p class="ltx_p">空间智能在根本上<em class="ltx_font_italic">并不简单</em>。与许多可以围绕某一种主导抽象或学习范式合理界定的 AI 主题不同，空间智能横跨范围广泛的表征性、计算性与概念性要素。它几乎触及“感知—认知—行动”回路的每一个阶段，并因任务、环境以及智能体具身形式的不同而呈现不同形态。这种内在的复杂性并非偶然；它反映了空间本身是物理世界的一种统一基底，贯穿感官输入、内部表征与外部交互。</p>
+</div>
+<div id="Ch2.S1.SS1.p2" class="ltx_para">
+<p class="ltx_p">从历史上看，AI 中空间问题的研究沿着相互平行且常常彼此割裂的轨迹发展。同步定位与建图（SLAM）、三维重建、机器人操作、地理信息系统、空间语言理解与神经渲染，基本上都在各自的社群内部演化，拥有专门的基准测试、指标与假设。尽管这些领域各自处理了空间推理的一个侧面，却很少汇聚到共同的概念框架上 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-204" data-k="feng2025survey">204</a>]</cite>。随着智能体日益被期望在开放、动态且具身的环境中运行，这种碎片化的局限也日益明显。</p>
+</div>
+<div id="Ch2.S1.SS1.p3" class="ltx_para">
+<p class="ltx_p">复杂性的一个重要来源在于，空间智能横跨<em class="ltx_font_italic">多种技术范式</em>。它无法被还原为单纯的符号规则或神经表征。相反，它涉及多种不同计算方法的共存与交互：</p>
+</div>
+<section id="Ch2.S1.SS1.SSS0.Px1">
+<div id="Ch2.S1.SS1.SSS0.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">跨技术范式。</strong>空间智能横跨异质的技术形式体系，包括：</p>
+<ul id="Ch2.S1.I1" class="ltx_itemize">
+<li id="Ch2.S1.I1.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I1.i1.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">基于规则与符号的系统</span>，如拓扑地图、定性空间演算（<span class="ltx_font_italic">例如，</span> RCC-8 区域连接、区间代数）以及逻辑规划器，它们提供可解释性与结构化先验 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-150" data-k="kuipers2000spatial">150</a>, <a class="cite" href="/zh/read/references/#ref-206" data-k="egenhofer1991reasoning">206</a>, <a class="cite" href="/zh/read/references/#ref-66" data-k="Randell1992RCC">66</a>, <a class="cite" href="/zh/read/references/#ref-64" data-k="allen1983maintaining">64</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I1.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I1.i2.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">概率与几何方法</span>，包括 SLAM、状态估计和位姿图优化，强调度量一致性与不确定性建模 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-53" data-k="Thrun2005Probabilistic">53</a>, <a class="cite" href="/zh/read/references/#ref-207" data-k="dellaert2017factor">207</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I1.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I1.i3.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">神经表征</span>，如隐式场、神经辐射场（NeRF）以及学习得到的空间嵌入，它们使复杂环境的连续、数据驱动建模成为可能 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-110" data-k="mildenhall2021nerf">110</a>, <a class="cite" href="/zh/read/references/#ref-112" data-k="kerbl20233d">112</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I1.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I1.i4.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">大语言/基础模型</span>，它们通过语言、符号抽象和多模态对齐引入空间推理，但往往缺乏直接的物理依据 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-55" data-k="driess2023palm">55</a>, <a class="cite" href="/zh/read/references/#ref-208" data-k="wu2024gpt4vt23dgen">208</a>]</cite>。</p>
+</div>
+</li>
+</ul>
+<p class="ltx_p">同样重要的是，空间智能本质上是<em class="ltx_font_italic">跨模态的</em>。空间并非通过单一感官通道被感知，而是从多种模态的整合中涌现，每种模态都提供部分且互补的信息：</p>
+</div>
+</section>
+<section id="Ch2.S1.SS1.SSS0.Px2">
+<div id="Ch2.S1.SS1.SSS0.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">跨模态整合。</strong>空间智能横跨多样的感官与表征模态：</p>
+<ul id="Ch2.S1.I2" class="ltx_itemize">
+<li id="Ch2.S1.I2.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I2.i1.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">语言</span>，用于编码关系、指令与描述（<span class="ltx_font_italic">例如，</span>“后方”“附近”） <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-209" data-k="landau1993whence">209</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I2.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I2.i2.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">二维视觉感知</span>，包括图像与视频，提供外观与布局线索。</p>
+</div>
+</li>
+<li id="Ch2.S1.I2.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I2.i3.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">三维表征</span>，如点云、网格与体场，捕捉几何结构与物理延展。</p>
+</div>
+</li>
+<li id="Ch2.S1.I2.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I2.i4.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">四维时空信号</span>，包含场景的运动、动力学与时间演化。</p>
+</div>
+</li>
+<li id="Ch2.S1.I2.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I2.i5.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">专用传感模态</span>，包括遥感、热成像、雷达与光谱信号，将空间感知扩展到人类可见线索之外 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-190" data-k="cong2022satmae">190</a>, <a class="cite" href="/zh/read/references/#ref-191" data-k="sun2022ringmo">191</a>]</cite>。</p>
+</div>
+</li>
+</ul>
+<p class="ltx_p">另一个常被忽视的维度是<em class="ltx_font_italic">空间尺度</em>。认知研究早已确立，不同尺度的空间会调动不同的心理过程：Montello 的经典分析区分了图形空间（桌面）、视域空间（单一视野）、环境空间（通过移动习得）与地理空间（以地图为媒介） <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-210" data-k="montello1993scale">210</a>]</cite>。同样的分层也出现在 AI 系统中：在书桌上操作物体的智能体、在建筑中导航的机器人，以及对城市或地球表面进行推理的模型，需要不同的表征、记忆结构与更新机制 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-204" data-k="feng2025survey">204</a>]</cite>。在一个尺度上的能力不会自动迁移到另一个尺度，这正是房间尺度任务的基准测试结果难以说明城市尺度空间推理的原因之一。</p>
+</div>
+</section>
+<section id="Ch2.S1.SS1.SSS0.Px3">
+<div id="Ch2.S1.SS1.SSS0.Px3.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">跨尺度运行。</strong>因此，空间智能必须在嵌套的空间尺度上运作：</p>
+<ul id="Ch2.S1.I3" class="ltx_itemize">
+<li id="Ch2.S1.I3.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I3.i1.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">物体与图形尺度</span>，涵盖操作工作空间、形状理解以及物体的心理变换。</p>
+</div>
+</li>
+<li id="Ch2.S1.I3.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I3.i2.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">场景与视域尺度</span>，涵盖房间级布局、遮挡与视点推理。</p>
+</div>
+</li>
+<li id="Ch2.S1.I3.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I3.i3.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">环境尺度</span>，涵盖建筑、街道以及通过移动与探索习得的空间。</p>
+</div>
+</li>
+<li id="Ch2.S1.I3.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I3.i4.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">地理与行星尺度</span>，涵盖由地图与遥感所中介的城市、地形与地球系统 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-99" data-k="goodchild1992geographical">99</a>, <a class="cite" href="/zh/read/references/#ref-204" data-k="feng2025survey">204</a>]</cite>。</p>
+</div>
+</li>
+</ul>
+<p class="ltx_p">除模态、技术与尺度之外，空间智能还具有深刻的<em class="ltx_font_italic">跨学科性</em>。其理论基础与实践实现同时汲取自若干科学传统：</p>
+</div>
+</section>
+<section id="Ch2.S1.SS1.SSS0.Px4">
+<div id="Ch2.S1.SS1.SSS0.Px4.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">跨学科基础。</strong>空间智能与以下学科交叉：</p>
+<ul id="Ch2.S1.I4" class="ltx_itemize">
+<li id="Ch2.S1.I4.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I4.i1.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">计算机视觉</span>，通过场景理解、重建与空间感知。</p>
+</div>
+</li>
+<li id="Ch2.S1.I4.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I4.i2.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">机器人学与具身智能</span>，空间推理是导航、操作与交互的基础。</p>
+</div>
+</li>
+<li id="Ch2.S1.I4.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I4.i3.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">地理信息科学（GIScience）</span>，研究大规模空间表征、制图与空间分析 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-99" data-k="goodchild1992geographical">99</a>, <a class="cite" href="/zh/read/references/#ref-170" data-k="li2025giscience">170</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I4.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I4.i4.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">自然语言处理与语言学</span>，尤其是在将语言表达锚定于物理空间以及空间参照的跨语言研究方面 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-209" data-k="landau1993whence">209</a>, <a class="cite" href="/zh/read/references/#ref-211" data-k="levinson2003space">211</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I4.i5" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I4.i5.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">心理学与心理测量学</span>，开创了对人类空间能力（如心理旋转与空间可视化）的测量 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-60" data-k="shepard1971mental">60</a>, <a class="cite" href="/zh/read/references/#ref-212" data-k="uttal2013malleability">212</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I4.i6" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I4.i6.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">认知科学与神经科学</span>，研究人类空间认知、认知地图与具身感知 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-56" data-k="tolman1948cognitive">56</a>, <a class="cite" href="/zh/read/references/#ref-213" data-k="stachenfeld2017hippocampus">213</a>]</cite>。</p>
+</div>
+</li>
+</ul>
+<p class="ltx_p">最后，空间智能体现在广泛的<em class="ltx_font_italic">应用领域</em>之中，这使任何狭隘定义的尝试更加复杂：</p>
+</div>
+</section>
+<section id="Ch2.S1.SS1.SSS0.Px5">
+<div id="Ch2.S1.SS1.SSS0.Px5.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">跨应用存在。</strong>空间智能在以下应用中处于核心地位：</p>
+<ul id="Ch2.S1.I5" class="ltx_itemize">
+<li id="Ch2.S1.I5.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I5.i1.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">具身智能体与机器人</span>，应用于导航、操作与人机交互 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-84" data-k="Xia2018Gibson">84</a>, <a class="cite" href="/zh/read/references/#ref-204" data-k="feng2025survey">204</a>, <a class="cite" href="/zh/read/references/#ref-88" data-k="zitkovich2023rt2">88</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I5.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I5.i2.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">自动驾驶与空中系统</span>，其中预测与规划关乎安全 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-214" data-k="ettinger2021womd">214</a>, <a class="cite" href="/zh/read/references/#ref-215" data-k="muhammad2022vision">215</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I5.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I5.i3.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">AR/VR 与虚拟人</span>，要求在感知与交互之间保持一致的空间定位 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-216" data-k="chen2021hightracking">216</a>, <a class="cite" href="/zh/read/references/#ref-217" data-k="orts2016holoportation">217</a>, <a class="cite" href="/zh/read/references/#ref-218" data-k="HuLYHCYLY23">218</a>]</cite>。</p>
+</div>
+</li>
+<li id="Ch2.S1.I5.i4" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch2.S1.I5.i4.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">城市计算、数字孪生与地球系统</span>，在城市与行星尺度上运行 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-219" data-k="LuvizonNM17">219</a>, <a class="cite" href="/zh/read/references/#ref-220" data-k="mu2024robotwin">220</a>, <a class="cite" href="/zh/read/references/#ref-221" data-k="picard2021autonomousAgents">221</a>]</cite>。</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="Ch2.S1.SS1.SSS0.Px5.p2" class="ltx_para">
+<p class="ltx_p">这些维度共同表明，空间智能并非一项孤立的能力，而是贯穿感知、推理与行动的统一层。这种复杂性排除了给出极简定义的可能，并要求将其视为一个跨越方法、模态与领域而涌现的结构化、演化中的系统。</p>
+</div>
+<figure id="Ch2.T1" class="ltx_table">
+<figcaption><span class="cap-tag">表 2.1</span><span>不同学科如何刻画空间智能：主要关注点、表征、典型任务与评估侧重。</span></figcaption>
+<table class="ltx_tabular ltx_align_middle">
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:65.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold" style="font-size:90%;">学科</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:73.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold" style="font-size:90%;">主要关注点</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:91.1pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold" style="font-size:90%;">表征</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:86.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold" style="font-size:90%;">典型任务</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:78.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p ltx_align_left"><span class="ltx_font_bold" style="font-size:90%;">评估侧重</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:65.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">计算机视觉 &amp; 图形学</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:73.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">几何恢复与视角一致的场景外观</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:91.1pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">深度图、多视角几何、网格、神经场（NeRF）、3D 高斯表征</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:86.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">深度/位姿估计、三维重建、神经渲染、场景合成</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:78.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">几何一致性、渲染保真度、视角合成质量</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:65.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">机器人学 &amp; 具身智能</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:73.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">物理约束下的感知—动作耦合</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:91.1pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">占据栅格、语义地图、位姿图、可供性地图、用于规划的世界模型</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:86.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">SLAM、导航、操作、运动规划、闭环控制</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:78.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">任务成功率、鲁棒性、实时性能、动态环境中的泛化</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:65.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">GIS &amp; 大规模空间建模</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:73.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">全球尺度的空间抽象、查询与规划</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:91.1pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">大地坐标系统、地图图层、空间图、空间数据库</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:86.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">路径优化、空间分析、轨迹分析、城市尺度仿真</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:78.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p ltx_align_left"><span style="font-size:90%;">全局一致性、查询准确率、可扩展性、长时程规划效用</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:65.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">心理学 &amp; 心理测量学</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:73.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">个体空间能力的测量及其训练</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:91.1pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">空间能力的因子模型（旋转、可视化、定向）、标准化测验组合</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:86.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">心理旋转测验、折纸测验、观点采择、空间可视化评估</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:78.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">测验信度与效度、个体差异、可塑性与迁移</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:65.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">认知科学 &amp; 神经科学</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:73.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">人类空间认知与内部表征的机制</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:91.1pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">认知地图、心理意象、空间记忆表征、神经编码假设</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:86.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">心理旋转、导航研究、空间记忆与注意实验</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:78.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">行为有效性、解释力、神经合理性</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:65.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">语言学 &amp; 空间语言</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:73.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">语言如何编码、图式化并约束空间关系</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:91.1pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p ltx_align_left"><span style="font-size:90%;">空间介词与封闭类关系、参照框架（内在、相对、绝对）</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:86.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">空间参照消解、跨语言比较、具身化指令理解</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:78.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">描述充分性、跨语言覆盖度、锚定保真度</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb ltx_border_t" style="width:65.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">社会 &amp; 以人为本的视角</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb ltx_border_t" style="width:73.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">社会情境与共享环境中的空间行为</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb ltx_border_t" style="width:91.1pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">近体学、社会空间图式、交互的空间线索、情境上下文模型</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb ltx_border_t" style="width:86.7pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">人机交互、社会导航、空间语言语用学、协作任务</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb ltx_border_t" style="width:78.0pt;padding:0.65pt 4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">交互自然性、安全性、与人类规范和意图的对齐</span></span> </span></td>
+</tr>
+</table>
+</figure>
+</section>
+</section>
+<section>
+<h2 class="h-subsection" id="Ch2.S1.SS2"><span class="secnum">2.1.2</span>学科视角<a class="anchor" href="#Ch2.S1.SS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><div id="Ch2.S1.SS2.p1" class="ltx_para">
+<p class="ltx_p">尽管空间智能日益作为一个统一概念被讨论，其含义在不同学科之间却差异显著。每个领域都通过自身的问题表述、表征假设与评估标准来理解空间智能（表 <a href="/zh/read/2.1/#Ch2.T1" class="xref" data-x="Ch2.T1"><span>2.1</span></a>）。因此，在一个领域中算作空间智能的内容，可能只捕捉到另一个领域视为本质的某一个侧面。本节回顾若干主要学科视角如何理解空间智能，既突出其独特侧重，也指出其局限。</p>
+</div>
+<section id="Ch2.S1.SS2.SSS0.Px1">
+<div id="Ch2.S1.SS2.SSS0.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">计算机视觉与图形学。</strong>从计算机视觉的角度看，空间智能主要与从视觉输入推断几何结构的能力相关。该领域的研究聚焦于深度估计、多视角几何、相机位姿估计与三维场景重建等问题。核心目标是从二维图像或视频中恢复空间一致的表征，而且往往是在强几何约束下进行。这些表征提供强大的空间先验，使关于布局、尺度以及物体相对位置的推理成为可能。</p>
+</div>
+<div id="Ch2.S1.SS2.SSS0.Px1.p2" class="ltx_para">
+<p class="ltx_p">与之密切相关，计算机图形学强调空间场景的合成与渲染。现代神经渲染方法（包括 NeRF 与 3D 高斯泼溅）优先追求外观保真度、视角一致性与连续场景表征。尽管这些方法擅长生成视觉上连贯的三维环境，它们通常不对以智能体为中心的交互、决策或任务驱动行为进行建模。因此，视觉与图形学中的空间智能往往以外观为中心且是离线的，而非面向行动的。</p>
+</div>
+</section>
+<section id="Ch2.S1.SS2.SSS0.Px2">
+<div id="Ch2.S1.SS2.SSS0.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">机器人学与具身智能。</strong>在机器人学与具身智能中，空间智能传统上被定义为智能体对自身进行定位、在环境中导航以及操作物体的能力。这包括空间感知、三维空间中的运动规划，以及与占据栅格、语义地图和体积模型等表征的交互。在这里，空间智能与具身和控制密不可分，因为空间推理直接指导动作执行。该学科的核心关切不仅在于表示空间，还在于利用空间表征来支持物理约束下的实时决策。因此，空间智能通过任务成功率、鲁棒性以及在动态环境中的适应性来评估。这种以行动为中心的视角凸显了纯感知或纯表征框架中常常缺失的空间智能面向。</p>
+</div>
+</section>
+<section id="Ch2.S1.SS2.SSS0.Px3">
+<div id="Ch2.S1.SS2.SSS0.Px3.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">地理信息系统与大规模空间建模。</strong>在更大的空间尺度上，地理信息系统通过结构化空间数据、坐标系统与拓扑关系的视角来看待空间智能。GIS 侧重于利用地图、图结构与空间数据库，对大规模地理环境进行建模、查询与推理。这些系统擅长空间查询、路径优化以及跨城市或区域尺度的长期规划。然而，传统 GIS 框架很少与具身智能体或交互式学习相结合。在此，空间智能在很大程度上是静态的、符号化的，并且与感知或行动相分离。这一对比凸显了对空间智能的尺度依赖式理解：全局一致性与抽象优先于局部交互。</p>
+</div>
+</section>
+<section id="Ch2.S1.SS2.SSS0.Px4">
+<div id="Ch2.S1.SS2.SSS0.Px4.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">心理学与心理测量学。</strong>早在 AI 采纳这一术语之前，差异心理学就已将空间能力视为人类智能中一个可测量的维度。Shepard 与 Metzler 的心理旋转实验表明，比较旋转后的三维形状所需的时间随其角度差异线性增长，这提供了类比空间表征的首个计时学证据 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-60" data-k="shepard1971mental">60</a>]</cite>；从 Thurstone 的空间因子到 Carroll 的广泛视空间因子，因子分析传统确立了空间能力作为一个独特、可检验的构念 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-222" data-k="carroll1993human">222</a>]</cite>。<em class="ltx_font_italic">空间智能</em>这一术语本身则由 Gardner 的 <em class="ltx_font_italic">《心智的框架》（Frames of Mind）</em>（1983）推广开来，该书将其列为七种人类智能之一，并将其定义为准确感知视觉世界、对初始感知进行变换，以及在相关刺激缺失时仍能重现部分视觉经验的能力；不过，这一构念比该标签早了半个世纪。这一文献中的两项发现与 AI 直接相关。第一，空间技能具有可塑性：一项综合数百项训练研究的元分析表明，空间技能会随练习提高并跨任务迁移 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-212" data-k="uttal2013malleability">212</a>]</cite>，说明空间能力是习得的而非固定的。第二，涵盖心理旋转、观点采择与空间可视化的心理测量任务清单，已成为探测多模态基础模型中空间理解的直接模板，因此这一测量传统如今为 AI 基准测试提供内容，而非与其相隔绝 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-223" data-k="yang2025vsibench">223</a>]</cite>。</p>
+</div>
+</section>
+<section id="Ch2.S1.SS2.SSS0.Px5">
+<div id="Ch2.S1.SS2.SSS0.Px5.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">认知科学与神经科学。</strong>在认知科学与神经科学中，空间智能被作为相互作用的神经系统的涌现属性来研究，而非一种工程化的表征。研究已识别出与空间认知相关的关键脑区，包括负责空间记忆与导航的海马体（位置细胞，以及内嗅皮层中的网格细胞）、负责空间注意与变换的顶叶皮层，以及负责视空间加工的枕顶网络 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-50" data-k="o1978hippocampus">50</a>, <a class="cite" href="/zh/read/references/#ref-213" data-k="stachenfeld2017hippocampus">213</a>]</cite>。从这一视角看，空间智能源于支持认知地图、心理意象与空间推理的神经机制；它主要是内在的，以感知与想象为中心，而非外部交互。</p>
+</div>
+</section>
+<section id="Ch2.S1.SS2.SSS0.Px6">
+<div id="Ch2.S1.SS2.SSS0.Px6.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">语言学与空间语言。</strong>另一个学科视角来自语言学，它追问语言如何编码并约束空间思维。Talmy 关于语言如何对空间进行图式化的分析 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-224" data-k="talmy1983how">224</a>]</cite>，以及 Landau 和 Jackendoff 关于丰富的物体命名与封闭的小类空间介词之间不对称性的论述 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-209" data-k="landau1993whence">209</a>]</cite>，确立了语言描述将空间结构压缩为粗粒度、类拓扑关系的观点。Levinson 的跨语言研究进一步表明，各语言在空间参照系上存在系统差异，可区分为内在、相对与绝对系统 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-211" data-k="levinson2003space">211</a>]</cite>。这套词汇已直接迁移到 AI 评估中：自我中心参照与异中心参照的处理如今已成为多模态模型空间基准测试的标准维度，使空间语言学成为一种实际起作用而非仅仅具有历史意义的影响。</p>
+</div>
+</section>
+<section id="Ch2.S1.SS2.SSS0.Px7">
+<div id="Ch2.S1.SS2.SSS0.Px7.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">社会与以人为本的视角。</strong>超越物理几何，空间智能在社会与心理层面同样具有意义。人类的信念、情感和行为都情境化于自身具有空间结构的社会环境之中。从这一观点看，空间智能涵盖在共享空间中推理他人、在社会情境中解读空间线索，以及将内部心理状态与外部环境对齐的能力。这一视角将空间智能从物理导航拓展至物理世界与心理世界的统一模型，指向更广泛的科学与社会机遇，包括能够在非结构化真实环境中运行并与人类自然交互的 AI 系统。在此意义上，空间智能支持对物理空间与人类认知的联合建模，成为外部环境与内部心理状态之间的桥梁。</p>
+</div>
+</section>
+</section>
+<section>
+<h2 class="h-subsection" id="Ch2.S1.SS3"><span class="secnum">2.1.3</span>走向统一视角<a class="anchor" href="#Ch2.S1.SS3" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><div id="Ch2.S1.SS3.p1" class="ltx_para">
+<p class="ltx_p">数十年来，空间推理与空间表征研究在多个子领域中以截然不同的视角推进。这些工作往往孤立发展，缺乏共享的词汇、共同的研究目标或可直接比较的评估基准。因此，SLAM、3D 视觉、场景建模、世界建模和具身规划等领域发展出的技术常常处理相互重叠的问题，却未收敛到统一的概念框架。在此背景下，空间智能作为对碎片化的回应应运而生，提供了一种更高层次的抽象，能够组织和整合这些历史上彼此割裂的研究轨迹。</p>
+</div>
+<div id="Ch2.S1.SS3.p2" class="ltx_para">
+<p class="ltx_p">在新兴的空间智能范式下，一组共同的需求与核心概念开始显现。推动这一融合的核心动力，是对具备空间一致性与物理落地性、并能在动态环境中持续运行的智能体日益增长的需求。此类智能体必须以连贯的方式整合感知、表征与行动。这一需求催生了视觉感知与几何感知建模的融合，导航导向的神经渲染方法与基于 NeRF 的交互式系统即为例证。神经场景表征与主动规划交叉领域的研究催生了新一代 3D 世界模型，它们不仅具备重建能力，还可执行、可操作。同样，视觉语言模型正越来越多地扩展到三维环境中运行，使多模态智能体能够在体素化或体积化场景中定位、描述并与物体交互。</p>
+</div>
+<div id="Ch2.S1.SS3.p3" class="ltx_para">
+<p class="ltx_p">在概念层面，一组共享原语正逐渐成形。空间表征无论实例化为体素网格、有符号距离场、神经特征体还是拓扑图结构，正成为从自动驾驶、AR/VR 到辅助机器人等各领域的核心组成部分。包含、邻接、支撑和可通行性等基本空间关系正被形式化，并嵌入推理模块、场景图系统和关系神经网络中。这些抽象提供了共同的表征基底，使跨任务、跨模态的知识迁移与系统互操作成为可能。</p>
+</div>
+<div id="Ch2.S1.SS3.p4" class="ltx_para">
+<p class="ltx_p">我们注意到，研究界尚未为这一新兴领域确立单一的分类体系。近期综述与立场论文沿显著不同的轴线组织空间智能：按任务族与基准测试 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-137" data-k="chen2024spatialvlm">137</a>]</cite>，按基于视频的空间任务所考察的认知功能 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-223" data-k="yang2025vsibench">223</a>]</cite>，按从具身智能体经城市到地球系统的空间尺度 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-204" data-k="feng2025survey">204</a>]</cite>，或在 Li 的立场论文中，按世界模型必须具备的能力，即生成性、多模态性与交互性 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-5" data-k="Feifei2025spatial">5</a>]</cite>。这些框架相互重叠但并不重合，且都未达成共识地位。本手册以表征为中心的组织方式——遵循空间表征如何被构建、使用和作用于其上的脉络——是我们在这诸多选择中的刻意取舍：它是第 <a href="/zh/read/1.2/" class="xref" data-x="Ch1.S2"><span>1.2</span></a> 节历史演进展开得最为自然的轴线，也是让碎片化社群能够在共同基础上进行比较的轴线。</p>
+</div>
+<div id="Ch2.S1.SS3.p5" class="ltx_para">
+<p class="ltx_p">综合来看，这些进展表明空间智能不再局限于任何单一领域。它正演化为一种统一的功能基底，跨越感知、推理与交互，连接视觉、语言与行动，并将符号表征与神经模型联系起来。这种统一性比共享技术更为深层。空间智能对齐并整合了计算机视觉、机器人学、心理学、认知科学、语言学、地理空间系统、人机交互以及神经启发 AI 等多个学科，从而充当结缔组织，使下一代通用 AI 系统能够感知世界、对其推理并在其中行动。图 <a href="/zh/read/2.1/#Ch2.F1" class="xref" data-x="Ch2.F1"><span>2.1</span></a> 将该基底描绘为系统与其环境之间的闭环。</p>
+</div>
+<figure id="Ch2.F1" class="ltx_figure native"><div class="nf nf-21" data-nf="21" data-pagefind-ignore="all"><svg class="nf-svg" viewBox="0 0 468 232" role="img" aria-label="图 2.1：空间智能作为 AI 系统与其环境之间的闭环"><g data-k="env"><rect class="frame" x="2" y="2" width="92" height="228" rx="4" fill="white" stroke="#A8B0B8" stroke-width="0.7"/><text class="t " x="8" y="16.06" font-size="8.1" fill="#2A3242" text-anchor="start" font-weight="700">环境</text><text class="m" x="66" y="16.35" fill="#3646F0" text-anchor="start"><tspan font-size="9.5">ℰ</tspan></text><text class="t " font-size="6.3" fill="#6B7480" text-anchor="start"><tspan x="8" y="27.76">几何 · 物理 ·</tspan><tspan x="8" y="37">因果约束</tspan></text><image class="tier" href="/assets/img/figs/f21-tablecup.webp" x="29.07" y="40" width="37.86" height="38" preserveAspectRatio="none"/><text class="t " x="48" y="86.88" font-size="6.3" fill="#2A3242" text-anchor="middle">物体 &amp; 场景</text><image class="tier" href="/assets/img/figs/f21-cutaway.webp" x="13.21" y="98" width="69.57" height="50" preserveAspectRatio="none"/><text class="t " x="48" y="156.88" font-size="6.3" fill="#2A3242" text-anchor="middle">房间 &amp; 建筑</text><image class="tier" href="/assets/img/figs/f21-city.webp" x="14.79" y="166" width="66.43" height="46" preserveAspectRatio="none"/><text class="t " x="48" y="220.88" font-size="6.3" fill="#2A3242" text-anchor="middle">城市 &amp; 地形</text><g class="arr arr-s"><path class="shaft" d="M48,87 L48,94.16" fill="none" stroke="#A8B0B8" stroke-width="0.6"/><polygon points="48,96 49.41,93.7 46.59,93.7" fill="#A8B0B8" stroke="#A8B0B8" stroke-width="0.3" stroke-linejoin="round"/></g><g class="arr arr-s"><path class="shaft" d="M48,156 L48,163.16" fill="none" stroke="#A8B0B8" stroke-width="0.6"/><polygon points="48,165 49.41,162.7 46.59,162.7" fill="#A8B0B8" stroke="#A8B0B8" stroke-width="0.3" stroke-linejoin="round"/></g></g><g data-k="sys"><rect class="frame" x="152" y="2" width="314" height="228" rx="4" fill="white" stroke="#3646F0" stroke-width="0.8"/><text class="t " x="158" y="16.06" font-size="8.1" fill="#2A3242" text-anchor="start" font-weight="700">AI 系统</text><text class="m" x="204" y="16.35" fill="#3646F0" text-anchor="start"><tspan font-size="9.5">𝒮</tspan></text></g><g data-k="perc"><rect class="frame" x="157" y="24" width="76" height="94" rx="3" fill="white" stroke="#A8B0B8" stroke-width="0.6"/><text class="t " x="162" y="34.72" font-size="7.2" fill="#2A3242" text-anchor="start" font-weight="700">感知</text><text class="m" x="195" y="45.66" fill="#3646F0" text-anchor="middle"><tspan font-size="7.2">𝑓</tspan><tspan font-size="5.04" dy="2.16">perc</tspan><tspan font-size="7.2" dy="-2.16">: 𝒪 → ℛ</tspan><tspan font-size="5.04" dy="2.16">𝒮</tspan></text><text class="t " x="195" y="113.38" font-size="6.3" fill="#6B7480" text-anchor="middle">提取结构</text><image href="/assets/img/figs/f21-perception.webp" x="161" y="51" width="68" height="45.29" preserveAspectRatio="none"/><rect x="161" y="51" width="68" height="45.29" fill="none" stroke="#A8B0B8" stroke-width="0.5"/><g class="bb" style="--i:0"><rect x="163.3" y="60.2" width="21.65" height="26.46" fill="none" stroke="#3646F0" stroke-width="0.55"/><rect x="163.3" y="60.2" width="22.5" height="7.6" fill="#3646F0" stroke="none"/><text class="t " x="164.8" y="66.31" font-size="5.85" fill="white" text-anchor="start">人</text></g><g class="bb" style="--i:1"><rect x="188.64" y="51.6" width="13.22" height="25.17" fill="none" stroke="#3646F0" stroke-width="0.55"/><rect x="188.64" y="51.6" width="19.25" height="7.6" fill="#3646F0" stroke="none"/><text class="t " x="190.14" y="57.71" font-size="5.85" fill="white" text-anchor="start">架子</text></g><g class="bb" style="--i:2"><rect x="185.37" y="76.45" width="23.73" height="13.53" fill="none" stroke="#3646F0" stroke-width="0.55"/><rect x="185.37" y="76.45" width="19.25" height="7.6" fill="#3646F0" stroke="none"/><text class="t " x="186.87" y="82.56" font-size="5.85" fill="white" text-anchor="start">桌子</text></g><g class="bb" style="--i:3"><rect x="200.25" y="75.3" width="3.22" height="2.95" fill="none" stroke="#3646F0" stroke-width="0.55"/></g><g class="bb" style="--i:4"><rect x="205.23" y="78.61" width="17.51" height="6.95" fill="none" stroke="#3646F0" stroke-width="0.55"/><rect x="205.23" y="78.61" width="19.25" height="7.6" fill="#3646F0" stroke="none"/><text class="t " x="206.73" y="84.72" font-size="5.85" fill="white" text-anchor="start">机器人</text></g></g><g data-k="act"><rect class="frame" x="157" y="126" width="76" height="96" rx="3" fill="white" stroke="#A8B0B8" stroke-width="0.6"/><text class="t " x="162" y="136.72" font-size="7.2" fill="#2A3242" text-anchor="start" font-weight="700">行动</text><text class="m" x="195" y="147.66" fill="#3646F0" text-anchor="middle"><tspan font-size="7.2">𝑓</tspan><tspan font-size="5.04" dy="2.16">act</tspan><tspan font-size="7.2" dy="-2.16">: ℛ</tspan><tspan font-size="5.04" dy="2.16">𝒮</tspan><tspan font-size="7.2" dy="-2.16"> → 𝒜</tspan></text><text class="t " x="195" y="217.38" font-size="6.3" fill="#6B7480" text-anchor="middle">作用于世界</text><image class="grip" href="/assets/img/figs/f21-gripper.webp" x="168.07" y="153" width="53.86" height="50" preserveAspectRatio="none"/></g><g data-k="rep"><rect class="frame" x="255" y="24" width="110" height="198" rx="3" fill="#E9EBFB" stroke="#3646F0" stroke-width="0.9"/><text class="t " font-size="7.2" fill="#2A3242" text-anchor="middle" font-weight="700"><tspan x="310" y="31.18">以世界为中心的空间</tspan><tspan x="310" y="41.26">表征</tspan></text><text class="m" x="310" y="51.7" fill="#3646F0" text-anchor="middle"><tspan font-size="9">ℛ</tspan><tspan font-size="6.3" dy="2.7">𝒮</tspan></text><g data-k="geometric" class="cell"><rect class="cframe" x="259" y="56" width="49" height="58" rx="2" fill="white" stroke="#AEB6F7" stroke-width="0.5"/><text class="t " x="262" y="64.38" font-size="6.3" fill="#6B7480" text-anchor="start">几何</text><image class="cloud" href="/assets/img/figs/f21-geometric.png" x="261" y="68" width="45" height="43" preserveAspectRatio="none"/></g><g data-k="topological" class="cell"><rect class="cframe" x="312" y="56" width="49" height="58" rx="2" fill="white" stroke="#AEB6F7" stroke-width="0.5"/><text class="t " x="315" y="64.38" font-size="6.3" fill="#6B7480" text-anchor="start">拓扑</text><path class="edge" d="M334,74 L337,94" fill="none" stroke="#3646F0" stroke-width="0.6"/><path class="edge" d="M352,83 L337,94" fill="none" stroke="#3646F0" stroke-width="0.6"/><path class="edge" d="M321,86 L337,94" fill="none" stroke="#3646F0" stroke-width="0.6"/><path class="edge" d="M324,106 L337,94" fill="none" stroke="#3646F0" stroke-width="0.6"/><path class="edge" d="M334,74 L352,83" fill="none" stroke="#3646F0" stroke-width="0.6"/><circle class="node" cx="334" cy="74" r="2.2" fill="white" stroke="#3646F0" stroke-width="0.6"/><circle class="node" cx="352" cy="83" r="2.2" fill="white" stroke="#3646F0" stroke-width="0.6"/><circle class="node" cx="337" cy="94" r="2.2" fill="#3646F0" stroke="#3646F0" stroke-width="0.6"/><circle class="node" cx="321" cy="86" r="2.2" fill="white" stroke="#3646F0" stroke-width="0.6"/><circle class="node" cx="324" cy="106" r="2.2" fill="white" stroke="#3646F0" stroke-width="0.6"/><text class="t " x="334" y="70.71" font-size="5.85" fill="#2A3242" text-anchor="middle">架子</text><text class="t " x="352" y="79.71" font-size="5.85" fill="#2A3242" text-anchor="middle">门</text><text class="t " x="341" y="100.21" font-size="5.85" fill="#2A3242" text-anchor="start">桌子</text><text class="t " x="321" y="82.71" font-size="5.85" fill="#2A3242" text-anchor="middle">人</text><text class="t " x="328" y="108.71" font-size="5.85" fill="#2A3242" text-anchor="start">杯子</text></g><g data-k="symbolic" class="cell"><rect class="cframe" x="259" y="118" width="49" height="58" rx="2" fill="white" stroke="#AEB6F7" stroke-width="0.5"/><text class="t " x="262" y="126.38" font-size="6.3" fill="#6B7480" text-anchor="start">符号</text><g class="fact" style="--i:0"><rect x="261.5" y="131" width="44" height="10.5" rx="1.5" fill="#E9EBFB" stroke="#AEB6F7" stroke-width="0.4"/><text class="t " x="283.5" y="138.61" font-size="5.85" fill="#2A3242" text-anchor="middle">on(cup, table)</text></g><g class="fact" style="--i:1"><rect x="261.5" y="145" width="44" height="10.5" rx="1.5" fill="#E9EBFB" stroke="#AEB6F7" stroke-width="0.4"/><text class="t " x="283.5" y="152.61" font-size="5.85" fill="#2A3242" text-anchor="middle">in(table, room)</text></g><g class="fact" style="--i:2"><rect x="261.5" y="159" width="44" height="10.5" rx="1.5" fill="#E9EBFB" stroke="#AEB6F7" stroke-width="0.4"/><text class="t " x="283.5" y="166.61" font-size="5.85" fill="#2A3242" text-anchor="middle">near(cup, sofa)</text></g></g><g data-k="abstract" class="cell"><rect class="cframe" x="312" y="118" width="49" height="58" rx="2" fill="white" stroke="#AEB6F7" stroke-width="0.5"/><text class="t " x="315" y="126.38" font-size="6.3" fill="#6B7480" text-anchor="start">抽象</text><polygon class="vox" style="--d:1.5s" points="322,150.6 329.2,150.6 329.2,143.4 322,143.4" fill="#9da5f8" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.3s" points="329.2,150.6 336.4,150.6 336.4,143.4 329.2,143.4" fill="#5a67f3" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.4s" points="336.4,150.6 343.6,150.6 343.6,143.4 336.4,143.4" fill="#6370f3" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.9s" points="322,157.8 329.2,157.8 329.2,150.6 322,150.6" fill="#8f98f7" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.7s" points="329.2,157.8 336.4,157.8 336.4,150.6 329.2,150.6" fill="#a4abf8" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.8s" points="336.4,157.8 343.6,157.8 343.6,150.6 336.4,150.6" fill="#5865f3" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.0s" points="322,165 329.2,165 329.2,157.8 322,157.8" fill="#d5d8fc" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.1s" points="329.2,165 336.4,165 336.4,157.8 329.2,157.8" fill="#d1d5fc" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:2.2s" points="336.4,165 343.6,165 343.6,157.8 336.4,157.8" fill="#7f89f5" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.6s" points="325.24,147.86 332.44,147.86 332.44,140.66 325.24,140.66" fill="#cacffb" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.7s" points="332.44,147.86 339.64,147.86 339.64,140.66 332.44,140.66" fill="#b9befa" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.5s" points="339.64,147.86 346.84,147.86 346.84,140.66 339.64,140.66" fill="#8f97f7" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.0s" points="325.24,155.06 332.44,155.06 332.44,147.86 325.24,147.86" fill="#d4d7fc" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:2.1s" points="332.44,155.06 339.64,155.06 339.64,147.86 332.44,147.86" fill="#8e97f7" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.9s" points="339.64,155.06 346.84,155.06 346.84,147.86 339.64,147.86" fill="#b7bdfa" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.4s" points="325.24,162.26 332.44,162.26 332.44,155.06 325.24,155.06" fill="#c0c5fa" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.2s" points="332.44,162.26 339.64,162.26 339.64,155.06 332.44,155.06" fill="#aab1f9" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.3s" points="339.64,162.26 346.84,162.26 346.84,155.06 339.64,155.06" fill="#b8bdfa" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:2.0s" points="328.48,145.13 335.68,145.13 335.68,137.93 328.48,137.93" fill="#7984f5" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.8s" points="335.68,145.13 342.88,145.13 342.88,137.93 335.68,137.93" fill="#868ff6" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.9s" points="342.88,145.13 350.08,145.13 350.08,137.93 342.88,137.93" fill="#9fa6f8" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.1s" points="328.48,152.33 335.68,152.33 335.68,145.13 328.48,145.13" fill="#a4abf8" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.2s" points="335.68,152.33 342.88,152.33 342.88,145.13 335.68,145.13" fill="#7984f5" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.0s" points="342.88,152.33 350.08,152.33 350.08,145.13 342.88,145.13" fill="#b5bbf9" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.5s" points="328.48,159.53 335.68,159.53 335.68,152.33 328.48,152.33" fill="#707bf4" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:1.6s" points="335.68,159.53 342.88,159.53 342.88,152.33 335.68,152.33" fill="#98a0f7" stroke="white" stroke-width="0.4"/><polygon class="vox" style="--d:0.4s" points="342.88,159.53 350.08,159.53 350.08,152.33 342.88,152.33" fill="#e1e3fd" stroke="white" stroke-width="0.4"/></g><text class="t " x="310" y="188.38" font-size="6.3" fill="#6B7480" text-anchor="middle">物体 · 场景 · 关系</text><g class="psi"><text class="m" x="310" y="206.25" fill="#3646F0" text-anchor="middle"><tspan font-size="7.5">ℛ</tspan><tspan font-size="5.25" dy="-2.85">𝒮</tspan><tspan font-size="5.25" dy="5.1" dx="-3.25">𝑡+1</tspan><tspan font-size="7.5" dy="-2.25"> = Ψ</tspan><tspan font-size="5.25" dy="2.25">𝒮</tspan><tspan font-size="7.5" dy="-2.25">(ℛ</tspan><tspan font-size="5.25" dy="-2.85">𝒮</tspan><tspan font-size="5.25" dy="5.1" dx="-3.25">𝑡</tspan><tspan font-size="7.5" dy="-2.25">, 𝑎</tspan><tspan font-size="5.25" dy="2.25">𝑡</tspan><tspan font-size="7.5" dy="-2.25">, 𝑜</tspan><tspan font-size="5.25" dy="2.25">𝑡+1</tspan><tspan font-size="7.5" dy="-2.25">)</tspan></text><text class="t " x="310" y="217.88" font-size="6.3" fill="#3646F0" text-anchor="middle">通过交互更新</text></g></g><g data-k="reason"><rect class="frame" x="387" y="24" width="75" height="94" rx="3" fill="white" stroke="#A8B0B8" stroke-width="0.6"/><text class="t " x="392" y="34.72" font-size="7.2" fill="#2A3242" text-anchor="start" font-weight="700">推理</text><text class="m" x="424.5" y="45.66" fill="#3646F0" text-anchor="middle"><tspan font-size="7.2">𝑓</tspan><tspan font-size="5.04" dy="2.16">reason</tspan><tspan font-size="7.2" dy="-2.16">: ℛ</tspan><tspan font-size="5.04" dy="2.16">𝒮</tspan><tspan font-size="7.2" dy="-2.16"> → ℛ</tspan><tspan font-size="5.04" dy="2.16">𝒮</tspan></text><text class="t " x="424.5" y="113.38" font-size="6.3" fill="#6B7480" text-anchor="middle">推演状态</text><rect x="393" y="51" width="63" height="52" fill="#F7F8FA" stroke="#2A3242" stroke-width="0.7"/><rect x="455" y="61" width="2" height="12" fill="white" stroke="none"/><rect x="396" y="73" width="13" height="26" fill="#D9DDE3" stroke="#A8B0B8" stroke-width="0.4"/><rect x="417" y="52.5" width="22" height="5" fill="#D9DDE3" stroke="#A8B0B8" stroke-width="0.4"/><circle cx="427" cy="83" r="7.5" fill="#E8DCC8" stroke="#A8B0B8" stroke-width="0.4"/><circle cx="430" cy="81" r="1.6" fill="white" stroke="#2A3242" stroke-width="0.5"/><circle class="robot" cx="451" cy="91" r="3.4" fill="white" stroke="#2A3242" stroke-width="0.7"/><path class="reach" d="M448,89 L443,82 L434.5,81.5" fill="none" stroke="#2E9E5B" stroke-width="0.9" stroke-dasharray="1.8 1.26"/><text class="t " x="395" y="66.21" font-size="5.85" fill="#6B7480" text-anchor="start">沙发</text><text class="t " x="428" y="65.21" font-size="5.85" fill="#6B7480" text-anchor="middle">架子</text><text class="t " x="454" y="100.71" font-size="5.85" fill="#2E9E5B" text-anchor="end">杯子可及</text></g><g data-k="pred"><rect class="frame" x="387" y="126" width="75" height="96" rx="3" fill="white" stroke="#A8B0B8" stroke-width="0.6"/><text class="t " x="392" y="136.72" font-size="7.2" fill="#2A3242" text-anchor="start" font-weight="700">预测</text><text class="m" x="424.5" y="147.66" fill="#3646F0" text-anchor="middle"><tspan font-size="7.2">𝑓</tspan><tspan font-size="5.04" dy="2.16">pred</tspan><tspan font-size="7.2" dy="-2.16">: ℛ</tspan><tspan font-size="5.04" dy="2.16">𝒮</tspan><tspan font-size="7.2" dy="-2.16"> × 𝒜 → ℛ</tspan><tspan font-size="5.04" dy="2.16">𝒮</tspan></text><text class="t " x="424.5" y="217.38" font-size="6.3" fill="#6B7480" text-anchor="middle">推进状态</text><g class="frame-t" style="--i:0"><image href="/assets/img/figs/f21-pred0.webp" x="391" y="157" width="21" height="16.86" preserveAspectRatio="none"/><rect x="391" y="157" width="21" height="16.86" fill="none" stroke="#A8B0B8" stroke-width="0.5"/><rect class="tick" x="391" y="157" width="21" height="16.86" fill="none" stroke="#3646F0" stroke-width="0.9"/></g><text class="m" x="401.5" y="182.96" fill="#3646F0" text-anchor="middle"><tspan font-size="7">𝑡</tspan></text><g class="frame-t" style="--i:1"><image href="/assets/img/figs/f21-pred1.webp" x="414" y="157" width="21" height="16.86" preserveAspectRatio="none"/><rect x="414" y="157" width="21" height="16.86" fill="none" stroke="#A8B0B8" stroke-width="0.5"/><rect class="tick" x="414" y="157" width="21" height="16.86" fill="none" stroke="#3646F0" stroke-width="0.9"/></g><text class="m" x="424.5" y="182.96" fill="#3646F0" text-anchor="middle"><tspan font-size="7">𝑡+1</tspan></text><g class="frame-t" style="--i:2"><image href="/assets/img/figs/f21-pred2.webp" x="437" y="157" width="21" height="16.86" preserveAspectRatio="none"/><rect x="437" y="157" width="21" height="16.86" fill="none" stroke="#A8B0B8" stroke-width="0.5"/><rect class="tick" x="437" y="157" width="21" height="16.86" fill="none" stroke="#3646F0" stroke-width="0.9"/></g><text class="m" x="447.5" y="182.96" fill="#3646F0" text-anchor="middle"><tspan font-size="7">𝑡+2</tspan></text><g class="arr arr-s"><path class="shaft" d="M395,154 L452.16,154" fill="none" stroke="#AEB6F7" stroke-width="0.6"/><polygon points="454,154 451.7,152.59 451.7,155.41" fill="#AEB6F7" stroke="#AEB6F7" stroke-width="0.3" stroke-linejoin="round"/></g></g><g class="arr flow s-pr"><path class="shaft" d="M234,71 L251.42,71" fill="none" stroke="#3646F0" stroke-width="1"/><polygon points="254,71 250.77,69.03 250.77,72.97" fill="#3646F0" stroke="#3646F0" stroke-width="0.3" stroke-linejoin="round"/></g><g class="arr flow s-ra"><path class="shaft" d="M254,174 L236.58,174" fill="none" stroke="#3646F0" stroke-width="1"/><polygon points="234,174 237.23,175.97 237.23,172.03" fill="#3646F0" stroke="#3646F0" stroke-width="0.3" stroke-linejoin="round"/></g><g class="arr flow s-rq"><path class="shaft" d="M368.58,71 L383.42,71" fill="none" stroke="#3646F0" stroke-width="1"/><polygon points="386,71 382.77,69.03 382.77,72.97" fill="#3646F0" stroke="#3646F0" stroke-width="0.3" stroke-linejoin="round"/><polygon points="366,71 369.23,72.97 369.23,69.03" fill="#3646F0" stroke="#3646F0" stroke-width="0.3" stroke-linejoin="round"/></g><g class="arr flow s-rp"><path class="shaft" d="M368.58,174 L383.42,174" fill="none" stroke="#3646F0" stroke-width="1"/><polygon points="386,174 382.77,172.03 382.77,175.97" fill="#3646F0" stroke="#3646F0" stroke-width="0.3" stroke-linejoin="round"/><polygon points="366,174 369.23,175.97 369.23,172.03" fill="#3646F0" stroke="#3646F0" stroke-width="0.3" stroke-linejoin="round"/></g><g data-k="obs"><text class="t " x="123" y="42.38" font-size="6.3" fill="#3646F0" text-anchor="middle">观测</text><image href="/assets/img/figs/f21-obs-rgb.webp" x="96.5" y="46" width="10" height="10" preserveAspectRatio="none"/><rect x="96.5" y="46" width="10" height="10" fill="none" stroke="#A8B0B8" stroke-width="0.5"/><image href="/assets/img/figs/f21-obs-depth.webp" x="107.7" y="46" width="10" height="10" preserveAspectRatio="none"/><rect x="107.7" y="46" width="10" height="10" fill="none" stroke="#A8B0B8" stroke-width="0.5"/><rect x="118.9" y="46" width="10" height="10" fill="white" stroke="#A8B0B8" stroke-width="0.5"/><image href="/assets/img/figs/f21-obs-cloud.png" x="119.7" y="46.8" width="8.4" height="8.4" preserveAspectRatio="none"/><rect x="130.1" y="46" width="10" height="10" fill="white" stroke="#A8B0B8" stroke-width="0.5"/><path d="M132.1,48.8 L138.1,48.8" fill="none" stroke="#2A3242" stroke-width="0.45"/><path d="M132.1,51 L138.1,51" fill="none" stroke="#2A3242" stroke-width="0.45"/><path d="M132.1,53.2 L135.9,53.2" fill="none" stroke="#2A3242" stroke-width="0.45"/><rect x="141.3" y="46" width="10" height="10" fill="white" stroke="#A8B0B8" stroke-width="0.5"/><path d="M142.8,51 L142.89,51.05 L142.98,51.17 L143.07,51.33 L143.15,51.48 L143.24,51.54 L143.33,51.49 L143.42,51.29 L143.51,50.96 L143.6,50.55 L143.69,50.14 L143.77,49.8 L143.86,49.62 L143.95,49.67 L144.04,49.96 L144.13,50.47 L144.22,51.14 L144.31,51.86 L144.39,52.51 L144.48,52.97 L144.57,53.13 L144.66,52.95 L144.75,52.44 L144.84,51.65 L144.93,50.71 L145.02,49.76 L145.1,48.96 L145.19,48.45 L145.28,48.33 L145.37,48.64 L145.46,49.34 L145.55,50.33 L145.64,51.45 L145.72,52.53 L145.81,53.39 L145.9,53.88 L145.99,53.92 L146.08,53.5 L146.17,52.68 L146.26,51.59 L146.34,50.41 L146.43,49.32 L146.52,48.5 L146.61,48.08 L146.7,48.12 L146.79,48.61 L146.88,49.47 L146.96,50.55 L147.05,51.67 L147.14,52.66 L147.23,53.36 L147.32,53.67 L147.41,53.55 L147.5,53.04 L147.58,52.24 L147.67,51.29 L147.76,50.35 L147.85,49.56 L147.94,49.05 L148.03,48.87 L148.12,49.03 L148.21,49.49 L148.29,50.14 L148.38,50.86 L148.47,51.53 L148.56,52.04 L148.65,52.33 L148.74,52.38 L148.83,52.2 L148.91,51.86 L149,51.45 L149.09,51.04 L149.18,50.71 L149.27,50.51 L149.36,50.46 L149.45,50.52 L149.53,50.67 L149.62,50.83 L149.71,50.95 L149.8,51" fill="none" stroke="#2A3242" stroke-width="0.45"/><g class="arr flow s-obs"><path class="shaft" d="M95,62 L153.42,62" fill="none" stroke="#3646F0" stroke-width="1"/><polygon points="156,62 152.77,60.03 152.77,63.97" fill="#3646F0" stroke="#3646F0" stroke-width="0.3" stroke-linejoin="round"/></g></g><g data-k="task"><rect x="100" y="100" width="46" height="26" rx="2" fill="#FBFBFC" stroke="#A8B0B8" stroke-width="0.5" stroke-dasharray="1.85 0.8"/><text class="t " x="123" y="109.38" font-size="6.3" fill="#6B7480" text-anchor="middle">任务</text><text class="t " font-size="6.3" fill="#2A3242" text-anchor="middle"><tspan x="123" y="116.18">把杯子</tspan><tspan x="123" y="124.58">放到架子上</tspan></text><g class="arr"><path class="shaft" d="M146,113 L149.03,113" fill="none" stroke="#6B7480" stroke-width="0.7" stroke-dasharray="1.4 1.05"/><polygon points="151,113 148.54,111.5 148.54,114.5" fill="#6B7480" stroke="#6B7480" stroke-width="0.3" stroke-linejoin="round"/></g></g><g data-k="actions"><text class="t " x="123" y="168.38" font-size="6.3" fill="#3646F0" text-anchor="middle">动作</text><g class="arr flow s-act"><path class="shaft" d="M156,174 L97.58,174" fill="none" stroke="#3646F0" stroke-width="1"/><polygon points="95,174 98.23,175.97 98.23,172.03" fill="#3646F0" stroke="#3646F0" stroke-width="0.3" stroke-linejoin="round"/></g></g><circle class="token" r="2.6" cx="-10" cy="-10"/></svg><div class="nf-card" hidden></div><script type="application/json" class="nf-info">{"env":{"t":"环境 <i class='m'>ℰ</i>","b":"系统所在的物理世界，从物体与场景到房间、建筑、城市与地形，受几何、物理与因果约束支配。二者互为定义，缺一不可。","u":"/zh/read/2.2/#Ch2.S2.SS1.SSS1","l":"2.2.1 参与方"},"obs":{"t":"观测 <i class='m'>𝑜<sub>𝑡</sub></i>","b":"系统从环境接收到的内容：图像、深度、点云、文本与声音。感知将其转化为结构。","u":"/zh/read/2.2/#Ch2.S2.SS2","l":"2.2.2 形式化刻画"},"task":{"t":"任务","b":"系统被赋予的目标，这里是把杯子放到架子上。它决定了系统推理的内容与行动方式。","u":"/zh/read/2.2/#Ch2.S2.SS2","l":"2.2.2 形式化刻画"},"perc":{"t":"感知 <i class='m'><i>f</i><sub>perc</sub> : 𝒪 → ℛ<sub>𝒮</sub></i>","b":"从多模态感官输入中提取空间结构：识别物体与场景元素、估计距离、辨识空间布局，并在环境中定位实体。","u":"/zh/read/2.2/#Ch2.S2.SS2","l":"2.2.2 形式化刻画"},"reason":{"t":"推理与规划 <i class='m'><i>f</i><sub>reason</sub> : ℛ<sub>𝒮</sub> → ℛ<sub>𝒮</sub></i>","b":"通过推断当前世界状态中已隐含的关系与约束来推演该状态：轨迹与路径规划、遮挡推理、空间因果性、关系推理与常识推理。","u":"/zh/read/2.2/#Ch2.S2.SS2","l":"2.2.2 形式化刻画"},"pred":{"t":"预测 <i class='m'><i>f</i><sub>pred</sub> : ℛ<sub>𝒮</sub> × 𝒜 → ℛ<sub>𝒮</sub></i>","b":"在时间上推进状态：预测符合物理规律与因果结构的未来空间状态，并生成具有空间感知的图像、视频、3D 或 4D 场景与运动。","u":"/zh/read/2.2/#Ch2.S2.SS2","l":"2.2.2 形式化刻画"},"act":{"t":"具身行动 <i class='m'><i>f</i><sub>act</sub> : ℛ<sub>𝒮</sub> → 𝒜</i>","b":"读取表征以在追求目标的同时作用于环境：位姿调整、导航、抓取与操作，并与任务目标、人类意图和社会情境保持一致。","u":"/zh/read/2.2/#Ch2.S2.SS2","l":"2.2.2 形式化刻画"},"rep":{"t":"以世界为中心的空间表征 <i class='m'>ℛ<sub>𝒮</sub></i>","b":"位于循环中心的结构化世界模型：可组合、可泛化，并可跨任务复用。它以几何、拓扑、符号与抽象形式保存物体、场景与关系，并通过交互进行更新，<i class='m'>ℛ<sub>𝑡+1</sub> = Ψ<sub>𝒮</sub>(ℛ<sub>𝑡</sub>, 𝑎<sub>𝑡</sub>, 𝑜<sub>𝑡+1</sub>)</i>。","u":"/zh/read/2.2/#Ch2.S2.SS1.SSS2","l":"2.2.1 空间表征"},"actions":{"t":"动作 <i class='m'>𝑎<sub>𝑡</sub></i>","b":"具身行动读取表征并作用于环境，环境的响应又被反过来观测。空间理解正是在这种交互中获得依据。","u":"/zh/read/2.2/#Ch2.S2.SS1.SSS3","l":"2.2.1 动态交互"},"geometric":{"t":"几何","b":"度量结构（点、深度、表面），此处以点云形式呈现客厅。","u":"/zh/read/chapter-4/","l":"第 4 章"},"topological":{"t":"拓扑","b":"实体及其连接方式：架子、门、人和杯子，都通过桌子建立关联。","u":"/zh/read/chapter-4/","l":"第 4 章"},"symbolic":{"t":"符号","b":"规划器可查询的显式关系，例如 on(cup, table)。","u":"/zh/read/chapter-4/","l":"第 4 章"},"abstract":{"t":"抽象","b":"学习得到的场景潜在编码，以特征激活网格的形式呈现。","u":"/zh/read/chapter-5/","l":"第 5 章"}}</script></div><figcaption class="ltx_centering"><span class="cap-tag">图 2.1</span><span>作为 AI 系统 <math id="Ch2.F1.m4" alttext="\mathcal{S}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝒮</mi><annotation encoding="application/x-tex">\mathcal{S}</annotation></semantics></math> 与其环境 <math id="Ch2.F1.m5" alttext="\mathcal{E}" display="inline" data-pagefind-ignore="all"><semantics><mi>ℰ</mi><annotation encoding="application/x-tex">\mathcal{E}</annotation></semantics></math> 之间闭环的空间智能。感知将观测写入系统内部维护的以世界为中心的空间表征 <math id="Ch2.F1.m6" alttext="\mathcal{R}_{\mathcal{S}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>ℛ</mi><mi>𝒮</mi></msub><annotation encoding="application/x-tex">\mathcal{R}_{\mathcal{S}}</annotation></semantics></math>；推理对当前状态进行细化，预测在候选动作下推进该状态，具身行动则读取该表征以作用于环境，而环境的响应又被反过来观测。所用算子即第 <a href="/zh/read/2.2/#Ch2.S2.SS2" class="xref" data-x="Ch2.S2.SS2"><span>2.2.2</span></a> 节中的算子。</span></figcaption>
+</figure>
+</section>
+
+    </article>
+    <nav class="pager" aria-label="上一页与下一页">
+<a class="pager-prev" href="/zh/read/chapter-2/" rel="prev"><span class="pager-dir">上一页</span><span class="pager-title">第 2 章：演进中的定义：重访空间智能</span></a><a class="pager-next" href="/zh/read/2.2/" rel="next"><span class="pager-dir">下一页</span><span class="pager-title">2.2 定义空间智能框架</span></a>    </nav>
+  </main>
+  <aside class="reader-aside" aria-label="本页内容">
+    <div class="reader-aside-in">
+      <div class="otp"><div class="otp-h">本页内容</div>
+        <ol><li><a href="#Ch2.S1.SS1" data-spy="Ch2.S1.SS1"><span class="n">2.1.1</span>超越单一维度</a></li><li><a href="#Ch2.S1.SS2" data-spy="Ch2.S1.SS2"><span class="n">2.1.2</span>学科视角</a></li><li><a href="#Ch2.S1.SS3" data-spy="Ch2.S1.SS3"><span class="n">2.1.3</span>走向统一视角</a></li></ol>
+      </div>
+      <div class="res">
+        <div class="otp-h">本节资源</div>
+<a href="/zh/explore/literature/?sec=2.1"><b>38</b> 篇引用文献</a><a href="/zh/explore/tools/?sec=2.1" title="3D Gaussian Splatting"><b>1</b> 个工具 &amp; 个平台</a>      </div>
+      <div class="tools">
+        <button type="button" data-cite-section data-title="2.1 空间智能的图景" data-url="/zh/read/2.1/">引用本节</button>
+        <button type="button" data-copy-link>复制链接</button>
+        <div class="fontsize" role="group" aria-label="文字大小"><button type="button" data-fs="-1" aria-label="缩小文字">A−</button><button type="button" data-fs="1" aria-label="放大文字">A+</button></div>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%202.1%20The%20Landscape%20of%20Spatial%20Intelligence&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/2.1/%20%28PDF%20p.%2040%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">报告错误</a>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+<div class="search-overlay" hidden data-search>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-head"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" placeholder="搜索章节、图表、论文、术语…" autocomplete="off" data-search-input><kbd>Esc</kbd></div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/reader.js?v=zh1"></script></body>
+</html>

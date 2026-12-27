@@ -1,5 +1,5 @@
 // Home page: wires the shared widgets to the page.
-import { $, $$, copy } from './site.js';
+import { $, $$, copy, t } from './site.js';
 import { worldmap, eras } from './widgets.js';
 import { mountNative } from './nfig.js';
 
@@ -16,4 +16,4 @@ tabs.forEach(b => b.addEventListener('click', () => {
   tabs.forEach(x => { $('#' + x.dataset.ct).hidden = x !== b; });
 }));
 $('[data-copy-active]')?.addEventListener('click', () =>
-  copy($('#' + active).textContent, active === 'bib-main' ? 'BibTeX copied' : 'Citation copied'));
+  copy($('#' + active).textContent, active === 'bib-main' ? t('BibTeX copied', 'BibTeX 已复制') : t('Citation copied', '引用已复制')));

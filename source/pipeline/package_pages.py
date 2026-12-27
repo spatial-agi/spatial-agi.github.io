@@ -4,7 +4,7 @@ import re
 import shutil
 from pathlib import Path
 
-PUBLIC_DIRS = ("assets", "authors", "cite", "contribute", "data", "explore", "pagefind", "read", "team")
+PUBLIC_DIRS = ("assets", "authors", "cite", "contribute", "data", "explore", "pagefind", "read", "team", "zh")
 PUBLIC_FILES = (".nojekyll", "favicon.ico", "site.webmanifest", "CNAME", "robots.txt", "sitemap.xml")
 # These are extraction work files. Native reader figures use assets/img/figs instead.
 EXTRACTED_ASSETS = Path("assets/figures/elements")

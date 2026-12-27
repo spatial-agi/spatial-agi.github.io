@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.5 多模态空间感知 · 空间智能手册</title>
+<meta name="description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:title" content="6.5 多模态空间感知 · 空间智能手册">
+<meta property="og:description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://spatial-agi.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/si-icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/img/si-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=zh1">
+<link rel="stylesheet" href="/assets/css/figures81-825.css?v=approved9">
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('theme',q);var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/figures91-924.css?v=approved9">
+<link rel="stylesheet" href="/assets/css/figures101-1116.css?v=approved1011">
+<link rel="stylesheet" href="/assets/css/figures121-145.css?v=approved1214">
+<link rel="stylesheet" href="/assets/css/figures41-42.css?v=approved4142">
+</head>
+<body class="is-reader">
+<a class="skip" href="#main">跳至内容</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/zh/" aria-label="空间智能手册首页">
+<img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt="">      <span class="brand-text"><span class="brand-name">空间智能</span></span>
+    </a>
+    <nav class="mainnav" aria-label="主导航">
+      <a class="nav-read" href="/zh/read/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 5-1 7 .8 2-1.8 4.5-1.8 7-.8v11c-2.5-1-5-1-7 .8-2-1.8-4.5-1.8-7-.8z"/><path d="M10 5.3v11"/></svg>阅读</a>
+      <a href="/zh/explore/" >探索</a>
+      <a href="/zh/team/" >团队</a>
+      <a href="/zh/contribute/" >贡献</a>
+      <a class="nav-gh" href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener" title="Awesome Spatial Intelligence：GitHub 上的论文列表"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Awesome 清单<span class="gh-star" data-stars>★</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="histnav hide-xs" role="group" aria-label="历史">
+        <button class="iconbtn" type="button" data-hist="back" aria-label="后退" title="后退"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button class="iconbtn" type="button" data-hist="forward" aria-label="前进" title="前进"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+      <a class="langbtn" href="/read/6.5/" data-lang="en" hreflang="en" title="Switch to English">English</a>
+      <button class="searchbtn" type="button" data-open-search aria-label="搜索手册">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <span>搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z"/></svg>
+      </button>
+      <a class="btn btn-sm hide-sm" href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener" title="在 arXiv 上阅读 PDF">PDF</a>
+      <button class="iconbtn show-sm" type="button" data-menu aria-label="打开菜单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="main">
+<div class="reader" style="--pc: #7446D6" data-page="6.5">
+  <aside class="reader-toc" aria-label="目录">
+    <div class="reader-toc-in"><nav class="toc" aria-label="手册目录">
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/preface/">前言</a>
+    <a class="toc-link toc-front " href="/zh/read/notation/">符号表</a>
+    <a class="toc-link toc-front " href="/zh/read/glossary/">术语表</a>
+  </div>
+  <div class="toc-part" style="--pc: #A8722A">
+    <a class="toc-partlink " href="/zh/read/part-i/"><span class="roman">I</span><span>导论与背景</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-1/"><span class="n">1</span><span>空间智能：新兴的 AI 范式</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/1.1/"><span class="n">1.1</span><span>为什么是空间智能？为什么是现在？</span></a></li><li><a class="toc-link " href="/zh/read/1.2/"><span class="n">1.2</span><span>历史演进与里程碑</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-2/"><span class="n">2</span><span>变动中的定义：重探空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/2.1/"><span class="n">2.1</span><span>空间智能领域概览</span></a></li><li><a class="toc-link " href="/zh/read/2.2/"><span class="n">2.2</span><span>界定空间智能框架</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-3/"><span class="n">3</span><span>本手册的范围与结构</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/3.1/"><span class="n">3.1</span><span>空间智能的研究支柱</span></a></li><li><a class="toc-link " href="/zh/read/3.2/"><span class="n">3.2</span><span>手册的目标：绘制研究生态</span></a></li><li><a class="toc-link " href="/zh/read/3.3/"><span class="n">3.3</span><span>如何阅读本手册</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #3646F0">
+    <a class="toc-partlink " href="/zh/read/part-ii/"><span class="roman">II</span><span>空间感知表征：空间的构建模块</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-4/"><span class="n">4</span><span>单模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/4.1/"><span class="n">4.1</span><span>2D</span></a></li><li><a class="toc-link " href="/zh/read/4.2/"><span class="n">4.2</span><span>3D</span></a></li><li><a class="toc-link " href="/zh/read/4.3/"><span class="n">4.3</span><span>4D</span></a></li><li><a class="toc-link " href="/zh/read/4.4/"><span class="n">4.4</span><span>语言</span></a></li><li><a class="toc-link " href="/zh/read/4.5/"><span class="n">4.5</span><span>音频</span></a></li><li><a class="toc-link " href="/zh/read/4.6/"><span class="n">4.6</span><span>领域特定表征</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-5/"><span class="n">5</span><span>跨模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/5.1/"><span class="n">5.1</span><span>总览</span></a></li><li><a class="toc-link " href="/zh/read/5.2/"><span class="n">5.2</span><span>2D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.3/"><span class="n">5.3</span><span>3D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.4/"><span class="n">5.4</span><span>音频-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.5/"><span class="n">5.5</span><span>视觉-视觉</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #7446D6">
+    <a class="toc-partlink " href="/zh/read/part-iii/"><span class="roman">III</span><span>空间智能：从感知到生成</span></a>
+    <details class="toc-ch" open>
+      <summary><a class="toc-chlink " href="/zh/read/chapter-6/"><span class="n">6</span><span>空间感知</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/6.1/"><span class="n">6.1</span><span>空间实体识别</span></a></li><li><a class="toc-link " href="/zh/read/6.2/"><span class="n">6.2</span><span>空间定位与位置估计</span></a></li><li><a class="toc-link " href="/zh/read/6.3/"><span class="n">6.3</span><span>空间结构构建</span></a></li><li><a class="toc-link " href="/zh/read/6.4/"><span class="n">6.4</span><span>时空感知</span></a></li><li><a class="toc-link is-current" href="/zh/read/6.5/"><span class="n">6.5</span><span>多模态空间感知</span></a></li><li><a class="toc-link " href="/zh/read/6.6/"><span class="n">6.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-7/"><span class="n">7</span><span>空间推理</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/7.1/"><span class="n">7.1</span><span>基于规则的符号空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.2/"><span class="n">7.2</span><span>基于学习的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.3/"><span class="n">7.3</span><span>基础模型驱动的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.4/"><span class="n">7.4</span><span>混合空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.5/"><span class="n">7.5</span><span>空间推理基准测试</span></a></li><li><a class="toc-link " href="/zh/read/7.6/"><span class="n">7.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-8/"><span class="n">8</span><span>空间重建与生成</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/8.1/"><span class="n">8.1</span><span>2D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.2/"><span class="n">8.2</span><span>3D 空间重建与生成</span></a></li><li><a class="toc-link " href="/zh/read/8.3/"><span class="n">8.3</span><span>视频空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.4/"><span class="n">8.4</span><span>运动生成</span></a></li><li><a class="toc-link " href="/zh/read/8.5/"><span class="n">8.5</span><span>4D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.6/"><span class="n">8.6</span><span>世界建模</span></a></li><li><a class="toc-link " href="/zh/read/8.7/"><span class="n">8.7</span><span>程序化与符号空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.8/"><span class="n">8.8</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #11899A">
+    <a class="toc-partlink " href="/zh/read/part-iv/"><span class="roman">IV</span><span>应用</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-9/"><span class="n">9</span><span>面向具身系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/9.1/"><span class="n">9.1</span><span>机器人操作</span></a></li><li><a class="toc-link " href="/zh/read/9.2/"><span class="n">9.2</span><span>自动驾驶</span></a></li><li><a class="toc-link " href="/zh/read/9.3/"><span class="n">9.3</span><span>可穿戴 AI 系统</span></a></li><li><a class="toc-link " href="/zh/read/9.4/"><span class="n">9.4</span><span>空中智能体</span></a></li><li><a class="toc-link " href="/zh/read/9.5/"><span class="n">9.5</span><span>仓储与工业物流</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-10/"><span class="n">10</span><span>面向虚拟现实的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/10.1/"><span class="n">10.1</span><span>AR/VR/XR</span></a></li><li><a class="toc-link " href="/zh/read/10.2/"><span class="n">10.2</span><span>娱乐</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-11/"><span class="n">11</span><span>面向地理空间系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/11.1/"><span class="n">11.1</span><span>数字孪生</span></a></li><li><a class="toc-link " href="/zh/read/11.2/"><span class="n">11.2</span><span>GeoAI</span></a></li><li><a class="toc-link " href="/zh/read/11.3/"><span class="n">11.3</span><span>航空航天工程</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-12/"><span class="n">12</span><span>面向生物医学与自然科学的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/12.1/"><span class="n">12.1</span><span>医学与临床医疗</span></a></li><li><a class="toc-link " href="/zh/read/12.2/"><span class="n">12.2</span><span>自然科学</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-13/"><span class="n">13</span><span>面向智能辅助的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/13.1/"><span class="n">13.1</span><span>引言</span></a></li><li><a class="toc-link " href="/zh/read/13.2/"><span class="n">13.2</span><span>系统概述</span></a></li><li><a class="toc-link " href="/zh/read/13.3/"><span class="n">13.3</span><span>关键任务 1：管理物理环境</span></a></li><li><a class="toc-link " href="/zh/read/13.4/"><span class="n">13.4</span><span>关键任务 2：共同生活与协作</span></a></li><li><a class="toc-link " href="/zh/read/13.5/"><span class="n">13.5</span><span>关键任务 3：赋能脆弱用户</span></a></li><li><a class="toc-link " href="/zh/read/13.6/"><span class="n">13.6</span><span>已有工具与系统</span></a></li><li><a class="toc-link " href="/zh/read/13.7/"><span class="n">13.7</span><span>挑战</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-14/"><span class="n">14</span><span>面向其他领域的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/14.1/"><span class="n">14.1</span><span>建筑、工程与施工</span></a></li><li><a class="toc-link " href="/zh/read/14.2/"><span class="n">14.2</span><span>体育分析与表现</span></a></li><li><a class="toc-link " href="/zh/read/14.3/"><span class="n">14.3</span><span>文化遗产与考古学</span></a></li><li><a class="toc-link " href="/zh/read/14.4/"><span class="n">14.4</span><span>海洋与水下系统</span></a></li><li><a class="toc-link " href="/zh/read/14.5/"><span class="n">14.5</span><span>零售与智能空间</span></a></li><li><a class="toc-link " href="/zh/read/14.6/"><span class="n">14.6</span><span>展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #C0436E">
+    <a class="toc-partlink " href="/zh/read/part-v/"><span class="roman">V</span><span>讨论与未来</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-15/"><span class="n">15</span><span>基础：空间智能需要什么</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/15.1/"><span class="n">15.1</span><span>空间可观测性与可识别性</span></a></li><li><a class="toc-link " href="/zh/read/15.2/"><span class="n">15.2</span><span>表征与状态充分性</span></a></li><li><a class="toc-link " href="/zh/read/15.3/"><span class="n">15.3</span><span>持久世界状态与信念更新</span></a></li><li><a class="toc-link " href="/zh/read/15.4/"><span class="n">15.4</span><span>预测有效性与物理依据</span></a></li><li><a class="toc-link " href="/zh/read/15.5/"><span class="n">15.5</span><span>情境化与交互式空间智能</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-16/"><span class="n">16</span><span>研究空白与未来方向</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/16.1/"><span class="n">16.1</span><span>循环各环节的研究空白</span></a></li><li><a class="toc-link " href="/zh/read/16.2/"><span class="n">16.2</span><span>基准测试空白</span></a></li><li><a class="toc-link " href="/zh/read/16.3/"><span class="n">16.3</span><span>部署瓶颈</span></a></li><li><a class="toc-link " href="/zh/read/16.4/"><span class="n">16.4</span><span>未来方向</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-17/"><span class="n">17</span><span>结论</span></a></summary>
+      <ul>
+      </ul>
+    </details>
+  </div>
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/references/">参考文献</a>
+    <a class="toc-link toc-front " href="/zh/read/contributions/">作者贡献</a>
+  </div>
+</nav></div>
+  </aside>
+  <main class="reader-main">
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <nav class="crumbs" aria-label="面包屑导航"><a href="/zh/read/">目录</a><span class="sep">/</span><a href="/zh/read/part-iii/">第 III 部分</a><span class="sep">/</span><a href="/zh/read/chapter-6/">第 6 章</a></nav>
+    <header class="page-head kind-section">
+        <div class="kicker"><a href="/zh/read/chapter-6/">第 6 章 · 空间感知</a></div>
+        <h1><span class="secnum">6.5</span>多模态空间感知</h1>
+      <div class="meta">
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=150" title="在 PDF 中打开本页">PDF 第 150 页</a><span class="dot">·</span>        <span>阅读时长 21 分钟</span>
+      </div>
+    </header>
+    <article class="prose" data-pagefind-body data-pagefind-meta="title:6.5 Multimodal Spatial Perception">
+<div id="Ch6.S5.p1" class="ltx_para">
+<p class="ltx_p">前文各节主要通过视觉来感知空间。然而仅凭视觉往往并不完整：视觉无法看见遮挡物之后，无法获知画面之外的情况，也无法判断某个人实际指的是哪个实体。多模态空间感知通过将空间理解建立在图像之外的信号之上来弥补这些缺口。本节讨论两种互补的结合方式：音视频空间定位利用声音来定位视觉可能遗漏的事件；视觉语言定位则将语言指称与其所指的具体实体或区域绑定起来。二者都不增加新的空间基元；它们各自提供一种证据通道，在单一模态不足的地方使感知更加完整。利用这些通道来解读人，即根据运动、注视、面部和声音估计一个人正在做什么或打算做什么，将在 §<a href="/zh/read/13.4/" class="xref" data-x="Ch13.S4"><span>13.4</span></a> 中讨论。</p>
+</div>
+<section>
+<h2 class="h-subsection" id="Ch6.S5.SS1"><span class="secnum">6.5.1</span>音视频空间定位<a class="anchor" href="#Ch6.S5.SS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><div id="Ch6.S5.SS1.p1" class="ltx_para">
+<p class="ltx_p">人类通过结合听觉线索（双耳声级差与时间差、频谱整形）和视觉上下文（嘴唇运动、物体动态）来定位声音 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-321" data-k="blauert1997spatial">321</a>]</cite>。音视频空间定位（AV-SL）要求机器完成同样的任务：在混响、噪声、遮挡和多个同时声源的条件下，找到声音来源的像素区域、物体或 3D 点 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-399" data-k="arandjelovic2017look">399</a>, <a class="cite" href="/zh/read/references/#ref-400" data-k="owens2018audio">400</a>]</cite>。这两种模态互为补充。双耳或阵列音频提供方向线索，而距离则需要额外的几何、近场或学习到的证据；视觉可以判断哪些实体可能是发声体，并区分声学上易混淆的实体（两个相似的乐器，只有其中一个在演奏）。AR/VR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-326" data-k="morgado2018self">326</a>]</cite>、远程会议 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1069" data-k="tao2021talknet">1069</a>]</cite> 和音频引导导航 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-45" data-k="chen2020soundspaces">45</a>]</cite> 中的空间音频是主要应用场景。</p>
+</div>
+<section>
+<h3 class="h-subsubsection" id="Ch6.S5.SS1.SSS1"><span class="secnum">6.5.1.1</span>任务定义<a class="anchor" href="#Ch6.S5.SS1.SSS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch6.S5.SS1.SSS1.p1" class="ltx_para">
+<p class="ltx_p">输入是一段音频流 <math id="Ch6.S5.SS1.SSS1.p1.m1" alttext="A" display="inline" data-pagefind-ignore="all"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>（单声道、双耳或多声道，可选环境声 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-323" data-k="zotter2019ambisonics">323</a>]</cite>），与同一时间区间的视频 <math id="Ch6.S5.SS1.SSS1.p1.m2" alttext="V" display="inline" data-pagefind-ignore="all"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>（RGB、深度或多视角）在时间上对齐；音频可能包含零个、一个或多个声源，视频中可能出现看起来像发声体的静默物体。输出以取决于具体变体的形式定位发声实体：2D 热图或掩码、带说话状态的人脸或身体框、包含时间范围、到达方向（DOA，方位角和俯仰角）及可选距离的事件类别 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1070" data-k="politis2023dataset">1070</a>]</cite>、带深度的 2D 位置，或相机坐标或世界坐标下的 3D 点或轨迹。对于可见区域定位，画面外声源或没有可见声源的音频应产生空预测；3D 声学定位仍可能估计画面外的声源。</p>
+</div>
+<div id="Ch6.S5.SS1.SSS1.p2" class="ltx_para">
+<p class="ltx_p">目前常用五种变体。视觉声源定位（VSSL）以与类别无关的热图突出帧或片段中的发声区域，涵盖单声源和多声源设置，并越来越多地使用负样本或画面外音频作为鲁棒性测试。主动说话人检测（ASD）判断谁在说话，并以人脸轨迹的形式定位说话人，通常受到流式处理约束 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1069" data-k="tao2021talknet">1069</a>]</cite>。音视频声音事件定位与检测（AV-SELD）将“什么”和“何时”与“何处”联系起来：事件类别、时间范围、DOA，以及近期基准测试中的距离 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1070" data-k="politis2023dataset">1070</a>]</cite>。2.5D 变体通过单目深度 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-131" data-k="DepthAnything">131</a>]</cite>、立体视觉或回声 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-325" data-k="gao2020visualechoes">325</a>]</cite> 为 2D 定位补充深度或距离；3D DOA 估计返回空间方位，而声源位置或轨迹估计还利用来自标定相机、阵列或第一人称设备的距离或三角测量约束 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-685" data-k="grauman2022ego4d">685</a>]</cite>。</p>
+</div>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch6.S5.SS1.SSS2"><span class="secnum">6.5.1.2</span>方法论<a class="anchor" href="#Ch6.S5.SS1.SSS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch6.S5.SS1.SSS2.p1" class="ltx_para">
+<p class="ltx_p">图 <a href="/zh/read/6.5/#Ch6.F26" class="xref" data-x="Ch6.F26"><span>6.26</span></a> 将五种变体映射到四类方法。</p>
+</div>
+<figure id="Ch6.F26" class="ltx_figure native"><div class="nf nf-626" data-nf="626" data-pagefind-ignore="all"><svg class="nf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1031" role="group" aria-label="图 6.26：音视频空间定位"><defs><marker id="f626-blue" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="17" refX="12" refY="8" orient="auto"><path d="M3 3L12 8L3 13" fill="none" stroke="#4146eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></marker><marker id="f626-ink" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="17" refX="12" refY="8" orient="auto"><path d="M3 3L12 8L3 13" fill="none" stroke="#2c373d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs><rect width="2000" height="1031" fill="white"></rect><g class="f626-scaffold"><path class="f626-divider" d="M400 24V419"></path><path class="f626-divider" d="M800 24V419"></path><path class="f626-divider" d="M1200 24V419"></path><path class="f626-divider" d="M1600 24V419"></path><path class="f626-divider" d="M499 494V995"></path><path class="f626-divider" d="M1000 494V995"></path><path class="f626-divider" d="M1502 494V995"></path><text class="f626-title" x="200" y="55" font-size="36" text-anchor="middle">(i) VSSL</text><text class="f626-title" x="600" y="55" font-size="36" text-anchor="middle">(ii) ASD</text><text class="f626-title" x="1000" y="55" font-size="36" text-anchor="middle">(iii) AV-SELD</text><text class="f626-title" x="1400" y="55" font-size="36" text-anchor="middle">(iv) 2.5D</text><text class="f626-title" x="1800" y="55" font-size="36" text-anchor="middle">(v) 3D / 跟踪</text><text class="f626-title" x="250" y="530" font-size="36" text-anchor="middle">(A) 跨模态</text><text class="f626-title" x="250" y="565" font-size="36" text-anchor="middle">对应</text><text class="f626-title" x="750" y="530" font-size="36" text-anchor="middle">(B) 音频–唇部</text><text class="f626-title" x="750" y="565" font-size="36" text-anchor="middle">同步</text><text class="f626-title" x="1250" y="530" font-size="36" text-anchor="middle">(C) 联合空间</text><text class="f626-title" x="1250" y="565" font-size="36" text-anchor="middle">事件预测</text><text class="f626-title" x="1750" y="530" font-size="36" text-anchor="middle">(D) 几何</text><text class="f626-title" x="1750" y="565" font-size="36" text-anchor="middle">提升 / 融合</text><path class="f626-connector" d="M199 424L247 481M599 424L746 481M999 424L1247 481M1400 423V453H1800V423M1747 453V481"></path></g><g class="f626-zone" data-k="vssl" tabindex="0" role="button" aria-pressed="false" aria-label="视觉声源定位"><image href="/assets/img/figs/f626/i-vssl/radios.png" x="38" y="121" width="324" height="173"></image><rect class="f626-image-border" x="37" y="120" width="326" height="175" rx="0"></rect><rect class="f626-selection" x="58" y="175" width="106" height="84" rx="0"></rect><path class="f626-wave f626-route" d="M76.00 332.00L76.62 331.83L77.24 331.66L77.86 331.50L78.48 331.36L79.10 331.24L79.72 331.16L80.34 331.13L80.96 331.14L81.58 331.21L82.20 331.32L82.82 331.48L83.44 331.69L84.06 331.92L84.68 332.17L85.30 332.42L85.92 332.67L86.54 332.90L87.16 333.08L87.78 333.21L88.40 333.28L89.02 333.29L89.64 333.21L90.26 333.06L90.88 332.85L91.50 332.57L92.12 332.24L92.74 331.88L93.36 331.50L93.98 331.14L94.60 330.80L95.22 330.51L95.84 330.30L96.46 330.17L97.08 330.13L97.70 330.21L98.32 330.39L98.94 330.67L99.56 331.05L100.18 331.50L100.80 332.00L101.42 332.53L102.04 333.05L102.66 333.55L103.28 333.98L103.90 334.31L104.52 334.54L105.14 334.62L105.76 334.56L106.38 334.35L107.00 334.00L107.62 333.51L108.24 332.92L108.86 332.24L109.48 331.51L110.10 330.78L110.72 330.09L111.34 329.47L111.96 328.96L112.58 328.61L113.20 328.44L113.82 328.46L114.44 328.68L115.06 329.10L115.68 329.71L116.30 330.48L116.92 331.36L117.54 332.33L118.16 333.31L118.78 334.26L119.40 335.12L120.02 335.85L120.64 336.38L121.26 336.68L121.88 336.74L122.50 336.52L123.12 336.04L123.74 335.31L124.36 334.36L124.98 333.24L125.60 332.00L126.22 330.72L126.84 329.46L127.46 328.29L128.08 327.30L128.70 326.53L129.32 326.04L129.94 325.88L130.56 326.05L131.18 326.57L131.80 327.42L132.42 328.55L133.04 329.93L133.66 331.46L134.28 333.09L134.90 334.70L135.52 336.22L136.14 337.55L136.76 338.61L137.38 339.33L138.00 339.66L138.62 339.57L139.24 339.04L139.86 338.11L140.48 336.79L141.10 335.17L141.72 333.31L142.34 331.33L142.96 329.32L143.58 327.41L144.20 325.70L144.82 324.29L145.44 323.28L146.06 322.73L146.68 322.69L147.30 323.17L147.92 324.16L148.54 325.62L149.16 327.48L149.78 329.65L150.40 332.00L151.02 334.41L151.64 336.75L152.26 338.88L152.88 340.68L153.50 342.03L154.12 342.85L154.74 343.08L155.36 342.69L155.98 341.70L156.60 340.13L157.22 338.08L157.84 335.63L158.46 332.93L159.08 330.12L159.70 327.35L160.32 324.79L160.94 322.58L161.56 320.85L162.18 319.71L162.80 319.24L163.42 319.48L164.04 320.42L164.66 322.02L165.28 324.22L165.90 326.89L166.52 329.89L167.14 333.07L167.76 336.23L168.38 339.22L169.00 341.85L169.62 343.97L170.24 345.46L170.86 346.21L171.48 346.18L172.10 345.36L172.72 343.79L173.34 341.53L173.96 338.71L174.58 335.47L175.20 332.00L175.82 328.48L176.44 325.12L177.06 322.10L177.68 319.60L178.30 317.76L178.92 316.69L179.54 316.46L180.16 317.10L180.78 318.57L181.40 320.81L182.02 323.69L182.64 327.06L183.26 330.74L183.88 334.52L184.50 338.19L185.12 341.54L185.74 344.39L186.36 346.57L186.98 347.96L187.60 348.47L188.22 348.06L188.84 346.76L189.46 344.63L190.08 341.79L190.70 338.39L191.32 334.62L191.94 330.68L192.56 326.81L193.18 323.20L193.80 320.07L194.42 317.60L195.04 315.91L195.66 315.12L196.28 315.26L196.90 316.33L197.52 318.26L198.14 320.97L198.76 324.28L199.38 328.03L200.00 332.00L200.62 335.97L201.24 339.72L201.86 343.03L202.48 345.74L203.10 347.67L203.72 348.74L204.34 348.88L204.96 348.09L205.58 346.40L206.20 343.93L206.82 340.80L207.44 337.19L208.06 333.32L208.68 329.38L209.30 325.61L209.92 322.21L210.54 319.37L211.16 317.24L211.78 315.94L212.40 315.53L213.02 316.04L213.64 317.43L214.26 319.61L214.88 322.46L215.50 325.81L216.12 329.48L216.74 333.26L217.36 336.94L217.98 340.31L218.60 343.19L219.22 345.43L219.84 346.90L220.46 347.54L221.08 347.31L221.70 346.24L222.32 344.40L222.94 341.90L223.56 338.88L224.18 335.52L224.80 332.00L225.42 328.53L226.04 325.29L226.66 322.47L227.28 320.21L227.90 318.64L228.52 317.82L229.14 317.79L229.76 318.54L230.38 320.03L231.00 322.15L231.62 324.78L232.24 327.77L232.86 330.93L233.48 334.11L234.10 337.11L234.72 339.78L235.34 341.98L235.96 343.58L236.58 344.52L237.20 344.76L237.82 344.29L238.44 343.15L239.06 341.42L239.68 339.21L240.30 336.65L240.92 333.88L241.54 331.07L242.16 328.37L242.78 325.92L243.40 323.87L244.02 322.30L244.64 321.31L245.26 320.92L245.88 321.15L246.50 321.97L247.12 323.32L247.74 325.12L248.36 327.25L248.98 329.59L249.60 332.00L250.22 334.35L250.84 336.52L251.46 338.38L252.08 339.84L252.70 340.83L253.32 341.31L253.94 341.27L254.56 340.72L255.18 339.71L255.80 338.30L256.42 336.59L257.04 334.68L257.66 332.67L258.28 330.69L258.90 328.83L259.52 327.21L260.14 325.89L260.76 324.96L261.38 324.43L262.00 324.34L262.62 324.67L263.24 325.39L263.86 326.45L264.48 327.78L265.10 329.30L265.72 330.91L266.34 332.54L266.96 334.07L267.58 335.45L268.20 336.58L268.82 337.43L269.44 337.95L270.06 338.12L270.68 337.96L271.30 337.47L271.92 336.70L272.54 335.71L273.16 334.54L273.78 333.28L274.40 332.00L275.02 330.76L275.64 329.64L276.26 328.69L276.88 327.96L277.50 327.48L278.12 327.26L278.74 327.32L279.36 327.62L279.98 328.15L280.60 328.88L281.22 329.74L281.84 330.69L282.46 331.67L283.08 332.64L283.70 333.52L284.32 334.29L284.94 334.90L285.56 335.32L286.18 335.54L286.80 335.56L287.42 335.39L288.04 335.04L288.66 334.53L289.28 333.91L289.90 333.22L290.52 332.49L291.14 331.76L291.76 331.08L292.38 330.49L293.00 330.00L293.62 329.65L294.24 329.44L294.86 329.38L295.48 329.46L296.10 329.69L296.72 330.02L297.34 330.45L297.96 330.95L298.58 331.47L299.20 332.00L299.82 332.50L300.44 332.95L301.06 333.33L301.68 333.61L302.30 333.79L302.92 333.87L303.54 333.83L304.16 333.70L304.78 333.49L305.40 333.20L306.02 332.86L306.64 332.50L307.26 332.12L307.88 331.76L308.50 331.43L309.12 331.15L309.74 330.94L310.36 330.79L310.98 330.71L311.60 330.72L312.22 330.79L312.84 330.92L313.46 331.10L314.08 331.33L314.70 331.58L315.32 331.83L315.94 332.08L316.56 332.31L317.18 332.52L317.80 332.68L318.42 332.79L319.04 332.86L319.66 332.87L320.28 332.84L320.90 332.76L321.52 332.64L322.14 332.50L322.76 332.34L323.38 332.17L324.00 332.00"></path><text class="f626-text" x="200" y="395" font-size="33" text-anchor="middle">声音 → 图像区域</text><rect class="f626-hit" x="25" y="106" width="350" height="304" rx="6"></rect></g><g class="f626-zone" data-k="asd" tabindex="0" role="button" aria-pressed="false" aria-label="主动说话人检测"><image href="/assets/img/figs/f626/ii-asd/conversation.png" x="438" y="112" width="324" height="173"></image><rect class="f626-image-border" x="437" y="111" width="326" height="175" rx="0"></rect><rect class="f626-selection" x="458" y="126" width="93" height="118" rx="0"></rect><text class="f626-blue-text" x="523" y="322" font-size="31" text-anchor="middle">说话</text><text class="f626-text" x="674" y="322" font-size="31" text-anchor="middle">静默</text><path class="f626-wave f626-route" d="M470.00 354.00L470.65 353.88L471.30 353.76L471.95 353.65L472.60 353.55L473.25 353.47L473.90 353.41L474.55 353.39L475.20 353.40L475.85 353.44L476.50 353.52L477.15 353.64L477.80 353.78L478.45 353.94L479.10 354.12L479.75 354.30L480.40 354.47L481.05 354.63L481.70 354.76L482.35 354.86L483.00 354.91L483.65 354.91L484.30 354.86L484.95 354.75L485.60 354.60L486.25 354.40L486.90 354.17L487.55 353.91L488.20 353.65L488.85 353.39L489.50 353.15L490.15 352.95L490.80 352.80L491.45 352.70L492.10 352.68L492.75 352.73L493.40 352.86L494.05 353.06L494.70 353.33L495.35 353.65L496.00 354.00L496.65 354.37L497.30 354.74L497.95 355.09L498.60 355.40L499.25 355.63L499.90 355.79L500.55 355.85L501.20 355.81L501.85 355.66L502.50 355.41L503.15 355.07L503.80 354.65L504.45 354.17L505.10 353.66L505.75 353.14L506.40 352.65L507.05 352.21L507.70 351.86L508.35 351.61L509.00 351.48L509.65 351.50L510.30 351.66L510.95 351.96L511.60 352.39L512.25 352.93L512.90 353.55L513.55 354.23L514.20 354.92L514.85 355.60L515.50 356.21L516.15 356.72L516.80 357.09L517.45 357.31L518.10 357.34L518.75 357.19L519.40 356.85L520.05 356.33L520.70 355.66L521.35 354.87L522.00 354.00L522.65 353.09L523.30 352.20L523.95 351.38L524.60 350.68L525.25 350.14L525.90 349.79L526.55 349.68L527.20 349.80L527.85 350.17L528.50 350.77L529.15 351.57L529.80 352.54L530.45 353.62L531.10 354.77L531.75 355.91L532.40 356.98L533.05 357.92L533.70 358.67L534.35 359.17L535.00 359.41L535.65 359.34L536.30 358.97L536.95 358.31L537.60 357.38L538.25 356.24L538.90 354.93L539.55 353.53L540.20 352.11L540.85 350.76L541.50 349.55L542.15 348.56L542.80 347.84L543.45 347.46L544.10 347.43L544.75 347.77L545.40 348.47L546.05 349.50L546.70 350.81L547.35 352.34L548.00 354.00L548.65 355.70L549.30 357.35L549.95 358.86L550.60 360.13L551.25 361.08L551.90 361.66L552.55 361.82L553.20 361.55L553.85 360.85L554.50 359.74L555.15 358.29L555.80 356.56L556.45 354.66L557.10 352.67L557.75 350.72L558.40 348.91L559.05 347.35L559.70 346.13L560.35 345.33L561.00 344.99L561.65 345.16L562.30 345.82L562.95 346.96L563.60 348.51L564.25 350.39L564.90 352.51L565.55 354.75L566.20 356.99L566.85 359.10L567.50 360.95L568.15 362.45L568.80 363.50L569.45 364.03L570.10 364.01L570.75 363.43L571.40 362.32L572.05 360.73L572.70 358.73L573.35 356.45L574.00 354.00L574.65 351.52L575.30 349.14L575.95 347.01L576.60 345.24L577.25 343.94L577.90 343.19L578.55 343.03L579.20 343.48L579.85 344.52L580.50 346.10L581.15 348.14L581.80 350.52L582.45 353.11L583.10 355.78L583.75 358.37L584.40 360.74L585.05 362.75L585.70 364.29L586.35 365.27L587.00 365.62L587.65 365.34L588.30 364.42L588.95 362.92L589.60 360.91L590.25 358.51L590.90 355.85L591.55 353.07L592.20 350.33L592.85 347.79L593.50 345.58L594.15 343.83L594.80 342.65L595.45 342.08L596.10 342.18L596.75 342.94L597.40 344.30L598.05 346.21L598.70 348.55L599.35 351.20L600.00 354.00L600.65 356.80L601.30 359.45L601.95 361.79L602.60 363.70L603.25 365.06L603.90 365.82L604.55 365.92L605.20 365.35L605.85 364.17L606.50 362.42L607.15 360.21L607.80 357.67L608.45 354.93L609.10 352.15L609.75 349.49L610.40 347.09L611.05 345.08L611.70 343.58L612.35 342.66L613.00 342.38L613.65 342.73L614.30 343.71L614.95 345.25L615.60 347.26L616.25 349.63L616.90 352.22L617.55 354.89L618.20 357.48L618.85 359.86L619.50 361.90L620.15 363.48L620.80 364.52L621.45 364.97L622.10 364.81L622.75 364.06L623.40 362.76L624.05 360.99L624.70 358.86L625.35 356.48L626.00 354.00L626.65 351.55L627.30 349.27L627.95 347.27L628.60 345.68L629.25 344.57L629.90 343.99L630.55 343.97L631.20 344.50L631.85 345.55L632.50 347.05L633.15 348.90L633.80 351.01L634.45 353.25L635.10 355.49L635.75 357.61L636.40 359.49L637.05 361.04L637.70 362.18L638.35 362.84L639.00 363.01L639.65 362.67L640.30 361.87L640.95 360.65L641.60 359.09L642.25 357.28L642.90 355.33L643.55 353.34L644.20 351.44L644.85 349.71L645.50 348.26L646.15 347.15L646.80 346.45L647.45 346.18L648.10 346.34L648.75 346.92L649.40 347.87L650.05 349.14L650.70 350.65L651.35 352.30L652.00 354.00L652.65 355.66L653.30 357.19L653.95 358.50L654.60 359.53L655.25 360.23L655.90 360.57L656.55 360.54L657.20 360.16L657.85 359.44L658.50 358.45L659.15 357.24L659.80 355.89L660.45 354.47L661.10 353.07L661.75 351.76L662.40 350.62L663.05 349.69L663.70 349.03L664.35 348.66L665.00 348.59L665.65 348.83L666.30 349.33L666.95 350.08L667.60 351.02L668.25 352.09L668.90 353.23L669.55 354.38L670.20 355.46L670.85 356.43L671.50 357.23L672.15 357.83L672.80 358.20L673.45 358.32L674.10 358.21L674.75 357.86L675.40 357.32L676.05 356.62L676.70 355.80L677.35 354.91L678.00 354.00L678.65 353.13L679.30 352.34L679.95 351.67L680.60 351.15L681.25 350.81L681.90 350.66L682.55 350.69L683.20 350.91L683.85 351.28L684.50 351.79L685.15 352.40L685.80 353.08L686.45 353.77L687.10 354.45L687.75 355.07L688.40 355.61L689.05 356.04L689.70 356.34L690.35 356.50L691.00 356.52L691.65 356.39L692.30 356.14L692.95 355.79L693.60 355.35L694.25 354.86L694.90 354.34L695.55 353.83L696.20 353.35L696.85 352.93L697.50 352.59L698.15 352.34L698.80 352.19L699.45 352.15L700.10 352.21L700.75 352.37L701.40 352.60L702.05 352.91L702.70 353.26L703.35 353.63L704.00 354.00L704.65 354.35L705.30 354.67L705.95 354.94L706.60 355.14L707.25 355.27L707.90 355.32L708.55 355.30L709.20 355.20L709.85 355.05L710.50 354.85L711.15 354.61L711.80 354.35L712.45 354.09L713.10 353.83L713.75 353.60L714.40 353.40L715.05 353.25L715.70 353.14L716.35 353.09L717.00 353.09L717.65 353.14L718.30 353.24L718.95 353.37L719.60 353.53L720.25 353.70L720.90 353.88L721.55 354.06L722.20 354.22L722.85 354.36L723.50 354.48L724.15 354.56L724.80 354.60L725.45 354.61L726.10 354.59L726.75 354.53L727.40 354.45L728.05 354.35L728.70 354.24L729.35 354.12L730.00 354.00"></path><text class="f626-text" x="600" y="401" font-size="31" text-anchor="middle">人脸轨迹 + 说话状态</text><rect class="f626-hit" x="409" y="101" width="382" height="310" rx="6"></rect></g><g class="f626-zone" data-k="seld" tabindex="0" role="button" aria-pressed="false" aria-label="音视频声音事件定位与检测"><circle class="f626-axis" cx="966" cy="215" r="93"></circle><circle class="f626-axis" cx="966" cy="215" r="49"></circle><path class="f626-axis" d="M864 215H1069M966 113V317"></path><text class="f626-blue-text" x="999" y="109" font-size="31" text-anchor="middle">语音</text><path class="f626-blue f626-route" d="M966 215L1052 148" marker-end="url(#f626-blue)"></path><text class="f626-blue-text" x="1092" y="164" font-size="31" text-anchor="middle">DOA</text><path class="f626-axis" d="M860 342H1140"></path><rect class="f626-activity" x="911" y="335" width="163" height="13" rx="0"></rect><text class="f626-text" x="1000" y="395" font-size="32" text-anchor="middle">事件 + 时间 + 方向</text><rect class="f626-hit" x="820" y="77" width="365" height="335" rx="6"></rect></g><g class="f626-zone" data-k="depth" tabindex="0" role="button" aria-pressed="false" aria-label="2.5D 定位"><image href="/assets/img/figs/f626/iv-depth/person-room.png" x="1245" y="119" width="172" height="171"></image><rect class="f626-image-border" x="1243" y="117" width="176" height="175" rx="0"></rect><rect class="f626-selection" x="1255" y="135" width="43" height="130" rx="0"></rect><circle class="f626-point" cx="1281" cy="197" r="7"></circle><path class="f626-dashed f626-route" d="M1281 197H1432"></path><path class="f626-blue f626-route" d="M1432 197H1467" marker-end="url(#f626-blue)"></path><rect class="f626-module" x="1478" y="158" width="87" height="78" rx="8"></rect><text class="f626-text" x="1522" y="205" font-size="31" text-anchor="middle">z</text><text class="f626-blue-text" x="1495" y="294" font-size="31" text-anchor="middle">深度</text><text class="f626-blue-text" x="1400" y="350" font-size="31" text-anchor="middle">(u, v) + 深度 / 距离</text><text class="f626-text" x="1400" y="395" font-size="31" text-anchor="middle">若有则给出度量尺度</text><rect class="f626-hit" x="1212" y="105" width="376" height="307" rx="6"></rect></g><g class="f626-zone" data-k="tracking" tabindex="0" role="button" aria-pressed="false" aria-label="3D 定位与跟踪"><path class="f626-dashed f626-route" d="M1706 248L1760 191"></path><circle class="f626-array" cx="1686" cy="271" r="33"></circle><circle class="f626-ink-fill" cx="1686.0" cy="251.0" r="4.5"></circle><circle class="f626-ink-fill" cx="1705.02" cy="264.82" r="4.5"></circle><circle class="f626-ink-fill" cx="1697.76" cy="287.18" r="4.5"></circle><circle class="f626-ink-fill" cx="1674.24" cy="287.18" r="4.5"></circle><circle class="f626-ink-fill" cx="1666.98" cy="264.82" r="4.5"></circle><rect class="f626-camera" x="1855" y="251" width="56" height="46" rx="7"></rect><path class="f626-ink" d="M1907 263L1928 253V295L1907 285"></path><path class="f626-gray-dashed" d="M1796 154L1885 275"></path><path class="f626-trajectory f626-route" d="M1760 191L1796 154L1846 132L1895 160"></path><circle class="f626-point" cx="1760" cy="191" r="7"></circle><circle class="f626-point" cx="1796" cy="154" r="7"></circle><circle class="f626-point" cx="1846" cy="132" r="7"></circle><circle class="f626-point" cx="1895" cy="160" r="7"></circle><text class="f626-text" x="1800" y="350" font-size="32" text-anchor="middle">3D 位置 + 轨迹</text><text class="f626-blue-text" x="1800" y="395" font-size="30" text-anchor="middle">位置需要距离线索</text><rect class="f626-hit" x="1617" y="106" width="370" height="305" rx="6"></rect></g><g class="f626-zone" data-k="correspondence" tabindex="0" role="button" aria-pressed="false" aria-label="跨模态对应"><path class="f626-ink-wave f626-route" d="M46.00 631.00L46.33 630.84L46.66 630.68L47.00 630.53L47.33 630.41L47.66 630.31L47.99 630.25L48.33 630.24L48.66 630.28L48.99 630.37L49.33 630.50L49.66 630.68L49.99 630.89L50.32 631.12L50.66 631.35L50.99 631.58L51.32 631.78L51.65 631.94L51.98 632.05L52.32 632.10L52.65 632.08L52.98 631.98L53.31 631.82L53.65 631.59L53.98 631.32L54.31 631.00L54.64 630.67L54.98 630.34L55.31 630.03L55.64 629.77L55.98 629.58L56.31 629.46L56.64 629.45L56.97 629.53L57.30 629.72L57.64 629.99L57.97 630.35L58.30 630.77L58.63 631.23L58.97 631.70L59.30 632.15L59.63 632.54L59.97 632.86L60.30 633.07L60.63 633.15L60.96 633.10L61.30 632.91L61.63 632.59L61.96 632.15L62.29 631.61L62.62 631.00L62.96 630.36L63.29 629.74L63.62 629.17L63.95 628.68L64.29 628.33L64.62 628.13L64.95 628.11L65.28 628.28L65.62 628.63L65.95 629.15L66.28 629.82L66.61 630.59L66.95 631.42L67.28 632.26L67.61 633.06L67.94 633.76L68.28 634.31L68.61 634.67L68.94 634.81L69.28 634.71L69.61 634.36L69.94 633.78L70.27 633.00L70.61 632.05L70.94 631.00L71.27 629.91L71.60 628.84L71.94 627.87L72.27 627.06L72.60 626.47L72.93 626.16L73.27 626.14L73.60 626.44L73.93 627.05L74.26 627.93L74.59 629.04L74.93 630.32L75.26 631.69L75.59 633.07L75.92 634.36L76.26 635.48L76.59 636.36L76.92 636.91L77.25 637.11L77.59 636.92L77.92 636.35L78.25 635.41L78.59 634.15L78.92 632.65L79.25 631.00L79.58 629.29L79.91 627.64L80.25 626.15L80.58 624.93L80.91 624.05L81.25 623.60L81.58 623.61L81.91 624.09L82.24 625.03L82.58 626.38L82.91 628.06L83.24 629.99L83.57 632.03L83.91 634.06L84.24 635.96L84.57 637.59L84.90 638.84L85.23 639.62L85.57 639.87L85.90 639.56L86.23 638.70L86.56 637.32L86.90 635.50L87.23 633.35L87.56 631.00L87.90 628.59L88.23 626.27L88.56 624.21L88.89 622.53L89.22 621.35L89.56 620.76L89.89 620.81L90.22 621.51L90.56 622.83L90.89 624.70L91.22 627.02L91.55 629.63L91.88 632.38L92.22 635.10L92.55 637.62L92.88 639.76L93.22 641.38L93.55 642.37L93.88 642.66L94.21 642.21L94.55 641.04L94.88 639.21L95.21 636.83L95.54 634.03L95.88 631.00L96.21 627.92L96.54 624.99L96.87 622.39L97.20 620.30L97.54 618.86L97.87 618.17L98.20 618.29L98.53 619.21L98.87 620.89L99.20 623.24L99.53 626.11L99.87 629.32L100.20 632.69L100.53 635.98L100.86 639.00L101.19 641.54L101.53 643.44L101.86 644.58L102.19 644.87L102.53 644.28L102.86 642.84L103.19 640.65L103.52 637.82L103.85 634.53L104.19 631.00L104.52 627.44L104.85 624.07L105.19 621.12L105.52 618.77L105.85 617.18L106.18 616.45L106.52 616.64L106.85 617.74L107.18 619.68L107.51 622.34L107.84 625.56L108.18 629.15L108.51 632.86L108.84 636.47L109.17 639.75L109.51 642.48L109.84 644.50L110.17 645.68L110.50 645.93L110.84 645.24L111.17 643.65L111.50 641.26L111.83 638.22L112.17 634.73L112.50 631.00L112.83 627.27L113.17 623.78L113.50 620.74L113.83 618.35L114.16 616.76L114.50 616.07L114.83 616.32L115.16 617.50L115.49 619.52L115.83 622.25L116.16 625.53L116.49 629.14L116.82 632.85L117.16 636.44L117.49 639.66L117.82 642.32L118.15 644.26L118.48 645.36L118.82 645.55L119.15 644.82L119.48 643.23L119.82 640.88L120.15 637.93L120.48 634.56L120.81 631.00L121.14 627.47L121.48 624.18L121.81 621.35L122.14 619.16L122.47 617.72L122.81 617.13L123.14 617.42L123.47 618.56L123.80 620.46L124.14 623.00L124.47 626.02L124.80 629.31L125.13 632.68L125.47 635.89L125.80 638.76L126.13 641.11L126.47 642.79L126.80 643.71L127.13 643.83L127.46 643.14L127.80 641.70L128.13 639.61L128.46 637.01L128.79 634.08L129.12 631.00L129.46 627.97L129.79 625.17L130.12 622.79L130.45 620.96L130.79 619.79L131.12 619.34L131.45 619.63L131.78 620.62L132.12 622.24L132.45 624.38L132.78 626.90L133.12 629.62L133.45 632.37L133.78 634.98L134.11 637.30L134.44 639.17L134.78 640.49L135.11 641.19L135.44 641.24L135.78 640.65L136.11 639.47L136.44 637.79L136.77 635.73L137.11 633.41L137.44 631.00L137.77 628.65L138.10 626.50L138.44 624.68L138.77 623.30L139.10 622.44L139.43 622.13L139.76 622.38L140.10 623.16L140.43 624.41L140.76 626.04L141.09 627.94L141.43 629.97L141.76 632.01L142.09 633.94L142.43 635.62L142.76 636.97L143.09 637.91L143.42 638.39L143.75 638.40L144.09 637.95L144.42 637.07L144.75 635.85L145.08 634.36L145.42 632.71L145.75 631.00L146.08 629.35L146.42 627.85L146.75 626.59L147.08 625.65L147.41 625.08L147.75 624.89L148.08 625.09L148.41 625.64L148.74 626.52L149.07 627.64L149.41 628.93L149.74 630.31L150.07 631.68L150.41 632.96L150.74 634.07L151.07 634.95L151.40 635.56L151.74 635.86L152.07 635.84L152.40 635.53L152.73 634.94L153.06 634.13L153.40 633.16L153.73 632.09L154.06 631.00L154.39 629.95L154.73 629.00L155.06 628.22L155.39 627.64L155.72 627.29L156.06 627.19L156.39 627.33L156.72 627.69L157.06 628.24L157.39 628.94L157.72 629.74L158.05 630.58L158.38 631.41L158.72 632.18L159.05 632.85L159.38 633.37L159.72 633.72L160.05 633.89L160.38 633.87L160.71 633.67L161.05 633.32L161.38 632.83L161.71 632.26L162.04 631.64L162.38 631.00L162.71 630.39L163.04 629.85L163.37 629.41L163.70 629.09L164.04 628.90L164.37 628.85L164.70 628.93L165.03 629.14L165.37 629.46L165.70 629.85L166.03 630.30L166.37 630.77L166.70 631.23L167.03 631.65L167.36 632.01L167.69 632.28L168.03 632.47L168.36 632.55L168.69 632.54L169.03 632.42L169.36 632.23L169.69 631.97L170.02 631.66L170.36 631.33L170.69 631.00L171.02 630.68L171.35 630.41L171.69 630.18L172.02 630.02L172.35 629.92L172.68 629.90L173.01 629.95L173.35 630.06L173.68 630.22L174.01 630.42L174.34 630.65L174.68 630.88L175.01 631.11L175.34 631.32L175.67 631.50L176.01 631.63L176.34 631.72L176.67 631.76L177.00 631.75L177.34 631.69L177.67 631.59L178.00 631.47L178.34 631.32L178.67 631.16L179.00 631.00"></path><path class="f626-blue f626-route" d="M191 631L248 660" marker-end="url(#f626-blue)"></path><rect class="f626-feature" x="46" y="674" width="37" height="31" rx="0"></rect><rect class="f626-feature" x="89" y="674" width="37" height="31" rx="0"></rect><rect class="f626-feature" x="132" y="674" width="37" height="31" rx="0"></rect><rect class="f626-feature" x="46" y="711" width="37" height="31" rx="0"></rect><rect class="f626-feature" x="89" y="711" width="37" height="31" rx="0"></rect><rect class="f626-feature" x="132" y="711" width="37" height="31" rx="0"></rect><path class="f626-blue f626-route" d="M191 714L248 696" marker-end="url(#f626-blue)"></path><rect class="f626-module" x="260" y="642" width="110" height="86" rx="7"></rect><text class="f626-text" x="315" y="693" font-size="33" text-anchor="middle">仿真</text><path class="f626-blue f626-route" d="M376 686H412" marker-end="url(#f626-blue)"></path><rect class="f626-feature-small" x="427" y="665" width="22" height="22" rx="0"></rect><rect class="f626-feature-small" x="452" y="665" width="22" height="22" rx="0"></rect><rect class="f626-active-cell" x="427" y="690" width="22" height="22" rx="0"></rect><rect class="f626-feature-small" x="452" y="690" width="22" height="22" rx="0"></rect><text class="f626-text" x="249" y="795" font-size="32" text-anchor="middle">将音频与局部特征匹配</text><rect class="f626-module" x="41" y="829" width="413" height="84" rx="8"></rect><text class="f626-text" x="248" y="880" font-size="36" text-anchor="middle">对比对齐</text><text class="f626-text" x="249" y="983" font-size="31" text-anchor="middle">弱标签；负样本对</text><rect class="f626-hit" x="26" y="601" width="459" height="393" rx="6"></rect></g><g class="f626-zone" data-k="synchrony" tabindex="0" role="button" aria-pressed="false" aria-label="音频–唇部同步"><text class="f626-text" x="750" y="616" font-size="30" text-anchor="middle">音频 / 唇部活动</text><path class="f626-wave f626-route" d="M553.00 662.00L553.90 662.00L554.80 662.00L555.71 662.00L556.61 662.00L557.51 662.00L558.41 662.00L559.32 662.00L560.22 662.00L561.12 662.00L562.02 662.00L562.93 662.00L563.83 662.00L564.73 662.00L565.63 662.00L566.54 662.00L567.44 662.00L568.34 662.00L569.25 662.00L570.15 662.00L571.05 662.00L571.95 662.00L572.86 662.00L573.76 662.00L574.66 662.00L575.56 662.00L576.47 662.00L577.37 662.00L578.27 662.00L579.17 662.00L580.08 662.00L580.98 662.00L581.88 662.00L582.78 662.00L583.68 662.00L584.59 662.00L585.49 662.00L586.39 662.00L587.29 662.00L588.20 662.00L589.10 662.00L590.00 662.00L590.90 662.00L591.81 662.00L592.71 662.01L593.61 662.01L594.51 662.01L595.42 662.02L596.32 662.02L597.22 662.02L598.12 662.02L599.03 662.02L599.93 662.01L600.83 662.00L601.74 661.99L602.64 661.97L603.54 661.94L604.44 661.91L605.35 661.88L606.25 661.84L607.15 661.81L608.05 661.78L608.96 661.76L609.86 661.76L610.76 661.78L611.66 661.84L612.57 661.92L613.47 662.04L614.37 662.20L615.27 662.40L616.17 662.62L617.08 662.85L617.98 663.09L618.88 663.29L619.78 663.45L620.69 663.54L621.59 663.52L622.49 663.37L623.39 663.07L624.30 662.62L625.20 662.00L626.10 661.24L627.00 660.36L627.91 659.41L628.81 658.44L629.71 657.54L630.62 656.78L631.52 656.25L632.42 656.04L633.32 656.20L634.23 656.80L635.13 657.85L636.03 659.36L636.93 661.28L637.84 663.53L638.74 665.99L639.64 668.51L640.54 670.92L641.44 673.03L642.35 674.68L643.25 675.70L644.15 675.94L645.06 675.33L645.96 673.84L646.86 671.50L647.76 668.40L648.66 664.70L649.57 660.61L650.47 656.38L651.37 652.28L652.27 648.59L653.18 645.57L654.08 643.42L654.98 642.33L655.88 642.36L656.79 643.55L657.69 645.82L658.59 649.03L659.50 652.97L660.40 657.39L661.30 662.00L662.20 666.50L663.11 670.61L664.01 674.08L664.91 676.72L665.81 678.39L666.72 679.04L667.62 678.67L668.52 677.37L669.42 675.28L670.33 672.58L671.23 669.49L672.13 666.23L673.03 663.02L673.93 660.06L674.84 657.51L675.74 655.49L676.64 654.08L677.54 653.29L678.45 653.11L679.35 653.47L680.25 654.29L681.15 655.44L682.06 656.83L682.96 658.31L683.86 659.79L684.76 661.17L685.67 662.38L686.57 663.36L687.47 664.09L688.38 664.56L689.28 664.78L690.18 664.80L691.08 664.63L691.99 664.33L692.89 663.95L693.79 663.52L694.69 663.08L695.60 662.67L696.50 662.30L697.40 662.00L698.30 661.77L699.21 661.60L700.11 661.51L701.01 661.46L701.91 661.47L702.82 661.51L703.72 661.57L704.62 661.65L705.52 661.73L706.42 661.81L707.33 661.88L708.23 661.94L709.13 661.99L710.03 662.02L710.94 662.04L711.84 662.06L712.74 662.06L713.64 662.06L714.55 662.05L715.45 662.05L716.35 662.04L717.25 662.03L718.16 662.02L719.06 662.01L719.96 662.01L720.87 662.00L721.77 662.00L722.67 662.00L723.57 662.00L724.48 662.00L725.38 662.00L726.28 662.00L727.18 662.00L728.09 662.00L728.99 662.00L729.89 662.00L730.79 662.00L731.69 662.00L732.60 662.00L733.50 662.00L734.40 662.00L735.31 662.00L736.21 662.00L737.11 662.00L738.01 662.00L738.91 662.00L739.82 662.00L740.72 662.00L741.62 662.00L742.52 662.00L743.43 662.00L744.33 662.00L745.23 662.00L746.13 662.00L747.04 662.00L747.94 661.99L748.84 661.99L749.75 661.99L750.65 661.98L751.55 661.98L752.45 661.97L753.36 661.97L754.26 661.97L755.16 661.97L756.06 661.98L756.96 661.99L757.87 662.01L758.77 662.03L759.67 662.06L760.58 662.10L761.48 662.14L762.38 662.18L763.28 662.23L764.18 662.26L765.09 662.29L765.99 662.30L766.89 662.28L767.79 662.22L768.70 662.13L769.60 662.00L770.50 661.82L771.40 661.60L772.31 661.35L773.21 661.08L774.11 660.80L775.01 660.55L775.92 660.34L776.82 660.22L777.72 660.20L778.62 660.33L779.53 660.62L780.43 661.09L781.33 661.74L782.24 662.57L783.14 663.53L784.04 664.58L784.94 665.67L785.85 666.71L786.75 667.60L787.65 668.27L788.55 668.61L789.46 668.56L790.36 668.03L791.26 667.01L792.16 665.50L793.07 663.53L793.97 661.18L794.87 658.58L795.77 655.87L796.67 653.24L797.58 650.88L798.48 648.98L799.38 647.71L800.29 647.22L801.19 647.61L802.09 648.92L802.99 651.14L803.89 654.17L804.80 657.86L805.70 662.00L806.60 666.34L807.50 670.61L808.41 674.52L809.31 677.80L810.21 680.23L811.12 681.64L812.02 681.91L812.92 681.02L813.82 679.03L814.72 676.06L815.63 672.31L816.53 668.04L817.43 663.51L818.34 659.03L819.24 654.88L820.14 651.31L821.04 648.51L821.94 646.63L822.85 645.74L823.75 645.84L824.65 646.85L825.56 648.67L826.46 651.10L827.36 653.95L828.26 657.01L829.16 660.06L830.07 662.92L830.97 665.42L831.87 667.44L832.78 668.91L833.68 669.80L834.58 670.11L835.48 669.91L836.38 669.27L837.29 668.28L838.19 667.07L839.09 665.74L840.00 664.40L840.90 663.13L841.80 662.00L842.70 661.07L843.61 660.36L844.51 659.88L845.41 659.62L846.31 659.56L847.21 659.67L848.12 659.90L849.02 660.22L849.92 660.58L850.83 660.96L851.73 661.32L852.63 661.65L853.53 661.92L854.43 662.14L855.34 662.29L856.24 662.39L857.14 662.44L858.05 662.44L858.95 662.41L859.85 662.37L860.75 662.30L861.65 662.24L862.56 662.17L863.46 662.11L864.36 662.06L865.26 662.02L866.17 661.99L867.07 661.97L867.97 661.96L868.88 661.95L869.78 661.95L870.68 661.96L871.58 661.96L872.49 661.97L873.39 661.98L874.29 661.98L875.19 661.99L876.10 661.99L877.00 662.00L877.90 662.00L878.80 662.00L879.70 662.00L880.61 662.00L881.51 662.00L882.41 662.00L883.32 662.00L884.22 662.00L885.12 662.00L886.02 662.00L886.92 662.00L887.83 662.00L888.73 662.00L889.63 662.00L890.54 662.00L891.44 662.00L892.34 662.00L893.24 662.00L894.14 662.00L895.05 662.00L895.95 662.00L896.85 662.00L897.75 662.00L898.66 662.00L899.56 662.00L900.46 662.00L901.37 662.00L902.27 662.00L903.17 662.00L904.07 662.00L904.97 662.00L905.88 662.00L906.78 662.00L907.68 662.00L908.59 662.00L909.49 662.00L910.39 662.00L911.29 662.00L912.19 662.00L913.10 662.00L914.00 662.00"></path><path class="f626-ink-wave f626-route" d="M553 732H595C625 732 635 709 654 705C673 700 685 731 712 732H734C769 732 786 710 808 705C828 702 849 729 874 731L914 732"></path><path class="f626-guide" d="M658 635V737M813 635V737"></path><text class="f626-text" x="750" y="795" font-size="32" text-anchor="middle">对齐声音与嘴部运动</text><rect class="f626-module" x="543" y="829" width="413" height="84" rx="8"></rect><text class="f626-text" x="750" y="880" font-size="36" text-anchor="middle">时间 AV 融合</text><text class="f626-text" x="750" y="983" font-size="31" text-anchor="middle">人脸轨迹 → 说话分数</text><rect class="f626-hit" x="519" y="587" width="462" height="407" rx="6"></rect></g><g class="f626-zone" data-k="joint" tabindex="0" role="button" aria-pressed="false" aria-label="联合空间事件预测"><rect class="f626-module" x="1036" y="632" width="178" height="109" rx="7"></rect><text class="f626-text" x="1125" y="678" font-size="34" text-anchor="middle">AV</text><text class="f626-text" x="1125" y="712" font-size="34" text-anchor="middle">融合</text><path class="f626-blue f626-route" d="M1214 686L1255 646" marker-end="url(#f626-blue)"></path><path class="f626-blue f626-route" d="M1214 686L1255 703" marker-end="url(#f626-blue)"></path><path class="f626-blue f626-route" d="M1214 686L1255 762" marker-end="url(#f626-blue)"></path><text class="f626-text" x="1315" y="650" font-size="30" text-anchor="middle">活动</text><text class="f626-blue-text" x="1299" y="711" font-size="30" text-anchor="middle">DOA</text><text class="f626-text" x="1343" y="773" font-size="30" text-anchor="middle">距离（可选）</text><rect class="f626-module" x="1041" y="829" width="413" height="84" rx="8"></rect><text class="f626-text" x="1248" y="880" font-size="36" text-anchor="middle">联合输出头</text><text class="f626-text" x="1249" y="983" font-size="31" text-anchor="middle">随时间的变化活动 + 空间线索</text><rect class="f626-hit" x="1025" y="608" width="455" height="386" rx="6"></rect></g><g class="f626-zone" data-k="geometry" tabindex="0" role="button" aria-pressed="false" aria-label="几何提升与融合"><text class="f626-text" x="1612" y="631" font-size="31" text-anchor="middle">阵列</text><text class="f626-text" x="1904" y="631" font-size="31" text-anchor="middle">相机</text><path class="f626-bearing f626-route" d="M1592 705L1775 646"></path><circle class="f626-array" cx="1572" cy="717" r="33"></circle><circle class="f626-ink-fill" cx="1572.0" cy="697.0" r="4.5"></circle><circle class="f626-ink-fill" cx="1591.02" cy="710.82" r="4.5"></circle><circle class="f626-ink-fill" cx="1583.76" cy="733.18" r="4.5"></circle><circle class="f626-ink-fill" cx="1560.24" cy="733.18" r="4.5"></circle><circle class="f626-ink-fill" cx="1552.98" cy="710.82" r="4.5"></circle><rect class="f626-camera" x="1907" y="694" width="56" height="46" rx="7"></rect><path class="f626-ink" d="M1959 706L1980 696V738L1959 728"></path><path class="f626-ink-dashed f626-route" d="M1775 646L1937 718"></path><circle class="f626-source" cx="1775" cy="646" r="15"></circle><text class="f626-text" x="1750" y="795" font-size="32" text-anchor="middle">方位 + 深度 / 三角测量</text><rect class="f626-module" x="1543" y="829" width="413" height="84" rx="8"></rect><text class="f626-text" x="1750" y="880" font-size="36" text-anchor="middle">标定约束</text><text class="f626-text" x="1750" y="983" font-size="31" text-anchor="middle">3D 点 → 时间跟踪</text><rect class="f626-hit" x="1524" y="601" width="463" height="393" rx="6"></rect></g></svg><div class="nf-card" hidden role="status"></div><script class="nf-info" type="application/json">{"vssl":{"t":"视觉声源定位","b":"将声音匹配到图像中的区域。高亮的收音机示意一个发声物体；任务输出是图像区域而非度量 3D 位置。"},"asd":{"t":"主动说话人检测","b":"跟踪人脸并判断每个时刻谁在说话。音频与可见的嘴部活动有助于区分正在说话的人脸和静默的人脸。"},"seld":{"t":"音视频声音事件定位与检测","b":"预测事件类别、其活跃时间区间和到达方向（DOA）。方向确定方位，但本身不能确定距离。"},"depth":{"t":"2.5D 定位","b":"将图像位置 (u, v) 与深度或距离关联。深度线索将所选位置提升到图像平面之外；度量尺度取决于可用的深度信息。"},"tracking":{"t":"3D 定位与跟踪","b":"恢复声源位置及其随时间变化的轨迹。需要距离线索或三角测量约束才能将方位转化为 3D 位置。"},"correspondence":{"t":"跨模态对应","b":"在共享空间中将音频表征与局部视觉特征进行比较。对比对齐利用匹配和不匹配对来学习哪些图像区域与某声音相对应。"},"synchrony":{"t":"音频–唇部同步","b":"将音频信号的变化与嘴部运动随时间对齐。时间音视频融合为被跟踪的人脸生成说话分数。"},"joint":{"t":"联合空间事件预测","b":"融合音频和视觉信息，然后使用联合输出头预测事件活动和到达方向。在具备合适线索时，距离是可选的预测项。"},"geometry":{"t":"几何提升与融合","b":"利用阵列与相机之间的标定约束，将方位与深度或三角测量相结合。由此得到的 3D 点可随后随时间进行跟踪。"}}</script></div>
+<figcaption class="ltx_centering"><span class="cap-tag">图 6.26</span><span>音视频空间定位。<span class="ltx_font_italic">上部</span>：(i) VSSL、(ii) ASD、(iii) AV-SELD、(iv) 2.5D 定位和 (v) 3D 定位与跟踪的任务输出。<span class="ltx_font_italic">下部</span>：方法类别 (A) 跨模态对应、(B) 音频–唇部同步、(C) 联合空间事件预测和 (D) 几何提升或融合；中性连接线标示主要的任务–方法关联，而非计算流程。面板内的方向箭头表示预测或信息流。2.5D 面板将选定的图像位置与深度关联；3D 位置还需要距离或三角测量约束。场景图像与叠加标注仅为示意。</span></figcaption>
+</figure>
+<section id="Ch6.S5.SS1.SSS2.Px1">
+<div id="Ch6.S5.SS1.SSS2.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">跨模态对应（VSSL）。</strong>VSSL 几乎完全在没有位置标签的情况下从声音与图像的共现中学习得到。音频编码器将片段映射为嵌入 <math id="Ch6.S5.SS1.SSS2.Px1.p1.m1" alttext="\mathbf{a}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝐚</mi><annotation encoding="application/x-tex">\mathbf{a}</annotation></semantics></math>，视觉编码器将帧映射为特征图 <math id="Ch6.S5.SS1.SSS2.Px1.p1.m2" alttext="\mathbf{v}(\mathbf{x})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝐯</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐱</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{v}(\mathbf{x})</annotation></semantics></math>，定位图则是逐位置的相似度</p>
+<table id="Ch6.E44" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch6.E44.m1" alttext="S(\mathbf{x})=\frac{\mathbf{a}^{\top}\mathbf{v}(\mathbf{x})}{\|\mathbf{a}\|\,%
+\|\mathbf{v}(\mathbf{x})\|}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><mi>S</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐱</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><msup><mi>𝐚</mi><mo>⊤</mo></msup><mo>⁢</mo><mi>𝐯</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐱</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mrow><mo stretchy="false">‖</mo><mi>𝐚</mi><mo stretchy="false">‖</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo stretchy="false">‖</mo><mrow><mi>𝐯</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>𝐱</mi><mo stretchy="false">)</mo></mrow></mrow><mo stretchy="false">‖</mo></mrow></mrow></mfrac></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">S(\mathbf{x})=\frac{\mathbf{a}^{\top}\mathbf{v}(\mathbf{x})}{\|\mathbf{a}\|\,%
+\|\mathbf{v}(\mathbf{x})\|},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(6.44)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">训练目标是使匹配的音频-图像对得分高于不匹配的对 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1071" data-k="senocak2018learning">1071</a>, <a class="cite" href="/zh/read/references/#ref-400" data-k="owens2018audio">400</a>]</cite>；Sound of Pixels <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-401" data-k="zhao2018sound">401</a>]</cite> 则混合两段片段，并要求网络以像素特征为条件将它们分离，从而强制实现相同的对齐。后续工作针对共现的失效模式。LVS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1072" data-k="chen2021localizing">1072</a>]</cite> 在同一图像内挖掘难负样本（看起来像发声体但与音频不匹配的区域），并提出了 VGG-SS 定位基准测试；深度多模态聚类 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1073" data-k="hu2019deep">1073</a>]</cite> 和由粗到细的混合目标 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1074" data-k="qian2020multiple">1074</a>]</cite> 可同时处理多个声源；SLAVC <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1075" data-k="mo2022closer">1075</a>]</cite> 表明早期方法依赖早停，并加入动量编码器和极端视觉 dropout，防止对齐坍缩到背景。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS1.SSS2.Px2">
+<div id="Ch6.S5.SS1.SSS2.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">音频–唇部对齐（ASD）。</strong>ASD 运行人脸检测器和跟踪器，然后针对每条轨迹和每一帧判断可见的嘴部是否产生了该音频。该判断依赖音视频同步：将唇部区域的视觉编码器与频谱图的音频编码器跨时间进行比较 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-327" data-k="afouras2020self">327</a>]</cite>；TalkNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1069" data-k="tao2021talknet">1069</a>]</cite> 通过交叉注意力对两个流进行长时程时间建模，从而将短暂停顿与非说话人区分开来。Active Speakers in Context <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1076" data-k="alcazar2020active">1076</a>]</cite> 将每个候选与帧中其他人脸联合评分；ASDNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1077" data-k="kopuklu2021how">1077</a>]</cite> 明确划分为三个阶段（逐帧音视频编码、说话人之间的关系建模、时间建模），并为每个阶段的职责分别训练。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS1.SSS2.Px3">
+<div id="Ch6.S5.SS1.SSS2.Px3.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">联合事件与 DOA 预测（AV-SELD）。</strong>SELDnet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1078" data-k="adavanne2018sound">1078</a>]</cite> 奠定了范式：基于多通道频谱图特征的卷积循环网络，包含两个头，一个逐帧分类活跃事件，另一个回归其 DOA。ACCDOA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1079" data-k="shimada2021accdoa">1079</a>]</cite> 将二者合并为一个输出，即每个类别一个向量，方向表示 DOA，长度表示活动强度，从而无需平衡两个损失；DCASE 挑战赛赛道 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1080" data-k="politis2020overview">1080</a>]</cite> 标准化了协议，STARSS23 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1070" data-k="politis2023dataset">1070</a>]</cite> 增加了视频和声源距离。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS1.SSS2.Px4">
+<div id="Ch6.S5.SS1.SSS2.Px4.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">几何提升（2.5D 和 3D）。</strong>将 2D 定位提升到度量空间使用几何而非仅依赖学习到的对应关系。VisualEchoes <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-325" data-k="gao2020visualechoes">325</a>]</cite> 表明发射啁啾的回声携带深度信息：将返回信号的时间和频谱与图像融合，可改善单目深度估计，并为 2.5D 变体提供距离。音视频空间对齐 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-328" data-k="morgado2020learning">328</a>]</cite> 通过预测 360<sup>∘</sup> 视频与环境声（ambisonic）音频在空间上是否一致来学习表征，这是一种编码方向的预训练任务；自监督空间音频生成 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-326" data-k="morgado2018self">326</a>]</cite> 则学习从 360<sup>∘</sup> 视频到环境声的逆映射。完整的 3D 系统将经典阵列处理（来自 GCC-PHAT 的到达时间差 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1081" data-k="knapp1976generalized">1081</a>]</cite>、转向响应功率波束形成 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1082" data-k="dibiase2001robust">1082</a>]</cite>）与标定相机和三角测量相结合，在仿真中（SoundSpaces <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-45" data-k="chen2020soundspaces">45</a>, <a class="cite" href="/zh/read/references/#ref-46" data-k="chen2022soundspaces">46</a>]</cite>）还结合智能体自身的运动。</p>
+</div>
+</section>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch6.S5.SS1.SSS3"><span class="secnum">6.5.1.3</span>数据集与指标<a class="anchor" href="#Ch6.S5.SS1.SSS3" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch6.S5.SS1.SSS3.p1" class="ltx_para">
+<p class="ltx_p">表 <a href="/zh/read/6.5/#Ch6.T31" class="xref" data-x="Ch6.T31"><span>6.31</span></a> 将每种变体与其基准测试和指标配对；由于各变体的输出不同，不存在跨变体的共享基准测试。</p>
+</div>
+<figure id="Ch6.T31" class="ltx_table">
+<figcaption><span class="cap-tag">表 6.31</span><span>AV-SL 任务变体及代表性数据集、输出和指标。较新的 VSSL 测试套件加入负样本或画面外音频以衡量鲁棒性。</span></figcaption>
+<table class="ltx_tabular ltx_align_middle">
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:52.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold" style="font-size:90%;">任务</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:147.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold" style="font-size:90%;">代表性数据集</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:86.7pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold" style="font-size:90%;">主要输出</span></span> </span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_justify ltx_align_middle ltx_border_tt" style="width:104.1pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold" style="font-size:90%;">典型指标</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:52.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">VSSL（2D）</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:147.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">Flickr-SoundNet </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1071" data-k="senocak2018learning">1071</a>]</cite><span style="font-size:90%;">、MUSIC </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-401" data-k="zhao2018sound">401</a>]</cite><span style="font-size:90%;">、VGG-SS </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1072" data-k="chen2021localizing">1072</a>]</cite><span style="font-size:90%;">（源自 VGG-Sound </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1083" data-k="chen2020vggsound">1083</a>]</cite><span style="font-size:90%;">）、AVSBench </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1084" data-k="zhou2022avs">1084</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:86.7pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">热图 / 掩码</span></span> </span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_justify ltx_align_middle ltx_border_t" style="width:104.1pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">cIoU、AUC；含负样本的 AP</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:52.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">ASD</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:147.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">AVA-ActiveSpeaker </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1085" data-k="roth2020ava">1085</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:86.7pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">说话人框 + 说话状态</span></span> </span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_justify ltx_align_middle" style="width:104.1pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">mAP</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:52.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">AV-SELD</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:147.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">STARSS23 </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1070" data-k="politis2023dataset">1070</a>]</cite><span style="font-size:90%;">、DCASE SELD 赛道 </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1080" data-k="politis2020overview">1080</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:86.7pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">事件 + 时间 + DOA（+ 距离）</span></span> </span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_justify ltx_align_middle" style="width:104.1pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">F-score、错误率、DOA 误差、距离误差</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:52.0pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p"><span style="font-size:90%;">2.5D</span></span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:147.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">Replica / Matterport3D 回声划分 </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-325" data-k="gao2020visualechoes">325</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:86.7pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">2D + 深度</span></span> </span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_justify ltx_align_middle" style="width:104.1pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">AbsRel、RMSE</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:52.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">3D DOA / 轨迹</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:147.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">STARSS23 位置 </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1070" data-k="politis2023dataset">1070</a>]</cite><span style="font-size:90%;">、SoundSpaces </span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-45" data-k="chen2020soundspaces">45</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:86.7pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">DOA / 3D 点 / 轨迹</span></span> </span></td>
+<td class="ltx_td ltx_nopad_r ltx_align_justify ltx_align_middle ltx_border_bb" style="width:104.1pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span style="font-size:90%;">角度误差、位置误差</span></span> </span></td>
+</tr>
+</table>
+</figure>
+<div id="Ch6.S5.SS1.SSS3.p2" class="ltx_para">
+<p class="ltx_p">VSSL 的评分方式是对定位图进行阈值化，并计算其与标注之间的一致性交并比（cIoU）；报告的指标包括 cIoU 高于 0.5 的测试图像比例（定位准确率）以及 IoU 阈值曲线下面积（AUC）<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1071" data-k="senocak2018learning">1071</a>]</cite>；扩展的 VGG-SS 和 Flickr 协议增加了音频没有可见声源的片段，并报告检测式平均精度，要求同时具备可见声源和正确定位 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1072" data-k="chen2021localizing">1072</a>, <a class="cite" href="/zh/read/references/#ref-1075" data-k="mo2022closer">1075</a>]</cite>。ASD 使用带说话标签的人脸轨迹上的检测式 mAP <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1085" data-k="roth2020ava">1085</a>]</cite>。SELD 将检测（F-score、错误率）与定位（DOA 误差、定位召回率）结合 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1080" data-k="politis2020overview">1080</a>]</cite>，STARSS23 增加了声源距离标注 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1070" data-k="politis2023dataset">1070</a>]</cite>；2.5D 沿用第 <a href="/zh/read/6.2/#Ch6.S2.SS1" class="xref" data-x="Ch6.S2.SS1"><span>6.2.1</span></a> 节的深度指标，3D 设置则报告角度误差和位置误差。</p>
+</div>
+<div id="Ch6.S5.SS1.SSS3.p3" class="ltx_para">
+<p class="ltx_p">表 <a href="/zh/read/6.5/#Ch6.T32" class="xref" data-x="Ch6.T32"><span>6.32</span></a> 汇总了两个具有稳定排行榜的变体。在 VSSL 上，负样本音频协议改变了排名：LVS 在标准 Flickr 测试上领先于早期方法，但在混入静默片段后降至 9.8 AP，而 SLAVC 在两种设置下都保持稳定。AVA-ActiveSpeaker 上的 ASD 已从数据集基线的 79.2 mAP 提升到显式时间建模和说话人之间建模后的 93 以上，顶级系统之间的剩余差异主要在于延迟和流式处理而非准确率。AV-SELD 没有这样的表：每届 DCASE 都会改变数据和指标，而且距离感知评估与 SELDnet 和 ACCDOA 所评估的仅 DOA 赛道无法直接比较。</p>
+</div>
+<figure id="Ch6.T32" class="ltx_table">
+<figcaption><span class="cap-tag">表 6.32</span><span>视觉声源定位与主动说话人检测。VSSL：Flickr-SoundNet 和 VGG-SS 测试集上的 cIoU（%），以及含负样本音频的扩展版本上的 AP（%），所有模型均在 VGG-Sound 144k 上训练，数据如 SLAVC 比较中所报告 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1075" data-k="mo2022closer">1075</a>]</cite>。ASD：AVA-ActiveSpeaker 验证集上的 mAP（%），来自 TalkNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1069" data-k="tao2021talknet">1069</a>]</cite> 和 ASDNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1077" data-k="kopuklu2021how">1077</a>]</cite> 论文。</span></figcaption>
+<table class="ltx_tabular ltx_align_middle">
+<tr class="ltx_tr" style="background-color:#D3D8F4;">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;" colspan="6"><math id="Ch6.T32.m1" style="background-color:#D3D8F4;" alttext="\bullet" display="inline" data-pagefind-ignore="all"><semantics><mo mathbackground="#D3D8F4">∙</mo><annotation encoding="application/x-tex">\bullet</annotation></semantics></math><span style="background-color:#D3D8F4;"> <span class="ltx_font_italic">视觉声源定位</span></span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">方法</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">设计</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">Flickr cIoU</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">VGG-SS cIoU</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">扩展 Flickr AP</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">扩展 VGG-SS AP</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">Attention10k <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1071" data-k="senocak2018learning">1071</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">音频引导注意力</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">42.3</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">18.5</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">–</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">–</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">DMC <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1073" data-k="hu2019deep">1073</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">多模态聚类</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">55.6</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">23.9</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">–</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">–</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">LVS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1072" data-k="chen2021localizing">1072</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">难负样本</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">71.9</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">34.4</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">9.8</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">5.2</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">SLAVC <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1075" data-k="mo2022closer">1075</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">动量编码器、dropout</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">83.2</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">37.2</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">51.6</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">33.0</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr" style="background-color:#D3D8F4;">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;" colspan="6"><math id="Ch6.T32.m2" style="background-color:#D3D8F4;" alttext="\bullet" display="inline" data-pagefind-ignore="all"><semantics><mo mathbackground="#D3D8F4">∙</mo><annotation encoding="application/x-tex">\bullet</annotation></semantics></math><span style="background-color:#D3D8F4;"> <span class="ltx_font_italic">主动说话人检测（AVA-ActiveSpeaker 验证集，mAP）</span></span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">方法</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">设计</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">mAP</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">AVA 基线 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1085" data-k="roth2020ava">1085</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">音视频融合</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">79.2</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">ASC <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1076" data-k="alcazar2020active">1076</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">说话人之间上下文</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">87.1</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">TalkNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1069" data-k="tao2021talknet">1069</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">长时程时间建模、交叉注意力</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">92.3</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">ASDNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1077" data-k="kopuklu2021how">1077</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:112.7pt;padding-left:3.4pt;padding-right:3.4pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">三阶段架构</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">93.5</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:39.0pt;padding-left:3.4pt;padding-right:3.4pt;"></td>
+</tr>
+</table>
+</figure>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch6.S5.SS1.SSS4"><span class="secnum">6.5.1.4</span>挑战<a class="anchor" href="#Ch6.S5.SS1.SSS4" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch6.S5.SS1.SSS4.p1" class="ltx_para">
+<p class="ltx_p">共现不等于因果。一个学会了哪些物体通常发出哪些声音的模型，无论吉他是否在演奏都会定位到吉他；负样本音频协议 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1072" data-k="chen2021localizing">1072</a>, <a class="cite" href="/zh/read/references/#ref-1075" data-k="mo2022closer">1075</a>]</cite> 之所以存在，正是因为标准测试恰好奖励了这种行为。真正的开放问题在于基于声学证据本身进行定位，这在画面外和静默情况下尤为重要，因为此时正确答案是不作定位。</p>
+</div>
+<div id="Ch6.S5.SS1.SSS4.p2" class="ltx_para">
+<p class="ltx_p">从 2D 显著性到度量 3D 需要语义与几何的结合。深度基础模型 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-131" data-k="DepthAnything">131</a>]</cite>（第 <a href="/zh/read/6.2/#Ch6.S2.SS1" class="xref" data-x="Ch6.S2.SS1"><span>6.2.1</span></a> 节）和自监督视觉特征 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-130" data-k="dinov2">130</a>]</cite> 现在提供了 AV-SL 流程过去需要从头学习的先验；STARSS23 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1070" data-k="politis2023dataset">1070</a>]</cite> 提供事件、时间、DOA 和距离的联合标注，用于距离感知扩展；针对重叠事件的多目标目标是当前前沿。</p>
+</div>
+<div id="Ch6.S5.SS1.SSS4.p3" class="ltx_para">
+<p class="ltx_p">多个同时声源、遮挡过程中的身份保持，以及长视频中的画面内/画面外转换 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1074" data-k="qian2020multiple">1074</a>, <a class="cite" href="/zh/read/references/#ref-1086" data-k="tian2018audio">1086</a>]</cite>，是第 <a href="/zh/read/6.4/#Ch6.S4.SS2" class="xref" data-x="Ch6.S4.SS2"><span>6.4.2</span></a> 节的身份问题和第 <a href="/zh/read/6.2/#Ch6.S2.SS5" class="xref" data-x="Ch6.S2.SS5"><span>6.2.5</span></a> 节的位姿连续性问题在 AV-SL 中的体现。流式应用还带来因果编码器、低延迟融合、标定漂移以及某一模态缺失时的优雅降级 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1069" data-k="tao2021talknet">1069</a>, <a class="cite" href="/zh/read/references/#ref-1077" data-k="kopuklu2021how">1077</a>]</cite>。</p>
+</div>
+</section>
+</section>
+<section>
+<h2 class="h-subsection" id="Ch6.S5.SS2"><span class="secnum">6.5.2</span>视觉语言定位<a class="anchor" href="#Ch6.S5.SS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><div id="Ch6.S5.SS2.p1" class="ltx_para">
+<p class="ltx_p">视觉语言定位将语言指称与场景中它所指示的元素绑定起来。给定 <span class="ltx_font_italic">“把手放在蓝色书本后面桌子右侧的小杯子上”</span>，定位系统必须解析该名词短语、其属性及其空间关系，以确定图像中某一个特定的杯子；这种指称联系正是指令跟随、多模态对话和人机交互的基础。</p>
+</div>
+<section>
+<h3 class="h-subsubsection" id="Ch6.S5.SS2.SSS1"><span class="secnum">6.5.2.1</span>任务定义<a class="anchor" href="#Ch6.S5.SS2.SSS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch6.S5.SS2.SSS1.p1" class="ltx_para">
+<p class="ltx_p">输入是一个场景 <math id="Ch6.S5.SS2.SSS1.p1.m1" alttext="S" display="inline" data-pagefind-ignore="all"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>（图像、视频或 3D 环境）和一个查询 <math id="Ch6.S5.SS2.SSS1.p1.m2" alttext="Q" display="inline" data-pagefind-ignore="all"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，查询可以是简单的名词短语（“红色的杯子”），也可以是包含属性、关系、动作或隐含目标的句子（“正在挥手的人”“用来打开盒子的东西”）。输出 <math id="Ch6.S5.SS2.SSS1.p1.m3" alttext="\mathcal{R}(Q,S)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>ℛ</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>Q</mi><mo>,</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{R}(Q,S)</annotation></semantics></math> 是变体所要求形式的被指区域：框、掩码、一组区域（可能为空）、逐帧掩码轨迹或 3D 框。在单目标情况下，下文反复出现两种表述：按跨模态分数对候选区域 <math id="Ch6.S5.SS2.SSS1.p1.m4" alttext="r" display="inline" data-pagefind-ignore="all"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> 排序，或直接回归该区域，</p>
+<table id="Ch6.E45" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch6.E45.m1" alttext="\hat{r}=\arg\max_{r\in\mathcal{C}(S)}s\big{(}\phi(Q),\psi(S,r)\big{)}\qquad%
+\text{or}\qquad\hat{r}=f_{\theta}(S,Q)," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><mover accent="true"><mi>r</mi><mo>^</mo></mover><mo>=</mo><mrow><mrow><mrow><mi>arg</mi><mo lspace="0.167em">⁡</mo><mrow><munder><mi>max</mi><mrow><mi>r</mi><mo>∈</mo><mrow><mi>𝒞</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></munder><mo lspace="0.167em">⁡</mo><mi>s</mi></mrow></mrow><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><mi>ϕ</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>Q</mi><mo stretchy="false">)</mo></mrow></mrow><mo>,</mo><mrow><mi>ψ</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>S</mi><mo>,</mo><mi>r</mi><mo stretchy="false">)</mo></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mspace width="2em"></mspace><mtext>or</mtext></mrow></mrow><mspace width="2em"></mspace><mrow><mover accent="true"><mi>r</mi><mo>^</mo></mover><mo>=</mo><mrow><msub><mi>f</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>S</mi><mo>,</mo><mi>Q</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\hat{r}=\arg\max_{r\in\mathcal{C}(S)}s\big{(}\phi(Q),\psi(S,r)\big{)}\qquad%
+\text{or}\qquad\hat{r}=f_{\theta}(S,Q),</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(6.45)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">其中 <math id="Ch6.S5.SS2.SSS1.p1.m5" alttext="\phi" display="inline" data-pagefind-ignore="all"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math> 和 <math id="Ch6.S5.SS2.SSS1.p1.m6" alttext="\psi" display="inline" data-pagefind-ignore="all"><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> 是文本与区域编码器，<math id="Ch6.S5.SS2.SSS1.p1.m7" alttext="\mathcal{C}(S)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒞</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{C}(S)</annotation></semantics></math> 是候选集合；集合值变体将 <math id="Ch6.S5.SS2.SSS1.p1.m8" alttext="\hat{r}" display="inline" data-pagefind-ignore="all"><semantics><mover accent="true"><mi>r</mi><mo>^</mo></mover><annotation encoding="application/x-tex">\hat{r}</annotation></semantics></math> 推广到区域的（可能为空的）子集。</p>
+</div>
+<figure id="Ch6.F27" class="ltx_figure native"><div class="nf nf-627" data-nf="627" data-pagefind-ignore="all"><svg class="nf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 475" role="group" aria-label="图 6.27：视觉语言定位任务变体"><defs><marker id="f627-arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 1L6 4L0 7Z" fill="#0053da"></path></marker></defs><rect width="2000" height="475" fill="white"></rect><g class="f627-scaffold"><rect class="f627-panel" x="1" y="1" width="255" height="457" rx="16"></rect><rect class="f627-panel" x="281" y="3" width="255" height="457" rx="16"></rect><rect class="f627-panel" x="560" y="3" width="255" height="457" rx="16"></rect><rect class="f627-panel" x="833" y="3" width="546" height="457" rx="16"></rect><rect class="f627-panel" x="1391" y="3" width="591" height="457" rx="16"></rect><text class="f627-title" x="124" y="47" font-size="32" text-anchor="middle">(i) REC / RES</text><text class="f627-title" x="408" y="47" font-size="32" text-anchor="middle">(ii) GREC / GRES</text><text class="f627-title" x="687" y="47" font-size="32" text-anchor="middle">(iii) 推理</text><text class="f627-title" x="1090" y="47" font-size="32" text-anchor="middle">(iv) 视频</text><text class="f627-title" x="1711" y="47" font-size="32" text-anchor="middle">(v) 3D</text><image href="/assets/img/figs/f627/v-3d/scene.png" x="1396" y="64" width="136" height="194" preserveAspectRatio="none"></image></g><g class="f627-zone" data-k="rec" tabindex="0" role="button" aria-pressed="false" aria-label="指称表达理解与分割"><text class="f627-text" x="130" y="123" font-size="28" text-anchor="middle">牛排</text><image href="/assets/img/figs/f627/i-rec-res/steak.png" x="32" y="136" width="208" height="139" preserveAspectRatio="none"></image><path class="f627-route" d="M136 276V302" marker-end="url(#f627-arrow)"></path><image href="/assets/img/figs/f627/i-rec-res/steak.png" x="31" y="304" width="209" height="139" preserveAspectRatio="none"></image><path class="f627-mask-red" d="M51 356L60 348L73 355L86 352L101 357L113 351L126 354L140 348L155 351L169 347L180 354L186 370L197 382L210 391L222 405L222 423L211 436L192 442L174 440L154 433L131 429L109 419L91 412L71 395L56 382L49 371Z"></path><rect class="f627-box-red" x="48" y="343" width="179" height="102" rx="0"></rect><rect class="f627-hit" x="23" y="91" width="224" height="358" rx="5"></rect></g><g class="f627-zone" data-k="generalized" tabindex="0" role="button" aria-pressed="false" aria-label="广义指称表达定位"><text class="f627-text" x="406" y="123" font-size="28" text-anchor="middle">红色胡萝卜</text><image href="/assets/img/figs/f627/ii-grec-gres/vegetables.png" x="308" y="136" width="206" height="139" preserveAspectRatio="none"></image><path class="f627-route" d="M417 277V304" marker-end="url(#f627-arrow)"></path><image href="/assets/img/figs/f627/ii-grec-gres/vegetables.png" x="308" y="309" width="209" height="139" preserveAspectRatio="none"></image><path class="f627-mask-red" d="M416 331Q430 324 443 337Q455 351 441 363Q426 370 415 357Z"></path><path class="f627-mask-red" d="M394 339Q409 332 420 347Q433 365 414 371Q398 374 391 362Z"></path><path class="f627-mask-red" d="M392 383Q404 369 418 382Q430 398 413 409Q395 415 389 399Z"></path><path class="f627-mask-red" d="M368 398Q380 386 391 400Q401 416 384 427Q369 429 364 414Z"></path><rect class="f627-box-red" x="412" y="325" width="39" height="42" rx="0"></rect><rect class="f627-box-red" x="389" y="335" width="43" height="38" rx="0"></rect><rect class="f627-box-red" x="390" y="374" width="33" height="34" rx="0"></rect><rect class="f627-box-red" x="362" y="392" width="33" height="36" rx="0"></rect><rect class="f627-hit" x="300" y="91" width="222" height="359" rx="5"></rect></g><g class="f627-zone" data-k="reasoning" tabindex="0" role="button" aria-pressed="false" aria-label="推理定位"><text class="f627-text" x="687" y="123" font-size="28" text-anchor="middle">失败者</text><image href="/assets/img/figs/f627/iii-reasoning/wrestling.png" x="583" y="137" width="210" height="138" preserveAspectRatio="none"></image><path class="f627-route" d="M694 277V304" marker-end="url(#f627-arrow)"></path><image href="/assets/img/figs/f627/iii-reasoning/wrestling.png" x="583" y="309" width="210" height="139" preserveAspectRatio="none"></image><path class="f627-mask-red" d="M607 425L617 415L620 402L629 393L639 383L650 379L665 385L676 394L684 402L696 407L709 419L724 421L731 433L719 438L701 437L683 432L673 438L653 434L641 438L623 433L605 437Z"></path><rect class="f627-box-red" x="603" y="372" width="134" height="67" rx="0"></rect><rect class="f627-hit" x="576" y="91" width="224" height="359" rx="5"></rect></g><g class="f627-zone" data-k="video" tabindex="0" role="button" aria-pressed="false" aria-label="视频指称与推理定位"><text class="f627-text" x="1086" y="123" font-size="28" text-anchor="middle">男人、笔记本电脑、鼠标</text><image href="/assets/img/figs/f627/iv-video/input.png" x="993" y="140" width="194" height="134" preserveAspectRatio="none"></image><path class="f627-route" d="M1091 278V305" marker-end="url(#f627-arrow)"></path><image href="/assets/img/figs/f627/iv-video/frame-01.png" x="847" y="311" width="173" height="120" preserveAspectRatio="none"></image><image href="/assets/img/figs/f627/iv-video/frame-02.png" x="1021" y="311" width="173" height="120" preserveAspectRatio="none"></image><image href="/assets/img/figs/f627/iv-video/frame-03.png" x="1195" y="311" width="171" height="120" preserveAspectRatio="none"></image><path class="f627-mask-person" d="M942 339L952 339L959 346L961 360L973 367L978 391L973 409L979 431H923L923 413L931 398L929 386L919 382L921 374L938 380L944 372L940 359L937 348Z"></path><path class="f627-mask-person" d="M1108 313L1120 315L1126 325L1132 335L1141 344L1145 365L1138 386L1142 409L1134 431H1096L1099 408L1095 389L1098 366L1090 353L1091 334L1098 331Z"></path><path class="f627-mask-person" d="M1337 311H1366V431H1328L1326 408L1330 385L1322 370L1324 354L1313 344L1318 337L1334 348L1340 342L1331 332Z"></path><path class="f627-mask-laptop" d="M875 364L894 365L916 397H882Z"></path><path class="f627-mask-laptop" d="M1062 385L1076 388L1098 416H1063Z"></path><path class="f627-mask-laptop" d="M1225 375L1244 378L1263 404H1225Z"></path><rect class="f627-box-person" x="922" y="336" width="61" height="95" rx="0"></rect><rect class="f627-box-person" x="1091" y="312" width="59" height="119" rx="0"></rect><rect class="f627-box-person" x="1322" y="312" width="44" height="119" rx="0"></rect><rect class="f627-box-laptop" x="875" y="363" width="44" height="37" rx="0"></rect><rect class="f627-box-laptop" x="1060" y="385" width="43" height="35" rx="0"></rect><rect class="f627-box-laptop" x="1223" y="375" width="42" height="33" rx="0"></rect><rect class="f627-box-mouse" x="914" y="382" width="10" height="6" rx="1"></rect><rect class="f627-box-mouse" x="1099" y="400" width="10" height="6" rx="1"></rect><rect class="f627-box-mouse" x="1263" y="387" width="10" height="6" rx="1"></rect><rect class="f627-hit" x="843" y="91" width="525" height="350" rx="5"></rect></g><g class="f627-zone" data-k="3d-rec" tabindex="0" role="button" aria-pressed="false" aria-label="3D 指称表达理解"><image href="/assets/img/figs/f627/v-3d/rec-scene.png" x="1572" y="99" width="100" height="146" preserveAspectRatio="none"></image><path class="f627-box-green" d="M1620 108L1647 109L1647 124L1620 123Z"></path><path class="f627-green-arrow" d="M1658 104L1664 100M1658 104L1662 104M1658 104V100"></path><text class="f627-text" x="1628" y="271" font-size="24" text-anchor="middle">3D-REC</text><rect class="f627-hit" x="1569" y="91" width="105" height="184" rx="5"></rect></g><g class="f627-zone" data-k="3d-res" tabindex="0" role="button" aria-pressed="false" aria-label="3D 指称表达分割"><image href="/assets/img/figs/f627/v-3d/res-scene.png" x="1704" y="100" width="100" height="145" preserveAspectRatio="none"></image><path class="f627-mask-green" d="M1753 109L1779 109L1778 123L1752 123Z"></path><path class="f627-green-arrow" d="M1725 104L1720 100M1725 104L1721 104M1725 104V100"></path><text class="f627-text" x="1768" y="271" font-size="24" text-anchor="middle">3D-RES</text><text class="f627-text" x="1898" y="133" font-size="24" text-anchor="middle">一台黑色电视，</text><text class="f627-text" x="1898" y="164" font-size="24" text-anchor="middle">放置在</text><text class="f627-text" x="1898" y="195" font-size="24" text-anchor="middle">厨房的</text><text class="f627-text" x="1898" y="226" font-size="24" text-anchor="middle">墙上。</text><rect class="f627-hit" x="1699" y="91" width="273" height="184" rx="5"></rect></g><g class="f627-zone" data-k="3d-gres" tabindex="0" role="button" aria-pressed="false" aria-label="广义 3D 指称分割"><image href="/assets/img/figs/f627/v-3d/gres-scene.png" x="1393" y="281" width="99" height="146" preserveAspectRatio="none"></image><path class="f627-mask-green" d="M1444 310L1451 314L1455 321L1442 323Z M1446 386L1455 385L1454 392L1446 393Z"></path><text class="f627-text" x="1454" y="452" font-size="24" text-anchor="middle">3D-GRES</text><text class="f627-text" x="1582" y="332" font-size="24" text-anchor="middle">棕色椅子</text><text class="f627-text" x="1582" y="363" font-size="24" text-anchor="middle">位于</text><text class="f627-text" x="1582" y="394" font-size="24" text-anchor="middle">桌子的末端。</text><rect class="f627-hit" x="1393" y="278" width="285" height="181" rx="5"></rect></g><g class="f627-zone" data-k="3d-dres" tabindex="0" role="button" aria-pressed="false" aria-label="描述驱动的 3D 定位"><image href="/assets/img/figs/f627/v-3d/dres-scene.png" x="1684" y="281" width="104" height="146" preserveAspectRatio="none"></image><path class="f627-mask-red3d" d="M1731 288L1758 289L1757 302L1731 301Z"></path><path class="f627-mask-green" d="M1731 305L1757 305L1754 314L1730 314Z"></path><path class="f627-mask-blue" d="M1758 302L1764 302L1764 319L1758 317Z"></path><text class="f627-text" x="1740" y="452" font-size="24" text-anchor="middle">3D-DRES</text><text class="f627-text" x="1888" y="301.0" font-size="24" text-anchor="middle">有一个高高的</text><text class="f627-text" x="1888" y="331.5" font-size="24" text-anchor="middle">灰色<tspan fill="#245ed0">垃圾桶</tspan>。它</text><text class="f627-text" x="1888" y="362.0" font-size="24" text-anchor="middle">紧挨着</text><text class="f627-text" x="1888" y="392.5" font-size="24" text-anchor="middle">细长的<tspan fill="#00ae50">桌子</tspan>，该桌子</text><text class="f627-text" x="1888" y="423.0" font-size="24" text-anchor="middle">位于<tspan fill="red">电视</tspan>下方。</text><rect class="f627-hit" x="1683" y="278" width="293" height="181" rx="5"></rect></g></svg><div class="nf-card" hidden role="status"></div><script class="nf-info" type="application/json">{"rec":{"t":"指称表达理解与分割","b":"单张图像和指称表达确定一个目标。REC 返回其边界框；RES 返回其像素掩码。此处两种输出都指向牛排。"},"generalized":{"t":"广义指称表达定位","b":"表达可以指称零个、一个或多个目标。示例返回多个红色蔬菜，每个都有自己的框和掩码。"},"reasoning":{"t":"推理定位","b":"短语“失败者”需要在定位被指人员之前先理解场景情境。输出是区域或分割掩码。"},"video":{"t":"视频指称与推理定位","b":"在连续帧中定位所命名的实体，同时保持其身份。随着外观和姿态变化，独立的叠加标注识别出男人、笔记本电脑和鼠标。"},"3d-rec":{"t":"3D 指称表达理解","b":"利用语言描述在 3D 场景中选择电视。绿色轮廓表示被定位的对象。"},"3d-res":{"t":"3D 指称表达分割","b":"相同的电视描述被定位为一组 3D 点或表面掩码，而非边界框。"},"3d-gres":{"t":"广义 3D 指称分割","b":"利用椅子与桌子的关系来确定椅子。绿色区域标记重建房间中的被指对象。"},"3d-dres":{"t":"描述驱动的 3D 定位","b":"结合物体属性和空间关系：灰色垃圾桶位于电视下方的细长桌子旁边。彩色词语对应图中所示的场景区域。"}}</script></div>
+<figcaption class="ltx_centering"><span class="cap-tag">图 6.27</span><span>视觉语言定位任务变体：(i) REC / RES <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1087" data-k="yu2016modeling">1087</a>, <a class="cite" href="/zh/read/references/#ref-1088" data-k="mao2016generation">1088</a>]</cite>；(ii) 具有零个、一个或多个目标的广义 REC / RES <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1089" data-k="liu2023gres">1089</a>]</cite>；(iii) 推理定位 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1090" data-k="lai2024lisa">1090</a>]</cite>；(iv) 视频指称与推理定位 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1091" data-k="luo2026drV">1091</a>]</cite>；(v) 3D 与具身定位 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1092" data-k="chen20263d">1092</a>]</cite>。</span></figcaption>
+</figure>
+<div id="Ch6.S5.SS2.SSS1.p2" class="ltx_para">
+<p class="ltx_p">图 <a href="/zh/read/6.5/#Ch6.F27" class="xref" data-x="Ch6.F27"><span>6.27</span></a> 按场景模态、输出粒度和查询复杂度展示了这五种变体。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS1.p3" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">指称表达理解与分割（REC / RES）。</span>一张图像、一个表达、一个目标，以框（REC）或掩码（RES）形式返回。RefCOCO 和 RefCOCO+ <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1087" data-k="yu2016modeling">1087</a>]</cite>（短短语，后者不含位置词）以及 RefCOCOg <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1088" data-k="mao2016generation">1088</a>]</cite>（较长的描述），均使用 MS COCO <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-442" data-k="lin2014microsoft">442</a>]</cite> 图像，表达通过 ReferItGame <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1093" data-k="kazemzadeh2014referitgame">1093</a>]</cite> 或 Mechanical Turk 收集，十年来一直是标准基准测试；Flickr30k Entities <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1094" data-k="plummer2015flickr30k">1094</a>, <a class="cite" href="/zh/read/references/#ref-1095" data-k="young2014image">1095</a>]</cite> 则一次性定位描述中的每个实体提及。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS1.p4" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">广义 REC / RES（GREC / GRES）。</span>一个表达可能匹配零个、一个或多个对象（“红色的胡萝卜”与“独角兽”），单目标方法无法表示这种情况。gRefCOCO <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1089" data-k="liu2023gres">1089</a>]</cite>、Ref-ZOM <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1096" data-k="hu2023beyond">1096</a>]</cite>、PhraseCut <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1097" data-k="wu2020phrasecut">1097</a>]</cite> 和 OmniLabel <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1098" data-k="schulter2023omnilabel">1098</a>]</cite> 评估这一设置；MaskGroups-HQ <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1099" data-k="cao2025refer">1099</a>]</cite> 进一步将提示本身推广到由文本和参考掩码指定的任意掩码组。输出是集合，因此指标也必须是集合指标（见下文“数据集与指标”）。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS1.p5" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">推理定位。</span>有些查询需要超越名词匹配的推理：“失败者”需要对画面中的人物作出判断，“打开电视”则需要找到遥控器。CLEVR-Ref+ <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1100" data-k="liu2019clevr">1100</a>]</cite> 在带有真值推理程序的渲染场景上诊断这种能力；ReasonSeg <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1090" data-k="lai2024lisa">1090</a>]</cite> 在真实图像上提出隐式、多步查询并以掩码输出，MMR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1101" data-k="jang2025mmr">1101</a>]</cite>（19.4 万条隐式查询，多目标和部件级）、ReasonSeg-Inst <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1102" data-k="yang2023lisa++">1102</a>]</cite>（实例级）和 MC-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1103" data-k="xu2024mcbench">1103</a>]</cite>（跨图像对的实例）对其进行了扩展。Ref-Adv <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1104" data-k="dong2026ref">1104</a>]</cite> 保留经典 REC 格式，但使表达达到最小充分性、大量使用否定，并配以同类别干扰项。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS1.p6" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">视频指称与推理定位。</span>指称对象必须在每一帧中通过运动、外观变化和遮挡被找到，查询也可以按其行为来命名它（“挥手的男人”）。Refer-YouTube-VOS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-244" data-k="seo2020urvos">244</a>]</cite>、Refer-DAVIS17 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1105" data-k="khoreva2018video">1105</a>]</cite>、A2D- 和 JHMDB-Sentences <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1106" data-k="gavrilyuk2018actor">1106</a>]</cite>、MeViS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1107" data-k="ding2023mevis">1107</a>]</cite>、ReVOS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1108" data-k="yan2024visa">1108</a>]</cite> 和 ReasonVOS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1109" data-k="bai2024one">1109</a>]</cite> 为现有的分割和演员-动作数据集添加了语言；Ref-VPS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1110" data-k="bagchi2025refereverything">1110</a>]</cite> 将指称对象从物体扩展到烟雾扩散或波浪破碎等过程，这些过程根本没有物体边界。跟踪器通常在各帧之间保持身份 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1111" data-k="wu2023localizing">1111</a>, <a class="cite" href="/zh/read/references/#ref-1112" data-k="fang2025decoupled">1112</a>]</cite>。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS1.p7" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">3D 与具身定位。</span>场景是点云或一组视角，查询指向 3D 中的某个物体（“窗户旁边的椅子”）。ScanRefer <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-374" data-k="chen2020scanrefer">374</a>]</cite> 要求将指称对象检测为 3D 框，Multi3DRefer <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1113" data-k="zhang2023multi3drefer">1113</a>]</cite> 允许零个到多个目标；ReferIt3D <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-375" data-k="achlioptas2020referit3d">375</a>]</cite> 提供物体实例并在它们之间进行选择评分；Multi3DRes <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1114" data-k="wu20243d">1114</a>]</cite> 将零到多指称扩展到点级掩码，3D-DRES <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1092" data-k="chen20263d">1092</a>]</cite> 面向细粒度 3D 指称分割，Instruct3D <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1115" data-k="he2024segpoint">1115</a>]</cite> 则要求根据隐式指令风格的查询输出点级掩码。3D 多模态 LLM 将语言推理直接连接到 3D 场景表征 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1116" data-k="hong20233d">1116</a>]</cite>，具身定位则将输出变为动作：被告知“去拿起右边的红色杯子”的智能体必须识别该杯子并到达它 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-198" data-k="zhen20243d">198</a>]</cite>。</p>
+</div>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch6.S5.SS2.SSS2"><span class="secnum">6.5.2.2</span>方法论<a class="anchor" href="#Ch6.S5.SS2.SSS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch6.S5.SS2.SSS2.p1" class="ltx_para">
+<p class="ltx_p">下文的方法分为 (A) 到 (H) 八个类别；图 <a href="/zh/read/6.5/#Ch6.F28" class="xref" data-x="Ch6.F28"><span>6.28</span></a> 展示了 (A) 到 (G)。这些方法是发展轨迹而非时代划分：最古老的范式已在基础模型规模上重新出现。</p>
+</div>
+<figure id="Ch6.F28" class="ltx_figure native"><div class="nf nf-628" data-nf="628" data-pagefind-ignore="all"><svg class="nf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 417" role="group" aria-label="图 6.28：视觉语言定位方法"><defs><marker id="f628-arrow" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6Z" fill="#080808"/></marker></defs><rect width="2000" height="417" fill="white"/><g class="f628-scaffold"><rect class="f628-panel" x="23" y="3" width="294" height="335" rx="18"/><rect class="f628-panel" x="339" y="3" width="272" height="333" rx="18"/><rect class="f628-panel" x="629" y="3" width="354" height="334" rx="18"/><rect class="f628-panel" x="1004" y="3" width="394" height="334" rx="18"/><rect class="f628-panel" x="1415" y="3" width="264" height="334" rx="18"/><rect class="f628-panel" x="1705" y="2" width="263" height="334" rx="18"/><text x="170" y="378" font-size="24" text-anchor="middle">(i) 候选排序</text><text x="475" y="361" font-size="24" text-anchor="middle">(ii) 组合</text><text x="475" y="391" font-size="24" text-anchor="middle">推理</text><text x="806" y="378" font-size="24" text-anchor="middle">(iii) 端到端</text><text x="1196" y="361" font-size="24" text-anchor="middle">(iv) 定位预</text><text x="1196" y="391" font-size="24" text-anchor="middle">训练</text><text x="1547" y="378" font-size="24" text-anchor="middle">(v) 基础模型</text><text x="1836" y="361" font-size="24" text-anchor="middle">(vi) 工具增强</text><text x="1836" y="391" font-size="24" text-anchor="middle">智能体</text></g><g class="f628-zone" data-k="proposal" tabindex="0" role="button" aria-pressed="false" aria-label="候选排序"><image href="/assets/img/figs/f628/i-proposal/steak.png" x="46" y="47" width="99" height="100" preserveAspectRatio="none"/><rect class="f628-grid" x="45" y="46" width="100" height="102" rx="0"/><path class="f628-grid" d="M78 46V148"/><path class="f628-grid" d="M112 46V148"/><path class="f628-grid" d="M45 80H145"/><path class="f628-grid" d="M45 114H145"/><path class="f628-axis" d="M181 49V145H303"/><rect class="f628-bar-blue" x="195" y="54" width="12" height="91" rx="0"/><rect class="f628-bar" x="223" y="69" width="12" height="76" rx="0"/><rect class="f628-bar" x="252" y="120" width="12" height="25" rx="0"/><rect class="f628-bar" x="281" y="99" width="12" height="46" rx="0"/><text x="96" y="172" font-size="19" text-anchor="middle">候选网格</text><text x="237" y="172" font-size="19" text-anchor="middle">排序柱状图</text><rect class="f628-hit" x="28" y="35" width="283" height="145" rx="4"/></g><g class="f628-zone" data-k="proposal-models" tabindex="0" role="button" aria-pressed="false" aria-label="基于候选的对齐"><rect class="f628-method" x="57" y="197" width="226" height="48" rx="2"/><text x="170.0" y="228.0" font-size="21" text-anchor="middle">Deep Fragment</text><rect class="f628-method" x="57" y="263" width="226" height="49" rx="2"/><text x="170.0" y="294.5" font-size="21" text-anchor="middle">CRF 对齐</text><rect class="f628-hit" x="48" y="189" width="245" height="133" rx="4"/></g><g class="f628-zone" data-k="composition" tabindex="0" role="button" aria-pressed="false" aria-label="组合推理"><path class="f628-tree" d="M406 58L383 93L359 137M383 93L407 137M406 58L433 93L454 137"/><circle class="f628-node" cx="406" cy="58" r="10.5"/><circle class="f628-node" cx="383" cy="93" r="10.5"/><circle class="f628-node" cx="433" cy="93" r="10.5"/><circle class="f628-node" cx="359" cy="137" r="10.5"/><circle class="f628-node" cx="407" cy="137" r="10.5"/><circle class="f628-node" cx="454" cy="137" r="10.5"/><rect class="f628-module" x="493" y="10" width="103" height="154" rx="6"/><text x="545" y="25" font-size="20" text-anchor="middle">注意力</text><text x="545" y="50" font-size="20" text-anchor="middle">模块</text><image href="/assets/img/figs/f628/ii-compositional/attention-heatmap.png" x="506" y="52" width="69" height="107" preserveAspectRatio="none"/><rect class="f628-hit" x="346" y="7" width="255" height="164" rx="4"/></g><g class="f628-zone" data-k="composition-models" tabindex="0" role="button" aria-pressed="false" aria-label="组合定位方法"><rect class="f628-method" x="366" y="180" width="227" height="48" rx="2"/><text x="479.5" y="211.0" font-size="21" text-anchor="middle">MAttNet</text><rect class="f628-method" x="366" y="230" width="227" height="47" rx="2"/><text x="479.5" y="260.5" font-size="21" text-anchor="middle">动态图</text><rect class="f628-method" x="366" y="280" width="227" height="48" rx="2"/><text x="479.5" y="311.0" font-size="21" text-anchor="middle">CMN</text><rect class="f628-hit" x="355" y="175" width="245" height="156" rx="4"/></g><g class="f628-zone" data-k="end-to-end" tabindex="0" role="button" aria-pressed="false" aria-label="端到端定位"><path class="f628-feature-top" d="M642 70l50 -50h30l-50 50Z"/><path class="f628-feature-side" d="M672 70l50 -50v115l-50 50Z"/><rect class="f628-feature" x="642" y="70" width="30" height="115" rx="0"/><path class="f628-feature-top" d="M682 70l32 -32h19l-32 32Z"/><path class="f628-feature-side" d="M701 70l32 -32v91l-32 32Z"/><rect class="f628-feature" x="682" y="70" width="19" height="91" rx="0"/><path class="f628-feature-top" d="M710 82l25 -25h15l-25 25Z"/><path class="f628-feature-side" d="M725 82l25 -25v57l-25 25Z"/><rect class="f628-feature" x="710" y="82" width="15" height="57" rx="0"/><path class="f628-route" d="M752 97H777" marker-end="url(#f628-arrow)"/><rect class="f628-module" x="777" y="20" width="120" height="154" rx="7"/><text x="837" y="72" font-size="20" text-anchor="middle">MLP</text><text x="837" y="97" font-size="20" text-anchor="middle">/</text><text x="837" y="122" font-size="20" text-anchor="middle">Transformer</text><path class="f628-route" d="M898 100H922" marker-end="url(#f628-arrow)"/><text x="950" y="81" font-size="20" text-anchor="middle">框</text><text x="950" y="106" font-size="20" text-anchor="middle">/</text><text x="950" y="131" font-size="20" text-anchor="middle">掩码</text><rect class="f628-hit" x="636" y="13" width="338" height="176" rx="4"/></g><g class="f628-zone" data-k="end-to-end-models" tabindex="0" role="button" aria-pressed="false" aria-label="直接预测方法"><rect class="f628-method" x="693" y="196" width="227" height="49" rx="2"/><text x="806.5" y="227.5" font-size="21" text-anchor="middle">One-Stage</text><rect class="f628-method" x="693" y="257" width="227" height="49" rx="2"/><text x="806.5" y="288.5" font-size="21" text-anchor="middle">TransVG</text><rect class="f628-hit" x="683" y="190" width="247" height="124" rx="4"/></g><g class="f628-zone" data-k="pretraining" tabindex="0" role="button" aria-pressed="false" aria-label="定位预训练"><path class="f628-module" d="M1020 43V150C1020 174 1166 174 1166 150V43"/><ellipse class="f628-module" cx="1093" cy="43" rx="73" ry="18"/><text x="1093" y="93" font-size="20" text-anchor="middle">网络规模</text><text x="1093" y="117" font-size="20" text-anchor="middle">区域-描述</text><text x="1093" y="141" font-size="20" text-anchor="middle">对</text><path class="f628-route" d="M1167 100H1191" marker-end="url(#f628-arrow)"/><rect class="f628-module" x="1194" y="18" width="121" height="154" rx="7"/><text x="1254" y="69" font-size="20" text-anchor="middle">Transformer</text><text x="1254" y="94" font-size="20" text-anchor="middle">检测器</text><text x="1254" y="119" font-size="20" text-anchor="middle">（指令</text><text x="1254" y="144" font-size="20" text-anchor="middle">条件）</text><path class="f628-route" d="M1316 100H1339" marker-end="url(#f628-arrow)"/><text x="1361" y="83" font-size="20" text-anchor="middle">框</text><text x="1361" y="108" font-size="20" text-anchor="middle">/</text><text x="1361" y="133" font-size="20" text-anchor="middle">掩码</text><rect class="f628-hit" x="1012" y="13" width="375" height="167" rx="4"/></g><g class="f628-zone" data-k="pretraining-models" tabindex="0" role="button" aria-pressed="false" aria-label="定位预训练方法"><rect class="f628-method" x="1027" y="201" width="151" height="48" rx="2"/><text x="1102.5" y="232.0" font-size="21" text-anchor="middle">MDETR</text><rect class="f628-method" x="1212" y="201" width="152" height="48" rx="2"/><text x="1288.0" y="232.0" font-size="21" text-anchor="middle">G-DINO</text><rect class="f628-method" x="1027" y="263" width="151" height="49" rx="2"/><text x="1102.5" y="294.5" font-size="21" text-anchor="middle">GLIP</text><rect class="f628-method" x="1212" y="265" width="152" height="48" rx="2"/><text x="1288.0" y="296.0" font-size="21" text-anchor="middle">RegionCLIP</text><rect class="f628-hit" x="1016" y="192" width="361" height="131" rx="4"/></g><g class="f628-zone" data-k="foundation" tabindex="0" role="button" aria-pressed="false" aria-label="基础模型定位"><rect class="f628-module" x="1440" y="23" width="120" height="122" rx="7"/><text x="1500" y="67" font-size="20" text-anchor="middle">LLM / MLLM</text><text x="1500" y="92" font-size="20" text-anchor="middle">（指令</text><text x="1500" y="117" font-size="20" text-anchor="middle">条件）</text><path class="f628-route" d="M1561 87H1585" marker-end="url(#f628-arrow)"/><text x="1615" y="67" font-size="20" text-anchor="middle">框</text><text x="1615" y="92" font-size="20" text-anchor="middle">/</text><text x="1615" y="117" font-size="20" text-anchor="middle">掩码</text><rect class="f628-hit" x="1428" y="15" width="238" height="136" rx="4"/></g><g class="f628-zone" data-k="foundation-models" tabindex="0" role="button" aria-pressed="false" aria-label="基于基础模型的定位"><rect class="f628-method" x="1422" y="158" width="118" height="48" rx="2"/><text x="1481.0" y="189.0" font-size="21" text-anchor="middle">GLaMM</text><rect class="f628-method" x="1553" y="158" width="118" height="48" rx="2"/><text x="1612.0" y="189.0" font-size="21" text-anchor="middle">Sa2VA</text><rect class="f628-method" x="1424" y="217" width="116" height="48" rx="2"/><text x="1482.0" y="248.0" font-size="21" text-anchor="middle">LISA</text><rect class="f628-method" x="1553" y="217" width="118" height="48" rx="2"/><text x="1612.0" y="248.0" font-size="21" text-anchor="middle">Kosmos-2</text><rect class="f628-method" x="1424" y="276" width="103" height="49" rx="2"/><text x="1475.5" y="307.5" font-size="21" text-anchor="middle">Ferret-2</text><rect class="f628-method" x="1537" y="276" width="134" height="49" rx="2"/><text x="1604.0" y="307.5" font-size="21" text-anchor="middle" textLength="120" lengthAdjust="spacingAndGlyphs">Qwen2.5-VL</text><rect class="f628-hit" x="1419" y="153" width="255" height="176" rx="4"/></g><g class="f628-zone" data-k="agents" tabindex="0" role="button" aria-pressed="false" aria-label="工具增强智能体"><rect class="f628-module" x="1713" y="31" width="120" height="154" rx="7"/><text x="1774" y="88" font-size="20" text-anchor="middle">LLM</text><text x="1774" y="113" font-size="20" text-anchor="middle">编排器</text><text x="1774" y="138" font-size="20" text-anchor="middle">（智能体）</text><rect class="f628-module" x="1857" y="21" width="101" height="48" rx="2"/><text x="1907.5" y="51" font-size="20" text-anchor="middle">作物</text><rect class="f628-module" x="1857" y="85" width="101" height="48" rx="2"/><text x="1907.5" y="115" font-size="20" text-anchor="middle">放大</text><rect class="f628-module" x="1857" y="149" width="101" height="48" rx="2"/><text x="1907.5" y="179" font-size="20" text-anchor="middle">SAM</text><path class="f628-route" d="M1834 67L1857 45" marker-end="url(#f628-arrow)"/><path class="f628-route" d="M1834 111H1857" marker-end="url(#f628-arrow)"/><path class="f628-route" d="M1834 151L1857 174" marker-end="url(#f628-arrow)"/><rect class="f628-hit" x="1710" y="15" width="253" height="185" rx="4"/></g><g class="f628-zone" data-k="agent-models" tabindex="0" role="button" aria-pressed="false" aria-label="基于智能体的定位方法"><rect class="f628-method" x="1717" y="206" width="96" height="48" rx="2"/><text x="1765.0" y="237.0" font-size="21" text-anchor="middle">SegAgent</text><rect class="f628-method" x="1831" y="206" width="131" height="48" rx="2"/><text x="1896.5" y="237.0" font-size="21" text-anchor="middle">SAM 3 Agent</text><rect class="f628-method" x="1709" y="272" width="91" height="40" rx="2"/><text x="1754.5" y="299.0" font-size="21" text-anchor="middle">DeepEyes</text><rect class="f628-method" x="1808" y="272" width="156" height="40" rx="2"/><text x="1886.0" y="299.0" font-size="21" text-anchor="middle" textLength="146" lengthAdjust="spacingAndGlyphs">OpenVLHarness</text><rect class="f628-hit" x="1708" y="203" width="257" height="117" rx="4"/></g></svg><div class="nf-card" hidden role="status"></div><script class="nf-info" type="application/json">{"proposal":{"t":"候选排序","b":"先生成候选区域，然后根据其视觉特征与指称表达的匹配程度进行排序。网格和分数图示意这一选择过程。"},"proposal-models":{"t":"基于候选的对齐","b":"Deep Fragment 对齐视觉区域和语言片段。CRF 对齐在选择目标时对其兼容性和依赖关系进行建模。"},"composition":{"t":"组合推理","b":"结构化表达被分解为对象、属性和关系。注意力和图或模块操作结合这些线索来定位目标。"},"composition-models":{"t":"组合定位方法","b":"MAttNet 使用模块化注意力；Dynamic Graph 对上下文关系建模；神经模块网络组合推理操作。"},"end-to-end":{"t":"端到端定位","b":"视觉特征输入 MLP 或 Transformer，直接预测被指的边界框或分割掩码。"},"end-to-end-models":{"t":"直接预测方法","b":"One-Stage 和 TransVG 示意直接从视觉和语言表征预测输出的定位流程。"},"pretraining":{"t":"定位预训练","b":"网络规模的区域-描述对训练语言条件化的 Transformer 检测器。其定位表征支持框或掩码预测。"},"pretraining-models":{"t":"定位预训练方法","b":"MDETR、G-DINO、GLIP 和 RegionCLIP 通过大规模预训练将区域级视觉表征与语言连接起来。"},"foundation":{"t":"基础模型定位","b":"指令条件化的语言模型或多模态语言模型解释请求并生成空间定位的框或掩码。"},"foundation-models":{"t":"基于基础模型的定位","b":"GLaMM、Sa2VA、LISA、Kosmos-2、Ferret-2 和 Qwen2.5-VL 示意构建在语言和多模态基础模型之上的定位能力。"},"agents":{"t":"工具增强智能体","b":"语言模型编排器选择裁剪、放大和 SAM 分割等工具来检查图像并定位请求。"},"agent-models":{"t":"基于智能体的定位方法","b":"SegAgent、SAM 3 Agent、DeepEyes 和 OpenVLHarness 示意通过智能体协调视觉工具的定位系统。"}}</script></div>
+<figcaption class="ltx_centering"><span class="cap-tag">图 6.28</span><span>视觉语言定位的方法类别：(i) 候选排序，(ii) 组合推理，(iii) 端到端定位，(iv) 定位预训练，(v) 基础模型，以及 (vi) 工具增强智能体。面板 (i)-(iv) 对应正文中的类别 (A)-(D)，(v) 对应 (E)-(F)，(vi) 对应 (G)；类别 (H)（用于定位的生成）未在图中展示。</span></figcaption>
+</figure>
+<section id="Ch6.S5.SS2.SSS2.Px1">
+<div id="Ch6.S5.SS2.SSS2.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">(A) 候选排序。</strong>最早的定位模型实现了公式 (<a href="/zh/read/6.5/#Ch6.E45" class="xref" data-x="Ch6.E45"><span>6.45</span></a>) 的排序形式：检测区域候选，将其与查询嵌入同一空间，并选择得分最高的区域。Deep Fragment Embeddings <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1117" data-k="karpathy2014deep">1117</a>]</cite> 将句子片段与检测到的区域对齐，场景图 CRF <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-600" data-k="johnson2015image">600</a>]</cite> 将结构化查询定位到区域以用于检索。候选质量限制了这些方法，而依赖上下文的表达使它们失效。两阶段形式在更强候选的支撑下重新回归：RAS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1099" data-k="cao2025refer">1099</a>]</cite> 让分割基础模型提出掩码，并由以掩码为中心的多模态 LLM <em class="ltx_font_italic">选择</em>满足提示的掩码组，这种非自回归选择在准确率和延迟上都优于掩码生成。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS2.SSS2.Px2">
+<div id="Ch6.S5.SS2.SSS2.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">(B) 组合推理。</strong>模块化网络解析表达，并将其各部分路由到专用模块。CMN <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1118" data-k="hu2017modeling">1118</a>]</cite> 将表达分解为主语–关系–宾语三元组，由定位模块和关系模块处理；MAttNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1119" data-k="yu2018mattnet">1119</a>]</cite> 将短语软解析为外观、位置和关系注意力模块；动态图注意力 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1120" data-k="yang2019dynamic">1120</a>]</cite> 在场景图上对语言结构进行推理。这些模型能消解组合查询（“穿红衣的女人后面的男人”）的歧义，但会继承每一个解析错误。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS2.SSS2.Px3">
+<div id="Ch6.S5.SS2.SSS2.Px3.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">(C) 端到端定位。</strong>公式 (<a href="/zh/read/6.5/#Ch6.E45" class="xref" data-x="Ch6.E45"><span>6.45</span></a>) 的回归形式去除了候选：单个网络融合句子嵌入与图像特征图并预测框。One-Stage Grounding <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1121" data-k="yang2019fast">1121</a>]</cite> 使用检测头实现这一点，TransVG <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1122" data-k="deng2021transvg">1122</a>]</cite> 则使用 Transformer，其中可学习的词元对视觉和文本词元进行注意力计算并回归坐标。在分割方面，CRIS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-243" data-k="wang2022cris">243</a>]</cite> 通过文本到像素的对比学习将 CLIP 的对齐迁移到像素，使端到端 RES 成为标准形式。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS2.SSS2.Px4">
+<div id="Ch6.S5.SS2.SSS2.Px4.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">(D) 定位预训练。</strong>大规模学习的短语-区域对齐将定位转变为开放词汇能力。MDETR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-361" data-k="kamath2021mdetr">361</a>]</cite> 在文本对齐的检测语料上训练 DETR 风格的集合预测器，使每个框都绑定到描述中的一个片段；GLIP <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-362" data-k="li2022grounded">362</a>]</cite> 将检测重新表述为短语定位，并扩展到 2700 万对区域-描述，从而实现零样本迁移；RegionCLIP <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-352" data-k="zhong2022regionclip">352</a>]</cite> 增加了区域级对比对齐；Grounding DINO <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-363" data-k="liu2024grounding">363</a>]</cite> 在 DINO 检测器的每个阶段引入深度融合，这使其成为后续工具链（类别 (G)）的默认开放词汇检测器。遗留的弱点是<em class="ltx_font_italic">实体捷径</em>：模型抓住物体名称而忽略描述。DesCo <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1123" data-k="li2023desco">1123</a>]</cite> 在数据层面予以应对，使用 LLM 生成的丰富描述和上下文敏感的负查询进行预训练，提升了 LVIS 和 OmniLabel 上以描述为条件的检测性能。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS2.SSS2.Px5">
+<div id="Ch6.S5.SS2.SSS2.Px5.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">(E) 定位 MLLM。</strong>首批为定位而构建的多模态 LLM 为语言骨干网络提供了区域接口。Kosmos-2 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1124" data-k="peng2023kosmos">1124</a>]</cite> 输出位置词元，在生成的文本中将短语超链接到框；Ferret <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1125" data-k="you2023ferret">1125</a>]</cite> 和 Ferret-v2 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1126" data-k="zhang2024ferret">1126</a>]</cite> 将框、点和自由形式区域作为任意分辨率的输入进行编码。掩码输出通过附加解码器实现：LISA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1090" data-k="lai2024lisa">1090</a>]</cite> 将专用分割词元的嵌入解码为掩码，这正是推理分割得以可能的原因，LISA++ <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1102" data-k="yang2023lisa++">1102</a>]</cite> 将其扩展到对话中的实例；GLaMM <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1127" data-k="rasheed2024glamm">1127</a>]</cite> 在定位对话目标下统一了短语定位、指称分割和自由形式对话；VISA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1108" data-k="yan2024visa">1108</a>]</cite> 将分割词元解码扩展到视频推理分割，Sa2VA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1128" data-k="yuan2025sa2va">1128</a>]</cite> 将多模态 LLM 与 SAM 2 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-484" data-k="ravi2024sam2">484</a>]</cite> 耦合，以在图像和视频中实现稠密定位。Moondream 3 的分割扩展 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1129" data-k="reid2026moondream">1129</a>]</cite> 省去了解码器，自回归地将掩码写为向量路径，并由轻量级头细化，同时通过掩码重叠的强化学习进行训练。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS2.SSS2.Px6">
+<div id="Ch6.S5.SS2.SSS2.Px6.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">(F) 通用 MLLM。</strong>另一条路线完全不包含定位组件：模型将坐标写成纯文本，定位只是众多能力之一。Florence-2 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1130" data-k="xiao2024florence">1130</a>]</cite> 是紧凑型案例，它是在 54 亿标注的 FLD-5B 语料上训练的序列到序列模型，将描述生成、检测、定位和多边形顶点分割统一到一个文本接口中，但其掩码准确率低于 (E) 类中基于解码器的模型。前沿通用模型 Gemini 2.5 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1131" data-k="comanici2025gemini">1131</a>]</cite>、Qwen2.5-VL 和 Qwen3-VL <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1132" data-k="bai2025qwen2.5vl">1132</a>, <a class="cite" href="/zh/read/references/#ref-1133" data-k="bai2025qwen3">1133</a>]</cite>、InternVL2.5 和 InternVL3 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1134" data-k="chen2024expanding">1134</a>, <a class="cite" href="/zh/read/references/#ref-1135" data-k="zhu2025internvl3">1135</a>]</cite> 以及 Seed1.5-VL <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1136" data-k="guo2025seed1.5vl">1136</a>]</cite> 现在通过单一的文本接口在 RefCOCO 系列上达到或超过专用模型，无需任务特定的定位头（表 <a href="/zh/read/6.5/#Ch6.T34" class="xref" data-x="Ch6.T34"><span>6.34</span></a>）；Llama 3 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1137" data-k="grattafiori2024llama">1137</a>]</cite> 将短语到框及短语到掩码的标注融入其多模态预训练，但未报告 REC 数值。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS2.SSS2.Px7">
+<div id="Ch6.S5.SS2.SSS2.Px7.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">(G) 工具增强智能体。</strong>第三条路线在外部控制循环下将定位委托给专用模型，已从固定流程发展到生成程序再到学习式工具使用。Grounded SAM <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1138" data-k="ren2024grounded">1138</a>]</cite> 无需训练即可将 Grounding DINO 的框串联到 SAM <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-129" data-k="kirillov2023sam">129</a>]</cite> 掩码；ViperGPT <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1139" data-k="suris2023vipergpt">1139</a>]</cite> 让代码 LLM 编写调用感知 API 的 Python 程序，使逻辑和算术以符号化方式处理、感知被委托出去，并具有可解释的中间步骤。SegAgent <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1140" data-k="zhu2025segagent">1140</a>]</cite> 将掩码标注视为序列决策过程，模仿人类标注者在交互式分割器上的点击序列；DeepEyes <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1141" data-k="zheng2025deepeyes">1141</a>]</cite> 将工具内化，利用强化学习使模型在其自身的思维链中输出触发放大裁剪的坐标。SAM 3 Agent <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1142" data-k="carion2025sam">1142</a>]</cite> 封装 SAM 3（其概念提示返回匹配名词短语的每个实例），并由一个 MLLM 提出短语、检查返回的掩码并选择满足完整表达的那些，从而无需定位专用训练即可实现零样本指称和推理分割。OpenVLHarness <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1143" data-k="zhou2026openvlharness">1143</a>]</cite> 将该循环从单一工具推广到多种工具：SAM 3 和 Grounding DINO 等定位后端与放大、深度估计、OCR 和 Python 执行并列于同一能力层之后，持久多模态记忆将返回的掩码和区域保存为后续推理步骤可复用的产物。</p>
+</div>
+</section>
+<section id="Ch6.S5.SS2.SSS2.Px8">
+<div id="Ch6.S5.SS2.SSS2.Px8.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">(H) 用于定位的生成。</strong>最新的类别将大型文生图或文生视频生成器视为定位模型，其前提是生成式预训练已经诱导出从语言到空间和时间结构的细粒度映射。VD-IT <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1144" data-k="zhu2024exploring">1144</a>]</cite> 使用冻结的文生视频扩散模型作为指称视频分割的特征提取器，并发现其特征比判别式视频骨干网络在时间上更一致、与语言的对齐更好；ReferEverything <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1110" data-k="bagchi2025refereverything">1110</a>]</cite> 保持生成器完整，微调其预测由冻结 VAE 解码的掩码隐变量，这可以零样本迁移到罕见物体、“stuff”以及 Ref-VPS 中的无定形过程。Vision Banana <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1145" data-k="gabeur2026image">1145</a>]</cite> 对最先进的图像生成器进行指令微调，使其将任务输出渲染为图像——分割表现为将指称区域涂成指定颜色——并在保持生成能力的同时零样本匹敌专用系统。该类别的定位质量随底层生成器的增强而提高。</p>
+</div>
+</section>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch6.S5.SS2.SSS3"><span class="secnum">6.5.2.3</span>数据集与指标<a class="anchor" href="#Ch6.S5.SS2.SSS3" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch6.S5.SS2.SSS3.p1" class="ltx_para">
+<p class="ltx_p">表 <a href="/zh/read/6.5/#Ch6.T33" class="xref" data-x="Ch6.T33"><span>6.33</span></a> 按变体列出了基准测试。标注成本从 2D 框到逐帧掩码再到 3D 框急剧上升，因此图像级 REC/RES 语料库在规模和成熟度上占主导，视频指称集小一个数量级，3D 语料库则更小。在图像基准测试内部已经出现了代际分化。RefCOCO/+/g 现在主要用作训练语料：专用模型和通用 MLLM 在其上报告超过 90% 的 Acc@0.5；一项审计发现 RefCOCO、RefCOCO+ 和 RefCOCOg 分别有 14%、24% 和 5% 的标签错误 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1146" data-k="chen2025revisiting">1146</a>]</cite>；而且打乱表达的词序后大部分分数仍然保持 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1104" data-k="dong2026ref">1104</a>]</cite>。面向评估的替代基准专门用于揭示饱和所掩盖的问题：Ref-L4 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1146" data-k="chen2025revisiting">1146</a>]</cite>（清洗后的标签、长表达、365 类词汇表）、Ref-Adv <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1104" data-k="dong2026ref">1104</a>]</cite>（抑制捷径，同样的模型在此降至约 60%）、HC-RefLoCo <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1147" data-k="wei2024hcrefloco">1147</a>]</cite>、GigaGrounding <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1148" data-k="ma2024gigaground">1148</a>]</cite> 和 GroundingME <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1149" data-k="li2026groundingme">1149</a>]</cite>（评分区分能力、空间推理、有限可见性以及拒绝不可定位查询的能力，其中最佳模型解决了 45% 的样本，而大多数模型在拒绝上得分为零）。</p>
+</div>
+<figure id="Ch6.T33" class="ltx_table">
+<figcaption><span class="cap-tag">表 6.33</span><span>常见视觉语言定位任务及代表性数据集和典型评估指标；若干任务共享数据集（<span class="ltx_font_italic">例如</span>，RefCOCO 同时支撑 REC 和 RES）。</span></figcaption>
+<table class="ltx_tabular ltx_align_middle">
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">任务</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:147.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">代表性数据集</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">主要输出</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:95.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">典型指标</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">REC / RES</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:147.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">RefCOCO/+/g、Flickr30k Entities、Ref-L4、HC-RefLoCo、GigaGrounding、GroundingME</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">框 / 掩码</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:95.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">Acc@0.5；gIoU / cIoU（RES）</span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">GREC / GRES</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:147.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">gRefCOCO、OmniLabel、PhraseCut、Ref-ZOM、MaskGroups-HQ</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">多框 / 多掩码</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">F1、N-acc、gIoU / cIoU、AP<math id="Ch6.T33.m1" alttext="{}_{\text{descr}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi></mi><mtext>descr</mtext></msub><annotation encoding="application/x-tex">{}_{\text{descr}}</annotation></semantics></math></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">推理定位</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:147.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">CLEVR-Ref+、ReasonSeg、ReasonSeg-Inst、MMR、MC-Bench、Ref-Adv</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">掩码（或框）</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">gIoU / cIoU、Acc@0.5</span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">视频指称</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:147.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">MeViS、Refer-YouTube-VOS、Refer-DAVIS17、ReVOS、A2D-Sent.、Ref-VPS</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">逐帧掩码</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><math id="Ch6.T33.m2" alttext="\mathcal{J}\&amp;\mathcal{F}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒥</mi><mo lspace="0.222em" rspace="0.222em">&amp;</mo><mi>ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math>；mAP（A2D-Sent.）</span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">3D / 具身</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:147.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">ScanRefer、ReferIt3D、Multi3DRefer、Multi3DRes、3D-DRES、Instruct3D</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:78.0pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">3D 框 / 3D 掩码 / 动作</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:95.4pt;padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">Acc@0.25/0.5、F1@0.5、mIoU</span> </span></td>
+</tr>
+</table>
+</figure>
+<div id="Ch6.S5.SS2.SSS3.p2" class="ltx_para">
+<p class="ltx_p">这里的每个指标都建立在预测区域与参考区域的 IoU 之上（第 <a href="/zh/read/6.4/#Ch6.S4.SS2" class="xref" data-x="Ch6.S4.SS2"><span>6.4.2</span></a> 节给出了掩码形式）。REC 报告 Accuracy@0.5，即框达到 IoU <math id="Ch6.S5.SS2.SSS3.p2.m1" alttext="\geq 0.5" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi></mi><mo>≥</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\geq 0.5</annotation></semantics></math> 的表达比例，并越来越多地补充更严格的阈值和阈值平均的 mAcc <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1146" data-k="chen2025revisiting">1146</a>]</cite>；可能返回多个候选的短语定位报告 Recall@<math id="Ch6.S5.SS2.SSS3.p2.m2" alttext="k" display="inline" data-pagefind-ignore="all"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>。对于集合值输出（GREC / GRES），通过框或掩码上的逐表达 F1 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1096" data-k="hu2023beyond">1096</a>]</cite> 将预测与真值集合进行比较，并针对没有指称对象的表达使用无目标准确率 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1089" data-k="liu2023gres">1089</a>]</cite>；OmniLabel 的 AP<math id="Ch6.S5.SS2.SSS3.p2.m3" alttext="{}_{\text{descr}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi></mi><mtext>descr</mtext></msub><annotation encoding="application/x-tex">{}_{\text{descr}}</annotation></semantics></math> 在包括负样本的自由形式描述上计算平均精度 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1098" data-k="schulter2023omnilabel">1098</a>]</cite>。分割报告两种加权方式不同的聚合指标：gIoU（也称 mIoU）对每个样本的 IoU 取平均，因此对每个表达等权；cIoU 则先在整个集合上累加交集和并集再相除，因此对大物体赋予更高权重；推理分割和指称分割论文同时报告二者 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1090" data-k="lai2024lisa">1090</a>]</cite>，通常还包括用于掩码质量分布的 Precision@<math id="Ch6.S5.SS2.SSS3.p2.m4" alttext="X" display="inline" data-pagefind-ignore="all"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 和用于边缘准确率的边界 IoU <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1129" data-k="reid2026moondream">1129</a>]</cite>。视频指称分割使用第 <a href="/zh/read/6.4/#Ch6.S4.SS2" class="xref" data-x="Ch6.S4.SS2"><span>6.4.2</span></a> 节的 <math id="Ch6.S5.SS2.SSS3.p2.m5" alttext="\mathcal{J}\&amp;\mathcal{F}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒥</mi><mo lspace="0.222em" rspace="0.222em">&amp;</mo><mi>ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math> 复合指标。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS3.p3" class="ltx_para">
+<p class="ltx_p">表 <a href="/zh/read/6.5/#Ch6.T34" class="xref" data-x="Ch6.T34"><span>6.34</span></a> 报告了可以比较这些类别的两个变体。在 REC 上，从候选排序和模块化推理（MAttNet）到端到端回归（TransVG）再到定位预训练（MDETR、Grounding DINO）的提升约为 14 个百分点的 RefCOCO Acc@0.5，而通用 MLLM（Qwen2.5-VL、InternVL2.5）以单一多任务模型达到或超过最佳微调专用模型，无需任务特定的定位头或针对每个基准的检查点。在 RES 上，带掩码解码器的定位 MLLM 已经超过端到端专用模型（从 CRIS 到 Sa2VA 在 RefCOCO 上相差 11 个 cIoU 点），Sa2VA 的视频列显示同一模型可延续到指称视频分割；在 ReasonSeg 上，LISA-7B 微调后达到 52.9 gIoU，而开放词汇分割器仍低于 30 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1090" data-k="lai2024lisa">1090</a>]</cite>。工具增强和生成式类别在这些基准的子集上进行零样本评估，在此无法直接比较。该表无法体现的是跨变体的广度：在图像 REC 上表现强的方法在视频、推理和 3D 定位上通常性能下降，且没有单一架构在全部五种变体上领先。</p>
+</div>
+<figure id="Ch6.T34" class="ltx_table">
+<figcaption><span class="cap-tag">表 6.34</span><span>代表性定位方法。REC：RefCOCO 验证集 / testA / testB 以及 RefCOCOg 验证集（UMD 划分）上的 Acc@0.5（%），来自 Grounding DINO <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-363" data-k="liu2024grounding">363</a>]</cite>、Ferret <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1125" data-k="you2023ferret">1125</a>]</cite> 和 Qwen2.5-VL <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1132" data-k="bai2025qwen2.5vl">1132</a>]</cite> 的比较。RES：RefCOCO / RefCOCO+ / RefCOCOg 验证划分上的 cIoU（%）以及 MeViS 和 Refer-DAVIS17 上的 <math id="Ch6.T34.m2" alttext="\mathcal{J}\&amp;\mathcal{F}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>𝒥</mi><mo lspace="0.222em" rspace="0.222em">&amp;</mo><mi>ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math>，来自 Sa2VA 的比较 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1128" data-k="yuan2025sa2va">1128</a>]</cite>（CRIS 来自其原论文，ResNet-101）。Grounding DINO-L 在 RefCOCO/+/g 上微调。</span></figcaption>
+<table class="ltx_tabular ltx_align_middle">
+<tr class="ltx_tr" style="background-color:#D3D8F4;">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_tt" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;" colspan="6"><math id="Ch6.T34.m3" style="background-color:#D3D8F4;" alttext="\bullet" display="inline" data-pagefind-ignore="all"><semantics><mo mathbackground="#D3D8F4">∙</mo><annotation encoding="application/x-tex">\bullet</annotation></semantics></math><span style="background-color:#D3D8F4;"> <span class="ltx_font_italic">指称表达理解（Acc@0.5）</span></span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">方法</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">类别</span></span> </span></td>
+<td class="ltx_td ltx_align_center ltx_align_middle" style="padding-left:4.3pt;padding-right:4.3pt;" colspan="3"><span class="ltx_font_bold">RefCOCO</span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">RefCOCOg</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">val</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">testA</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">testB</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">val</span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">MAttNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1119" data-k="yu2018mattnet">1119</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(B) 模块化注意力</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">76.7</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">81.1</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">70.0</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">66.6</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">TransVG <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1122" data-k="deng2021transvg">1122</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(C) 端到端 Transformer</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">81.0</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">82.7</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">78.4</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">68.7</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">MDETR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-361" data-k="kamath2021mdetr">361</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(D) 定位预训练</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">86.8</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">89.6</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">81.4</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">81.6</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">Grounding DINO-L <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-363" data-k="liu2024grounding">363</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(D) 定位预训练</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">90.6</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">93.2</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">88.2</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">86.1</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">Ferret-13B <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1125" data-k="you2023ferret">1125</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(E) 定位 MLLM</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">89.5</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">92.4</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">84.4</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">85.8</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">Qwen2.5-VL-72B <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1132" data-k="bai2025qwen2.5vl">1132</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(F) 通用 MLLM</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">92.7</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">94.6</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">89.7</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">89.9</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">InternVL2.5-78B <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1134" data-k="chen2024expanding">1134</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(F) 通用 MLLM</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">93.7</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">95.6</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">92.5</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">92.7</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr" style="background-color:#D3D8F4;">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;" colspan="6"><math id="Ch6.T34.m4" style="background-color:#D3D8F4;" alttext="\bullet" display="inline" data-pagefind-ignore="all"><semantics><mo mathbackground="#D3D8F4">∙</mo><annotation encoding="application/x-tex">\bullet</annotation></semantics></math><span style="background-color:#D3D8F4;"> <span class="ltx_font_italic">指称分割（cIoU）与视频指称分割（<math id="Ch6.T34.m5" alttext="\mathcal{J}\&amp;\mathcal{F}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi mathbackground="#D3D8F4">𝒥</mi><mo lspace="0.222em" mathbackground="#D3D8F4" rspace="0.222em">&amp;</mo><mi mathbackground="#D3D8F4">ℱ</mi></mrow><annotation encoding="application/x-tex">\mathcal{J}\&amp;\mathcal{F}</annotation></semantics></math>）</span></span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">方法</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">类别</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">RefCOCO</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">RefCOCO+</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">RefCOCOg</span></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p"><span class="ltx_font_bold">MeViS / Refer-DAVIS17</span></span> </span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">CRIS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-243" data-k="wang2022cris">243</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(C) 端到端，CLIP</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">70.5</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">62.3</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">59.9</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_t" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">–</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">LISA-7B <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1090" data-k="lai2024lisa">1090</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(E) 掩码解码器 MLLM</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">74.9</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">65.1</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">67.9</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">–</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">GLaMM-7B <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1127" data-k="rasheed2024glamm">1127</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(E) 定位对话</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">79.5</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">72.6</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">74.2</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">–</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">VISA-13B <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1108" data-k="yan2024visa">1108</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(E) 视频推理 MLLM</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">72.4</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">59.8</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">65.5</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">44.5 / 70.4</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:112.7pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">Sa2VA-8B <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1128" data-k="yuan2025sa2va">1128</a>]</cite></span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:95.4pt;padding-left:4.3pt;padding-right:4.3pt;"><span class="ltx_inline-block ltx_align_top"> <span class="ltx_p">(E) MLLM + SAM 2</span> </span></td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">81.9</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">76.5</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">78.9</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_middle ltx_border_bb" style="width:43.4pt;padding-left:4.3pt;padding-right:4.3pt;">
+<span class="ltx_inline-block ltx_align_top">
+<span class="ltx_p">46.9 / 75.2</span>
+</span>
+</td>
+</tr>
+</table>
+</figure>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch6.S5.SS2.SSS4"><span class="secnum">6.5.2.4</span>挑战<a class="anchor" href="#Ch6.S5.SS2.SSS4" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch6.S5.SS2.SSS4.p1" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">歧义与交互。</span>“右边的那个人”取决于视角，而“那个红色的杯子”预设了一个显著的红杯子。人们通过共享上下文或追问来解决这一问题；定位模型则做出任意选择，或退回到数据集偏差（例如最大的实例）上。识别出表达匹配多个实体、在不确定时弃权以及请求澄清，几乎不在现有任何基准测试的范围内，这些基准都是单轮的（一次查询、一张图像），而实际使用是带有对先前定位结果记忆的对话。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS4.p2" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">推理与常识。</span>“打开盒子所需的工具”无法仅凭图像解析，而对抗性评估表明，当前 REC 准确率的大部分依赖于捷径匹配而非推理 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1104" data-k="dong2026ref">1104</a>]</cite>。基于 LLM 的模型具备这些知识，但可能在画面中没有任何钥匙时回答“一把钥匙”，而仅视觉模型则完全缺乏这种知识；推理驱动的分割 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1090" data-k="lai2024lisa">1090</a>]</cite> 和智能体式主动感知 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1141" data-k="zheng2025deepeyes">1141</a>]</cite> 是两种衔接方式。视频增加了时间与因果结构（“先拿起电话然后离开的男人”“造成事故的汽车”），而当前主要关注外观和简单运动的视频定位无法捕捉这些结构。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS4.p3" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">开放世界与 3D。</span>开放词汇检测器和基于 CLIP 的模型在罕见物体、细粒度区分（中提琴与小提琴）、专有名词和比喻性指称（用“蓝色皇冠”指帽子）上存在盲区，对大型多模态模型的逐类别分析显示其强烈偏向常见训练类别 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1146" data-k="chen2025revisiting">1146</a>]</cite>。以描述为条件的预训练 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1123" data-k="li2023desco">1123</a>]</cite>、生成式预训练 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1110" data-k="bagchi2025refereverything">1110</a>, <a class="cite" href="/zh/read/references/#ref-1145" data-k="gabeur2026image">1145</a>]</cite> 以及合成数据中期/后期训练 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1150" data-k="jin2024armada">1150</a>, <a class="cite" href="/zh/read/references/#ref-1151" data-k="zhou2025contrastive">1151</a>]</cite> 是无需标注即可实现长尾覆盖的途径。功能性指称（“驾驶座”）还隐含了只有 3D 理解才能解决的空间上下文，上文综述的 3D 语言工作 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1116" data-k="hong20233d">1116</a>, <a class="cite" href="/zh/read/references/#ref-198" data-k="zhen20243d">198</a>]</cite> 将随着增强现实和机器人技术的发展而增长。</p>
+</div>
+<div id="Ch6.S5.SS2.SSS4.p4" class="ltx_para">
+<p class="ltx_p"><span class="ltx_font_bold">效率与评估。</span>最强的系统是多模型工具链或带视觉适配器的 LLM，无法适配 AR 眼镜或机器人；紧凑模型 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1130" data-k="xiao2024florence">1130</a>, <a class="cite" href="/zh/read/references/#ref-1129" data-k="reid2026moondream">1129</a>]</cite> 和非自回归选择 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1099" data-k="cao2025refer">1099</a>]</cite> 表明准确率并不一定需要规模，但准确率-效率前沿仍未被描绘。评估存在上文“数据集与指标”中所述的饱和问题，而每个新基准各有其协议，存在陷入排行榜追逐循环的风险；目前尚不存在一个跨越图像、视频、3D 和对话、同时评估拒绝与澄清以及定位的单一协议。</p>
+</div>
+</section>
+</section>
+
+    </article>
+    <nav class="pager" aria-label="上一页与下一页">
+<a class="pager-prev" href="/zh/read/6.4/" rel="prev"><span class="pager-dir">上一页</span><span class="pager-title">6.4 时空感知</span></a><a class="pager-next" href="/zh/read/6.6/" rel="next"><span class="pager-dir">下一页</span><span class="pager-title">6.6 总结与展望</span></a>    </nav>
+  </main>
+  <aside class="reader-aside" aria-label="本页内容">
+    <div class="reader-aside-in">
+      <div class="otp"><div class="otp-h">本页内容</div>
+        <ol><li><a href="#Ch6.S5.SS1" data-spy="Ch6.S5.SS1"><span class="n">6.5.1</span>音视频空间定位</a></li><li><a href="#Ch6.S5.SS2" data-spy="Ch6.S5.SS2"><span class="n">6.5.2</span>视觉语言定位</a></li></ol>
+      </div>
+      <div class="res">
+        <div class="otp-h">本节资源</div>
+<a href="/zh/explore/literature/?sec=6.5"><b>110</b> 篇引用文献</a><a href="/zh/explore/datasets/?sec=6.5"><b>10</b> 个数据集 &amp; 个基准测试</a><a href="/zh/explore/tools/?sec=6.5" title="Segment Anything, SAM 2, Grounding DINO, CLIP, Qwen2.5-VL"><b>5</b> 个工具 &amp; 个平台</a>      </div>
+      <div class="tools">
+        <button type="button" data-cite-section data-title="6.5 多模态空间感知" data-url="/zh/read/6.5/">引用本节</button>
+        <button type="button" data-copy-link>复制链接</button>
+        <div class="fontsize" role="group" aria-label="文字大小"><button type="button" data-fs="-1" aria-label="缩小文字">A−</button><button type="button" data-fs="1" aria-label="放大文字">A+</button></div>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%206.5%20Multimodal%20Spatial%20Perception&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/6.5/%20%28PDF%20p.%20150%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">报告错误</a>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+<div class="search-overlay" hidden data-search>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-head"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" placeholder="搜索章节、图表、论文、术语…" autocomplete="off" data-search-input><kbd>Esc</kbd></div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/reader.js?v=zh1"></script></body>
+</html>

@@ -33,6 +33,24 @@ The current content build uses the adjacent `68a98c88a08bb7df63ab76fb` TeX
 snapshot. See `source/src/README.md` for the maintained content-only rebuild and
 publication workflow and the December 2026 approved figure bundle.
 
+## Chinese version (简体中文)
+
+The site is fully bilingual (English at `/`, Simplified Chinese at `/zh/`).
+Every public page — home, reader chapters, figures/tables/equations captions,
+glossary and notation, exploration pages, team, contribute and 404 — has a
+translated counterpart under `zh/`, and every data file has a localized copy
+under `data/zh/` (toc, xref, gallery, datasets, dtables, milestones, terms,
+tools, widgets, search-quick, search-index). Bibliographic entries keep their
+original titles and authors. The header language toggle switches between the
+two trees and remembers the choice in `localStorage`.
+
+Shared scripts (`assets/js/i18n.js` plus small updates to `site.js`,
+`reader.js`, `explore.js`, `home.js`, `widgets.js`) provide localized UI strings,
+localized data URLs, rewritten internal links and a Chinese client-side search
+index. The localization pipeline and translation memory live in
+`source/pipeline/i18n/` (see `source/pipeline/i18n/README.md`).
+`source/pipeline/package_pages.py` includes `zh/` in the Pages artifact.
+
 ## GitHub Pages deployment
 
 `.github/workflows/pages.yml` publishes the checked-in public pages using GitHub
