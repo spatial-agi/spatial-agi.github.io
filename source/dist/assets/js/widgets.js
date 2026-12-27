@@ -1,6 +1,8 @@
 // Interactive widgets shared by the home page and the reader: live world map (teaser), five-eras explorer (Table 1.1), milestones timeline (Fig. 1.3).
-import { $, $$, esc, getJSON } from './site.js';
+import { $, $$, esc, getJSON, isZh, dataUrl } from './site.js';
+import { localUrl } from './i18n.js';
 
+const Z = (en, zh) => (isZh() ? zh : en);
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => {
   const e = document.createElementNS(NS, tag);
@@ -63,20 +65,20 @@ export function worldmap(fig, D) {
       u.setAttribute('stroke-dasharray', `${tl} ${L}`); u.setAttribute('stroke-dashoffset', -(L - tl) / 2);
     });
   };
-  ribbon('rb2', arc(C1, 245, 115), 'II · REPRESENTATION', 'II', 17);
-  ribbon('rb3', arc(C2, 236, 124), 'III · FROM PERCEPTION TO GENERATION', 'III', 17);
-  ribbon('rb4', arc(SEA, 274, 350), 'IV · APPLICATIONS', 'IV', 17);
+  ribbon('rb2', arc(C1, 245, 115), Z('II · REPRESENTATION', 'II · 表征'), 'II', 17);
+  ribbon('rb3', arc(C2, 236, 124), Z('III · FROM PERCEPTION TO GENERATION', 'III · 从感知到生成'), 'III', 17);
+  ribbon('rb4', arc(SEA, 274, 350), Z('IV · APPLICATIONS', 'IV · 应用'), 'IV', 17);
   // Part V banner on the horizon and Part I along the stepping stones
   const banner = (x, y, text, r, rot, href) => {
-    const a = el('a', { href, class: 'wm-banner', 'data-p': r }, svg);
+    const a = el('a', { href: localUrl(href), class: 'wm-banner', 'data-p': r }, svg);
     const gg = el('g', { transform: `translate(${x},${y}) rotate(${rot})` }, a);
     const rect = el('rect', { rx: 9, fill: color(r) }, gg);
     const t = el('text', { class: 'wm-banner-text', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, gg);
     t.textContent = text;
     requestAnimationFrame(() => { const b = t.getBBox(); rect.setAttribute('x', b.x - 14); rect.setAttribute('y', b.y - 7); rect.setAttribute('width', b.width + 28); rect.setAttribute('height', b.height + 14); });
   };
-  banner(500, 30, 'V · DISCUSSIONS AND FUTURES', 'V', 0, '/read/part-v/');
-  banner(398, 1010, 'I · INTRODUCTION AND BACKGROUND', 'I', -90, '/read/part-i/');
+  banner(500, 30, Z('V · DISCUSSIONS AND FUTURES', 'V · 讨论与未来'), 'V', 0, '/read/part-v/');
+  banner(398, 1010, Z('I · INTRODUCTION AND BACKGROUND', 'I · 引言与背景'), 'I', -90, '/read/part-i/');
 
   // chapter pins
   const pins = el('g', { class: 'wm-pins' }, svg);
@@ -107,12 +109,12 @@ export function worldmap(fig, D) {
   card.addEventListener('mouseenter', () => clearTimeout(hideTimer));
   card.addEventListener('mouseleave', () => { hideTimer = setTimeout(hideCard, 120); });
   for (const c of D.pins) {
-    const secs = c.sections.slice(0, 5).map(s => `<li><span>${esc(s.num)}</span>${esc(s.title)}</li>`).join('') + (c.sections.length > 5 ? `<li class="more">+${c.sections.length - 5} more sections</li>` : '');
-    addPin({ ...c, url: '/read/' + c.slug + '/', label: `Chapter ${c.n}: ${c.title}`,
-      html: `<div class="wmc-k" style="color:${color(c.part)}">Chapter ${c.n} · Part ${c.part}</div><div class="wmc-t">${esc(c.title)}</div><ol class="wmc-s">${secs}</ol><a class="wmc-go" href="/read/${c.slug}/">Read chapter →</a>` });
+    const secs = c.sections.slice(0, 5).map(s => `<li><span>${esc(s.num)}</span>${esc(s.title)}</li>`).join('') + (c.sections.length > 5 ? `<li class="more">${Z(`+${c.sections.length - 5} more sections`, `+${c.sections.length - 5} 个小节`)}</li>` : '');
+    addPin({ ...c, url: localUrl('/read/' + c.slug + '/'), label: Z(`Chapter ${c.n}: ${c.title}`, `第 ${c.n} 章：${c.title}`),
+      html: `<div class="wmc-k" style="color:${color(c.part)}">${Z(`Chapter ${c.n} · Part ${c.part}`, `第 ${c.n} 章 · 第 ${c.part} 部分`)}</div><div class="wmc-t">${esc(c.title)}</div><ol class="wmc-s">${secs}</ol><a class="wmc-go" href="${localUrl('/read/' + c.slug + '/')}">${Z('Read chapter →', '阅读本章 →')}</a>` });
   }
-  for (const e of D.eraPins) addPin({ ...e, small: true, part: 'I', url: e.url, label: e.name,
-    html: `<div class="wmc-k" style="color:${color('I')}">Era ${e.roman} · ${esc(e.years)}</div><div class="wmc-t">${esc(e.name)}</div><p class="wmc-p">Space treated as ${esc(e.space)}.</p><a class="wmc-go" href="${e.url}">Read Section ${e.sec} →</a>` });
+  for (const e of D.eraPins) addPin({ ...e, small: true, part: 'I', url: localUrl(e.url), label: e.name,
+    html: `<div class="wmc-k" style="color:${color('I')}">${Z(`Era ${e.roman} · ${esc(e.years)}`, `时代 ${e.roman} · ${esc(e.years)}`)}</div><div class="wmc-t">${esc(e.name)}</div><p class="wmc-p">${Z(`Space treated as ${esc(e.space)}.`, `空间被视为：${esc(e.space)}。`)}</p><a class="wmc-go" href="${localUrl(e.url)}">${Z(`Read Section ${e.sec} →`, `阅读第 ${e.sec} 节 →`)}</a>` });
 
   // legend: highlight a part
   // every element of the part (ring wash, loop, ribbon or banner, pins) is lifted; the rest of the drawing is veiled
@@ -128,7 +130,7 @@ export function worldmap(fig, D) {
     b.addEventListener('mouseleave', () => setPart(''));
     b.addEventListener('focus', () => setPart(b.dataset.part));
     b.addEventListener('blur', () => setPart(''));
-    b.addEventListener('click', () => location.href = `/read/part-${b.dataset.part.toLowerCase()}/`);
+    b.addEventListener('click', () => location.href = localUrl(`/read/part-${b.dataset.part.toLowerCase()}/`));
   });
   $$('.wm-ribbon, .wm-banner', svg).forEach(n => {
     n.addEventListener('mouseenter', () => setPart(n.dataset.p));
@@ -143,7 +145,7 @@ export function eras(root, D) {
   const show = i => {
     const e = D.eras[i];
     $$('.era-tab', root).forEach((b, j) => b.setAttribute('aria-selected', j === i ? 'true' : 'false'));
-    panel.innerHTML = `<div class="ep-head"><span class="ep-roman">${e.roman}</span><div><div class="ep-name">${esc(e.name)}</div><div class="ep-years">${esc(e.years)}</div></div><a class="ep-go" href="${e.url}">Read Section ${e.sec} →</a></div>
+    panel.innerHTML = `<div class="ep-head"><span class="ep-roman">${e.roman}</span><div><div class="ep-name">${esc(e.name)}</div><div class="ep-years">${esc(e.years)}</div></div><a class="ep-go" href="${localUrl(e.url)}">${Z(`Read Section ${e.sec} →`, `阅读第 ${e.sec} 节 →`)}</a></div>
       <dl class="ep-grid">${e.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   };
   $$('.era-tab', root).forEach((b, i) => b.addEventListener('click', () => show(i)));
@@ -159,7 +161,8 @@ export function mountEras(box, D) {
 // ======================= milestones timeline (Fig. 1.3, interactive) =======================
 const TL_ERAS = [{ r: 'I', a: 1940, b: 1980 }, { r: 'II', a: 1980, b: 2012 }, { r: 'III', a: 2012, b: 2019 }, { r: 'IV', a: 2019, b: 2023 }, { r: 'V', a: 2023, b: 2027 }];
 const TL_YEARS = [1950, 1960, 1970, 1980, 1990, 2000, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026];
-export const TL_CAPTION = 'The time axis is compressed before 1980 and expanded after 2012, as in Figure 1.3. Shaded bands are the five eras of Table 1.1.';
+export const TL_CAPTION = Z('The time axis is compressed before 1980 and expanded after 2012, as in Figure 1.3. Shaded bands are the five eras of Table 1.1.',
+  '与图 1.3 相同，时间轴在 1980 年以前压缩、2012 年以后展开。阴影带为表 1.1 中的五个时代。');
 
 // draws `vis` (a subset of `data`) into host; lanes come from the full data, so they stay put while filtering
 export function timelineChart(host, data, vis = data) {
@@ -169,7 +172,7 @@ export function timelineChart(host, data, vis = data) {
   const W = 1180, L = 196, R = 34, top = 34, lane = 54, H = top + lane * fields.length + 40;
   const segs = [[1945, 1980, 0.22], [1980, 2012, 0.28], [2012, 2027, 0.50]];
   const xs = y => { let x = L; const w = W - L - R; for (const [a, b, f] of segs) { if (y <= b) return x + (Math.max(y, a) - a) / (b - a) * w * f; x += w * f; } return W - R; };
-  const parts = [`<svg class="tl" viewBox="0 0 ${W} ${H}" role="img" aria-label="Milestones of spatial intelligence by field and year">`];
+  const parts = [`<svg class="tl" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(Z('Milestones of spatial intelligence by field and year', '按领域与年份排列的空间智能里程碑'))}">`];
   TL_ERAS.forEach((e, i) => { const x0 = xs(e.a), x1 = xs(e.b); parts.push(`<rect x="${x0}" y="${top - 26}" width="${x1 - x0}" height="${H - top}" class="tl-era ${i % 2 ? 'odd' : ''}"/><text x="${x0 + 6}" y="${top - 10}" class="tl-era-t">${e.r}</text>`); });
   TL_YEARS.forEach(y => parts.push(`<line x1="${xs(y)}" x2="${xs(y)}" y1="${top}" y2="${H - 30}" class="tl-grid"/><text x="${xs(y)}" y="${H - 12}" class="tl-year">${y}</text>`));
   fields.forEach((f, i) => { const y = top + lane * i + lane / 2; parts.push(`<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" class="tl-lane" style="stroke:${colorOf[f]}"/><text x="${L - 12}" y="${y + 4}" class="tl-field" text-anchor="end" style="fill:${colorOf[f]}">${esc(f)}</text>`); });
@@ -187,7 +190,7 @@ export function timelineChart(host, data, vis = data) {
     const show = () => {
       const d = data[c.dataset.i], r = c.getBoundingClientRect(), w = wrap.getBoundingClientRect();
       const ref = d.title ? `<p class="wmc-p">[${d.num}] ${esc(d.title)}${d.authors.length ? '. ' + esc(d.authors.join(', ')) : ''}</p>` : '';
-      card.innerHTML = `<div class="wmc-k" style="color:${d.color}">${esc(d.field)} · ${d.year}</div><div class="wmc-t">${esc(d.label)}</div>${ref}<a class="wmc-go" href="/explore/literature/?k=${encodeURIComponent(d.keys[0])}">In the literature explorer →</a>`;
+      card.innerHTML = `<div class="wmc-k" style="color:${d.color}">${esc(d.field)} · ${d.year}</div><div class="wmc-t">${esc(d.label)}</div>${ref}<a class="wmc-go" href="${localUrl('/explore/literature/?k=' + encodeURIComponent(d.keys[0]))}">${Z('In the literature explorer →', '在文献浏览器中查看 →')}</a>`;
       card.hidden = false;
       card.style.left = Math.max(6, Math.min(r.left - w.left + wrap.scrollLeft + 12, wrap.scrollWidth - 300)) + 'px';
       card.style.top = (r.top - w.top + 14) + 'px';
@@ -199,11 +202,11 @@ export function timelineChart(host, data, vis = data) {
 
 // reader version: field chips to filter, the chart, and the scale note
 export async function mountTimeline(box) {
-  const data = await getJSON('/data/milestones.json');
+  const data = await getJSON(dataUrl('milestones.json'));
   const fields = [...new Set(data.map(d => d.field))];
   const colorOf = Object.fromEntries(data.map(d => [d.field, d.color]));
   const chips = fields.map(f => `<button type="button" aria-pressed="false" data-f="${esc(f)}" style="--fc:${colorOf[f]}"><i></i>${esc(f)}<span>${data.filter(d => d.field === f).length}</span></button>`).join('');
-  box.innerHTML = `<div class="live-tl"><div class="tl-fields" role="group" aria-label="Filter by field">${chips}</div><div class="tl-host"></div></div>`;
+  box.innerHTML = `<div class="live-tl"><div class="tl-fields" role="group" aria-label="${esc(Z('Filter by field', '按领域筛选'))}">${chips}</div><div class="tl-host"></div></div>`;
   const sel = new Set(), host = $('.tl-host', box);
   const draw = () => timelineChart(host, data, data.filter(d => !sel.size || sel.has(d.field)));
   $$('[data-f]', box).forEach(b => b.addEventListener('click', () => {
@@ -214,4 +217,3 @@ export async function mountTimeline(box) {
   }));
   draw();
 }
-

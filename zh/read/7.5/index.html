@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.5 空间推理基准测试 · 空间智能手册</title>
+<meta name="description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:title" content="7.5 空间推理基准测试 · 空间智能手册">
+<meta property="og:description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://spatial-agi.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/si-icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/img/si-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=zh1">
+<link rel="stylesheet" href="/assets/css/figures81-825.css?v=approved9">
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('theme',q);var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/figures91-924.css?v=approved9">
+<link rel="stylesheet" href="/assets/css/figures101-1116.css?v=approved1011">
+<link rel="stylesheet" href="/assets/css/figures121-145.css?v=approved1214">
+<link rel="stylesheet" href="/assets/css/figures41-42.css?v=approved4142">
+</head>
+<body class="is-reader">
+<a class="skip" href="#main">跳至内容</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/zh/" aria-label="空间智能手册首页">
+<img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt="">      <span class="brand-text"><span class="brand-name">空间智能</span></span>
+    </a>
+    <nav class="mainnav" aria-label="主导航">
+      <a class="nav-read" href="/zh/read/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 5-1 7 .8 2-1.8 4.5-1.8 7-.8v11c-2.5-1-5-1-7 .8-2-1.8-4.5-1.8-7-.8z"/><path d="M10 5.3v11"/></svg>阅读</a>
+      <a href="/zh/explore/" >探索</a>
+      <a href="/zh/team/" >团队</a>
+      <a href="/zh/contribute/" >贡献</a>
+      <a class="nav-gh" href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener" title="Awesome Spatial Intelligence：GitHub 上的论文列表"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Awesome 清单<span class="gh-star" data-stars>★</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="histnav hide-xs" role="group" aria-label="历史">
+        <button class="iconbtn" type="button" data-hist="back" aria-label="后退" title="后退"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button class="iconbtn" type="button" data-hist="forward" aria-label="前进" title="前进"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+      <a class="langbtn" href="/read/7.5/" data-lang="en" hreflang="en" title="Switch to English">English</a>
+      <button class="searchbtn" type="button" data-open-search aria-label="搜索手册">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <span>搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z"/></svg>
+      </button>
+      <a class="btn btn-sm hide-sm" href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener" title="在 arXiv 上阅读 PDF">PDF</a>
+      <button class="iconbtn show-sm" type="button" data-menu aria-label="打开菜单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="main">
+<div class="reader" style="--pc: #7446D6" data-page="7.5">
+  <aside class="reader-toc" aria-label="目录">
+    <div class="reader-toc-in"><nav class="toc" aria-label="手册目录">
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/preface/">前言</a>
+    <a class="toc-link toc-front " href="/zh/read/notation/">符号表</a>
+    <a class="toc-link toc-front " href="/zh/read/glossary/">术语表</a>
+  </div>
+  <div class="toc-part" style="--pc: #A8722A">
+    <a class="toc-partlink " href="/zh/read/part-i/"><span class="roman">I</span><span>导论与背景</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-1/"><span class="n">1</span><span>空间智能：新兴的 AI 范式</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/1.1/"><span class="n">1.1</span><span>为什么是空间智能？为什么是现在？</span></a></li><li><a class="toc-link " href="/zh/read/1.2/"><span class="n">1.2</span><span>历史演进与里程碑</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-2/"><span class="n">2</span><span>变动中的定义：重探空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/2.1/"><span class="n">2.1</span><span>空间智能领域概览</span></a></li><li><a class="toc-link " href="/zh/read/2.2/"><span class="n">2.2</span><span>界定空间智能框架</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-3/"><span class="n">3</span><span>本手册的范围与结构</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/3.1/"><span class="n">3.1</span><span>空间智能的研究支柱</span></a></li><li><a class="toc-link " href="/zh/read/3.2/"><span class="n">3.2</span><span>手册的目标：绘制研究生态</span></a></li><li><a class="toc-link " href="/zh/read/3.3/"><span class="n">3.3</span><span>如何阅读本手册</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #3646F0">
+    <a class="toc-partlink " href="/zh/read/part-ii/"><span class="roman">II</span><span>空间感知表征：空间的构建模块</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-4/"><span class="n">4</span><span>单模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/4.1/"><span class="n">4.1</span><span>2D</span></a></li><li><a class="toc-link " href="/zh/read/4.2/"><span class="n">4.2</span><span>3D</span></a></li><li><a class="toc-link " href="/zh/read/4.3/"><span class="n">4.3</span><span>4D</span></a></li><li><a class="toc-link " href="/zh/read/4.4/"><span class="n">4.4</span><span>语言</span></a></li><li><a class="toc-link " href="/zh/read/4.5/"><span class="n">4.5</span><span>音频</span></a></li><li><a class="toc-link " href="/zh/read/4.6/"><span class="n">4.6</span><span>领域特定表征</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-5/"><span class="n">5</span><span>跨模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/5.1/"><span class="n">5.1</span><span>总览</span></a></li><li><a class="toc-link " href="/zh/read/5.2/"><span class="n">5.2</span><span>2D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.3/"><span class="n">5.3</span><span>3D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.4/"><span class="n">5.4</span><span>音频-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.5/"><span class="n">5.5</span><span>视觉-视觉</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #7446D6">
+    <a class="toc-partlink " href="/zh/read/part-iii/"><span class="roman">III</span><span>空间智能：从感知到生成</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-6/"><span class="n">6</span><span>空间感知</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/6.1/"><span class="n">6.1</span><span>空间实体识别</span></a></li><li><a class="toc-link " href="/zh/read/6.2/"><span class="n">6.2</span><span>空间定位与位置估计</span></a></li><li><a class="toc-link " href="/zh/read/6.3/"><span class="n">6.3</span><span>空间结构构建</span></a></li><li><a class="toc-link " href="/zh/read/6.4/"><span class="n">6.4</span><span>时空感知</span></a></li><li><a class="toc-link " href="/zh/read/6.5/"><span class="n">6.5</span><span>多模态空间感知</span></a></li><li><a class="toc-link " href="/zh/read/6.6/"><span class="n">6.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" open>
+      <summary><a class="toc-chlink " href="/zh/read/chapter-7/"><span class="n">7</span><span>空间推理</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/7.1/"><span class="n">7.1</span><span>基于规则的符号空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.2/"><span class="n">7.2</span><span>基于学习的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.3/"><span class="n">7.3</span><span>基础模型驱动的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.4/"><span class="n">7.4</span><span>混合空间推理</span></a></li><li><a class="toc-link is-current" href="/zh/read/7.5/"><span class="n">7.5</span><span>空间推理基准测试</span></a></li><li><a class="toc-link " href="/zh/read/7.6/"><span class="n">7.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-8/"><span class="n">8</span><span>空间重建与生成</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/8.1/"><span class="n">8.1</span><span>2D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.2/"><span class="n">8.2</span><span>3D 空间重建与生成</span></a></li><li><a class="toc-link " href="/zh/read/8.3/"><span class="n">8.3</span><span>视频空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.4/"><span class="n">8.4</span><span>运动生成</span></a></li><li><a class="toc-link " href="/zh/read/8.5/"><span class="n">8.5</span><span>4D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.6/"><span class="n">8.6</span><span>世界建模</span></a></li><li><a class="toc-link " href="/zh/read/8.7/"><span class="n">8.7</span><span>程序化与符号空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.8/"><span class="n">8.8</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #11899A">
+    <a class="toc-partlink " href="/zh/read/part-iv/"><span class="roman">IV</span><span>应用</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-9/"><span class="n">9</span><span>面向具身系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/9.1/"><span class="n">9.1</span><span>机器人操作</span></a></li><li><a class="toc-link " href="/zh/read/9.2/"><span class="n">9.2</span><span>自动驾驶</span></a></li><li><a class="toc-link " href="/zh/read/9.3/"><span class="n">9.3</span><span>可穿戴 AI 系统</span></a></li><li><a class="toc-link " href="/zh/read/9.4/"><span class="n">9.4</span><span>空中智能体</span></a></li><li><a class="toc-link " href="/zh/read/9.5/"><span class="n">9.5</span><span>仓储与工业物流</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-10/"><span class="n">10</span><span>面向虚拟现实的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/10.1/"><span class="n">10.1</span><span>AR/VR/XR</span></a></li><li><a class="toc-link " href="/zh/read/10.2/"><span class="n">10.2</span><span>娱乐</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-11/"><span class="n">11</span><span>面向地理空间系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/11.1/"><span class="n">11.1</span><span>数字孪生</span></a></li><li><a class="toc-link " href="/zh/read/11.2/"><span class="n">11.2</span><span>GeoAI</span></a></li><li><a class="toc-link " href="/zh/read/11.3/"><span class="n">11.3</span><span>航空航天工程</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-12/"><span class="n">12</span><span>面向生物医学与自然科学的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/12.1/"><span class="n">12.1</span><span>医学与临床医疗</span></a></li><li><a class="toc-link " href="/zh/read/12.2/"><span class="n">12.2</span><span>自然科学</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-13/"><span class="n">13</span><span>面向智能辅助的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/13.1/"><span class="n">13.1</span><span>引言</span></a></li><li><a class="toc-link " href="/zh/read/13.2/"><span class="n">13.2</span><span>系统概述</span></a></li><li><a class="toc-link " href="/zh/read/13.3/"><span class="n">13.3</span><span>关键任务 1：管理物理环境</span></a></li><li><a class="toc-link " href="/zh/read/13.4/"><span class="n">13.4</span><span>关键任务 2：共同生活与协作</span></a></li><li><a class="toc-link " href="/zh/read/13.5/"><span class="n">13.5</span><span>关键任务 3：赋能脆弱用户</span></a></li><li><a class="toc-link " href="/zh/read/13.6/"><span class="n">13.6</span><span>已有工具与系统</span></a></li><li><a class="toc-link " href="/zh/read/13.7/"><span class="n">13.7</span><span>挑战</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-14/"><span class="n">14</span><span>面向其他领域的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/14.1/"><span class="n">14.1</span><span>建筑、工程与施工</span></a></li><li><a class="toc-link " href="/zh/read/14.2/"><span class="n">14.2</span><span>体育分析与表现</span></a></li><li><a class="toc-link " href="/zh/read/14.3/"><span class="n">14.3</span><span>文化遗产与考古学</span></a></li><li><a class="toc-link " href="/zh/read/14.4/"><span class="n">14.4</span><span>海洋与水下系统</span></a></li><li><a class="toc-link " href="/zh/read/14.5/"><span class="n">14.5</span><span>零售与智能空间</span></a></li><li><a class="toc-link " href="/zh/read/14.6/"><span class="n">14.6</span><span>展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #C0436E">
+    <a class="toc-partlink " href="/zh/read/part-v/"><span class="roman">V</span><span>讨论与未来</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-15/"><span class="n">15</span><span>基础：空间智能需要什么</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/15.1/"><span class="n">15.1</span><span>空间可观测性与可识别性</span></a></li><li><a class="toc-link " href="/zh/read/15.2/"><span class="n">15.2</span><span>表征与状态充分性</span></a></li><li><a class="toc-link " href="/zh/read/15.3/"><span class="n">15.3</span><span>持久世界状态与信念更新</span></a></li><li><a class="toc-link " href="/zh/read/15.4/"><span class="n">15.4</span><span>预测有效性与物理依据</span></a></li><li><a class="toc-link " href="/zh/read/15.5/"><span class="n">15.5</span><span>情境化与交互式空间智能</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-16/"><span class="n">16</span><span>研究空白与未来方向</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/16.1/"><span class="n">16.1</span><span>循环各环节的研究空白</span></a></li><li><a class="toc-link " href="/zh/read/16.2/"><span class="n">16.2</span><span>基准测试空白</span></a></li><li><a class="toc-link " href="/zh/read/16.3/"><span class="n">16.3</span><span>部署瓶颈</span></a></li><li><a class="toc-link " href="/zh/read/16.4/"><span class="n">16.4</span><span>未来方向</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-17/"><span class="n">17</span><span>结论</span></a></summary>
+      <ul>
+      </ul>
+    </details>
+  </div>
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/references/">参考文献</a>
+    <a class="toc-link toc-front " href="/zh/read/contributions/">作者贡献</a>
+  </div>
+</nav></div>
+  </aside>
+  <main class="reader-main">
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <nav class="crumbs" aria-label="面包屑导航"><a href="/zh/read/">目录</a><span class="sep">/</span><a href="/zh/read/part-iii/">第 III 部分</a><span class="sep">/</span><a href="/zh/read/chapter-7/">第 7 章</a></nav>
+    <header class="page-head kind-section">
+        <div class="kicker"><a href="/zh/read/chapter-7/">第 7 章 · 空间推理</a></div>
+        <h1><span class="secnum">7.5</span>空间推理基准测试</h1>
+      <div class="meta">
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=227" title="在 PDF 中打开本页">PDF p. 227</a><span class="dot">·</span>        <span>7 分钟阅读</span>
+      </div>
+    </header>
+    <article class="prose" data-pagefind-body data-pagefind-meta="title:7.5 Spatial Reasoning Benchmarks">
+<div id="Ch7.S5.p1" class="ltx_para">
+<p class="ltx_p">早期空间推理基准将模型定位为超然的观察者。CLEVR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1366" data-k="johnson2017clevr">1366</a>]</cite> 和 VSR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1489" data-k="liu2023visual">1489</a>]</cite> 要求从静态第三人称视角判断相对几何关系，其 2D 输入使深度存在歧义，3DSRBench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1597" data-k="ma20253dsrbench">1597</a>]</cite>、MMSI-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1602" data-k="yang2025mmsi">1602</a>]</cite>、DSI-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1605" data-k="zhang2025dsi">1605</a>]</cite> 和 STI-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1604" data-k="li2025sti">1604</a>]</cite> 现在直接探测这一弱点。SQA3D <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1637" data-k="ma2022sqa3d">1637</a>]</cite>、OpenEQA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1577" data-k="majumdar2024openeqa">1577</a>]</cite> 和 EmbSpatial-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1601" data-k="du2024embspatial">1601</a>]</cite> 则将模型置于场景内部，使其必须先自我定位才能回答；ScanQA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-40" data-k="azuma2022scanqa">40</a>]</cite>、ScanRefer <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-374" data-k="chen2020scanrefer">374</a>]</cite> 和 Multi3DRefer <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1113" data-k="zhang2023multi3drefer">1113</a>]</cite> 将查询锚定在点云和 RGB-D 数据中，答案是一个坐标而非关系。所要求的推理也同步深化：IntPhys <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1207" data-k="riochet2018intphys">1207</a>]</cite> 和 Physion <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-684" data-k="Bear2021Physion">684</a>]</cite> 测试模型是否预期重力、碰撞和摩擦随时间成立，OpenEQA 和 RealWorldQA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1482" data-k="xai2024grok15v">1482</a>]</cite> 提出功能性问题（“我能从这个缝隙穿过去吗？”、“我在哪里能找到抹布清理洒出的东西？”），其中几何仅通过其可供性才重要。</p>
+</div>
+<div id="Ch7.S5.p2" class="ltx_para">
+<p class="ltx_p">数据来源将该领域一分为二。模拟器——SpatialVLM <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-137" data-k="chen2024spatialvlm">137</a>]</cite>、AI2-THOR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1638" data-k="kolve2017ai2thor">1638</a>]</cite> 和 Habitat <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-201" data-k="szot2021habitat2">201</a>]</cite> 背后的数据源——产出无限且完美标注的数据；ScanNet <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-450" data-k="dai2017scannet">450</a>]</cite> 和 OpenEQA 等真实世界集合则提供模拟无法再现的杂乱、遮挡和传感器噪声。由此形成的实践是 sim-to-real：先在大规模合成语料上预训练以获得通用空间逻辑，再在更稀缺的真实数据上微调。标注的 3D 数据仍然稀缺，细粒度度量估计对大型模型仍然困难；这两个局限在表 <a href="/zh/read/7.5/#Ch7.T6" class="xref" data-x="Ch7.T6"><span>7.6</span></a> 中反复出现。</p>
+</div>
+<section>
+<h2 class="h-subsection" id="Ch7.S5.SS1"><span class="secnum">7.5.1</span>比较分析<a class="anchor" href="#Ch7.S5.SS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><div id="Ch7.S5.SS1.p1" class="ltx_para">
+<p class="ltx_p">表 <a href="/zh/read/7.5/#Ch7.T6" class="xref" data-x="Ch7.T6"><span>7.6</span></a> 汇编了四个类别下的 61 个空间推理基准（以物理为重点的，源于 §<a href="/zh/read/7.1/#Ch7.S1.SS2" class="xref" data-x="Ch7.S1.SS2"><span>7.1.2</span></a>；基于视觉的，与 §<a href="/zh/read/7.3/#Ch7.S3.SS1" class="xref" data-x="Ch7.S3.SS1"><span>7.3.1</span></a> 重叠；以 3D 为重点的，源于 §<a href="/zh/read/7.3/#Ch7.S3.SS6" class="xref" data-x="Ch7.S3.SS6"><span>7.3.6</span></a> 和 §<a href="/zh/read/7.3/#Ch7.S3.SS8" class="xref" data-x="Ch7.S3.SS8"><span>7.3.8</span></a>；以及机器人环境的，源于 §<a href="/zh/read/7.3/#Ch7.S3.SS7" class="xref" data-x="Ch7.S3.SS7"><span>7.3.7</span></a> 和 §<a href="/zh/read/7.4/" class="xref" data-x="Ch7.S4"><span>7.4</span></a>）。§<a href="/zh/read/7.3/#Ch7.S3.SS7" class="xref" data-x="Ch7.S3.SS7"><span>7.3.7</span></a> 的表 <a href="/zh/read/7.3/#Ch7.T5" class="xref" data-x="Ch7.T5"><span>7.5</span></a> 提供了聚焦智能体空间推理的更窄的 15 行子集；它将表 <a href="/zh/read/7.5/#Ch7.T6" class="xref" data-x="Ch7.T6"><span>7.6</span></a> 过滤为考察智能体部署的图像和视频基准。</p>
+</div>
+<figure id="Ch7.T6" class="ltx_table">
+<figcaption><span class="cap-tag">表 7.6</span><span>本章综述的空间推理基准，按其测试内容分组。<span class="ltx_font_typewriter">数量</span> 是源论文记录评估集规模时的规模（若训练/测试均给出则分别给出，模拟器给出场景数，近似数字用 <math id="Ch7.T6.m2" alttext="\sim" display="inline" data-pagefind-ignore="all"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math> 表示）。<span class="ltx_font_typewriter">视角</span> 标示明确设计的自我（第一人称）与外部（第三人称）设置；<span class="ltx_font_italic">未声明</span> 标示源论文未声明的属性。</span></figcaption>
+<div class="ltx_inline-block ltx_align_center" style="width:433.6pt;height:651.2pt;vertical-align:-0.5pt;"><span style="transform:translate(-185.0pt,277.6pt) scale(0.539586425278383,0.539586425278383) ;">
+<table class="ltx_tabular ltx_align_middle">
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left ltx_border_tt" style="padding-left:4.0pt;padding-right:4.0pt;" rowspan="2"><span class="ltx_font_bold">基准</span></td>
+<td class="ltx_td ltx_align_center ltx_border_tt" style="padding-left:4.0pt;padding-right:4.0pt;" rowspan="2"><span class="ltx_font_bold">数量</span></td>
+<td class="ltx_td ltx_align_center ltx_border_tt" style="padding-left:4.0pt;padding-right:4.0pt;" rowspan="2"><span class="ltx_font_bold">模态</span></td>
+<td class="ltx_td ltx_align_center ltx_border_tt" style="padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_bold">视图类型</span></td>
+<td class="ltx_td ltx_align_center ltx_border_tt" style="padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_bold">视角</span></td>
+<td class="ltx_td ltx_align_center ltx_border_tt" style="padding-left:4.0pt;padding-right:4.0pt;" rowspan="2"><span class="ltx_font_bold">数据来源</span></td>
+<td class="ltx_td ltx_align_center ltx_border_tt" style="padding-left:4.0pt;padding-right:4.0pt;" rowspan="2"><span class="ltx_font_bold">任务类型</span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_center ltx_border_t" style="padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_font_bold">单</span></td>
+<td class="ltx_td ltx_align_center ltx_border_t" style="padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_font_bold">多</span></td>
+<td class="ltx_td ltx_align_center ltx_border_t" style="padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_font_bold">第一人称</span></td>
+<td class="ltx_td ltx_align_center ltx_border_t" style="padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_font_bold">第三人称</span></td>
+</tr>
+<tr class="ltx_tr" style="background-color:#D3D8F4;">
+<td class="ltx_td ltx_align_center ltx_border_t" style="padding-left:4.0pt;padding-right:4.0pt;" colspan="9"><math id="Ch7.T6.m3" style="background-color:#D3D8F4;" alttext="\bullet" display="inline" data-pagefind-ignore="all"><semantics><mo mathbackground="#D3D8F4">∙</mo><annotation encoding="application/x-tex">\bullet</annotation></semantics></math><span style="background-color:#D3D8F4;"> <span class="ltx_font_italic">以物理为重点的空间推理</span></span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">IntPhys <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1207" data-k="riochet2018intphys">1207</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">15k / 4.3k</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m4" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m5" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">合成</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VoE 合理性</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">IntPhys 2 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1639" data-k="bordes2025intphys2">1639</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">1,416</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m6" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m7" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">合成</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VoE 合理性</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Physion <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-684" data-k="Bear2021Physion">684</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">
+<math id="Ch7.T6.m8" alttext="\sim" display="inline" data-pagefind-ignore="all"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>1.2k</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m9" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m10" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">合成</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">物理预测 / 选择</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Physion<math id="Ch7.T6.m11" alttext="++" display="inline" data-pagefind-ignore="all"><semantics><mrow><mo>+</mo><mo lspace="0em">⁣</mo><mo>+</mo></mrow><annotation encoding="application/x-tex">++</annotation></semantics></math> <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1345" data-k="tung2023physion">1345</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">
+<math id="Ch7.T6.m12" alttext="\sim" display="inline" data-pagefind-ignore="all"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>10k</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m13" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m14" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">合成</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">物理预测 / 选择</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Physical Concepts Dataset <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1640" data-k="piloto2020learn">1640</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">300k</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m15" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m16" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">合成</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">分类</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Physics-IQ <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1641" data-k="motamed2025generative">1641</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">396</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m17" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m18" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">生成式物理预测</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SPhyR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1642" data-k="siedler2025sphyr">1642</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">1,296</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m19" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">合成</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">物理预测 / 补全</td>
+</tr>
+<tr class="ltx_tr" style="background-color:#D3D8F4;">
+<td class="ltx_td ltx_align_center ltx_border_t" style="padding-left:4.0pt;padding-right:4.0pt;" colspan="9"><math id="Ch7.T6.m20" style="background-color:#D3D8F4;" alttext="\bullet" display="inline" data-pagefind-ignore="all"><semantics><mo mathbackground="#D3D8F4">∙</mo><annotation encoding="application/x-tex">\bullet</annotation></semantics></math><span style="background-color:#D3D8F4;"> <span class="ltx_font_italic">基于视觉的空间推理</span></span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">CLEVR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1366" data-k="johnson2017clevr">1366</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">853k</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m21" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m22" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">VSR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1489" data-k="liu2023visual">1489</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">10,972</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m23" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m24" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">What’s Up <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1478" data-k="KamathHC23a">1478</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">
+<math id="Ch7.T6.m25" alttext="\sim" display="inline" data-pagefind-ignore="all"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>8,000</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m26" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m27" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">RocketScience <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1643" data-k="hoehing2025RocketScience">1643</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">482</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m28" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m29" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SpaRE <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1644" data-k="abs-2504-20648">1644</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3.4M</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m30" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m31" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实/模拟</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">RealWorldQA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1482" data-k="xai2024grok15v">1482</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">765</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m32" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m33" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">3DSRBench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1597" data-k="ma20253dsrbench">1597</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">2,772</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m34" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m35" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实/模拟</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">InternSpatial-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1598" data-k="deng2025internspatial">1598</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">6,008</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m36" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m37" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">OmniSpatial <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1483" data-k="jia2025omnispatial">1483</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">
+<math id="Ch7.T6.m38" alttext="\sim" display="inline" data-pagefind-ignore="all"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>8,400</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m39" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Spatial457 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1599" data-k="wang2025spatial457">1599</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">23,752</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m40" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">All-Angles Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1600" data-k="yeh2025seeing">1600</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">
+<math id="Ch7.T6.m41" alttext="\sim" display="inline" data-pagefind-ignore="all"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>2,100</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m42" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">EmbSpatial-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1601" data-k="du2024embspatial">1601</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3,640</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m43" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m44" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">MMSI-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1602" data-k="yang2025mmsi">1602</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">1,000</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m45" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">MindCube <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1481" data-k="yin2025spatial">1481</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">21,154</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m46" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">BLINK <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1645" data-k="fu2024blink">1645</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3,807</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m47" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m48" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">NuScenes-SpatialQA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1646" data-k="tian2025nuscenesspatialqa">1646</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3.3M+</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">VSI-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-223" data-k="yang2025vsibench">223</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">5,130</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m49" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m50" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">VLM4D <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1603" data-k="zhou2025vlm4d">1603</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">
+<math id="Ch7.T6.m51" alttext="\sim" display="inline" data-pagefind-ignore="all"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>1,800</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m52" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">STI-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1604" data-k="li2025sti">1604</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">2,064</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m53" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">DSI-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1605" data-k="zhang2025dsi">1605</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">
+<math id="Ch7.T6.m54" alttext="\sim" display="inline" data-pagefind-ignore="all"><semantics><mo>∼</mo><annotation encoding="application/x-tex">\sim</annotation></semantics></math>1,700</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m55" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SITE <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1579" data-k="wang2025site">1579</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">8,068</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m56" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实/模拟</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">RoboSpatial <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-788" data-k="SongBTTSB25">788</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3M</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像/3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m57" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m58" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实/模拟</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">OSD <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-794" data-k="cheng2024spatialrgpt">794</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_font_italic">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m59" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m60" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SpatialVLM <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-137" data-k="chen2024spatialvlm">137</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">2B</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m61" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m62" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实/模拟</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">ProVision <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1647" data-k="abs-2412-07012">1647</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">65k</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m63" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m64" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">WhatIsWhere <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1648" data-k="LiangZZZ16">1648</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">6,000</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m65" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m66" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SURDS <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1649" data-k="guo2024surds">1649</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">9,250</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m67" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m68" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">EarthSpatialBench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1650" data-k="xu2026earthspatial">1650</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">325k+</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m69" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m70" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">PureSpace <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1651" data-k="li2026purespace">1651</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">1,200</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m71" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SAT <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1652" data-k="ray2024sat">1652</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">175k / 150</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m72" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SpatiaLQA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1653" data-k="xie2026spatialqa">1653</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">9,605</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m73" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m74" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Q-Spatial++ <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1466" data-k="wang2025svqa">1466</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">101</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m75" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m76" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr" style="background-color:#D3D8F4;">
+<td class="ltx_td ltx_align_center ltx_border_t" style="padding-left:4.0pt;padding-right:4.0pt;" colspan="9"><math id="Ch7.T6.m77" style="background-color:#D3D8F4;" alttext="\bullet" display="inline" data-pagefind-ignore="all"><semantics><mo mathbackground="#D3D8F4">∙</mo><annotation encoding="application/x-tex">\bullet</annotation></semantics></math><span style="background-color:#D3D8F4;"> <span class="ltx_font_italic">以 3D 为重点的空间推理</span></span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">ScanQA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-40" data-k="azuma2022scanqa">40</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">41,363</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m78" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m79" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（ScanNet）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SQA3D <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1637" data-k="ma2022sqa3d">1637</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">33,460</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m80" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m81" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（ScanNet）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">MMScan QA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1654" data-k="lyu2024mmscan">1654</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">295K</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D+图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m82" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（EmbodiedScan）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">OpenEQA <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1577" data-k="majumdar2024openeqa">1577</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">1,632</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频/3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m83" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m84" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实 (HM3D, ScanNet)</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">具身问答（EM / A 划分）</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Space3D-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1655" data-k="szymanska2024space3dbench">1655</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">1,000</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m85" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m86" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实 (Replica)</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 问答</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Scan2Cap <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1656" data-k="chen2021scan2cap">1656</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">39,775</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m87" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m88" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（ScanNet）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 描述生成</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">MMScan 描述生成 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1654" data-k="lyu2024mmscan">1654</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">172k</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D+图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m89" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（EmbodiedScan）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 描述生成</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">ScanRefer <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-374" data-k="chen2020scanrefer">374</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">51,583</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m90" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m91" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（ScanNet）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 定位</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Multi3DRefer <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1113" data-k="zhang2023multi3drefer">1113</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">42,735</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m92" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m93" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（ScanNet）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 定位</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SR3D <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-375" data-k="achlioptas2020referit3d">375</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">83,572</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m94" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m95" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（ScanNet）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 定位</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">NR3D <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-375" data-k="achlioptas2020referit3d">375</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">41,503</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m96" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m97" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实（ScanNet）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 定位</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SpaceEra++ <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1657" data-k="guan2026spaceera">1657</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">925k</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">视频/3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m98" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m99" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">合成</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Ego3D-Bench <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1658" data-k="gholami2025ego3d">1658</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">8,600+</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m100" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m101" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">SpatialScore <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1659" data-k="wu2025spatialscore">1659</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">28,093（Hard：1,400）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像/3D</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m102" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="background-color:#EBEBEB;padding-left:4.0pt;padding-right:4.0pt;" colspan="2"><span class="ltx_font_italic" style="background-color:#EBEBEB;">未声明</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实/模拟</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">VQA</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">iVISPAR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1595" data-k="mayer2025ivispar">1595</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">300</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 环境</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m103" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m104" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">交互式推理</td>
+</tr>
+<tr class="ltx_tr" style="background-color:#D3D8F4;">
+<td class="ltx_td ltx_align_center ltx_border_t" style="padding-left:4.0pt;padding-right:4.0pt;" colspan="9"><math id="Ch7.T6.m105" style="background-color:#D3D8F4;" alttext="\bullet" display="inline" data-pagefind-ignore="all"><semantics><mo mathbackground="#D3D8F4">∙</mo><annotation encoding="application/x-tex">\bullet</annotation></semantics></math><span style="background-color:#D3D8F4;"> <span class="ltx_font_italic">机器人</span></span></td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">AI2-THOR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1638" data-k="kolve2017ai2thor">1638</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">120（场景）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 环境</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m106" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m107" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">导航/操作</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">TDW <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1660" data-k="gan2020threedworld">1660</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><span class="ltx_font_italic">无限</span></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 环境</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m108" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">物理仿真</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Habitat 2.0 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-201" data-k="szot2021habitat2">201</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">100（场景）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 环境</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m109" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m110" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">导航</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">iGibson 2.0 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1352" data-k="Li2021iGibson2">1352</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">15（场景）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 环境</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m111" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m112" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">交互式导航</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">Habitat 3.0 <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-89" data-k="puig2023habitat3">89</a>]</cite></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">211（场景）</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">3D 环境</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m113" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m114" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">仿真</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">社交导航</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left" style="padding-left:4.0pt;padding-right:4.0pt;">R2R <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1423" data-k="anderson2018vision">1423</a>]</cite>
+</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">21,567</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">图像/路径</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m115" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m116" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center" style="padding-left:4.0pt;padding-right:4.0pt;">导航</td>
+</tr>
+<tr class="ltx_tr">
+<td class="ltx_td ltx_align_left ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;">RxR <cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1661" data-k="ku2020roomacrossroom">1661</a>]</cite></td>
+<td class="ltx_td ltx_align_center ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;">126,069</td>
+<td class="ltx_td ltx_align_center ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;">图像/路径</td>
+<td class="ltx_td ltx_align_center ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m117" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;">✓</td>
+<td class="ltx_td ltx_align_center ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;"><math id="Ch7.T6.m118" alttext="\times" display="inline" data-pagefind-ignore="all"><semantics><mo>×</mo><annotation encoding="application/x-tex">\times</annotation></semantics></math></td>
+<td class="ltx_td ltx_align_center ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;">真实</td>
+<td class="ltx_td ltx_align_center ltx_border_bb" style="padding-left:4.0pt;padding-right:4.0pt;">导航</td>
+</tr>
+</table>
+</span></div>
+</figure>
+<div id="Ch7.S5.SS1.p2" class="ltx_para">
+<p class="ltx_p"><em class="ltx_font_italic">模态迁移</em>从表格顶部延伸到底部：以物理为重点的基准测试依赖合成 3D 渲染，基于视觉的部分以图像和视频为主并不断扩展 3D 内容，聚焦 3D 的部分建立在点云和 RGB-D 扫描之上，而机器人部分大多已转向 3D 环境。<em class="ltx_font_italic">视角轴失衡</em>：很大一部分基于视觉的基准测试带有<span class="ltx_font_italic">未声明</span>的第一人称/第三人称标注，以物理为重点的基准测试偏向第三人称（由第三人称观察者评判物理合理性），机器人部分则完全为第一人称；该领域从旁观者式观察向情境化认知迁移的速度快于基准测试标注所记录的速度。<em class="ltx_font_italic">数据来源谱系呈两极分化</em>：一端以合成或仿真为主（顶部部分与机器人部分），另一端以真实数据为主（中间部分），而 Real/Sim 基准测试（SpaRE、3DSRBench、RoboSpatial、SpatialVLM、SITE）充当桥梁，支撑着本章开篇所述的仿真到真实（sim-to-real）训练实践。</p>
+</div>
+</section>
+<section>
+<h2 class="h-subsection" id="Ch7.S5.SS2"><span class="secnum">7.5.2</span>未来方向<a class="anchor" href="#Ch7.S5.SS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><section id="Ch7.S5.SS2.SSS0.Px1">
+<div id="Ch7.S5.SS2.SSS0.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">统一的空间认知基准测试。</strong>表 <a href="/zh/read/7.5/#Ch7.T6" class="xref" data-x="Ch7.T6"><span>7.6</span></a> 中没有任何单一基准测试能够同时在感知保真度、符号精确性、记忆持久性和长时程动作条件化所有方面上检验模型。覆盖 §<a href="/zh/read/chapter-7/" class="xref" data-x="Ch7"><span>7</span></a> 中全部四种范式（§<a href="/zh/read/7.1/" class="xref" data-x="Ch7.S1"><span>7.1</span></a> 基于规则、§<a href="/zh/read/7.2/" class="xref" data-x="Ch7.S2"><span>7.2</span></a> 基于学习、§<a href="/zh/read/7.3/" class="xref" data-x="Ch7.S3"><span>7.3</span></a> 基础模型驱动、§<a href="/zh/read/7.4/" class="xref" data-x="Ch7.S4"><span>7.4</span></a> 混合）的统一基准测试，将弥合 §<a href="/zh/read/7.4/" class="xref" data-x="Ch7.S4"><span>7.4</span></a>“挑战与趋势”中指出的评估归因挑战。</p>
+</div>
+</section>
+<section id="Ch7.S5.SS2.SSS0.Px2">
+<div id="Ch7.S5.SS2.SSS0.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">跨模态评估。</strong>当前的评估轴（模态、视图、观察视角、数据来源、任务类型）不足以刻画当代空间推理的跨模态需求。未来的基准测试应显式探测模态到模态的迁移（<span class="ltx_font_italic">e.g.，</span>在 3D 查询上评估仅用 2D 训练的模型；在基于视频的任务上评估文本条件策略），从而使 §<a href="/zh/read/7.3/#Ch7.S3.SS6" class="xref" data-x="Ch7.S3.SS6"><span>7.3.6</span></a> 中指出的模态不匹配挑战（文本对图像对 3D 检索）成为一等评估轴，而非逐篇论文的案例研究。</p>
+</div>
+</section>
+<section id="Ch7.S5.SS2.SSS0.Px3">
+<div id="Ch7.S5.SS2.SSS0.Px3.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">具身长时程覆盖。</strong>表 <a href="/zh/read/7.5/#Ch7.T6" class="xref" data-x="Ch7.T6"><span>7.6</span></a> 的机器人部分充分覆盖了导航，但对长时程操作和多房间交互任务的覆盖不足。§<a href="/zh/read/7.3/#Ch7.S3.SS7" class="xref" data-x="Ch7.S3.SS7"><span>7.3.7</span></a> 的 15 行子集（表 <a href="/zh/read/7.3/#Ch7.T5" class="xref" data-x="Ch7.T5"><span>7.5</span></a>）进一步将关注点限制在图像与视频基准测试；具身长时程套件 ALFWorld 和 VirtualHome（§<a href="/zh/read/7.3/#Ch7.S3.SS4" class="xref" data-x="Ch7.S3.SS4"><span>7.3.4</span></a>）以及在 Open X-Embodiment 上的跨具身评估（§<a href="/zh/read/7.3/#Ch7.S3.SS2" class="xref" data-x="Ch7.S3.SS2"><span>7.3.2</span></a>）是现有最接近的覆盖，将其标准化将弥合 §<a href="/zh/read/7.3/#Ch7.S3.SS7" class="xref" data-x="Ch7.S3.SS7"><span>7.3.7</span></a>“挑战与趋势”中指出的长时程时空连贯性挑战。</p>
+</div>
+</section>
+<section id="Ch7.S5.SS2.SSS0.Px4">
+<div id="Ch7.S5.SS2.SSS0.Px4.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">从描述性到交互式空间推理。</strong>表 <a href="/zh/read/7.5/#Ch7.T6" class="xref" data-x="Ch7.T6"><span>7.6</span></a> 的“任务类型”列以视觉问答为主：绝大多数基准测试要求模型<em class="ltx_font_italic">描述</em>静态空间关系（“物体在哪里”），只有规模较小的机器人部分评估以智能体自身动作为条件的推理。然而本章勾勒的轨迹——从被动观察到情境化交互——要求基准测试检验<em class="ltx_font_italic">交互式</em>空间推理：预测动作如何改变空间状态，判断可供性和可达性（“我能否放入、够到或抓住这个”），并对操作结果进行反事实推理。这种评估将 §<a href="/zh/read/7.2/#Ch7.S2.SS5" class="xref" data-x="Ch7.S2.SS5"><span>7.2.5</span></a> 的动作条件推理与 §<a href="/zh/read/7.4/" class="xref" data-x="Ch7.S4"><span>7.4</span></a> 的具身混合流程相结合，将这里综述的描述性基准测试推向具身部署最终所需的、以操作和可供性为基础的场景。</p>
+</div>
+</section>
+</section>
+
+    </article>
+    <nav class="pager" aria-label="上一页与下一页">
+<a class="pager-prev" href="/zh/read/7.4/" rel="prev"><span class="pager-dir">上一页</span><span class="pager-title">7.4 混合空间推理</span></a><a class="pager-next" href="/zh/read/7.6/" rel="next"><span class="pager-dir">下一页</span><span class="pager-title">7.6 总结与展望</span></a>    </nav>
+  </main>
+  <aside class="reader-aside" aria-label="本页内容">
+    <div class="reader-aside-in">
+      <div class="otp"><div class="otp-h">本页内容</div>
+        <ol><li><a href="#Ch7.S5.SS1" data-spy="Ch7.S5.SS1"><span class="n">7.5.1</span>比较分析</a></li><li><a href="#Ch7.S5.SS2" data-spy="Ch7.S5.SS2"><span class="n">7.5.2</span>未来方向</a></li></ol>
+      </div>
+      <div class="res">
+        <div class="otp-h">本节资源</div>
+<a href="/zh/explore/literature/?sec=7.5"><b>60</b> 篇引用文献</a><a href="/zh/explore/datasets/?sec=7.5"><b>52</b> 个数据集 &amp; 个基准测试</a><a href="/zh/explore/tools/?sec=7.5" title="Habitat-Sim, AI2-THOR, iGibson, ThreeDWorld, VirtualHome, Matterport3D Simulator"><b>8</b> 个工具 &amp; 个平台</a>      </div>
+      <div class="tools">
+        <button type="button" data-cite-section data-title="7.5 空间推理基准测试" data-url="/zh/read/7.5/">引用本节</button>
+        <button type="button" data-copy-link>复制链接</button>
+        <div class="fontsize" role="group" aria-label="文字大小"><button type="button" data-fs="-1" aria-label="缩小文字">A−</button><button type="button" data-fs="1" aria-label="放大文字">A+</button></div>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%207.5%20Spatial%20Reasoning%20Benchmarks&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/7.5/%20%28PDF%20p.%20227%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">报告错误</a>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+<div class="search-overlay" hidden data-search>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-head"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" placeholder="搜索章节、图表、论文、术语…" autocomplete="off" data-search-input><kbd>Esc</kbd></div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/reader.js?v=zh1"></script></body>
+</html>

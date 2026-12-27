@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.6 世界建模 · 空间智能手册</title>
+<meta name="description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:title" content="8.6 世界建模 · 空间智能手册">
+<meta property="og:description" content="空间智能：基础、架构、方法、应用与挑战。一本开放手册，探讨 AI 系统如何在空间中感知、表征、推理、生成与行动。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://spatial-agi.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/si-icon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/img/si-icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=zh1">
+<link rel="stylesheet" href="/assets/css/figures81-825.css?v=approved9">
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('theme',q);var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/figures91-924.css?v=approved9">
+<link rel="stylesheet" href="/assets/css/figures101-1116.css?v=approved1011">
+<link rel="stylesheet" href="/assets/css/figures121-145.css?v=approved1214">
+<link rel="stylesheet" href="/assets/css/figures41-42.css?v=approved4142">
+</head>
+<body class="is-reader">
+<a class="skip" href="#main">跳至内容</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/zh/" aria-label="空间智能手册首页">
+<img class="mark" src="/assets/img/si-logo-96.png" width="30" height="30" alt="">      <span class="brand-text"><span class="brand-name">空间智能</span></span>
+    </a>
+    <nav class="mainnav" aria-label="主导航">
+      <a class="nav-read" href="/zh/read/" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 5-1 7 .8 2-1.8 4.5-1.8 7-.8v11c-2.5-1-5-1-7 .8-2-1.8-4.5-1.8-7-.8z"/><path d="M10 5.3v11"/></svg>阅读</a>
+      <a href="/zh/explore/" >探索</a>
+      <a href="/zh/team/" >团队</a>
+      <a href="/zh/contribute/" >贡献</a>
+      <a class="nav-gh" href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener" title="Awesome Spatial Intelligence：GitHub 上的论文列表"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Awesome 清单<span class="gh-star" data-stars>★</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="histnav hide-xs" role="group" aria-label="历史">
+        <button class="iconbtn" type="button" data-hist="back" aria-label="后退" title="后退"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button class="iconbtn" type="button" data-hist="forward" aria-label="前进" title="前进"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+      </div>
+      <a class="langbtn" href="/read/8.6/" data-lang="en" hreflang="en" title="Switch to English">English</a>
+      <button class="searchbtn" type="button" data-open-search aria-label="搜索手册">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <span>搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z"/></svg>
+      </button>
+      <a class="btn btn-sm hide-sm" href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener" title="在 arXiv 上阅读 PDF">PDF</a>
+      <button class="iconbtn show-sm" type="button" data-menu aria-label="打开菜单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="main">
+<div class="reader" style="--pc: #7446D6" data-page="8.6">
+  <aside class="reader-toc" aria-label="目录">
+    <div class="reader-toc-in"><nav class="toc" aria-label="手册目录">
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/preface/">前言</a>
+    <a class="toc-link toc-front " href="/zh/read/notation/">符号表</a>
+    <a class="toc-link toc-front " href="/zh/read/glossary/">术语表</a>
+  </div>
+  <div class="toc-part" style="--pc: #A8722A">
+    <a class="toc-partlink " href="/zh/read/part-i/"><span class="roman">I</span><span>导论与背景</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-1/"><span class="n">1</span><span>空间智能：新兴的 AI 范式</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/1.1/"><span class="n">1.1</span><span>为什么是空间智能？为什么是现在？</span></a></li><li><a class="toc-link " href="/zh/read/1.2/"><span class="n">1.2</span><span>历史演进与里程碑</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-2/"><span class="n">2</span><span>变动中的定义：重探空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/2.1/"><span class="n">2.1</span><span>空间智能领域概览</span></a></li><li><a class="toc-link " href="/zh/read/2.2/"><span class="n">2.2</span><span>界定空间智能框架</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-3/"><span class="n">3</span><span>本手册的范围与结构</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/3.1/"><span class="n">3.1</span><span>空间智能的研究支柱</span></a></li><li><a class="toc-link " href="/zh/read/3.2/"><span class="n">3.2</span><span>手册的目标：绘制研究生态</span></a></li><li><a class="toc-link " href="/zh/read/3.3/"><span class="n">3.3</span><span>如何阅读本手册</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #3646F0">
+    <a class="toc-partlink " href="/zh/read/part-ii/"><span class="roman">II</span><span>空间感知表征：空间的构建模块</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-4/"><span class="n">4</span><span>单模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/4.1/"><span class="n">4.1</span><span>2D</span></a></li><li><a class="toc-link " href="/zh/read/4.2/"><span class="n">4.2</span><span>3D</span></a></li><li><a class="toc-link " href="/zh/read/4.3/"><span class="n">4.3</span><span>4D</span></a></li><li><a class="toc-link " href="/zh/read/4.4/"><span class="n">4.4</span><span>语言</span></a></li><li><a class="toc-link " href="/zh/read/4.5/"><span class="n">4.5</span><span>音频</span></a></li><li><a class="toc-link " href="/zh/read/4.6/"><span class="n">4.6</span><span>领域特定表征</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-5/"><span class="n">5</span><span>跨模态空间表征</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/5.1/"><span class="n">5.1</span><span>总览</span></a></li><li><a class="toc-link " href="/zh/read/5.2/"><span class="n">5.2</span><span>2D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.3/"><span class="n">5.3</span><span>3D-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.4/"><span class="n">5.4</span><span>音频-文本</span></a></li><li><a class="toc-link " href="/zh/read/5.5/"><span class="n">5.5</span><span>视觉-视觉</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #7446D6">
+    <a class="toc-partlink " href="/zh/read/part-iii/"><span class="roman">III</span><span>空间智能：从感知到生成</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-6/"><span class="n">6</span><span>空间感知</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/6.1/"><span class="n">6.1</span><span>空间实体识别</span></a></li><li><a class="toc-link " href="/zh/read/6.2/"><span class="n">6.2</span><span>空间定位与位置估计</span></a></li><li><a class="toc-link " href="/zh/read/6.3/"><span class="n">6.3</span><span>空间结构构建</span></a></li><li><a class="toc-link " href="/zh/read/6.4/"><span class="n">6.4</span><span>时空感知</span></a></li><li><a class="toc-link " href="/zh/read/6.5/"><span class="n">6.5</span><span>多模态空间感知</span></a></li><li><a class="toc-link " href="/zh/read/6.6/"><span class="n">6.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-7/"><span class="n">7</span><span>空间推理</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/7.1/"><span class="n">7.1</span><span>基于规则的符号空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.2/"><span class="n">7.2</span><span>基于学习的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.3/"><span class="n">7.3</span><span>基础模型驱动的空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.4/"><span class="n">7.4</span><span>混合空间推理</span></a></li><li><a class="toc-link " href="/zh/read/7.5/"><span class="n">7.5</span><span>空间推理基准测试</span></a></li><li><a class="toc-link " href="/zh/read/7.6/"><span class="n">7.6</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" open>
+      <summary><a class="toc-chlink " href="/zh/read/chapter-8/"><span class="n">8</span><span>空间重建与生成</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/8.1/"><span class="n">8.1</span><span>2D 空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.2/"><span class="n">8.2</span><span>3D 空间重建与生成</span></a></li><li><a class="toc-link " href="/zh/read/8.3/"><span class="n">8.3</span><span>视频空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.4/"><span class="n">8.4</span><span>运动生成</span></a></li><li><a class="toc-link " href="/zh/read/8.5/"><span class="n">8.5</span><span>4D 空间生成</span></a></li><li><a class="toc-link is-current" href="/zh/read/8.6/"><span class="n">8.6</span><span>世界建模</span></a></li><li><a class="toc-link " href="/zh/read/8.7/"><span class="n">8.7</span><span>程序化与符号空间生成</span></a></li><li><a class="toc-link " href="/zh/read/8.8/"><span class="n">8.8</span><span>总结与展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #11899A">
+    <a class="toc-partlink " href="/zh/read/part-iv/"><span class="roman">IV</span><span>应用</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-9/"><span class="n">9</span><span>面向具身系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/9.1/"><span class="n">9.1</span><span>机器人操作</span></a></li><li><a class="toc-link " href="/zh/read/9.2/"><span class="n">9.2</span><span>自动驾驶</span></a></li><li><a class="toc-link " href="/zh/read/9.3/"><span class="n">9.3</span><span>可穿戴 AI 系统</span></a></li><li><a class="toc-link " href="/zh/read/9.4/"><span class="n">9.4</span><span>空中智能体</span></a></li><li><a class="toc-link " href="/zh/read/9.5/"><span class="n">9.5</span><span>仓储与工业物流</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-10/"><span class="n">10</span><span>面向虚拟现实的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/10.1/"><span class="n">10.1</span><span>AR/VR/XR</span></a></li><li><a class="toc-link " href="/zh/read/10.2/"><span class="n">10.2</span><span>娱乐</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-11/"><span class="n">11</span><span>面向地理空间系统的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/11.1/"><span class="n">11.1</span><span>数字孪生</span></a></li><li><a class="toc-link " href="/zh/read/11.2/"><span class="n">11.2</span><span>GeoAI</span></a></li><li><a class="toc-link " href="/zh/read/11.3/"><span class="n">11.3</span><span>航空航天工程</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-12/"><span class="n">12</span><span>面向生物医学与自然科学的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/12.1/"><span class="n">12.1</span><span>医学与临床医疗</span></a></li><li><a class="toc-link " href="/zh/read/12.2/"><span class="n">12.2</span><span>自然科学</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-13/"><span class="n">13</span><span>面向智能辅助的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/13.1/"><span class="n">13.1</span><span>引言</span></a></li><li><a class="toc-link " href="/zh/read/13.2/"><span class="n">13.2</span><span>系统概述</span></a></li><li><a class="toc-link " href="/zh/read/13.3/"><span class="n">13.3</span><span>关键任务 1：管理物理环境</span></a></li><li><a class="toc-link " href="/zh/read/13.4/"><span class="n">13.4</span><span>关键任务 2：共同生活与协作</span></a></li><li><a class="toc-link " href="/zh/read/13.5/"><span class="n">13.5</span><span>关键任务 3：赋能脆弱用户</span></a></li><li><a class="toc-link " href="/zh/read/13.6/"><span class="n">13.6</span><span>已有工具与系统</span></a></li><li><a class="toc-link " href="/zh/read/13.7/"><span class="n">13.7</span><span>挑战</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-14/"><span class="n">14</span><span>面向其他领域的空间智能</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/14.1/"><span class="n">14.1</span><span>建筑、工程与施工</span></a></li><li><a class="toc-link " href="/zh/read/14.2/"><span class="n">14.2</span><span>体育分析与表现</span></a></li><li><a class="toc-link " href="/zh/read/14.3/"><span class="n">14.3</span><span>文化遗产与考古学</span></a></li><li><a class="toc-link " href="/zh/read/14.4/"><span class="n">14.4</span><span>海洋与水下系统</span></a></li><li><a class="toc-link " href="/zh/read/14.5/"><span class="n">14.5</span><span>零售与智能空间</span></a></li><li><a class="toc-link " href="/zh/read/14.6/"><span class="n">14.6</span><span>展望</span></a></li>      </ul>
+    </details>
+  </div>
+  <div class="toc-part" style="--pc: #C0436E">
+    <a class="toc-partlink " href="/zh/read/part-v/"><span class="roman">V</span><span>讨论与未来</span></a>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-15/"><span class="n">15</span><span>基础：空间智能需要什么</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/15.1/"><span class="n">15.1</span><span>空间可观测性与可识别性</span></a></li><li><a class="toc-link " href="/zh/read/15.2/"><span class="n">15.2</span><span>表征与状态充分性</span></a></li><li><a class="toc-link " href="/zh/read/15.3/"><span class="n">15.3</span><span>持久世界状态与信念更新</span></a></li><li><a class="toc-link " href="/zh/read/15.4/"><span class="n">15.4</span><span>预测有效性与物理依据</span></a></li><li><a class="toc-link " href="/zh/read/15.5/"><span class="n">15.5</span><span>情境化与交互式空间智能</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-16/"><span class="n">16</span><span>研究空白与未来方向</span></a></summary>
+      <ul>
+<li><a class="toc-link " href="/zh/read/16.1/"><span class="n">16.1</span><span>循环各环节的研究空白</span></a></li><li><a class="toc-link " href="/zh/read/16.2/"><span class="n">16.2</span><span>基准测试空白</span></a></li><li><a class="toc-link " href="/zh/read/16.3/"><span class="n">16.3</span><span>部署瓶颈</span></a></li><li><a class="toc-link " href="/zh/read/16.4/"><span class="n">16.4</span><span>未来方向</span></a></li>      </ul>
+    </details>
+    <details class="toc-ch" >
+      <summary><a class="toc-chlink " href="/zh/read/chapter-17/"><span class="n">17</span><span>结论</span></a></summary>
+      <ul>
+      </ul>
+    </details>
+  </div>
+  <div class="toc-group">
+    <a class="toc-link toc-front " href="/zh/read/references/">参考文献</a>
+    <a class="toc-link toc-front " href="/zh/read/contributions/">作者贡献</a>
+  </div>
+</nav></div>
+  </aside>
+  <main class="reader-main">
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <nav class="crumbs" aria-label="面包屑导航"><a href="/zh/read/">目录</a><span class="sep">/</span><a href="/zh/read/part-iii/">第 III 部分</a><span class="sep">/</span><a href="/zh/read/chapter-8/">第 8 章</a></nav>
+    <header class="page-head kind-section">
+        <div class="kicker"><a href="/zh/read/chapter-8/">第 8 章 · 空间重建与生成</a></div>
+        <h1><span class="secnum">8.6</span>世界建模</h1>
+      <div class="meta">
+<a class="meta-pdf" href="/assets/spatial-intelligence-handbook.pdf#page=312" title="在 PDF 中打开本页">PDF 第 312 页</a><span class="dot">·</span>        <span>阅读需 25 分钟</span>
+      </div>
+    </header>
+    <article class="prose" data-pagefind-body data-pagefind-meta="title:8.6 World Modeling">
+<div id="Ch8.S6.p1" class="ltx_para">
+<p class="ltx_p">尽管“世界模型”这一概念在人工智能研究中日益流行，但它尚未拥有统一或普遍公认的定义。其思想根源可追溯至心理学家 Kenneth Craik，他在 1943 年的专著<em class="ltx_font_italic">《The Nature of Explanation》</em>中指出，心智“在头脑中携带着关于外部现实及自身可能行动的‘小型模型’”。最初，世界模型指的是个体对外部现实的内部表征；当代人工智能已将该概念从心理表征扩展到物理与空间环境的结构化模型。</p>
+</div>
+<div id="Ch8.S6.p2" class="ltx_para">
+<p class="ltx_p">Fei-Fei Li 用如下表述刻画了当前 AI 系统与物理理解之间的差距<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-5" data-k="Feifei2025spatial">5</a>]</cite>：现代大语言模型就像“黑暗中的文字匠”，精于符号却与赋予其意义的物理世界相割裂，而具备能力的 AI 必须转而理解 3D 空间、在其中行动并对其进行推理。在这一观点下，世界模型是新一代<em class="ltx_font_italic">生成式</em>模型，它们模拟、预测并想象世界的动力学，而不仅仅是描述世界，这便将世界建模与空间智能联系起来。</p>
+</div>
+<div id="Ch8.S6.p3" class="ltx_para">
+<p class="ltx_p">与 Li 的生成式视角相补充，另一个有影响力的表述来自 Yann LeCun<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-16" data-k="lecun2022path">16</a>]</cite>。他将世界模型描述为一个能够预测世界在给定当前状态和一个动作时将如何演化的系统。形式上，它接收当前状态<math id="Ch8.S6.p3.m1" alttext="S(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>S</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(t)</annotation></semantics></math>和一个动作<math id="Ch8.S6.p3.m2" alttext="A(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>A</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(t)</annotation></semantics></math>，并产生对下一状态的预测<math id="Ch8.S6.p3.m3" alttext="S^{\prime}(t+1)" display="inline" data-pagefind-ignore="all"><semantics><mrow><msup><mi>S</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">S^{\prime}(t+1)</annotation></semantics></math>；在许多情况下，它还会整合外部感官观测<math id="Ch8.S6.p3.m4" alttext="O(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>O</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(t)</annotation></semantics></math>以更新其内部状态。这一预测关系可以简洁地写为</p>
+<table id="Ch8.E71" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E71.m1" alttext="\hat{S}(t+1)=W_{\theta}\big{(}S(t),\,A(t),\,O(t)\big{)}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><mover accent="true"><mi>S</mi><mo>^</mo></mover><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><msub><mi>W</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><mi>S</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.337em">,</mo><mrow><mi>A</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.337em">,</mo><mrow><mi>O</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\hat{S}(t+1)=W_{\theta}\big{(}S(t),\,A(t),\,O(t)\big{)},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.71)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">其中<math id="Ch8.S6.p3.m5" alttext="W_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>W</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">W_{\theta}</annotation></semantics></math>表示由<math id="Ch8.S6.p3.m6" alttext="\theta" display="inline" data-pagefind-ignore="all"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>参数化的已学习世界模型。对照本章的条件生成主干（公式 (<a href="/zh/read/8.1/#Ch8.E2" class="xref" data-x="Ch8.E2"><span>8.2</span></a>)），<math id="Ch8.S6.p3.m7" alttext="W_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>W</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">W_{\theta}</annotation></semantics></math>占据生成器的位置，但其解码器是状态转移预测器而非像素或几何渲染器；正是在这一意义上，世界建模将第 <a href="/zh/read/chapter-8/" class="xref" data-x="Ch8"><span>8</span></a> 章从重建扩展到预测。究竟什么构成“状态”仍无定论：一些工作将其定义为一个紧凑的潜在表征，世界模型在其中以抽象的语义层面运行，正如人类认知预测事件时并不模拟每个物理细节一样。</p>
+</div>
+<div id="Ch8.S6.p4" class="ltx_para">
+<p class="ltx_p">尽管世界建模尚无任何被普遍接受的定义，但一项文献综述<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2329" data-k="fung2025embodied">2329</a>, <a class="cite" href="/zh/read/references/#ref-2330" data-k="li2025comprehensive">2330</a>, <a class="cite" href="/zh/read/references/#ref-2331" data-k="ding2025understanding">2331</a>, <a class="cite" href="/zh/read/references/#ref-183" data-k="kong20253d">183</a>]</cite>揭示了三种反复出现的范式，即公式 (<a href="/zh/read/8.6/#Ch8.E71" class="xref" data-x="Ch8.E71"><span>8.71</span></a>) 的三种实现，它们的区别在于所预测的内容。<span class="ltx_font_bold">表征世界模型</span>学习能够捕获环境状态与动力学的抽象潜在空间。<span class="ltx_font_bold">生成式世界模型</span>通过数据驱动或混合机制显式模拟或生成世界的未来状态。<span class="ltx_font_bold">心理世界模型</span>旨在推断并表征人类或智能体的心理状态，从而支持社会推理与心智理论（Theory-of-Mind，ToM）能力。图 <a href="/zh/read/8.6/#Ch8.F24" class="xref" data-x="Ch8.F24"><span>8.24</span></a> 对三者进行了并排对比。</p>
+</div>
+<figure id="Ch8.F24" class="ltx_figure native"><div class="nf nf-rl nf-f8 nf-824" data-nf="f8" data-pagefind-ignore="all"><svg class="nf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 525" role="group" aria-label="图 8.24：交互式重建"><defs><marker id="f824-head" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#3646f0"/></marker></defs><rect width="1000" height="525" fill="white"/><g class="f8-scaffold"><text x="500" y="21" text-anchor="middle" style="font-family:Figure711Sans;font-size:13px;font-style:normal;font-weight:400;fill:#858585">三种范式都内化了世界的结构、动力学和语义；它们的区别在于所预测的内容。</text></g><g class="rl-zone" data-k="panel-0" tabindex="0" role="button" aria-pressed="false" aria-label="表征世界模型"><rect x="36" y="113" width="260" height="87" rx="3" fill="#f7f7f7" stroke="#555" stroke-width="1"/><rect x="36" y="245" width="260" height="93" rx="3" fill="#dde9f6" stroke="#555" stroke-width="1"/><rect x="36" y="389" width="260" height="67" rx="3" fill="#f7f7f7" stroke="#555" stroke-width="1"/><path d="M166 202V242" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#f824-head)" class="f8-flow rl-route"/><path d="M166 340V385" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#f824-head)" class="f8-flow rl-route"/><text x="166" y="61" text-anchor="middle" style="font-family:Figure711Sans;font-size:19px;font-style:normal;font-weight:700;fill:#29363f">(a) 表征</text><text x="166" y="85" text-anchor="middle" style="font-family:Figure711Sans;font-size:19px;font-style:normal;font-weight:700;fill:#29363f">世界模型</text><text x="166" y="141" text-anchor="middle" style="font-family:Figure711Sans;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">多模态</text><text x="166" y="164" text-anchor="middle" style="font-family:Figure711Sans;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">观测</text><text x="166" y="273" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">编码器 Eₒ</text><text x="166" y="296" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">+ 潜在预测器 Pₛ</text><text x="166" y="417" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">潜在状态</text><text x="166" y="440" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">S(t+1)</text><text x="166" y="477" text-anchor="middle" style="font-family:Cambria Math;font-size:14px;font-style:italic;font-weight:400;fill:#888">在潜在空间中预测</text><text x="166" y="494" text-anchor="middle" style="font-family:Figure711Sans;font-size:14px;font-style:normal;font-weight:400;fill:#888">例如 JEPA、DINO-WM</text><text x="166" y="511" text-anchor="middle" style="font-family:Figure711Sans;font-size:14px;font-style:normal;font-weight:400;fill:#888">（公式 8.72）</text><rect class="rl-hit" x="0" y="35" width="333" height="490"/></g><g class="rl-zone" data-k="panel-1" tabindex="0" role="button" aria-pressed="false" aria-label="生成式世界模型"><rect x="369" y="113" width="260" height="87" rx="3" fill="#f7f7f7" stroke="#555" stroke-width="1"/><rect x="369" y="245" width="260" height="93" rx="3" fill="#dde9f6" stroke="#555" stroke-width="1"/><rect x="369" y="389" width="260" height="67" rx="3" fill="#f7f7f7" stroke="#555" stroke-width="1"/><path d="M499 202V242" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#f824-head)" class="f8-flow rl-route"/><path d="M499 340V385" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#f824-head)" class="f8-flow rl-route"/><text x="499" y="61" text-anchor="middle" style="font-family:Figure711Sans;font-size:19px;font-style:normal;font-weight:700;fill:#29363f">(b) 生成式</text><text x="499" y="85" text-anchor="middle" style="font-family:Figure711Sans;font-size:19px;font-style:normal;font-weight:700;fill:#29363f">世界模型</text><text x="499" y="141" text-anchor="middle" style="font-family:Figure711Sans;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">状态与动作</text><text x="499" y="164" text-anchor="middle" style="font-family:Figure711Sans;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">(O₁:ₜ, A₁:ₜ)</text><text x="499" y="273" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">生成模型</text><text x="499" y="296" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">pθ(Oₜ₊₁:ₜ₊ₕ | ·)</text><text x="499" y="417" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">合成的未来</text><text x="499" y="440" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">Oₜ₊₁:ₜ₊ₕ</text><text x="499" y="477" text-anchor="middle" style="font-family:Cambria Math;font-size:14px;font-style:italic;font-weight:400;fill:#888">建模未来状态</text><text x="499" y="494" text-anchor="middle" style="font-family:Figure711Sans;font-size:14px;font-style:normal;font-weight:400;fill:#888">例如 Sora、Genie、Cosmos</text><text x="499" y="511" text-anchor="middle" style="font-family:Figure711Sans;font-size:14px;font-style:normal;font-weight:400;fill:#888">（公式 8.73）</text><rect class="rl-hit" x="333" y="35" width="334" height="490"/></g><g class="rl-zone" data-k="panel-2" tabindex="0" role="button" aria-pressed="false" aria-label="心理世界模型"><rect x="702" y="113" width="260" height="87" rx="3" fill="#f7f7f7" stroke="#555" stroke-width="1"/><rect x="702" y="245" width="260" height="93" rx="3" fill="#dde9f6" stroke="#555" stroke-width="1"/><rect x="702" y="389" width="260" height="67" rx="3" fill="#f7f7f7" stroke="#555" stroke-width="1"/><path d="M832 202V242" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#f824-head)" class="f8-flow rl-route"/><path d="M832 340V385" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#f824-head)" class="f8-flow rl-route"/><text x="832" y="61" text-anchor="middle" style="font-family:Figure711Sans;font-size:19px;font-style:normal;font-weight:700;fill:#29363f">(c) 心理</text><text x="832" y="85" text-anchor="middle" style="font-family:Figure711Sans;font-size:19px;font-style:normal;font-weight:700;fill:#29363f">世界模型</text><text x="832" y="141" text-anchor="middle" style="font-family:Figure711Sans;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">被观测智能体</text><text x="832" y="164" text-anchor="middle" style="font-family:Figure711Sans;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">行为 Oᴬ</text><text x="832" y="273" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">心理状态推断</text><text x="832" y="296" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">M(z)：信念、</text><text x="832" y="319" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">欲望、意图</text><text x="832" y="417" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">预测动作</text><text x="832" y="440" text-anchor="middle" style="font-family:Cambria Math;font-size:18px;font-style:normal;font-weight:400;fill:#29363f">Âₜ₊₁</text><text x="832" y="477" text-anchor="middle" style="font-family:Cambria Math;font-size:14px;font-style:italic;font-weight:400;fill:#888">关于心智的推理</text><text x="832" y="494" text-anchor="middle" style="font-family:Figure711Sans;font-size:14px;font-style:normal;font-weight:400;fill:#888">（心智理论，BDI）</text><text x="832" y="511" text-anchor="middle" style="font-family:Figure711Sans;font-size:14px;font-style:normal;font-weight:400;fill:#888">（公式 8.75）</text><rect class="rl-hit" x="667" y="35" width="333" height="490"/></g></svg><div class="nf-card" hidden role="status"></div><script class="nf-info" type="application/json">{"panel-0":{"t":"表征世界模型","b":"图 8.24 中的表征世界模型。沿独立连接线查看图示输入、中间表征与输出之间如何关联。"},"panel-1":{"t":"生成式世界模型","b":"图 8.24 中的生成式世界模型。沿独立连接线查看图示输入、中间表征与输出之间如何关联。"},"panel-2":{"t":"心理世界模型","b":"图 8.24 中的心理世界模型。沿独立连接线查看图示输入、中间表征与输出之间如何关联。"}}</script></div>
+<figcaption class="ltx_centering"><span class="cap-tag">图 8.24</span><span>世界建模的三种范式，都是公式 (<a href="/zh/read/8.6/#Ch8.E71" class="xref" data-x="Ch8.E71"><span>8.71</span></a>) 中转移<math id="Ch8.F24.m2" alttext="\hat{S}(t{+}1)=W_{\theta}(S(t),A(t),O(t))" display="inline" data-pagefind-ignore="all"><semantics><mrow><mrow><mover accent="true"><mi>S</mi><mo>^</mo></mover><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><msub><mi>W</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>S</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>,</mo><mrow><mi>A</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>,</mo><mrow><mi>O</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">\hat{S}(t{+}1)=W_{\theta}(S(t),A(t),O(t))</annotation></semantics></math>的实例，区别在于所预测的内容：(a) 潜在状态，(b) 未来观测，(c) 另一智能体的心理状态与下一动作。</span></figcaption>
+</figure>
+<section>
+<h2 class="h-subsection" id="Ch8.S6.SS1"><span class="secnum">8.6.1</span>表征世界模型<a class="anchor" href="#Ch8.S6.SS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><section>
+<h3 class="h-subsubsection" id="Ch8.S6.SS1.SSS1"><span class="secnum">8.6.1.1</span>定义<a class="anchor" href="#Ch8.S6.SS1.SSS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch8.S6.SS1.SSS1.p1" class="ltx_para">
+<p class="ltx_p">表征世界模型通过将多模态观测压缩为结构化且具有预测性的嵌入来学习环境的内部潜在描述，优先提取物理与语义规律，而非生成照片级逼真像素。正如大语言模型通过自监督预训练学习抽象语言表征一样，表征世界模型在“世界数据”上训练，以推断支配物理与语义动力学的原理；其目标是预测世界在抽象层面如何演化，而不是重建像素。潜在状态意在编码对象及其属性（形状、大小、外观、材质）、它们的空间关系（拓扑、距离、构型）、支配场景如何演化的动力学，以及结果对动作的因果依赖。借助这样的状态，智能体可以在长时程上进行预测、推理和规划，而无需在感官空间中操作。</p>
+</div>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch8.S6.SS1.SSS2"><span class="secnum">8.6.1.2</span>多模态感知<a class="anchor" href="#Ch8.S6.SS1.SSS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch8.S6.SS1.SSS2.p1" class="ltx_para">
+<p class="ltx_p">世界模型利用多种感官流，其编码是第 <a href="/zh/read/chapter-6/" class="xref" data-x="Ch6"><span>6</span></a> 章的主题。视觉占主导地位：图像、尤其是视频承载了对象、几何、交互和时间动力学，现代系统依赖以对比式视觉—语言目标训练的大容量编码器来获得语义与几何先验。音频提供关于事件和周围环境物理状态的直接证据，而语言只能以符号方式传达这些信息。当视觉不可靠、被遮挡或不可用时（例如在包内抓取、精细操作、工具使用），触觉不可或缺，但由于触觉传感器有限且触觉数据难以大规模采集，触觉仍未被充分探索。</p>
+</div>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch8.S6.SS1.SSS3"><span class="secnum">8.6.1.3</span>世界表征建模<a class="anchor" href="#Ch8.S6.SS1.SSS3" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><section id="Ch8.S6.SS1.SSS3.Px1">
+<div id="Ch8.S6.SS1.SSS3.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">面向视觉的建模。</strong>表征世界建模的一条主要路线从视觉观测构建潜在空间：视频帧通过自监督学习被编码到紧凑的潜在空间，转移模型根据过去的潜在状态和动作预测未来潜在状态，这比像素空间预测更高效地捕获视觉世界的动力学。具体而言，编码器<math id="Ch8.S6.SS1.SSS3.Px1.p1.m1" alttext="E_{\phi}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>E</mi><mi>ϕ</mi></msub><annotation encoding="application/x-tex">E_{\phi}</annotation></semantics></math>将观测映射为潜在状态，预测器<math id="Ch8.S6.SS1.SSS3.Px1.p1.m2" alttext="P_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>P</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">P_{\theta}</annotation></semantics></math>经过训练以最小化完全在潜在空间中定义的预测损失，</p>
+<table id="Ch8.E72" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E72.m1" alttext="\mathcal{L}_{\text{rep}}(\theta,\phi)=\mathbb{E}\!\left[\,\big{\lVert}P_{%
+\theta}\big{(}E_{\phi}(O_{\leq t}),\,A(t)\big{)}-\operatorname{sg}\!\big{(}E_{%
+\bar{\phi}}(O_{t+1})\big{)}\big{\rVert}^{2}\,\right]," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><msub><mi>ℒ</mi><mtext>rep</mtext></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>θ</mi><mo>,</mo><mi>ϕ</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mpadded width="0.497em"><mi>𝔼</mi></mpadded><mo>⁢</mo><mrow><mo>[</mo><msup><mrow><mo fence="true" lspace="0.170em" mathsize="120%" rspace="0em">∥</mo><mrow><mrow><msub><mi>P</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msub><mi>E</mi><mi>ϕ</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>O</mi><mrow><mi></mi><mo>≤</mo><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.337em">,</mo><mrow><mi>A</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mo>−</mo><mrow><mpadded width="0.812em"><mi>sg</mi></mpadded><mo>⁡</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msub><mi>E</mi><mover accent="true"><mi>ϕ</mi><mo>¯</mo></mover></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>O</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo fence="true" lspace="0em" mathsize="120%" rspace="0em">∥</mo></mrow><mn>2</mn></msup><mo>]</mo></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathcal{L}_{\text{rep}}(\theta,\phi)=\mathbb{E}\!\left[\,\big{\lVert}P_{%
+\theta}\big{(}E_{\phi}(O_{\leq t}),\,A(t)\big{)}-\operatorname{sg}\!\big{(}E_{%
+\bar{\phi}}(O_{t+1})\big{)}\big{\rVert}^{2}\,\right],</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.72)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">其中<math id="Ch8.S6.SS1.SSS3.Px1.p1.m3" alttext="\operatorname{sg}(\cdot)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>sg</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mo lspace="0em" rspace="0em">⋅</mo><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{sg}(\cdot)</annotation></semantics></math>表示停止梯度算子，<math id="Ch8.S6.SS1.SSS3.Px1.p1.m4" alttext="E_{\bar{\phi}}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>E</mi><mover accent="true"><mi>ϕ</mi><mo>¯</mo></mover></msub><annotation encoding="application/x-tex">E_{\bar{\phi}}</annotation></semantics></math>是缓慢更新的目标编码器。该目标以被取为抽象嵌入而非原始像素的预测状态<math id="Ch8.S6.SS1.SSS3.Px1.p1.m5" alttext="\hat{S}(t+1)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mover accent="true"><mi>S</mi><mo>^</mo></mover><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\hat{S}(t+1)</annotation></semantics></math>，实例化了公式 (<a href="/zh/read/8.6/#Ch8.E71" class="xref" data-x="Ch8.E71"><span>8.71</span></a>) 中的转移（图 <a href="/zh/read/8.6/#Ch8.F24" class="xref" data-x="Ch8.F24"><span>8.24</span></a>(a)），这正是表征世界模型能够高效捕获动力学、同时舍弃感知上显著但预测上无关细节的原因。</p>
+</div>
+<div id="Ch8.S6.SS1.SSS3.Px1.p2" class="ltx_para">
+<p class="ltx_p"><em class="ltx_font_italic">World Models</em> 架构<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-4" data-k="ha2018world">4</a>]</cite>将问题分解为基于 VAE 的视觉模型、基于 RNN 的记忆模型和一个轻量级控制器；视觉与记忆组件在无监督条件下从原始像素学习潜在动力学，随后控制器在“梦境”环境中学习其行为，这极大简化了策略学习。Dreamer 系列智能体将这一思想带入大规模强化学习：Dreamer<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-138" data-k="hafner2019dreamer">138</a>]</cite>从像素学习潜在动力学模型，并完全在想象的潜在轨迹上训练行动者与评论家，DreamerV3<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-143" data-k="hafner2023mastering">143</a>]</cite>则将单一配置应用于广泛领域。MuZero<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-139" data-k="schrittwieser2020mastering">139</a>]</cite>学习一个仅预测规划所需量（奖励、价值和策略）的模型，并通过树搜索进行规划，在未被给予规则的情况下掌握了 Atari、围棋、国际象棋和将棋。</p>
+</div>
+<div id="Ch8.S6.SS1.SSS3.Px1.p3" class="ltx_para">
+<p class="ltx_p">Yann LeCun 的自主智能框架提出联合嵌入预测架构（Joint Embedding Predictive Architecture，JEPA）<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-16" data-k="lecun2022path">16</a>]</cite>作为构建世界模型的核心机制。JEPA 通过自监督目标而非像素级重建来学习潜在表征与预测，公式 (<a href="/zh/read/8.6/#Ch8.E72" class="xref" data-x="Ch8.E72"><span>8.72</span></a>) 是其一般形式。I-JEPA<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-142" data-k="assran2023jepa">142</a>]</cite>首先在图像上实例化了该架构，从可见上下文块预测被遮挡目标区域的嵌入；V-JEPA<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2332" data-k="bardes2024vjepa">2332</a>]</cite>将相同的特征预测目标扩展到视频，<em class="ltx_font_italic">在潜在空间中</em>预测被遮挡的时空嵌入，无需像素重建、文本或负样本，从而避免了像素预测的成本与歧义。V-JEPA 2<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-146" data-k="assran2025vjepa">146</a>]</cite>将这一编码器转变为世界模型。它在超过一百万小时的互联网视频上预训练，并以动作条件预测器 V-JEPA 2-AC 加以扩展，该预测器在不到 62 小时的无标注机器人视频上后训练；在 Franka 机械臂上零样本部署时，它通过规划使预测嵌入到达目标图像的动作来抓取和放置物体。</p>
+</div>
+<div id="Ch8.S6.SS1.SSS3.Px1.p4" class="ltx_para">
+<p class="ltx_p">公式 (<a href="/zh/read/8.6/#Ch8.E72" class="xref" data-x="Ch8.E72"><span>8.72</span></a>) 中的停止梯度和缓慢更新的目标编码器仅用于防止表征坍缩，而最新的 JEPA 工作将它们移除。LeJEPA<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2333" data-k="balestriero2025lejepa">2333</a>]</cite>表明各向同性高斯分布是下游预测的最优嵌入分布，并用单一的 sketch 正则化器（SIGReg）加以约束，仅留下一个权衡超参数，且无需教师—学生机制。LeWorldModel<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2334" data-k="maes2026leworldmodel">2334</a>]</cite>使用相同的正则化器，仅用两个损失项就从原始像素端到端训练动作条件的 JEPA 世界模型；它约有 15M 参数，可在单个 GPU 上训练，规划速度比基于基础模型编码器的世界模型快最多 48 倍，且其潜在表征对物理量的编码足以标记物理上不合理的事件。这一原理也已延伸到语言领域：VL-JEPA<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-197" data-k="chen2025vl">197</a>]</cite>预测目标文本的连续嵌入而非生成词元，LLM-JEPA<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2335" data-k="huang2026llmjepa">2335</a>]</cite>在语言模型的下一词元训练中加入嵌入预测目标。</p>
+</div>
+<div id="Ch8.S6.SS1.SSS3.Px1.p5" class="ltx_para">
+<p class="ltx_p">DINO-World<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2336" data-k="baldassarre2025back">2336</a>]</cite>则冻结 DINOv2 作为通用视觉编码器（其特征已具备语义性、几何性和以对象为中心的特点），从大规模无标注视频中学习潜在空间预测器，并加入动作条件预测以建模干预如何改变未来视觉状态。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS1.SSS3.Px2">
+<div id="Ch8.S6.SS1.SSS3.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">混合世界建模。</strong>另一个重要方向将表征学习扩展到视觉之外，融合 LiDAR、相机轨迹或多视角几何信号等额外模态。这些混合模型旨在通过注入显式空间结构、深度线索和几何一致性约束，克服纯视觉潜在空间的局限。例如，MUVO<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1453" data-k="bogdoll2025muvo">1453</a>]</cite>是一个多模态生成式世界模型，从同步的相机与 LiDAR 流中联合学习。通过将 LiDAR 导出的深度先验整合到潜在世界表征中，MUVO 在自动驾驶环境中实现了更可靠的 3D 场景预测、改进的物体运动建模和长时程预测。UniWorld<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2337" data-k="min2023uniworld">2337</a>]</cite>提出一种统一的预训练架构，融合 3D 目标检测、运动预测与场景表征学习。通过联合训练 BEV 特征、时间动力学和多传感器上下文，UniWorld 生成结构化的潜在状态，同时支持感知与轨迹预测。Aether<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2338" data-k="zhu2025aether">2338</a>]</cite>提出一种几何感知的统一世界模型，将相机轨迹视为显式动作信号。这使模型能够学习动作条件的场景转移并执行预测性视觉规划。通过将自运动与几何一致性约束绑定，Aether 生成空间连贯的未来预测，并在 3D 感知的潜在空间内支持反事实模拟。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS1.SSS3.Px3">
+<div id="Ch8.S6.SS1.SSS3.Px3.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">面向语言的世界建模。</strong>最后一个类别将语言视为潜在世界表征的核心媒介。这提出了一个重要问题：<em class="ltx_font_italic">大语言模型本身能否被视为世界模型？</em>从形式角度看，大语言模型确实与经典世界模型具有结构相似性。它们维护内部状态，将文本上下文视为观测，接受提示词作为改变这些状态的动作，并生成对应于推断未来状态的预测。Dynalang<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2339" data-k="lin2023learning">2339</a>]</cite>等模型表明，自然语言可以作为通用中间表征，用于编码环境状态、预测转移并表达因果关系。大语言模型还展现出从海量文本语料中获得的关于常识物理、直观因果性和人类行为的涌现知识。然而，其局限仍然明显：它们是在符号描述而非与物理世界直接交互上训练的；其内部动力学更多反映语言统计而非物理定律；其世界表征往往稀疏、碎片化，并与几何或时间连续性脱节。因此，尽管大语言模型可以被解释为语言驱动的世界模型，其预测能力主要是符号性的和语义性的，而非扎根于空间或物理理解。这一解读已开始被直接检验：Li<span class="ltx_font_italic">等人</span><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1618" data-k="li2026wordworld">1618</a>]</cite>训练大语言模型在基于文本的环境中进行下一状态预测，发现给定足够的交互数据，它们能保持连贯的潜在状态，并随数据和模型规模可预测地扩展；不过，随着环境变得更复杂、智能体行为超出训练轨迹覆盖范围，其给智能体带来的收益会缩小。</p>
+</div>
+</section>
+</section>
+</section>
+<section>
+<h2 class="h-subsection" id="Ch8.S6.SS2"><span class="secnum">8.6.2</span>生成式世界模型<a class="anchor" href="#Ch8.S6.SS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><div id="Ch8.S6.SS2.p1" class="ltx_para">
+<p class="ltx_p">与基于表征的基础模型不同，生成式世界模型专注于显式预测未来状态或合成环境随时间的演化。这些模型不只是学习紧凑的潜在编码，而是旨在模拟世界在不同条件下可能如何变化，捕获时间动力学与因果结构。公式 (<a href="/zh/read/8.6/#Ch8.E72" class="xref" data-x="Ch8.E72"><span>8.72</span></a>) 的表征范式在抽象潜在空间中预测，而生成式世界模型学习未来观测上的显式条件分布，并可在时域<math id="Ch8.S6.SS2.p1.m1" alttext="H" display="inline" data-pagefind-ignore="all"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>上自回归展开，</p>
+<table id="Ch8.E73" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E73.m1" alttext="p_{\theta}\big{(}O_{t+1:t+H}\mid O_{\leq t},\,A_{t:t+H-1}\big{)}=\prod_{k=0}^{%
+H-1}p_{\theta}\big{(}O_{t+k+1}\mid O_{\leq t+k},\,A(t+k)\big{)}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><msub><mi>p</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msub><mi>O</mi><mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mo lspace="0.278em" rspace="0.278em">:</mo><mrow><mi>t</mi><mo>+</mo><mi>H</mi></mrow></mrow></msub><mo>∣</mo><mrow><msub><mi>O</mi><mrow><mi></mi><mo>≤</mo><mi>t</mi></mrow></msub><mo rspace="0.337em">,</mo><msub><mi>A</mi><mrow><mi>t</mi><mo lspace="0.278em" rspace="0.278em">:</mo><mrow><mrow><mi>t</mi><mo>+</mo><mi>H</mi></mrow><mo>−</mo><mn>1</mn></mrow></mrow></msub></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><munderover><mo movablelimits="false">∏</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>H</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><msub><mi>p</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msub><mi>O</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mrow><msub><mi>O</mi><mrow><mi></mi><mo>≤</mo><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></mrow></msub><mo rspace="0.337em">,</mo><mrow><mi>A</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">p_{\theta}\big{(}O_{t+1:t+H}\mid O_{\leq t},\,A_{t:t+H-1}\big{)}=\prod_{k=0}^{%
+H-1}p_{\theta}\big{(}O_{t+k+1}\mid O_{\leq t+k},\,A(t+k)\big{)},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.73)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">从而从公式 (<a href="/zh/read/8.6/#Ch8.E73" class="xref" data-x="Ch8.E73"><span>8.73</span></a>) 采样即可直接在观测空间中实现公式 (<a href="/zh/read/8.6/#Ch8.E71" class="xref" data-x="Ch8.E71"><span>8.71</span></a>) 的转移（图 <a href="/zh/read/8.6/#Ch8.F24" class="xref" data-x="Ch8.F24"><span>8.24</span></a>(b)）。正是这种显式合成使生成式世界模型能够被渲染、检视并在其中行动，代价是必须建模高维输出分布。总体而言，生成式世界模型可分为两大家族：<em class="ltx_font_italic">物理驱动仿真</em>，依赖手工设计的规则和方程；以及<em class="ltx_font_italic">学习驱动的世界生成</em>，直接从数据中学习世界动力学。前者可视为后者的确定性极限：它将公式 (<a href="/zh/read/8.6/#Ch8.E73" class="xref" data-x="Ch8.E73"><span>8.73</span></a>) 的转移固定为手工指定的规则集而非学习到的分布，以样本多样性和覆盖度为代价换取精确的可复现性与可验证性。第三条路线自 2024 年以来迅速成长，介于两者之间：由学习模型将规则写成代码，再由仿真器执行（第 <a href="/zh/read/8.6/#Ch8.S6.SS2.SSS3" class="xref" data-x="Ch8.S6.SS2.SSS3"><span>8.6.2.3</span></a> 节）。</p>
+</div>
+<section>
+<h3 class="h-subsubsection" id="Ch8.S6.SS2.SSS1"><span class="secnum">8.6.2.1</span>物理驱动仿真<a class="anchor" href="#Ch8.S6.SS2.SSS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch8.S6.SS2.SSS1.p1" class="ltx_para">
+<p class="ltx_p">物理驱动仿真依据人工设计的物理、几何和逻辑规则而非学习到的潜在空间来构建交互式虚拟世界。环境由预定义的物理定律、渲染规则、碰撞逻辑和行为脚本支配，并以显式数学公式自顶向下地指定，因此相同的初始条件总是产生相同的结果；这种确定性连同可解释性与可验证性，使此类系统适用于安全关键工程。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS1.p2" class="ltx_para">
+<p class="ltx_p">游戏引擎是典型例子。Bullet、Havok、PhysX 和 Box2D 等物理引擎实现牛顿力学、刚体、软体、布料、粒子和体积动力学，围绕它们的引擎还增加了加速结构（<span class="ltx_font_italic">例如</span>，BVH 树）、实时光线追踪和用于路径规划的导航网格，这使它们在空间智能任务中拥有天然的立足点。电影制作以更高保真度依赖相同原理：基于 Pixar USD、Maya 或 Houdini 的管线使用微分方程与流体求解器（<span class="ltx_font_italic">例如</span>，FLIP/MantaFlow）以及基于物理的路径追踪来模拟布料、毛发、烟雾、火焰和流体。工程、建筑和科学可视化通过有限元方法、计算流体动力学和光子仿真，将基于规则的仿真扩展到结构力学、电磁学、照明和材料响应。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS1.p3" class="ltx_para">
+<p class="ltx_p">对于具身智能，CARLA<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2340" data-k="dosovitskiy2017carla">2340</a>]</cite>、AirSim 和 Isaac Sim<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2341" data-k="NVIDIA2021Isaac">2341</a>]</cite>等物理驱动仿真器仍然是自动驾驶、导航和操作中测试与训练的标准平台，因为它们对光照、碰撞、动力学和传感器噪声的建模足够贴近真实世界，能够产生接近真实世界的数据分布。同样的引擎支撑着基于 NVIDIA Omniverse、Unity 和 Unreal Engine 等平台构建的数字孪生，这些内容将在第四部分第 <a href="/zh/read/11.1/" class="xref" data-x="Ch11.S1"><span>11.1</span></a> 节中讨论。</p>
+</div>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch8.S6.SS2.SSS2"><span class="secnum">8.6.2.2</span>学习驱动的世界生成<a class="anchor" href="#Ch8.S6.SS2.SSS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch8.S6.SS2.SSS2.p1" class="ltx_para">
+<p class="ltx_p">与基于显式物理规则的仿真框架不同，学习驱动的世界生成以自底向上的方式直接从大规模数据中获取世界结构、动力学和因果规律。这些模型不手工编码牛顿方程、光照模型或几何约束；相反，世界行为在训练过程中作为统计模式涌现。例如，模型可能从未被给予重力方程的解析形式，但通过观察无数物体下落的视频，它仍能推断出物体倾向于向下加速的规律。由此产生的世界模型是概率性的，无需显式编程即可展现复杂的涌现行为。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS2.p2" class="ltx_para">
+<p class="ltx_p">当前学习驱动的世界生成沿两个技术方向展开：(1) 以视频为中心的生成模型，在像素或潜在空间中学习动态世界的演化；(2) 3D/4D 资产生成方法，直接在三或四个维度上建模具有空间结构的世界。</p>
+</div>
+<section id="Ch8.S6.SS2.SSS2.Px1">
+<div id="Ch8.S6.SS2.SSS2.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">以视频为中心的生成式世界模型。</strong>视频生成的最新进展重新激发了对“世界模拟器”这一构想的兴趣。视频模型天然适合编码时空结构，当它们生成的序列不仅视觉连贯，而且符合基本物理直觉时，有时会被描述为隐式世界模型。随着 OpenAI Sora<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-145" data-k="sora2024">145</a>]</cite>的发布，这一点变得尤为突出，其生成的视频展现出强时间一致性、长时程稳定性和表面上的物理合理性，促使社区重新思考深度视频生成是否正在趋近某种物理世界建模。时间上连贯的片段仍可能展示物理上不可能的事件（§<a href="/zh/read/8.3/#Ch8.S3.SS6" class="xref" data-x="Ch8.S3.SS6"><span>8.3.6</span></a>），因此仅有视觉合理性并不能证明模型表征了物理。随后，Google DeepMind 的 Genie 3<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-148" data-k="genie3">148</a>]</cite>将视频生成从被动的“可观看”内容扩展到交互式体验：模型根据用户动作更新所生成的世界，支持智能体在环的闭环世界仿真，与 §<a href="/zh/read/8.2/#Ch8.S2.SS2" class="xref" data-x="Ch8.S2.SS2"><span>8.2.2</span></a> 中综述的动作条件场景生成器形成互补。World Labs 的 RTFM<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1834" data-k="worldlabs_rtfm">1834</a>]</cite>进一步突出实时性能，实现了高帧率和低延迟预测。Wan<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2004" data-k="wan2025wan">2004</a>]</cite>、Emu3.5<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-203" data-k="cui2025emu35">203</a>]</cite>、OpenAI Sora 2<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2342" data-k="sora2">2342</a>]</cite>和 Veo 3<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2343" data-k="veo3">2343</a>]</cite>等系统延续这一轨迹，逐渐将视频生成从单纯的视觉保真度推向世界连贯性、物理一致性和交互性。动作条件扩散也将游戏变成了试验场：GameNGen<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1832" data-k="valevski2024diffusion">1832</a>]</cite>实时交互式地模拟游戏 DOOM，DIAMOND<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-1833" data-k="alonso2024diffusionworldmodelingvisual">1833</a>]</cite>完全在 Atari 游戏的扩散世界模型内训练强化学习智能体，而 NVIDIA 的 Cosmos<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-147" data-k="nvidia2025cosmos">147</a>]</cite>提供预训练的视频世界基础模型，旨在后训练为机器人与驾驶场景的模拟器。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS2.Px1.p2" class="ltx_para">
+<p class="ltx_p">视频世界模型在自动驾驶中尤其有前景。GAIA-1<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2344" data-k="hu2023gaia">2344</a>]</cite>提出了一种为驾驶场景量身定制的生成式世界模型，其核心是一个时空 Transformer，能基于过去观测生成未来多视角场景。由于它隐式地捕获了交通模式、行人行为、场景几何和多智能体运动，GAIA-1 能够支持闭环评估、行为预测和合成数据生成，从而降低传统真实世界测试的成本与风险。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS2.SSS2.Px2">
+<div id="Ch8.S6.SS2.SSS2.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">作为世界建模的 3D/4D 资产生成。</strong>一条互补路径是构建直接作用于结构化三维或四维表征的世界模型，例如 3D 几何、占据场或 4D 时空体。与主要在像素空间建模动力学的视频方法不同，这些方法显式参数化几何与时间演化，因此更容易表征可交互、空间一致的世界。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS2.Px2.p2" class="ltx_para">
+<p class="ltx_p">Genesis<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2345" data-k="Genesis">2345</a>]</cite>是这一方向的典型代表。它不仅是一个生成式 3D/4D 物理仿真平台，还集成了一个由视觉语言模型驱动的“世界构建智能体”，该智能体使用工具 API 创建动态 4D 环境（几何加动力学）。这些生成的世界可以渲染为多种模态（RGB、深度、语义、接触事件等），为具身智能提供丰富的监督。因此，Genesis 将统一的物理引擎与用于大规模世界构建的生成式智能体结合起来。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS2.Px2.p3" class="ltx_para">
+<p class="ltx_p">自动驾驶再次成为 3D 世界模型的天然应用领域。DriveArena<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2346" data-k="yang2025drivearena">2346</a>]</cite>构建了一个闭环生成式仿真平台，使规划模块能够在合成的 3D 驾驶环境中迭代探测与学习。其基于扩散模型的多智能体场景生成能够快速生成长时程、可交互的驾驶片段。OccWorld<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2347" data-k="zheng2024occworld">2347</a>]</cite>和 OccSora<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2348" data-k="wang2024occsora">2348</a>]</cite>采用 4D 占据网格作为核心表征，从连续视频和传感器流中预测未来随时间的 3D 占据，从而提供统一的运动与结构世界模型。Copilot4D<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2349" data-k="zhang2023copilot4d">2349</a>]</cite>对 LiDAR 扫描进行词元化，并用离散扩散预测未来的 LiDAR 点云，仅从未标注传感器数据中学习世界模型。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS2.Px2.p4" class="ltx_para">
+<p class="ltx_p">生成<em class="ltx_font_italic">可交互</em>的 3D 世界使生成式世界模型最接近其概念理想。World Labs 的 Marble<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-149" data-k="Feifei2025Marble">149</a>]</cite>结合了动作条件生成、几何一致性约束和多模态输入，使用户能够在生成的世界内行动并观察结果。其下一代模型 Atlas<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2350" data-k="worldlabs2026atlas">2350</a>]</cite>是一个从零开始在文本、图像、视频和 3D 上预训练的全能世界模型：一个自回归扩散 Transformer，它将每张生成的图像和深度图都以显式相机位姿为条件，并将它们全部锚定到共享的 3D 上下文中，因此同一模型可以生成由相机控制的最长一分钟的视频、从少量图像重建场景，并将其输出导出为点云或 3D 高斯泼溅。World Labs 报告称，它优于专门的开源重建模型，并将用于支持未来版本的 Marble。</p>
+</div>
+</section>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch8.S6.SS2.SSS3"><span class="secnum">8.6.2.3</span>代码与仿真器世界模型<a class="anchor" href="#Ch8.S6.SS2.SSS3" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch8.S6.SS2.SSS3.p1" class="ltx_para">
+<p class="ltx_p">在手写仿真与学习生成之间，存在一条自 2024 年以来快速发展的路线：语言模型<em class="ltx_font_italic">编写</em>作为可执行代码的世界模型，并由仿真器或引擎运行。学习到的组件是规则的作者，而非规则本身，</p>
+<table id="Ch8.E74" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E74.m1" alttext="\mathcal{P}\sim p_{\theta}\big{(}\mathcal{P}\mid c\big{)},\qquad\hat{S}(t+1)=%
+\mathrm{Sim}\big{(}S(t),\,A(t);\,\mathcal{P}\big{)}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><mi>𝒫</mi><mo>∼</mo><mrow><msub><mi>p</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><mi>𝒫</mi><mo>∣</mo><mi>c</mi></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mover accent="true"><mi>S</mi><mo>^</mo></mover><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>Sim</mi><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><mi>S</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.337em">,</mo><mrow><mi>A</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.337em">;</mo><mi>𝒫</mi><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathcal{P}\sim p_{\theta}\big{(}\mathcal{P}\mid c\big{)},\qquad\hat{S}(t+1)=%
+\mathrm{Sim}\big{(}S(t),\,A(t);\,\mathcal{P}\big{)},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.74)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">其中<math id="Ch8.S6.SS2.SSS3.p1.m1" alttext="c" display="inline" data-pagefind-ignore="all"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>是条件上下文（描述、观测或交互历史），<math id="Ch8.S6.SS2.SSS3.p1.m2" alttext="\mathcal{P}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝒫</mi><annotation encoding="application/x-tex">\mathcal{P}</annotation></semantics></math>是生成的程序，<math id="Ch8.S6.SS2.SSS3.p1.m3" alttext="\mathrm{Sim}" display="inline" data-pagefind-ignore="all"><semantics><mi>Sim</mi><annotation encoding="application/x-tex">\mathrm{Sim}</annotation></semantics></math>是执行它的解释器或引擎：纯 Python、MuJoCo 或 PyChrono 等物理引擎，或 Blender。与公式 (<a href="/zh/read/8.6/#Ch8.E71" class="xref" data-x="Ch8.E71"><span>8.71</span></a>) 相比，学习得到的<math id="Ch8.S6.SS2.SSS3.p1.m4" alttext="W_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>W</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">W_{\theta}</annotation></semantics></math>被一个可读取、可测试、可修复的程序所取代，因此所得世界保留了物理驱动仿真的确定性与可验证性，同时获得生成模型的开放性。第 <a href="/zh/read/8.7/" class="xref" data-x="Ch8.S7"><span>8.7</span></a> 节中的场景程序也基于同样的思想；在这里，<math id="Ch8.S6.SS2.SSS3.p1.m5" alttext="\mathcal{P}" display="inline" data-pagefind-ignore="all"><semantics><mi>𝒫</mi><annotation encoding="application/x-tex">\mathcal{P}</annotation></semantics></math>编码的是世界如何在动作下变化，而不仅是它如何布局。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS3.p2" class="ltx_para">
+<p class="ltx_p">在一类工作中，代码是智能体的转移模型。Code World Models<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2351" data-k="dainese2024codeworld">2351</a>]</cite>通过对程序进行生成、改进和修复搜索（GIF-MCTS）来合成强化学习环境的 Python 实现，并在包含 18 个环境的基准测试上评估；与使用学习得到的动力学相比，用它们规划更快且样本效率更高；WorldCoder<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2352" data-k="tang2024worldcoder">2352</a>]</cite>基于自身交互将世界模型构建为一个程序，并通过编辑该程序将知识迁移到新环境。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS3.p3" class="ltx_para">
+<p class="ltx_p">在另一条路线中，代码构建仿真的 3D 世界。SceneCraft<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2353" data-k="hu2024scenecraft">2353</a>]</cite>将描述转化为 Blender Python，使用场景图进行规划，将空间关系转换为数值布局约束，并用视觉语言模型检查渲染结果。GenSim<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2354" data-k="wang2023gensim">2354</a>]</cite>和 RoboGen<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-196" data-k="wang2023robogen">196</a>]</cite>让语言模型编写机器人仿真任务、场景和奖励，使仿真器成为开放式的训练数据来源，Genesis<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2345" data-k="Genesis">2345</a>]</cite>的世界构建智能体也遵循同样的模式。近期系统与仿真器本身形成闭环。Code2Worlds<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2355" data-k="zhang2026code2worlds">2355</a>]</cite>将 4D 世界生成为由视觉语言运动评论家细化的 Blender 代码；Code2Worlds-2<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2356" data-k="zhang2026code2worlds2">2356</a>]</cite>将此类世界编译为物理上有效的 MuJoCo 场景，并根据穿透、接触和稳定性信号对其进行修正；ChronoAgentic<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2357" data-k="wang2026chronoagentic">2357</a>]</cite>让协作智能体编写并修复 PyChrono 仿真，在 82.5% 的 PhyWorldBench 演示上满足语义与物理正确性的联合标准，而十个文生视频模型中最好的为 52.5%。</p>
+</div>
+<div id="Ch8.S6.SS2.SSS3.p4" class="ltx_para">
+<p class="ltx_p">代价在于覆盖范围。程序只能表达其仿真器支持的内容，因此在照片级逼真外观、可变形与流体材料以及开放式视觉多样性方面，学习式生成器仍占优势；而在必须检查物理正确性的场合，代码与仿真器模型胜出。</p>
+</div>
+</section>
+</section>
+<section>
+<h2 class="h-subsection" id="Ch8.S6.SS3"><span class="secnum">8.6.3</span>心理世界建模<a class="anchor" href="#Ch8.S6.SS3" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><div id="Ch8.S6.SS3.p1" class="ltx_para">
+<p class="ltx_p">物理世界模型使智能体能够理解和预测外部环境如何演化。然而，真实世界环境中的智能行为还需要对<em class="ltx_font_italic">他人心智</em>的内部模型。人类自然地构建此类模型——<span class="ltx_font_italic">即</span>，通常称为<em class="ltx_font_italic">心智模型</em>——以推理他人的信念、欲望、意图、情绪和社会背景。这种通常与<em class="ltx_font_italic">心智理论（Theory of Mind，ToM）</em><cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2358" data-k="astington1995theory">2358</a>]</cite>相关联的能力，是人类社会交互、协作、沟通和决策的基础。</p>
+</div>
+<div id="Ch8.S6.SS3.p2" class="ltx_para">
+<p class="ltx_p">Craik 关于现实的“小型模型”也是这一概念的源头<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2359" data-k="nersessian1993theoretician">2359</a>, <a class="cite" href="/zh/read/references/#ref-2360" data-k="staggers1993mental">2360</a>]</cite>，而 Johnson-Laird 后来主张，人类的推理、问题求解和因果推断依赖于对情境的抽象内部表征，而非重放详细的物理动力学。这些表征选择性地捕获最相关的结构，<span class="ltx_font_italic">即</span>对象、关系、因果依赖和可能结果，同时抽象掉低层感知细节。例如，人在骑车时并不会在心理上模拟每个关节力矩或物理轨迹；相反，当遇到障碍物时，人会想象“自己是否会摔倒”。这种概念性模拟是心理世界建模的一个定义性特征。</p>
+</div>
+<section>
+<h3 class="h-subsubsection" id="Ch8.S6.SS3.SSS1"><span class="secnum">8.6.3.1</span>从物理到认知的心理世界模型<a class="anchor" href="#Ch8.S6.SS3.SSS1" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch8.S6.SS3.SSS1.p1" class="ltx_para">
+<p class="ltx_p">人类的心智模拟通过将当前观测与存储的知识相结合来预测可能的未来。感知提供即时的感官输入，随后被转化为对世界的内部符号与概率表征。在这一表征中，大脑运行快速、近似的模拟，以评估不同的假设性动作。这些模拟在物理上并不精确，但在认知上有意义：它们有助于确定风险、预判他人的反应或评估备选行动方案。在此意义上，心智模型充当了用于决策的紧凑、抽象且反事实的“世界引擎”。</p>
+</div>
+<div id="Ch8.S6.SS3.SSS1.p2" class="ltx_para">
+<p class="ltx_p">在人工系统中，物理世界模型与心理世界模型的区分与人类认知中的区分相呼应。物理世界模型预测环境中的状态转移（<span class="ltx_font_italic">例如</span>动力学、几何、物体运动），而<em class="ltx_font_italic">心理世界模型</em>编码人类用户或其他智能体的潜在心理状态。这些模型使 AI 系统能够推理人类知道什么、相信什么、想要什么或打算做什么，这些能力是具身智能体、协作机器人、智能导师和多智能体规划器都需要的。由此产生的一个结果是，用户成为智能体所建模并从中学习的环境的一部分：UserRL<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2361" data-k="qian2026userrl">2361</a>]</cite>通过在模拟用户上进行多轮强化学习来训练智能体，并研究奖励设计以及模拟用户的选择如何影响智能体所学的内容。</p>
+</div>
+<div id="Ch8.S6.SS3.SSS1.p3" class="ltx_para">
+<p class="ltx_p">受信念—欲望—意图（Belief-Desire-Intention，BDI）<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2362" data-k="rao1995bdi">2362</a>, <a class="cite" href="/zh/read/references/#ref-2363" data-k="georgeff1998belief">2363</a>]</cite>框架的启发，面向 AI 的心理世界模型通常包含一小部分结构化变量。<span class="ltx_font_bold">信念。</span>这些是关于人类对世界知道、感知或相信什么的表征。<span class="ltx_font_bold">欲望。</span>这些刻画用户的目标、偏好、动机和价值观。<span class="ltx_font_bold">意图。</span>这些是智能体预期人类（或其他智能体）将采取的已规划或进行中的动作。这样的分解使 AI 系统能够显式地推理人类理性、目标追求与行动规划。形式上，心理世界模型可以表述为：从观测行为推断一个由上述信念、欲望和意图构成的潜在心理状态<math id="Ch8.S6.SS3.SSS1.p3.m1" alttext="M(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>M</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(t)</annotation></semantics></math>，随后预测另一智能体的下一动作，</p>
+<table id="Ch8.E75" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E75.m1" alttext="\hat{M}(t)=\operatorname*{arg\,max}_{M}\,p\big{(}M\mid O_{\leq t}\big{)},%
+\qquad\hat{A}^{\text{other}}(t+1)=\pi\big{(}\hat{M}(t)\big{)}." display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><mrow><mover accent="true"><mi>M</mi><mo>^</mo></mover><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><munder><mrow><mi>arg</mi><mo lspace="0.170em">⁢</mo><mi>max</mi></mrow><mi>M</mi></munder><mo>⁡</mo><mi>p</mi></mrow><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><mi>M</mi><mo>∣</mo><msub><mi>O</mi><mrow><mi></mi><mo>≤</mo><mi>t</mi></mrow></msub></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><msup><mover accent="true"><mi>A</mi><mo>^</mo></mover><mtext>other</mtext></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>π</mi><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><mover accent="true"><mi>M</mi><mo>^</mo></mover><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow><annotation encoding="application/x-tex">\hat{M}(t)=\operatorname*{arg\,max}_{M}\,p\big{(}M\mid O_{\leq t}\big{)},%
+\qquad\hat{A}^{\text{other}}(t+1)=\pi\big{(}\hat{M}(t)\big{)}.</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.75)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">这一表述与公式 (<a href="/zh/read/8.6/#Ch8.E71" class="xref" data-x="Ch8.E71"><span>8.71</span></a>) 的转移相呼应，但将物理状态替换为另一智能体的推断心理状态（图 <a href="/zh/read/8.6/#Ch8.F24" class="xref" data-x="Ch8.F24"><span>8.24</span></a>(c)），因此所预测的量不再是环境将如何演化，而是人类或同伴智能体可能如何行动。</p>
+</div>
+<div id="Ch8.S6.SS3.SSS1.p4" class="ltx_para">
+<p class="ltx_p">机器心智理论如今已被直接测量。ToMi<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2364" data-k="le2019tomi">2364</a>]</cite>在短篇故事中测试错误信念推理，并设置对照以防止捷径解法；BigToM<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2365" data-k="gandhi2023bigtom">2365</a>]</cite>使用语言模型生成受控社会场景，以探测模型是否从感知和动作中推断信念；MMToM-QA<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2366" data-k="jin2024mmtomqa">2366</a>]</cite>结合视频与文本，针对在家庭中行动的人提出信念与目标问题。大语言模型和多模态模型在这些测试上仍不可靠，而 MMToM-QA 的 BIP-ALM 表现更好；它在符号状态上执行贝叶斯逆向规划，并用语言模型对似然进行评分，是公式 (<a href="/zh/read/8.6/#Ch8.E75" class="xref" data-x="Ch8.E75"><span>8.75</span></a>) 中推断的一个显式实例。</p>
+</div>
+<section id="Ch8.S6.SS3.SSS1.Px1">
+<div id="Ch8.S6.SS3.SSS1.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">心理状态表征的维度。</strong>除信念—欲望—意图核心之外，面向具身智能体的心理世界模型还必须涵盖若干更深层的内部状态与社会背景。它必须能解读<em class="ltx_font_italic">情感</em>，识别情绪线索以及这些线索如何改变一个人的风险耐受度与合作意愿。它必须能表征<em class="ltx_font_italic">社会动力学</em>：塑造行为的关系、角色、群体结构和文化规范。它还必须解读<em class="ltx_font_italic">沟通</em>，既包括言语渠道，也包括由语调、手势、姿态和面部表情承载的非言语渠道。正是这些层次将单纯的目标估计转化为对某人为何如此行动的社会情境化解释。</p>
+</div>
+<div id="Ch8.S6.SS3.SSS1.Px1.p2" class="ltx_para">
+<p class="ltx_p">人类的空间推理既具几何性也具社会性，这将心智建模与空间智能联系在一起。为了在家庭、工厂、教室或车辆中协助人类或与之协作，智能体必须推断空间动作背后的意图（<span class="ltx_font_italic">例如</span>，一个人接下来打算移动到何处），根据目标或习惯预判轨迹，使导航或操作适应用户偏好，并解读反映一个人信念或误解的空间构型。</p>
+</div>
+</section>
+</section>
+<section>
+<h3 class="h-subsubsection" id="Ch8.S6.SS3.SSS2"><span class="secnum">8.6.3.2</span>物理—心理联合表述<a class="anchor" href="#Ch8.S6.SS3.SSS2" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h3><div id="Ch8.S6.SS3.SSS2.p1" class="ltx_para">
+<p class="ltx_p">上述基准仍将心理状态视为在世界模型之外另行推断的东西，而非世界模型的一部分：公式 (<a href="/zh/read/8.6/#Ch8.E75" class="xref" data-x="Ch8.E75"><span>8.75</span></a>) 估计另一智能体的心智，但其行动所在的环境是单独预测的。心理世界建模（Mental World Modeling，MWM）<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2367" data-k="fei2026mental">2367</a>]</cite>使心理状态成为公式 (<a href="/zh/read/8.6/#Ch8.E71" class="xref" data-x="Ch8.E71"><span>8.71</span></a>) 的世界模型所向前推演的状态的一部分。我们沿用其记号，其中下标表示时间，因此<math id="Ch8.S6.SS3.SSS2.p1.m1" alttext="s_{t}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>s</mi><mi>t</mi></msub><annotation encoding="application/x-tex">s_{t}</annotation></semantics></math>和<math id="Ch8.S6.SS3.SSS2.p1.m2" alttext="a_{t}^{\epsilon}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>a</mi><mi>t</mi><mi>ϵ</mi></msubsup><annotation encoding="application/x-tex">a_{t}^{\epsilon}</annotation></semantics></math>分别扮演上文<math id="Ch8.S6.SS3.SSS2.p1.m3" alttext="S(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>S</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(t)</annotation></semantics></math>和<math id="Ch8.S6.SS3.SSS2.p1.m4" alttext="A(t)" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>A</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(t)</annotation></semantics></math>的角色。支持联合状态的理由是，任一半单独都不充分。对于真实动作分布为<math id="Ch8.S6.SS3.SSS2.p1.m6" alttext="p^{\star}" display="inline" data-pagefind-ignore="all"><semantics><msup><mi>p</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">p^{\star}</annotation></semantics></math>的目标智能体<math id="Ch8.S6.SS3.SSS2.p1.m5" alttext="\epsilon" display="inline" data-pagefind-ignore="all"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>，只要出现如下情形，仅物理的表征就会失效：</p>
+<table id="Ch8.E76" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E76.m1" alttext="p^{\star}\big{(}a_{t}^{\epsilon}\mid s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{ment}%
+}\big{)}\neq p^{\star}\big{(}a_{t}^{\epsilon}\mid s_{t}^{\mathrm{phy}},\tilde{%
+s}_{t}^{\mathrm{ment}}\big{)}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><msup><mi>p</mi><mo>⋆</mo></msup><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo>∣</mo><mrow><msubsup><mi>s</mi><mi>t</mi><mi>phy</mi></msubsup><mo>,</mo><msubsup><mi>s</mi><mi>t</mi><mi>ment</mi></msubsup></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mo>≠</mo><mrow><msup><mi>p</mi><mo>⋆</mo></msup><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo>∣</mo><mrow><msubsup><mi>s</mi><mi>t</mi><mi>phy</mi></msubsup><mo>,</mo><msubsup><mover accent="true"><mi>s</mi><mo>~</mo></mover><mi>t</mi><mi>ment</mi></msubsup></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">p^{\star}\big{(}a_{t}^{\epsilon}\mid s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{ment}%
+}\big{)}\neq p^{\star}\big{(}a_{t}^{\epsilon}\mid s_{t}^{\mathrm{phy}},\tilde{%
+s}_{t}^{\mathrm{ment}}\big{)},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.76)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">也就是说，当两个物理上相同但人们的信念或欲望不同（<math id="Ch8.S6.SS3.SSS2.p1.m7" alttext="s_{t}^{\mathrm{ment}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>s</mi><mi>t</mi><mi>ment</mi></msubsup><annotation encoding="application/x-tex">s_{t}^{\mathrm{ment}}</annotation></semantics></math> 对比 <math id="Ch8.S6.SS3.SSS2.p1.m8" alttext="\tilde{s}_{t}^{\mathrm{ment}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mover accent="true"><mi>s</mi><mo>~</mo></mover><mi>t</mi><mi>ment</mi></msubsup><annotation encoding="application/x-tex">\tilde{s}_{t}^{\mathrm{ment}}</annotation></semantics></math>）的场景导致不同动作时；而保持心理状态不变、改变物理状态的对称条件则排除了仅心理的表征。</p>
+</div>
+<section id="Ch8.S6.SS3.SSS2.Px1">
+<div id="Ch8.S6.SS3.SSS2.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">联合状态。</strong>世界状态是如下数对</p>
+<table id="Ch8.E77" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E77.m1" alttext="s_{t}=\big{(}s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{ment}}\big{)}\in\mathcal{S}^{%
+\mathrm{phy}}\times\mathcal{S}^{\mathrm{ment}},\qquad s_{t}^{\mathrm{ment}}=%
+\big{(}\{m_{t}^{i}\}_{i\in\mathcal{I}},\,\{m_{t}^{G}\}_{G\in\mathcal{G}},\,R_{%
+t}^{\mathrm{ment}},\,\alpha_{t}\big{)}." display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><msub><mi>s</mi><mi>t</mi></msub><mo>=</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><msubsup><mi>s</mi><mi>t</mi><mi>phy</mi></msubsup><mo>,</mo><msubsup><mi>s</mi><mi>t</mi><mi>ment</mi></msubsup><mo maxsize="120%" minsize="120%">)</mo></mrow><mo>∈</mo><mrow><msup><mi>𝒮</mi><mi>phy</mi></msup><mo lspace="0.222em" rspace="0.222em">×</mo><msup><mi>𝒮</mi><mi>ment</mi></msup></mrow></mrow><mo rspace="2.167em">,</mo><mrow><msubsup><mi>s</mi><mi>t</mi><mi>ment</mi></msubsup><mo>=</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><msub><mrow><mo stretchy="false">{</mo><msubsup><mi>m</mi><mi>t</mi><mi>i</mi></msubsup><mo stretchy="false">}</mo></mrow><mrow><mi>i</mi><mo>∈</mo><mi>ℐ</mi></mrow></msub><mo rspace="0.337em">,</mo><msub><mrow><mo stretchy="false">{</mo><msubsup><mi>m</mi><mi>t</mi><mi>G</mi></msubsup><mo stretchy="false">}</mo></mrow><mrow><mi>G</mi><mo>∈</mo><mi>𝒢</mi></mrow></msub><mo rspace="0.337em">,</mo><msubsup><mi>R</mi><mi>t</mi><mi>ment</mi></msubsup><mo rspace="0.337em">,</mo><msub><mi>α</mi><mi>t</mi></msub><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow><annotation encoding="application/x-tex">s_{t}=\big{(}s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{ment}}\big{)}\in\mathcal{S}^{%
+\mathrm{phy}}\times\mathcal{S}^{\mathrm{ment}},\qquad s_{t}^{\mathrm{ment}}=%
+\big{(}\{m_{t}^{i}\}_{i\in\mathcal{I}},\,\{m_{t}^{G}\}_{G\in\mathcal{G}},\,R_{%
+t}^{\mathrm{ment}},\,\alpha_{t}\big{)}.</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.77)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">物理部分汇集对象、具身角色、它们的空间与接触关系以及场景的环境条件。心理部分保存集合<math id="Ch8.S6.SS3.SSS2.Px1.p1.m3" alttext="\mathcal{I}" display="inline" data-pagefind-ignore="all"><semantics><mi>ℐ</mi><annotation encoding="application/x-tex">\mathcal{I}</annotation></semantics></math>中每个智能体<math id="Ch8.S6.SS3.SSS2.Px1.p1.m2" alttext="i" display="inline" data-pagefind-ignore="all"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>的个体状态<math id="Ch8.S6.SS3.SSS2.Px1.p1.m1" alttext="m_{t}^{i}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>m</mi><mi>t</mi><mi>i</mi></msubsup><annotation encoding="application/x-tex">m_{t}^{i}</annotation></semantics></math>、群体<math id="Ch8.S6.SS3.SSS2.Px1.p1.m5" alttext="G\in\mathcal{G}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>G</mi><mo>∈</mo><mi>𝒢</mi></mrow><annotation encoding="application/x-tex">G\in\mathcal{G}</annotation></semantics></math>的可选状态<math id="Ch8.S6.SS3.SSS2.Px1.p1.m4" alttext="m_{t}^{G}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>m</mi><mi>t</mi><mi>G</mi></msubsup><annotation encoding="application/x-tex">m_{t}^{G}</annotation></semantics></math>、智能体之间的社会态度与角色关系<math id="Ch8.S6.SS3.SSS2.Px1.p1.m6" alttext="R_{t}^{\mathrm{ment}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>R</mi><mi>t</mi><mi>ment</mi></msubsup><annotation encoding="application/x-tex">R_{t}^{\mathrm{ment}}</annotation></semantics></math>，以及环境的氛围<math id="Ch8.S6.SS3.SSS2.Px1.p1.m7" alttext="\alpha_{t}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>α</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\alpha_{t}</annotation></semantics></math>。每个个体状态扩展了上述信念—欲望—意图核心，</p>
+<table id="Ch8.E78" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E78.m1" alttext="m_{t}^{i}=\big{(}\mathrm{id}_{t}^{i},\,b_{t}^{i},\,q_{t}^{i},\,g_{t}^{i},\,%
+\iota_{t}^{i},\,e_{t}^{i},\,d_{t}^{i},\,n_{t}^{i},\,c_{t}^{i}\big{)}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><msubsup><mi>m</mi><mi>t</mi><mi>i</mi></msubsup><mo>=</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><msubsup><mi>id</mi><mi>t</mi><mi>i</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>b</mi><mi>t</mi><mi>i</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>q</mi><mi>t</mi><mi>i</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>g</mi><mi>t</mi><mi>i</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>ι</mi><mi>t</mi><mi>i</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>e</mi><mi>t</mi><mi>i</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>d</mi><mi>t</mi><mi>i</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>n</mi><mi>t</mi><mi>i</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>c</mi><mi>t</mi><mi>i</mi></msubsup><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">m_{t}^{i}=\big{(}\mathrm{id}_{t}^{i},\,b_{t}^{i},\,q_{t}^{i},\,g_{t}^{i},\,%
+\iota_{t}^{i},\,e_{t}^{i},\,d_{t}^{i},\,n_{t}^{i},\,c_{t}^{i}\big{)},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.78)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">包括身份属性、信念、注意焦点、目标、意图、情绪、倾向、规范和行为约束。信念、目标与意图是 BDI 变量；情绪、规范以及关系<math id="Ch8.S6.SS3.SSS2.Px1.p1.m8" alttext="R_{t}^{\mathrm{ment}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>R</mi><mi>t</mi><mi>ment</mi></msubsup><annotation encoding="application/x-tex">R_{t}^{\mathrm{ment}}</annotation></semantics></math>将上文讨论的情感与社会动力学层次转化为显式的状态变量。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS3.SSS2.Px2">
+<div id="Ch8.S6.SS3.SSS2.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">面向目标的观测。</strong>模型从某一目标智能体<math id="Ch8.S6.SS3.SSS2.Px2.p1.m1" alttext="\epsilon\in\mathcal{I}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mi>ϵ</mi><mo>∈</mo><mi>ℐ</mi></mrow><annotation encoding="application/x-tex">\epsilon\in\mathcal{I}</annotation></semantics></math>的视角进行推理，该智能体只能看到联合状态的一种渲染：</p>
+<table id="Ch8.E79" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E79.m1" alttext="o_{t}^{\epsilon}=\Omega_{\epsilon}(s_{t})=\Big{(}\Omega_{\epsilon}^{\mathrm{%
+phy}}\big{(}s_{t}^{\mathrm{phy}};\,\kappa_{t}^{\epsilon}\big{)},\;\Omega_{%
+\epsilon}^{\mathrm{ment}}\big{(}s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{ment}};\,%
+\rho_{t}^{\epsilon}\big{)}\Big{)}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><msubsup><mi>o</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo>=</mo><mrow><msub><mi mathvariant="normal">Ω</mi><mi>ϵ</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mo maxsize="160%" minsize="160%">(</mo><mrow><msubsup><mi mathvariant="normal">Ω</mi><mi>ϵ</mi><mi>phy</mi></msubsup><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><msubsup><mi>s</mi><mi>t</mi><mi>phy</mi></msubsup><mo rspace="0.337em">;</mo><msubsup><mi>κ</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mo rspace="0.447em">,</mo><mrow><msubsup><mi mathvariant="normal">Ω</mi><mi>ϵ</mi><mi>ment</mi></msubsup><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><msubsup><mi>s</mi><mi>t</mi><mi>phy</mi></msubsup><mo>,</mo><msubsup><mi>s</mi><mi>t</mi><mi>ment</mi></msubsup><mo rspace="0.337em">;</mo><msubsup><mi>ρ</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mo maxsize="160%" minsize="160%">)</mo></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">o_{t}^{\epsilon}=\Omega_{\epsilon}(s_{t})=\Big{(}\Omega_{\epsilon}^{\mathrm{%
+phy}}\big{(}s_{t}^{\mathrm{phy}};\,\kappa_{t}^{\epsilon}\big{)},\;\Omega_{%
+\epsilon}^{\mathrm{ment}}\big{(}s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{ment}};\,%
+\rho_{t}^{\epsilon}\big{)}\Big{)},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.79)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">其中<math id="Ch8.S6.SS3.SSS2.Px2.p1.m2" alttext="\kappa_{t}^{\epsilon}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>κ</mi><mi>t</mi><mi>ϵ</mi></msubsup><annotation encoding="application/x-tex">\kappa_{t}^{\epsilon}</annotation></semantics></math>是目标的感知可及性（位置、视线、听觉范围、可用模态），<math id="Ch8.S6.SS3.SSS2.Px2.p1.m3" alttext="\rho_{t}^{\epsilon}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>ρ</mi><mi>t</mi><mi>ϵ</mi></msubsup><annotation encoding="application/x-tex">\rho_{t}^{\epsilon}</annotation></semantics></math>是其社会与认知视角（角色、先验信念、与他人的关系、规范意识、心智理论能力）。观测的心理部分包含目标对自身状态的看法，以及它对每个其他智能体<math id="Ch8.S6.SS3.SSS2.Px2.p1.m5" alttext="j" display="inline" data-pagefind-ignore="all"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>的估计<math id="Ch8.S6.SS3.SSS2.Px2.p1.m4" alttext="\widehat{m}^{\,j,(\ell)}_{t,\epsilon}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mover accent="true"><mi>m</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>ϵ</mi></mrow><mrow><mi>j</mi><mo>,</mo><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">ℓ</mi><mo stretchy="false">)</mo></mrow></mrow></msubsup><annotation encoding="application/x-tex">\widehat{m}^{\,j,(\ell)}_{t,\epsilon}</annotation></semantics></math>，最多嵌套至深度<math id="Ch8.S6.SS3.SSS2.Px2.p1.m6" alttext="L" display="inline" data-pagefind-ignore="all"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>；在第一层，它们按如下方式采样：</p>
+<table id="Ch8.E80" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E80.m1" alttext="\widehat{m}^{\,j,(1)}_{t,\epsilon}\sim Q^{(1)}_{\epsilon}\big{(}m_{t}^{j}\mid o%
+_{t}^{\epsilon,\mathrm{phy}},\,m_{t}^{\epsilon},\,R_{t}^{\mathrm{ment}},\,%
+\alpha_{t}\big{)}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><msubsup><mover accent="true"><mi>m</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>ϵ</mi></mrow><mrow><mi>j</mi><mo>,</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow></msubsup><mo>∼</mo><mrow><msubsup><mi>Q</mi><mi>ϵ</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msubsup><mi>m</mi><mi>t</mi><mi>j</mi></msubsup><mo>∣</mo><mrow><msubsup><mi>o</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>phy</mi></mrow></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>m</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo rspace="0.337em">,</mo><msubsup><mi>R</mi><mi>t</mi><mi>ment</mi></msubsup><mo rspace="0.337em">,</mo><msub><mi>α</mi><mi>t</mi></msub></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\widehat{m}^{\,j,(1)}_{t,\epsilon}\sim Q^{(1)}_{\epsilon}\big{(}m_{t}^{j}\mid o%
+_{t}^{\epsilon,\mathrm{phy}},\,m_{t}^{\epsilon},\,R_{t}^{\mathrm{ment}},\,%
+\alpha_{t}\big{)},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.80)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">这是公式 (<a href="/zh/read/8.6/#Ch8.E75" class="xref" data-x="Ch8.E75"><span>8.75</span></a>) 中的推断，被随机化并以目标自身的心智与社会背景为条件。空间可及性通过<math id="Ch8.S6.SS3.SSS2.Px2.p1.m7" alttext="\kappa_{t}^{\epsilon}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>κ</mi><mi>t</mi><mi>ϵ</mi></msubsup><annotation encoding="application/x-tex">\kappa_{t}^{\epsilon}</annotation></semantics></math>进入心理模型：目标从其所在位置能看到什么，就限定了它能相信什么，因此一个糟糕的决策可能既反映错误的信念，也同样可能反映未被看见的物体。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS3.SSS2.Px3">
+<div id="Ch8.S6.SS3.SSS2.Px3.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">动作与耦合转移。</strong>目标提出<math id="Ch8.S6.SS3.SSS2.Px3.p1.m1" alttext="K" display="inline" data-pagefind-ignore="all"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>个候选动作<math id="Ch8.S6.SS3.SSS2.Px3.p1.m2" alttext="\mathcal{A}_{t}^{\epsilon}=\Pi_{\epsilon}^{K}(o_{t}^{\epsilon})=\{a^{\epsilon}%
+_{t,1},\dots,a^{\epsilon}_{t,K}\}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msubsup><mi>𝒜</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo>=</mo><mrow><msubsup><mi mathvariant="normal">Π</mi><mi>ϵ</mi><mi>K</mi></msubsup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msubsup><mi>o</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mo stretchy="false">{</mo><msubsup><mi>a</mi><mrow><mi>t</mi><mo>,</mo><mn>1</mn></mrow><mi>ϵ</mi></msubsup><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><msubsup><mi>a</mi><mrow><mi>t</mi><mo>,</mo><mi>K</mi></mrow><mi>ϵ</mi></msubsup><mo stretchy="false">}</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{A}_{t}^{\epsilon}=\Pi_{\epsilon}^{K}(o_{t}^{\epsilon})=\{a^{\epsilon}%
+_{t,1},\dots,a^{\epsilon}_{t,K}\}</annotation></semantics></math>。每个动作都有一个物理载体和一个心理内容，<math id="Ch8.S6.SS3.SSS2.Px3.p1.m3" alttext="a_{t}^{\epsilon}=(a_{t}^{\epsilon,\mathrm{phy}},a_{t}^{\epsilon,\mathrm{ment}})" display="inline" data-pagefind-ignore="all"><semantics><mrow><msubsup><mi>a</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo>=</mo><mrow><mo stretchy="false">(</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>phy</mi></mrow></msubsup><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>ment</mi></mrow></msubsup><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">a_{t}^{\epsilon}=(a_{t}^{\epsilon,\mathrm{phy}},a_{t}^{\epsilon,\mathrm{ment}})</annotation></semantics></math>（走近某人，并意图安慰对方），且策略分解为<math id="Ch8.S6.SS3.SSS2.Px3.p1.m4" alttext="\Pi_{\epsilon}(a_{t}^{\epsilon,\mathrm{phy}},a_{t}^{\epsilon,\mathrm{ment}}%
+\mid o_{t}^{\epsilon})=\Pi_{\epsilon}^{\mathrm{phy}}(a_{t}^{\epsilon,\mathrm{%
+phy}}\mid o_{t}^{\epsilon})\,\Pi_{\epsilon}^{\mathrm{ment}}(a_{t}^{\epsilon,%
+\mathrm{ment}}\mid a_{t}^{\epsilon,\mathrm{phy}},o_{t}^{\epsilon})" display="inline" data-pagefind-ignore="all"><semantics><mrow><mrow><msub><mi mathvariant="normal">Π</mi><mi>ϵ</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>phy</mi></mrow></msubsup><mo>,</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>ment</mi></mrow></msubsup><mo>∣</mo><msubsup><mi>o</mi><mi>t</mi><mi>ϵ</mi></msubsup></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><msubsup><mi mathvariant="normal">Π</mi><mi>ϵ</mi><mi>phy</mi></msubsup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>phy</mi></mrow></msubsup><mo>∣</mo><msubsup><mi>o</mi><mi>t</mi><mi>ϵ</mi></msubsup></mrow><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><msubsup><mi mathvariant="normal">Π</mi><mi>ϵ</mi><mi>ment</mi></msubsup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>ment</mi></mrow></msubsup><mo>∣</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>phy</mi></mrow></msubsup><mo>,</mo><msubsup><mi>o</mi><mi>t</mi><mi>ϵ</mi></msubsup></mrow></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">\Pi_{\epsilon}(a_{t}^{\epsilon,\mathrm{phy}},a_{t}^{\epsilon,\mathrm{ment}}%
+\mid o_{t}^{\epsilon})=\Pi_{\epsilon}^{\mathrm{phy}}(a_{t}^{\epsilon,\mathrm{%
+phy}}\mid o_{t}^{\epsilon})\,\Pi_{\epsilon}^{\mathrm{ment}}(a_{t}^{\epsilon,%
+\mathrm{ment}}\mid a_{t}^{\epsilon,\mathrm{phy}},o_{t}^{\epsilon})</annotation></semantics></math>。随后，世界模型通过分阶段转移预测下一个联合状态，</p>
+<table id="Ch8.E81" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E81.m1" alttext="T_{\theta}\big{(}s_{t+1}\mid s_{t},a_{t}^{\epsilon}\big{)}=T_{\theta}^{\mathrm%
+{phy}}\big{(}s_{t+1}^{\mathrm{phy}}\mid s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{%
+ment}},a_{t}^{\epsilon,\mathrm{phy}}\big{)}\cdot T_{\theta}^{\mathrm{ment}}%
+\big{(}s_{t+1}^{\mathrm{ment}}\mid s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{ment}},%
+a_{t}^{\epsilon,\mathrm{phy}},a_{t}^{\epsilon,\mathrm{ment}}\big{)}." display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><msub><mi>T</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mrow><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mi>ϵ</mi></msubsup></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mrow><msubsup><mi>T</mi><mi>θ</mi><mi>phy</mi></msubsup><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msubsup><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mi>phy</mi></msubsup><mo>∣</mo><mrow><msubsup><mi>s</mi><mi>t</mi><mi>phy</mi></msubsup><mo>,</mo><msubsup><mi>s</mi><mi>t</mi><mi>ment</mi></msubsup><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>phy</mi></mrow></msubsup></mrow></mrow><mo maxsize="120%" minsize="120%" rspace="0.055em">)</mo></mrow></mrow><mo rspace="0.222em">⋅</mo><msubsup><mi>T</mi><mi>θ</mi><mi>ment</mi></msubsup></mrow><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msubsup><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mi>ment</mi></msubsup><mo>∣</mo><mrow><msubsup><mi>s</mi><mi>t</mi><mi>phy</mi></msubsup><mo>,</mo><msubsup><mi>s</mi><mi>t</mi><mi>ment</mi></msubsup><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>phy</mi></mrow></msubsup><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>ment</mi></mrow></msubsup></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow><annotation encoding="application/x-tex">T_{\theta}\big{(}s_{t+1}\mid s_{t},a_{t}^{\epsilon}\big{)}=T_{\theta}^{\mathrm%
+{phy}}\big{(}s_{t+1}^{\mathrm{phy}}\mid s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{%
+ment}},a_{t}^{\epsilon,\mathrm{phy}}\big{)}\cdot T_{\theta}^{\mathrm{ment}}%
+\big{(}s_{t+1}^{\mathrm{ment}}\mid s_{t}^{\mathrm{phy}},s_{t}^{\mathrm{ment}},%
+a_{t}^{\epsilon,\mathrm{phy}},a_{t}^{\epsilon,\mathrm{ment}}\big{)}.</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.81)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">这种不对称是有意设计的。意图在被物理执行之前不会使任何东西移动，因此物理因子忽略<math id="Ch8.S6.SS3.SSS2.Px3.p1.m5" alttext="a_{t}^{\epsilon,\mathrm{ment}}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>a</mi><mi>t</mi><mrow><mi>ϵ</mi><mo>,</mo><mi>ment</mi></mrow></msubsup><annotation encoding="application/x-tex">a_{t}^{\epsilon,\mathrm{ment}}</annotation></semantics></math>；心理因子则依赖两个分量，因为同样一句安慰的话，在说话者靠近时与走开时听来的效果不同。物理因子仍然以心理状态为条件，因为物体、空间和可见性所允许的范围，还要结合其他智能体意图做什么。那些其他智能体不受控制：它们的动作<math id="Ch8.S6.SS3.SSS2.Px3.p1.m6" alttext="a_{t}^{-\epsilon}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mi>a</mi><mi>t</mi><mrow><mo>−</mo><mi>ϵ</mi></mrow></msubsup><annotation encoding="application/x-tex">a_{t}^{-\epsilon}</annotation></semantics></math>在模拟器的预测分布下被边缘化，</p>
+<table id="Ch8.E82" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E82.m1" alttext="T_{\theta}\big{(}s_{t+1}\mid s_{t},a_{t}^{\epsilon}\big{)}=\int T_{\theta}\big%
+{(}s_{t+1}\mid s_{t},a_{t}^{\epsilon},a_{t}^{-\epsilon}\big{)}\,p\big{(}a_{t}^%
+{-\epsilon}\mid s_{t}\big{)}\,\mathrm{d}a_{t}^{-\epsilon}," display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mrow><msub><mi>T</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mrow><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mi>ϵ</mi></msubsup></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><mo>∫</mo><mrow><msub><mi>T</mi><mi>θ</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>∣</mo><mrow><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mi>ϵ</mi></msubsup><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mo>−</mo><mi>ϵ</mi></mrow></msubsup></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow><mo lspace="0.170em">⁢</mo><mi>p</mi><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mrow><mo>−</mo><mi>ϵ</mi></mrow></msubsup><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">d</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mo>−</mo><mi>ϵ</mi></mrow></msubsup></mrow></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">T_{\theta}\big{(}s_{t+1}\mid s_{t},a_{t}^{\epsilon}\big{)}=\int T_{\theta}\big%
+{(}s_{t+1}\mid s_{t},a_{t}^{\epsilon},a_{t}^{-\epsilon}\big{)}\,p\big{(}a_{t}^%
+{-\epsilon}\mid s_{t}\big{)}\,\mathrm{d}a_{t}^{-\epsilon},</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.82)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">其中同时动作时<math id="Ch8.S6.SS3.SSS2.Px3.p1.m7" alttext="p(a_{t}^{-\epsilon}\mid s_{t})=\prod_{j\neq\epsilon}\Pi_{j}\big{(}a_{t}^{j}%
+\mid\Omega_{j}(s_{t})\big{)}" display="inline" data-pagefind-ignore="all"><semantics><mrow><mrow><mi>p</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mrow><mo>−</mo><mi>ϵ</mi></mrow></msubsup><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub></mrow><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><msub><mo>∏</mo><mrow><mi>j</mi><mo>≠</mo><mi>ϵ</mi></mrow></msub><mrow><msub><mi mathvariant="normal">Π</mi><mi>j</mi></msub><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msubsup><mi>a</mi><mi>t</mi><mi>j</mi></msubsup><mo>∣</mo><mrow><msub><mi mathvariant="normal">Ω</mi><mi>j</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">p(a_{t}^{-\epsilon}\mid s_{t})=\prod_{j\neq\epsilon}\Pi_{j}\big{(}a_{t}^{j}%
+\mid\Omega_{j}(s_{t})\big{)}</annotation></semantics></math>，因此每个智能体仍依据自身的部分观测行动。整个流水线<math id="Ch8.S6.SS3.SSS2.Px3.p1.m8" alttext="s_{t}\xrightarrow{\Omega_{\epsilon}}o_{t}^{\epsilon}\xrightarrow{\Pi_{\epsilon%
+}}a_{t}^{\epsilon}\xrightarrow{T_{\theta}}s_{t+1}" display="inline" data-pagefind-ignore="all"><semantics><mrow><msub><mi>s</mi><mi>t</mi></msub><mover accent="true"><mo stretchy="false">→</mo><msub><mi mathvariant="normal">Ω</mi><mi>ϵ</mi></msub></mover><msubsup><mi>o</mi><mi>t</mi><mi>ϵ</mi></msubsup><mover accent="true"><mo stretchy="false">→</mo><msub><mi mathvariant="normal">Π</mi><mi>ϵ</mi></msub></mover><msubsup><mi>a</mi><mi>t</mi><mi>ϵ</mi></msubsup><mover accent="true"><mo stretchy="false">→</mo><msub><mi>T</mi><mi>θ</mi></msub></mover><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">s_{t}\xrightarrow{\Omega_{\epsilon}}o_{t}^{\epsilon}\xrightarrow{\Pi_{\epsilon%
+}}a_{t}^{\epsilon}\xrightarrow{T_{\theta}}s_{t+1}</annotation></semantics></math>就是公式 (<a href="/zh/read/8.6/#Ch8.E71" class="xref" data-x="Ch8.E71"><span>8.71</span></a>) 在状态中加入心理分量、在观测中加入视角后的形式。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS3.SSS2.Px4">
+<div id="Ch8.S6.SS3.SSS2.Px4.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">评估候选未来。</strong>模拟每个候选会产生一个分支<math id="Ch8.S6.SS3.SSS2.Px4.p1.m1" alttext="\hat{s}^{k}_{t+1}" display="inline" data-pagefind-ignore="all"><semantics><msubsup><mover accent="true"><mi>s</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mi>k</mi></msubsup><annotation encoding="application/x-tex">\hat{s}^{k}_{t+1}</annotation></semantics></math>，预测的决策是价值最高的分支，</p>
+<table id="Ch8.E83" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch8.E83.m1" alttext="\hat{k}=\operatorname*{arg\,max}_{k\in\{1,\dots,K\}}\,r_{k}." display="block" data-pagefind-ignore="all"><semantics><mrow><mrow><mover accent="true"><mi>k</mi><mo>^</mo></mover><mo>=</mo><mrow><munder><mrow><mi>arg</mi><mo lspace="0.170em">⁢</mo><mi>max</mi></mrow><mrow><mi>k</mi><mo>∈</mo><mrow><mo stretchy="false">{</mo><mn>1</mn><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><mi>K</mi><mo stretchy="false">}</mo></mrow></mrow></munder><mo>⁡</mo><msub><mi>r</mi><mi>k</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow><annotation encoding="application/x-tex">\hat{k}=\operatorname*{arg\,max}_{k\in\{1,\dots,K\}}\,r_{k}.</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8.83)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">在 MENTIS 这一 MWM 的免训练且完全可检查的基线中，分支价值<math id="Ch8.S6.SS3.SSS2.Px4.p1.m2" alttext="r_{k}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>r</mi><mi>k</mi></msub><annotation encoding="application/x-tex">r_{k}</annotation></semantics></math>是物理合理性、心理一致性和社会适当性归一化分数的加权组合，而二元的安全与合法性否决会将之置零。每个形式化组件映射到一个模块：状态解析器恢复<math id="Ch8.S6.SS3.SSS2.Px4.p1.m3" alttext="\hat{s}_{t}" display="inline" data-pagefind-ignore="all"><semantics><msub><mover accent="true"><mi>s</mi><mo>^</mo></mover><mi>t</mi></msub><annotation encoding="application/x-tex">\hat{s}_{t}</annotation></semantics></math>，观测生成器实现<math id="Ch8.S6.SS3.SSS2.Px4.p1.m4" alttext="\Omega_{\epsilon}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi mathvariant="normal">Ω</mi><mi>ϵ</mi></msub><annotation encoding="application/x-tex">\Omega_{\epsilon}</annotation></semantics></math>，动作解析器组织候选动作，世界状态转移器实现<math id="Ch8.S6.SS3.SSS2.Px4.p1.m5" alttext="T_{\theta}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>T</mi><mi>θ</mi></msub><annotation encoding="application/x-tex">T_{\theta}</annotation></semantics></math>，评估器赋予<math id="Ch8.S6.SS3.SSS2.Px4.p1.m6" alttext="r_{k}" display="inline" data-pagefind-ignore="all"><semantics><msub><mi>r</mi><mi>k</mi></msub><annotation encoding="application/x-tex">r_{k}</annotation></semantics></math>。在由文本、图像和带声音的视频故事呈现的情境化决策场景上，针对八个基于大语言模型的世界模型的实验表明，正是显式的心理分量使一个人的实际决策可被预测<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2367" data-k="fei2026mental">2367</a>]</cite>。</p>
+</div>
+</section>
+</section>
+</section>
+<section>
+<h2 class="h-subsection" id="Ch8.S6.SS4"><span class="secnum">8.6.4</span>讨论与挑战<a class="anchor" href="#Ch8.S6.SS4" aria-label="Link to this section" data-pagefind-ignore="all">#</a></h2><section id="Ch8.S6.SS4.SSS0.Px1">
+<div id="Ch8.S6.SS4.SSS0.Px1.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">基于表征的世界模型作为替代性基础模型范式。</strong>表征世界模型可能会作为与当前大语言模型并行的范式涌现，成为通过大规模自监督表征学习训练的大规模基础模型，以捕获物理规律、因果动力学和环境约束。与通过语言抽象间接学习世界的大语言模型不同，表征世界模型旨在直接从多模态观测建模物理世界。此类模型可服务于视频生成、VLA 系统中的动作预测、3D 与 4D 理解与生成，以及自动驾驶中的决策。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS4.SSS0.Px2">
+<div id="Ch8.S6.SS4.SSS0.Px2.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">多源智能融合的必要性。</strong>世界模型很可能需要整合异构信息源。一方面，大语言模型体现语言驱动的智能，而世界模型强调扎根于物理的智能；二者并非互斥，真正有能力的世界模型必须融合这两种推理形式。另一方面，准确的世界理解远不止需要视觉感知：音频、语音、触觉信号、力反馈甚至本体感觉都提供了关于物理环境动力学与结构的重要补充线索。然而，当前研究界绝大多数聚焦于纯视觉建模。构建整体整合多模态感官信息的世界模型仍是一项重大挑战。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS4.SSS0.Px3">
+<div id="Ch8.S6.SS4.SSS0.Px3.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">统一物理建模与心理建模。</strong>另一个有前景的方向是在统一的世界建模范畴内整合物理建模与心理建模。在真实环境中运行的具身智能体必须同时推理环境的物理演化与人类（或其他智能体）的心理或行为反应。近期在多智能体系统、社会导航、教学推理、人机协作和交互式大语言模型智能体方面的工作强调，AI 系统越来越需要针对外部动力学和人类心理状态同时构建内部假设。心理世界建模<cite class="cites">[<a class="cite" href="/zh/read/references/#ref-2367" data-k="fei2026mental">2367</a>]</cite>是此类联合状态的一种早期表述（第 <a href="/zh/read/8.6/#Ch8.S6.SS3.SSS2" class="xref" data-x="Ch8.S6.SS3.SSS2"><span>8.6.3.2</span></a> 节）。最终，可扩展的通用世界模型不仅必须模拟<em class="ltx_font_italic">将会发生什么</em>，还必须模拟<em class="ltx_font_italic">他人相信、意图、渴望或误解什么</em>。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS4.SSS0.Px4">
+<div id="Ch8.S6.SS4.SSS0.Px4.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">生成保真度与物理正确性之间的平衡。</strong>学习驱动世界模型的一个核心挑战是调和生成表现力与物理准确性。高容量视频生成器常常产生视觉上惊艳但物理上不合理的结果，而针对严格物理一致性优化的模型可能在真实感或多样性上欠佳。实现稳定的长时程预测而不出现时间漂移或复合误差，仍是一个未解问题。设计能够联合落实物理定律、空间连贯性和生成灵活性的架构、训练目标和约束，是下一代世界模拟器的关键开放问题。</p>
+</div>
+</section>
+<section id="Ch8.S6.SS4.SSS0.Px5">
+<div id="Ch8.S6.SS4.SSS0.Px5.p1" class="ltx_para">
+<p class="ltx_p"><strong class="runin">世界模型的评估、基准测试与可验证性。</strong>与可通过困惑度、基准测试或任务准确率进行评估的语言模型不同，世界模型缺乏标准化、可靠且全面的评估协议。物理正确性、因果一致性、交互保真度、多模态连贯性和长时程稳定性难以统一量化。此外，旨在模拟开放式环境的世界模型还带来可验证性、可复现性与安全性问题：我们如何评估一个世界模型能否可靠地泛化到未见过的真实世界场景，或它的内部动力学是否表现出隐藏的偏差或不安全行为？为基于表征的世界模型和生成式世界模型建立有原则的评估方法与共享基准测试，是一个紧迫的研究方向。</p>
+</div>
+</section>
+</section>
+
+    </article>
+    <nav class="pager" aria-label="上一页与下一页">
+<a class="pager-prev" href="/zh/read/8.5/" rel="prev"><span class="pager-dir">上一页</span><span class="pager-title">8.5 4D 空间生成</span></a><a class="pager-next" href="/zh/read/8.7/" rel="next"><span class="pager-dir">下一页</span><span class="pager-title">8.7 程序化与符号化空间生成</span></a>    </nav>
+  </main>
+  <aside class="reader-aside" aria-label="本页内容">
+    <div class="reader-aside-in">
+      <div class="otp"><div class="otp-h">本页内容</div>
+        <ol><li><a href="#Ch8.S6.SS1" data-spy="Ch8.S6.SS1"><span class="n">8.6.1</span>表征世界模型</a></li><li><a href="#Ch8.S6.SS2" data-spy="Ch8.S6.SS2"><span class="n">8.6.2</span>生成式世界模型</a></li><li><a href="#Ch8.S6.SS3" data-spy="Ch8.S6.SS3"><span class="n">8.6.3</span>心理世界建模</a></li><li><a href="#Ch8.S6.SS4" data-spy="Ch8.S6.SS4"><span class="n">8.6.4</span>讨论与挑战</a></li></ol>
+      </div>
+      <div class="res">
+        <div class="otp-h">本节资源</div>
+<a href="/zh/explore/literature/?sec=8.6"><b>61</b> 篇被引文献</a><a href="/zh/explore/tools/?sec=8.6" title="MuJoCo, Isaac Lab, Genesis, CARLA, AirSim, DINOv2"><b>8</b> 个工具 &amp; 个平台</a>      </div>
+      <div class="tools">
+        <button type="button" data-cite-section data-title="8.6 世界建模" data-url="/zh/read/8.6/">引用本节</button>
+        <button type="button" data-copy-link>复制链接</button>
+        <div class="fontsize" role="group" aria-label="文字大小"><button type="button" data-fs="-1" aria-label="缩小文字">A−</button><button type="button" data-fs="1" aria-label="放大文字">A+</button></div>
+        <a href="https://github.com/spatial-agi/awesome-spatial-intelligence/issues/new?title=Erratum%3A%208.6%20World%20Modeling&amp;body=%2A%2APage%3A%2A%2A%20https%3A//spatial-agi.github.io/read/8.6/%20%28PDF%20p.%20312%29%0A%0A%2A%2AWhat%20is%20wrong%3A%2A%2A%0A%0A%2A%2ASuggested%20fix%3A%2A%2A%0A" target="_blank" rel="noopener">报告错误</a>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+<div class="search-overlay" hidden data-search>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-head"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" placeholder="搜索章节、图表、论文、术语…" autocomplete="off" data-search-input><kbd>Esc</kbd></div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+<script type="module" src="/assets/js/site.js"></script>
+<script type="module" src="/assets/js/reader.js?v=zh1"></script></body>
+</html>
